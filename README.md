@@ -39,6 +39,14 @@ Las preguntas con `status: "reference_only"` **no deben aparecer nunca en tests 
 
 `getPublishedQuestions()` ya filtra por `status === "published" || status === "draft"`, así que cualquier nueva superficie de test debe consumir ese helper en lugar de `getAllQuestions()`.
 
+## Simulacros
+
+`/test` genera una selección dinámica de preguntas usando `createExamQuestions`
+(en [`lib/questions/createExam.ts`](lib/questions/createExam.ts)). La selección
+intenta balancear temas, evita duplicados y excluye preguntas `reference_only`.
+La página `/test` se renderiza como `force-dynamic` para que cada visita
+produzca un simulacro distinto.
+
 ## Próximos pasos
 
 - Motor de test: selección, navegación, corrección y temporizador.

@@ -38,7 +38,7 @@ export default function Home() {
                 Empezar simulacro
               </Link>
               <Link
-                href="/test"
+                href="/practice"
                 className="inline-flex h-12 items-center justify-center rounded-full border border-border bg-surface px-6 text-sm font-semibold text-foreground transition-colors hover:border-foreground/30"
               >
                 Practicar preguntas
@@ -79,7 +79,7 @@ export default function Home() {
           <ModeCard
             title="Práctica rápida"
             description="Pregunta por pregunta con feedback inmediato."
-            href="/test"
+            href="/practice"
           />
           <ModeCard
             title="Repasar fallos"
