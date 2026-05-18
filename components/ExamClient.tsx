@@ -1,0 +1,394 @@
+"use client";
+
+import Link from "next/link";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import type { Question } from "@/lib/questions/schema";
+import { getTopicLabel } from "@/lib/questions/topics";
+
+const EXAM_TIME_SECONDS = 30 * 60;
+const MAX_ERRORS = 3;
+const ANSWER_TRANSITION_MS = 500;
+
+const containerClass =
+  "mx-auto w-full max-w-6xl px-4 py-6 sm:px-6 lg:px-8";
+
+type AnswerMap = Record<string, "A" | "B" | "C">;
+type ExamStatus = "in_progress" | "finished";
+
+type ExamClientProps = {
+  questions: readonly Question[];
+};
+
+type ExamResult = {
+  question: Question;
+  selectedAnswerId: "A" | "B" | "C" | undefined;
+  correctAnswerId: "A" | "B" | "C";
+  isCorrect: boolean;
+};
+
+function formatTime(seconds: number): string {
+  const minutes = Math.floor(seconds / 60);
+  const rest = seconds % 60;
+  return `${minutes}:${rest.toString().padStart(2, "0")}`;
+}
+
+function getAnswerText(
+  question: Question,
+  answerId: "A" | "B" | "C" | undefined,
+): string {
+  if (!answerId) return "Sin responder";
+  const answer = question.answers.find((a) => a.id === answerId);
+  return answer ? `${answerId}. ${answer.text}` : answerId;
+}
+
+export function ExamClient({ questions }: ExamClientProps) {
+  const questionCount = questions.length;
+
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [answers, setAnswers] = useState<AnswerMap>({});
+  const [secondsLeft, setSecondsLeft] = useState(EXAM_TIME_SECONDS);
+  const [status, setStatus] = useState<ExamStatus>("in_progress");
+  const [secondsUsed, setSecondsUsed] = useState<number | null>(null);
+  const [isAnswering, setIsAnswering] = useState(false);
+
+  const secondsLeftRef = useRef(secondsLeft);
+  const transitionTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(
+    null,
+  );
+
+  useEffect(() => {
+    secondsLeftRef.current = secondsLeft;
+  }, [secondsLeft]);
+
+  useEffect(() => {
+    return () => {
+      if (transitionTimeoutRef.current) {
+        clearTimeout(transitionTimeoutRef.current);
+      }
+    };
+  }, []);
+
+  const currentQuestion = questions[currentIndex];
+  const selectedAnswer = currentQuestion
+    ? answers[currentQuestion.id]
+    : undefined;
+  const answeredCount = Object.keys(answers).length;
+  const unansweredCount = questionCount - answeredCount;
+
+  const finishExam = useCallback(
+    (force = false) => {
+      if (status === "finished") return;
+
+      if (transitionTimeoutRef.current) {
+        clearTimeout(transitionTimeoutRef.current);
+        transitionTimeoutRef.current = null;
+      }
+      setIsAnswering(false);
+
+      if (!force && unansweredCount > 0) {
+        const confirmed = window.confirm(
+          `Te quedan ${unansweredCount} preguntas sin responder. ¿Querés terminar el simulacro igual?`,
+        );
+        if (!confirmed) return;
+      }
+
+      setSecondsUsed(EXAM_TIME_SECONDS - secondsLeftRef.current);
+      setStatus("finished");
+    },
+    [status, unansweredCount],
+  );
+
+  const finishExamRef = useRef(finishExam);
+
+  useEffect(() => {
+    finishExamRef.current = finishExam;
+  }, [finishExam]);
+
+  useEffect(() => {
+    if (status !== "in_progress") return;
+
+    const intervalId = window.setInterval(() => {
+      setSecondsLeft((prev) => {
+        if (prev <= 1) {
+          window.clearInterval(intervalId);
+          setSecondsUsed(EXAM_TIME_SECONDS);
+          setStatus("finished");
+          return 0;
+        }
+        return prev - 1;
+      });
+    }, 1000);
+
+    return () => window.clearInterval(intervalId);
+  }, [status]);
+
+  const results = useMemo((): ExamResult[] => {
+    if (status !== "finished") return [];
+    return questions.map((question) => ({
+      question,
+      selectedAnswerId: answers[question.id],
+      correctAnswerId: question.correctAnswerId,
+      isCorrect: answers[question.id] === question.correctAnswerId,
+    }));
+  }, [status, questions, answers]);
+
+  const correctCount = results.filter((r) => r.isCorrect).length;
+  const wrongCount = questionCount - correctCount;
+  const passed = wrongCount <= MAX_ERRORS;
+  const errors = results.filter((r) => !r.isCorrect);
+
+  function selectAnswer(questionId: string, answerId: "A" | "B" | "C") {
+    if (isAnswering || status !== "in_progress") return;
+
+    if (transitionTimeoutRef.current) {
+      clearTimeout(transitionTimeoutRef.current);
+    }
+
+    setAnswers((prev) => ({ ...prev, [questionId]: answerId }));
+    setIsAnswering(true);
+
+    const questionIndex = questions.findIndex((q) => q.id === questionId);
+    const isLastQuestion = questionIndex === questionCount - 1;
+
+    transitionTimeoutRef.current = setTimeout(() => {
+      transitionTimeoutRef.current = null;
+      setIsAnswering(false);
+
+      if (isLastQuestion) {
+        finishExamRef.current(true);
+      } else if (questionIndex !== -1) {
+        setCurrentIndex(questionIndex + 1);
+      }
+    }, ANSWER_TRANSITION_MS);
+  }
+
+  if (!currentQuestion) {
+    return null;
+  }
+
+  if (status === "finished" && secondsUsed !== null) {
+    return (
+      <main className="flex flex-1 flex-col">
+        <div className={`${containerClass} flex flex-col gap-8 pb-12 pt-4`}>
+          <header className="flex flex-col gap-1">
+            <h1 className="font-serif text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+              Resultado del simulacro
+            </h1>
+          </header>
+
+          <div
+            className={`rounded-2xl border px-6 py-8 text-center ${
+              passed
+                ? "border-success/30 bg-success/10"
+                : "border-danger/30 bg-danger/10"
+            }`}
+          >
+            <p
+              className={`font-serif text-3xl font-semibold ${
+                passed ? "text-success" : "text-danger"
+              }`}
+            >
+              {passed ? "Aprobado" : "Suspendido"}
+            </p>
+            <p className="mt-3 text-lg font-medium text-foreground">
+              {wrongCount} fallos de {questionCount}
+            </p>
+            <p className="mt-1 text-muted-foreground">
+              {correctCount} correctas · Tiempo usado:{" "}
+              {formatTime(secondsUsed)}
+            </p>
+            <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
+              {passed
+                ? "Buen resultado. Para ir con margen, intentá aprobar varios simulacros seguidos con 0-2 fallos."
+                : "Todavía no estás listo. Revisá los errores y repetí otro simulacro."}
+            </p>
+          </div>
+
+          <div className="flex flex-col gap-3 sm:flex-row">
+            <button
+              type="button"
+              onClick={() => window.location.reload()}
+              className="rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground hover:opacity-90"
+            >
+              Repetir simulacro
+            </button>
+            <Link
+              href="/"
+              className="inline-flex items-center justify-center rounded-full border border-border bg-surface px-6 py-3 text-sm font-semibold text-foreground hover:bg-muted/50"
+            >
+              Volver al inicio
+            </Link>
+          </div>
+
+          <section className="flex flex-col gap-4">
+            <h2 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">
+              Errores para repasar
+            </h2>
+            {errors.length === 0 ? (
+              <p className="text-sm text-muted-foreground">
+                No tuviste errores en este simulacro.
+              </p>
+            ) : (
+              <ul className="flex flex-col gap-4">
+                {errors.map((result) => (
+                  <li
+                    key={result.question.id}
+                    className="flex flex-col gap-4 rounded-2xl border border-border bg-surface p-6"
+                  >
+                    <p className="text-xs text-muted-foreground">
+                      {getTopicLabel(result.question.topic)}
+                    </p>
+                    <p className="font-medium leading-relaxed text-foreground">
+                      {result.question.question}
+                    </p>
+                    <div className="flex flex-col gap-2 text-sm">
+                      <p className="rounded-xl border border-danger/30 bg-danger/5 px-4 py-3">
+                        <span className="font-semibold text-danger">
+                          Tu respuesta:{" "}
+                        </span>
+                        {getAnswerText(
+                          result.question,
+                          result.selectedAnswerId,
+                        )}
+                      </p>
+                      <p className="rounded-xl border border-success/30 bg-success/5 px-4 py-3">
+                        <span className="font-semibold text-success">
+                          Respuesta correcta:{" "}
+                        </span>
+                        {getAnswerText(
+                          result.question,
+                          result.correctAnswerId,
+                        )}
+                      </p>
+                    </div>
+                    <p className="text-sm leading-relaxed text-muted-foreground">
+                      {result.question.explanation}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+        </div>
+      </main>
+    );
+  }
+
+  return (
+    <main className="flex flex-1 flex-col">
+      <div className={`${containerClass} flex flex-col gap-8 pb-12 pt-4`}>
+        <header className="flex flex-col gap-1">
+          <h1 className="font-serif text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+            Simulacro DGT
+          </h1>
+          <p className="text-sm text-muted-foreground">
+            {questionCount} preguntas · 30 minutos · máximo 3 fallos
+          </p>
+        </header>
+
+        <div className="flex items-center justify-between gap-4 rounded-2xl border border-border bg-surface-strong px-4 py-3 text-white sm:px-6">
+          <span className="text-sm font-semibold">
+            Pregunta {currentIndex + 1}/{questionCount}
+          </span>
+          <span className="rounded-lg bg-white/15 px-3 py-1 font-mono text-sm font-semibold tabular-nums">
+            {formatTime(secondsLeft)}
+          </span>
+        </div>
+
+        <article className="flex flex-col gap-5 rounded-2xl border border-border bg-surface p-6 sm:p-8">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-muted-foreground">
+            <span className="font-medium">Pregunta {currentIndex + 1}</span>
+            <span>{getTopicLabel(currentQuestion.topic)}</span>
+          </div>
+
+          <p className="text-lg font-medium leading-relaxed text-foreground sm:text-xl">
+            {currentQuestion.question}
+          </p>
+
+          <ul
+            className="flex flex-col gap-3"
+            role="list"
+            aria-busy={isAnswering}
+          >
+            {currentQuestion.answers.map((answer) => {
+              const isSelected = selectedAnswer === answer.id;
+              const isConfirming = isAnswering && isSelected;
+              const isDimmed = isAnswering && !isSelected;
+              return (
+                <li key={answer.id}>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      selectAnswer(currentQuestion.id, answer.id)
+                    }
+                    disabled={isAnswering}
+                    aria-pressed={isSelected}
+                    className={`flex w-full items-start gap-4 rounded-xl border px-4 py-4 text-left text-base ease-out disabled:cursor-default ${
+                      isConfirming
+                        ? "scale-[1.02] cursor-pointer border-primary bg-primary/15 ring-2 ring-primary/50 shadow-sm transition-all duration-500"
+                        : isSelected
+                          ? "cursor-pointer border-primary bg-primary/5 transition-all duration-300"
+                          : isDimmed
+                            ? "scale-[0.99] cursor-pointer border-border bg-background opacity-40 transition-all duration-500"
+                            : "cursor-pointer border-border bg-background transition-all duration-300 hover:bg-muted/30"
+                    }`}
+                  >
+                    <span
+                      className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-sm font-semibold transition-all duration-500 ${
+                        isConfirming
+                          ? "scale-110 bg-primary text-primary-foreground"
+                          : isSelected
+                            ? "bg-primary text-primary-foreground"
+                            : "bg-muted text-foreground"
+                      }`}
+                    >
+                      {answer.id}
+                    </span>
+                    <span className="pt-1 leading-relaxed text-foreground">
+                      {answer.text}
+                    </span>
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        </article>
+
+        <p className="rounded-xl border border-border bg-muted/50 px-4 py-3 text-sm leading-relaxed text-muted-foreground">
+          Durante el simulacro no verás si acertaste o fallaste. Al terminar
+          podrás repasar tus errores.
+        </p>
+
+        <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          <button
+            type="button"
+            onClick={() => setCurrentIndex((i) => Math.max(0, i - 1))}
+            disabled={currentIndex === 0 || isAnswering}
+            className="cursor-pointer rounded-full border border-border bg-surface px-5 py-2.5 text-sm font-semibold text-foreground disabled:cursor-not-allowed disabled:opacity-40 hover:bg-muted/50"
+          >
+            Anterior
+          </button>
+          <button
+            type="button"
+            onClick={() =>
+              setCurrentIndex((i) => Math.min(questionCount - 1, i + 1))
+            }
+            disabled={currentIndex === questionCount - 1 || isAnswering}
+            className="cursor-pointer rounded-full border border-border bg-surface px-5 py-2.5 text-sm font-semibold text-foreground disabled:cursor-not-allowed disabled:opacity-40 hover:bg-muted/50"
+          >
+            Siguiente
+          </button>
+          <button
+            type="button"
+            onClick={() => finishExam()}
+            disabled={isAnswering}
+            className="cursor-pointer rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60 sm:ml-auto"
+          >
+            Terminar simulacro
+          </button>
+        </div>
+
+      </div>
+    </main>
+  );
+}

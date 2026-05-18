@@ -1,4 +1,7 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 const navLinks = [
   { href: "/test", label: "Practicar" },
@@ -7,6 +10,9 @@ const navLinks = [
 ] as const;
 
 export function AppHeader() {
+  const pathname = usePathname();
+  const isExamPage = pathname === "/test";
+
   return (
     <header className="border-b border-border bg-surface/80 backdrop-blur-sm">
       <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
@@ -29,12 +35,16 @@ export function AppHeader() {
           ))}
         </nav>
 
-        <Link
-          href="/test"
-          className="inline-flex h-9 shrink-0 items-center justify-center rounded-full bg-primary px-4 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90"
-        >
-          Empezar
-        </Link>
+        {!isExamPage ? (
+          <Link
+            href="/test"
+            className="inline-flex h-9 shrink-0 items-center justify-center rounded-full bg-primary px-4 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90"
+          >
+            Empezar
+          </Link>
+        ) : (
+          <span className="h-9 w-[88px] shrink-0" aria-hidden />
+        )}
       </div>
     </header>
   );
