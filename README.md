@@ -1,36 +1,47 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Cero Fallos — Test Permiso B
 
-## Getting Started
+Webapp para estudiar y repasar el examen teórico del permiso B en España. Construida con Next.js (App Router), TypeScript, Tailwind y Zod.
 
-First, run the development server:
+Esta primera iteración deja lista la base técnica: un banco de preguntas en JSON, validado con Zod y expuesto desde una pequeña capa de datos, con dos páginas mínimas (`/` y `/test`).
+
+## Empezar
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+pnpm install
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+La app levanta en [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Otros scripts disponibles:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `pnpm build` — build de producción (valida también el seed con Zod en tiempo de carga del módulo).
+- `pnpm start` — sirve el build.
+- `pnpm lint` — ESLint.
 
-## Learn More
+## Dataset
 
-To learn more about Next.js, take a look at the following resources:
+Todos los JSON viven en [`data/dgt/`](data/dgt/):
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- `topics.json` — catálogo de temas.
+- `question.schema.json` — JSON Schema de referencia para las preguntas.
+- `questions.reference.seed.json` — preguntas marcadas como `reference_only` (no se sirven en tests).
+- `questions.generated.batch-001.json` — preguntas propias en estado `draft`.
+- `combined.seed.json` — unión de los dos anteriores más `topics` y `examConfig`. **Es el seed que consume la app.**
+- `exam.config.json` — configuración del simulacro real (30 preguntas, 30 minutos, 3 fallos máx.).
+- `source.policy.json` — política de fuentes admitidas.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+El loader vive en [`lib/questions/loadQuestions.ts`](lib/questions/loadQuestions.ts), el schema en [`lib/questions/schema.ts`](lib/questions/schema.ts) y las stats en [`lib/questions/stats.ts`](lib/questions/stats.ts).
 
-## Deploy on Vercel
+## Regla importante
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Las preguntas con `status: "reference_only"` **no deben aparecer nunca en tests públicos**. Son material de referencia (preguntas más falladas publicadas por terceros) y existen solo para guiar la redacción de preguntas propias.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+`getPublishedQuestions()` ya filtra por `status === "published" || status === "draft"`, así que cualquier nueva superficie de test debe consumir ese helper en lugar de `getAllQuestions()`.
+
+## Próximos pasos
+
+- Motor de test: selección, navegación, corrección y temporizador.
+- Persistencia de intentos y progreso (Supabase).
+- Panel de administración para revisar y publicar preguntas (`draft` → `reviewed` → `published`).
+- Modo estudio por tema y modo "preguntas más falladas".

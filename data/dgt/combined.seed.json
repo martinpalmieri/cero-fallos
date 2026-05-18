@@ -1,0 +1,2308 @@
+{
+  "topics": [
+    {
+      "id": "definiciones",
+      "label": "Definiciones",
+      "description": "Tipos de vehículos, personas usuarias de la vía y conceptos básicos."
+    },
+    {
+      "id": "documentacion",
+      "label": "Documentación",
+      "description": "Permiso de conducir, permiso de circulación, ITV y seguro obligatorio."
+    },
+    {
+      "id": "estado-conductor",
+      "label": "Estado del conductor",
+      "description": "Alcohol, drogas, medicamentos, fatiga, sueño, enfermedades y distracciones."
+    },
+    {
+      "id": "obligaciones",
+      "label": "Obligaciones",
+      "description": "Obligaciones de conductores, titulares, peatones y otros usuarios."
+    },
+    {
+      "id": "seguridad",
+      "label": "Seguridad",
+      "description": "Cinturón, casco, sistemas de retención, ADAS y seguridad pasiva/activa."
+    },
+    {
+      "id": "vehiculo",
+      "label": "Vehículo",
+      "description": "Elementos del vehículo, mantenimiento, carga, remolques y clasificación."
+    },
+    {
+      "id": "luces",
+      "label": "Luces",
+      "description": "Alumbrado obligatorio, antiniebla, posición, cruce, carretera y señalización luminosa."
+    },
+    {
+      "id": "senales",
+      "label": "Señales",
+      "description": "Señales verticales, semáforos, marcas viales, balizamiento y agentes."
+    },
+    {
+      "id": "via",
+      "label": "La vía",
+      "description": "Vías urbanas/interurbanas, travesías, autopistas, autovías, carriles y arcenes."
+    },
+    {
+      "id": "velocidad-distancias",
+      "label": "Velocidad y distancias",
+      "description": "Límites, velocidad adecuada, distancia de seguridad, frenado y separación."
+    },
+    {
+      "id": "maniobras",
+      "label": "Maniobras",
+      "description": "Incorporación, cambio de carril, giro, cambio de sentido, marcha atrás y adelantamiento."
+    },
+    {
+      "id": "prioridad",
+      "label": "Prioridad",
+      "description": "Intersecciones, glorietas, tramos estrechos, peatones, ciclistas y vehículos prioritarios."
+    },
+    {
+      "id": "personas-cargas",
+      "label": "Personas y cargas",
+      "description": "Transporte de personas, menores, cargas, dimensiones y señalización de cargas."
+    },
+    {
+      "id": "conduccion-segura",
+      "label": "Conducción segura",
+      "description": "Conducción preventiva, percepción de riesgo, distancia, observación y anticipación."
+    },
+    {
+      "id": "mecanica",
+      "label": "Mecánica y mantenimiento",
+      "description": "Neumáticos, frenos, limpiaparabrisas, sistemas básicos y mantenimiento."
+    },
+    {
+      "id": "accidentes",
+      "label": "Accidentes",
+      "description": "Conducta PAS, emergencia, avería, ayuda, chaleco, señalización y primeros auxilios."
+    },
+    {
+      "id": "conduccion-preventiva",
+      "label": "Conducción preventiva y eficiente",
+      "description": "Conducción eficiente, ahorro, contaminación, anticipación y fluidez."
+    },
+    {
+      "id": "puntos-sanciones",
+      "label": "Puntos y sanciones",
+      "description": "Permiso por puntos, infracciones, multas y pérdida/recuperación de puntos."
+    },
+    {
+      "id": "movilidad-personal",
+      "label": "Movilidad personal",
+      "description": "VMP, bicicletas, ciclomotores y vehículos de movilidad reducida."
+    },
+    {
+      "id": "medio-ambiente",
+      "label": "Medio ambiente",
+      "description": "Distintivos ambientales, ZBE, contaminación y conducción eficiente."
+    }
+  ],
+  "referenceQuestions": [
+    {
+      "id": "ref-pons-2022-001",
+      "license": "B",
+      "status": "reference_only",
+      "topic": "velocidad-distancias",
+      "subtopic": "vehiculos-especiales",
+      "question": "Un tractor que arrastra un remolque, ¿qué velocidad máxima no debe rebasar fuera de poblado?",
+      "answers": [
+        {
+          "id": "A",
+          "text": "25 kilómetros por hora."
+        },
+        {
+          "id": "B",
+          "text": "40 kilómetros por hora."
+        },
+        {
+          "id": "C",
+          "text": "70 kilómetros por hora."
+        }
+      ],
+      "correctAnswerId": "A",
+      "explanation": "Pregunta de alta dificultad porque mezcla vehículo especial, remolque y circulación fuera de poblado.",
+      "difficulty": "hard",
+      "tags": [
+        "hueso",
+        "pons-2022",
+        "velocidad",
+        "tractor",
+        "remolque"
+      ],
+      "sourceType": "public_reference",
+      "source": {
+        "title": "Preguntas más falladas PONS Seguridad Vial 2022 publicadas por Revista Tráfico y Seguridad Vial - DGT",
+        "url": "https://revista.dgt.es/es/noticias/nacional/2022/07JULIO/0707_Errores_tests_Pons.shtml",
+        "note": "Texto de referencia. Revisar antes de publicar en producto comercial."
+      },
+      "createdAt": "2026-05-18T00:00:00.000Z",
+      "updatedAt": "2026-05-18T00:00:00.000Z"
+    },
+    {
+      "id": "ref-pons-2022-002",
+      "license": "B",
+      "status": "reference_only",
+      "topic": "senales",
+      "subtopic": "peatones-ciclos",
+      "question": "Esta señal…",
+      "answers": [
+        {
+          "id": "A",
+          "text": "indica una vía reservada exclusivamente para ciclos."
+        },
+        {
+          "id": "B",
+          "text": "indica una vía reservada para peatones y ciclos."
+        },
+        {
+          "id": "C",
+          "text": "prohíbe a las bicicletas circular por la vía."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "La dificultad está en distinguir una vía exclusiva para ciclos de una vía compartida o reservada para peatones y ciclos.",
+      "difficulty": "hard",
+      "tags": [
+        "hueso",
+        "pons-2022",
+        "senales",
+        "ciclos",
+        "peatones"
+      ],
+      "sourceType": "public_reference",
+      "source": {
+        "title": "Preguntas más falladas PONS Seguridad Vial 2022 publicadas por Revista Tráfico y Seguridad Vial - DGT",
+        "url": "https://revista.dgt.es/es/noticias/nacional/2022/07JULIO/0707_Errores_tests_Pons.shtml",
+        "note": "Texto de referencia. Revisar antes de publicar en producto comercial."
+      },
+      "createdAt": "2026-05-18T00:00:00.000Z",
+      "updatedAt": "2026-05-18T00:00:00.000Z"
+    },
+    {
+      "id": "ref-pons-2022-003",
+      "license": "B",
+      "status": "reference_only",
+      "topic": "seguridad",
+      "subtopic": "adas",
+      "question": "Al salir marcha atrás de un estacionamiento con su vehículo, el cual dispone del sistema de alerta de tráfico cruzado, debe saber que este sistema…",
+      "answers": [
+        {
+          "id": "A",
+          "text": "ayudará al conductor esquivando el obstáculo en el mismo momento en que lo detecte."
+        },
+        {
+          "id": "B",
+          "text": "tomará el control del vehículo deteniéndolo inmediatamente cuando detecte un vehículo aproximándose."
+        },
+        {
+          "id": "C",
+          "text": "emitirá un aviso sonoro y/o visual cuando detecte un vehículo aproximándose."
+        }
+      ],
+      "correctAnswerId": "C",
+      "explanation": "El sistema de alerta de tráfico cruzado advierte al conductor, pero no debe asumirse que siempre esquiva o detiene el vehículo.",
+      "difficulty": "hard",
+      "tags": [
+        "hueso",
+        "pons-2022",
+        "adas",
+        "marcha-atras",
+        "seguridad"
+      ],
+      "sourceType": "public_reference",
+      "source": {
+        "title": "Preguntas más falladas PONS Seguridad Vial 2022 publicadas por Revista Tráfico y Seguridad Vial - DGT",
+        "url": "https://revista.dgt.es/es/noticias/nacional/2022/07JULIO/0707_Errores_tests_Pons.shtml",
+        "note": "Texto de referencia. Revisar antes de publicar en producto comercial."
+      },
+      "createdAt": "2026-05-18T00:00:00.000Z",
+      "updatedAt": "2026-05-18T00:00:00.000Z"
+    },
+    {
+      "id": "ref-pons-2022-004",
+      "license": "B",
+      "status": "reference_only",
+      "topic": "definiciones",
+      "subtopic": "derivado-turismo",
+      "question": "El vehículo derivado de turismo está destinado a…",
+      "answers": [
+        {
+          "id": "A",
+          "text": "transporte de personas."
+        },
+        {
+          "id": "B",
+          "text": "transporte simultáneo o no, de personas y mercancías."
+        },
+        {
+          "id": "C",
+          "text": "servicios o a transporte exclusivo de mercancías."
+        }
+      ],
+      "correctAnswerId": "C",
+      "explanation": "Un derivado de turismo conserva carrocería de turismo, pero se destina a servicios o transporte exclusivo de mercancías.",
+      "difficulty": "hard",
+      "tags": [
+        "hueso",
+        "pons-2022",
+        "vehiculos",
+        "derivado-turismo"
+      ],
+      "sourceType": "public_reference",
+      "source": {
+        "title": "Preguntas más falladas PONS Seguridad Vial 2022 publicadas por Revista Tráfico y Seguridad Vial - DGT",
+        "url": "https://revista.dgt.es/es/noticias/nacional/2022/07JULIO/0707_Errores_tests_Pons.shtml",
+        "note": "Texto de referencia. Revisar antes de publicar en producto comercial."
+      },
+      "createdAt": "2026-05-18T00:00:00.000Z",
+      "updatedAt": "2026-05-18T00:00:00.000Z"
+    },
+    {
+      "id": "ref-pons-2022-005",
+      "license": "B",
+      "status": "reference_only",
+      "topic": "puntos-sanciones",
+      "subtopic": "telefono-movil",
+      "question": "¿Cuál es la sanción por utilizar, sujetando con la mano, el teléfono móvil mientras se encuentra en un semáforo en rojo?",
+      "answers": [
+        {
+          "id": "A",
+          "text": "Pérdida de 6 puntos y 500 euros."
+        },
+        {
+          "id": "B",
+          "text": "Pérdida de 6 puntos y 200 euros."
+        },
+        {
+          "id": "C",
+          "text": "Pérdida de 3 puntos y 200 euros."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "La clave es que sujetar el móvil con la mano está sancionado aunque el vehículo esté detenido en un semáforo.",
+      "difficulty": "hard",
+      "tags": [
+        "hueso",
+        "pons-2022",
+        "movil",
+        "puntos",
+        "sanciones"
+      ],
+      "sourceType": "public_reference",
+      "source": {
+        "title": "Preguntas más falladas PONS Seguridad Vial 2022 publicadas por Revista Tráfico y Seguridad Vial - DGT",
+        "url": "https://revista.dgt.es/es/noticias/nacional/2022/07JULIO/0707_Errores_tests_Pons.shtml",
+        "note": "Texto de referencia. Revisar antes de publicar en producto comercial."
+      },
+      "createdAt": "2026-05-18T00:00:00.000Z",
+      "updatedAt": "2026-05-18T00:00:00.000Z"
+    },
+    {
+      "id": "ref-pons-2022-006",
+      "license": "B",
+      "status": "reference_only",
+      "topic": "movilidad-personal",
+      "subtopic": "vmp",
+      "question": "¿Puede el vehículo de movilidad personal tener sillín?",
+      "answers": [
+        {
+          "id": "A",
+          "text": "No porque ya no se consideraría vehículo de movilidad personal."
+        },
+        {
+          "id": "B",
+          "text": "Sí."
+        },
+        {
+          "id": "C",
+          "text": "Sí, si está dotado de sistema de autoequilibrado."
+        }
+      ],
+      "correctAnswerId": "C",
+      "explanation": "Un VMP puede tener sillín si está dotado de sistema de autoequilibrado.",
+      "difficulty": "hard",
+      "tags": [
+        "hueso",
+        "pons-2022",
+        "vmp",
+        "sillin",
+        "movilidad-personal"
+      ],
+      "sourceType": "public_reference",
+      "source": {
+        "title": "Preguntas más falladas PONS Seguridad Vial 2022 publicadas por Revista Tráfico y Seguridad Vial - DGT",
+        "url": "https://revista.dgt.es/es/noticias/nacional/2022/07JULIO/0707_Errores_tests_Pons.shtml",
+        "note": "Texto de referencia. Revisar antes de publicar en producto comercial."
+      },
+      "createdAt": "2026-05-18T00:00:00.000Z",
+      "updatedAt": "2026-05-18T00:00:00.000Z"
+    },
+    {
+      "id": "ref-pons-2022-007",
+      "license": "B",
+      "status": "reference_only",
+      "topic": "medio-ambiente",
+      "subtopic": "carril-vao",
+      "question": "Si los paneles de mensaje variable indican que los turismos con distintivo ambiental B pueden circular por un carril VAO, ¿qué ocupación mínima debe tener el vehículo?",
+      "answers": [
+        {
+          "id": "A",
+          "text": "Dos ocupantes, incluido el conductor."
+        },
+        {
+          "id": "B",
+          "text": "Un ocupante."
+        },
+        {
+          "id": "C",
+          "text": "Dos ocupantes, sin incluir al conductor."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "Si la autorización específica del panel permite circular a turismos con distintivo B, puede bastar un ocupante según lo indicado por el panel.",
+      "difficulty": "hard",
+      "tags": [
+        "hueso",
+        "pons-2022",
+        "carril-vao",
+        "distintivo-ambiental"
+      ],
+      "sourceType": "public_reference",
+      "source": {
+        "title": "Preguntas más falladas PONS Seguridad Vial 2022 publicadas por Revista Tráfico y Seguridad Vial - DGT",
+        "url": "https://revista.dgt.es/es/noticias/nacional/2022/07JULIO/0707_Errores_tests_Pons.shtml",
+        "note": "Texto de referencia. Revisar antes de publicar en producto comercial."
+      },
+      "createdAt": "2026-05-18T00:00:00.000Z",
+      "updatedAt": "2026-05-18T00:00:00.000Z"
+    },
+    {
+      "id": "ref-pons-2022-008",
+      "license": "B",
+      "status": "reference_only",
+      "topic": "velocidad-distancias",
+      "subtopic": "puerto-montana",
+      "question": "A partir de esta señal que se encuentra situada en un puerto de montaña, ¿a qué velocidad máxima podrán circular los turismos y las motocicletas?",
+      "answers": [
+        {
+          "id": "A",
+          "text": "A 60 km/h."
+        },
+        {
+          "id": "B",
+          "text": "A 50 km/h."
+        },
+        {
+          "id": "C",
+          "text": "A 30 km/h."
+        }
+      ],
+      "correctAnswerId": "C",
+      "explanation": "Pregunta dependiente de señal. Requiere revisar la imagen o señal asociada para publicar correctamente.",
+      "difficulty": "hard",
+      "tags": [
+        "hueso",
+        "pons-2022",
+        "velocidad",
+        "puerto-montana",
+        "requiere-imagen"
+      ],
+      "sourceType": "public_reference",
+      "source": {
+        "title": "Preguntas más falladas PONS Seguridad Vial 2022 publicadas por Revista Tráfico y Seguridad Vial - DGT",
+        "url": "https://revista.dgt.es/es/noticias/nacional/2022/07JULIO/0707_Errores_tests_Pons.shtml",
+        "note": "Texto de referencia. Revisar antes de publicar en producto comercial."
+      },
+      "createdAt": "2026-05-18T00:00:00.000Z",
+      "updatedAt": "2026-05-18T00:00:00.000Z"
+    },
+    {
+      "id": "ref-pons-2022-009",
+      "license": "B",
+      "status": "reference_only",
+      "topic": "velocidad-distancias",
+      "subtopic": "adelantamiento",
+      "question": "¿A qué velocidad máxima puede adelantar una motocicleta en esta carretera?",
+      "answers": [
+        {
+          "id": "A",
+          "text": "A 100 km/h."
+        },
+        {
+          "id": "B",
+          "text": "A 90 km/h."
+        },
+        {
+          "id": "C",
+          "text": "A 110 km/h."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "Desde el cambio normativo, no se puede superar el límite genérico en carretera convencional para adelantar.",
+      "difficulty": "hard",
+      "tags": [
+        "hueso",
+        "pons-2022",
+        "velocidad",
+        "adelantamiento",
+        "motocicleta"
+      ],
+      "sourceType": "public_reference",
+      "source": {
+        "title": "Preguntas más falladas PONS Seguridad Vial 2022 publicadas por Revista Tráfico y Seguridad Vial - DGT",
+        "url": "https://revista.dgt.es/es/noticias/nacional/2022/07JULIO/0707_Errores_tests_Pons.shtml",
+        "note": "Texto de referencia. Revisar antes de publicar en producto comercial."
+      },
+      "createdAt": "2026-05-18T00:00:00.000Z",
+      "updatedAt": "2026-05-18T00:00:00.000Z"
+    },
+    {
+      "id": "ref-pons-2022-010",
+      "license": "B",
+      "status": "reference_only",
+      "topic": "velocidad-distancias",
+      "subtopic": "via-urbana",
+      "question": "¿Cuál es la velocidad máxima permitida para un turismo en una vía urbana con plataforma única de calzada y acera?",
+      "answers": [
+        {
+          "id": "A",
+          "text": "45 km/h."
+        },
+        {
+          "id": "B",
+          "text": "50 km/h."
+        },
+        {
+          "id": "C",
+          "text": "20 km/h."
+        }
+      ],
+      "correctAnswerId": "C",
+      "explanation": "En vías urbanas con plataforma única de calzada y acera, el límite general es 20 km/h.",
+      "difficulty": "hard",
+      "tags": [
+        "hueso",
+        "pons-2022",
+        "velocidad",
+        "via-urbana",
+        "plataforma-unica"
+      ],
+      "sourceType": "public_reference",
+      "source": {
+        "title": "Preguntas más falladas PONS Seguridad Vial 2022 publicadas por Revista Tráfico y Seguridad Vial - DGT",
+        "url": "https://revista.dgt.es/es/noticias/nacional/2022/07JULIO/0707_Errores_tests_Pons.shtml",
+        "note": "Texto de referencia. Revisar antes de publicar en producto comercial."
+      },
+      "createdAt": "2026-05-18T00:00:00.000Z",
+      "updatedAt": "2026-05-18T00:00:00.000Z"
+    },
+    {
+      "id": "ref-dgt-2026-03-001",
+      "license": "B",
+      "status": "reference_only",
+      "topic": "senales",
+      "subtopic": "cambio-sentido",
+      "question": "Esta señal indica…",
+      "answers": [
+        {
+          "id": "A",
+          "text": "la proximidad de un lugar en el que se puede efectuar un cambio de sentido al mismo nivel."
+        },
+        {
+          "id": "B",
+          "text": "la proximidad de un lugar donde se puede cambiar de dirección."
+        },
+        {
+          "id": "C",
+          "text": "la dirección que los vehículos tienen obligación de seguir."
+        }
+      ],
+      "correctAnswerId": "A",
+      "explanation": "Señal de indicación relacionada con un lugar donde se puede efectuar un cambio de sentido al mismo nivel.",
+      "difficulty": "medium",
+      "tags": [
+        "marzo-2026",
+        "senales",
+        "cambio-sentido"
+      ],
+      "sourceType": "dgt_public",
+      "source": {
+        "title": "Test Revista Tráfico y Seguridad Vial - DGT, marzo 2026, número 277",
+        "url": "https://revista.dgt.es/es/test/",
+        "note": "La revista permite reproducir textos citando fuente; no reproducir dibujos, gráficos, infografías, esquemas o fotografías sin autorización escrita."
+      },
+      "createdAt": "2026-05-18T00:00:00.000Z",
+      "updatedAt": "2026-05-18T00:00:00.000Z",
+      "imageUrl": "https://revista.dgt.es/Galerias/test/N-277/Test-277-P01-250x226.jpg"
+    },
+    {
+      "id": "ref-dgt-2026-03-002",
+      "license": "B",
+      "status": "reference_only",
+      "topic": "maniobras",
+      "subtopic": "carril-bus",
+      "question": "El conductor de una motocicleta, ¿tiene permitido realizar una parada en un carril reservado para autobuses?",
+      "answers": [
+        {
+          "id": "A",
+          "text": "Sí, mientras no obstaculice la circulación de autobuses."
+        },
+        {
+          "id": "B",
+          "text": "No, está prohibido."
+        },
+        {
+          "id": "C",
+          "text": "Está permitido parar, pero no estacionar."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "En un carril reservado para autobuses no está permitido parar con una motocicleta salvo habilitación expresa.",
+      "difficulty": "medium",
+      "tags": [
+        "marzo-2026",
+        "carril-bus",
+        "motocicleta",
+        "parada"
+      ],
+      "sourceType": "dgt_public",
+      "source": {
+        "title": "Test Revista Tráfico y Seguridad Vial - DGT, marzo 2026, número 277",
+        "url": "https://revista.dgt.es/es/test/",
+        "note": "La revista permite reproducir textos citando fuente; no reproducir dibujos, gráficos, infografías, esquemas o fotografías sin autorización escrita."
+      },
+      "createdAt": "2026-05-18T00:00:00.000Z",
+      "updatedAt": "2026-05-18T00:00:00.000Z",
+      "imageUrl": "https://revista.dgt.es/Galerias/test/N-277/Test-277-P02-250x226.jpg"
+    },
+    {
+      "id": "ref-dgt-2026-03-003",
+      "license": "B",
+      "status": "reference_only",
+      "topic": "maniobras",
+      "subtopic": "marcha-atras",
+      "question": "¿Puede incorporarse a la circulación desde un estacionamiento circulando marcha atrás?",
+      "answers": [
+        {
+          "id": "A",
+          "text": "Sí, mientras no invada un cruce de vías."
+        },
+        {
+          "id": "B",
+          "text": "Sí, mientras que el recorrido no sea superior a 20 metros."
+        },
+        {
+          "id": "C",
+          "text": "Sí, aunque el recorrido sea superior a 20 metros."
+        }
+      ],
+      "correctAnswerId": "A",
+      "explanation": "La marcha atrás como maniobra complementaria de incorporación está permitida con límites y sin invadir cruces de vías.",
+      "difficulty": "medium",
+      "tags": [
+        "marzo-2026",
+        "marcha-atras",
+        "incorporacion"
+      ],
+      "sourceType": "dgt_public",
+      "source": {
+        "title": "Test Revista Tráfico y Seguridad Vial - DGT, marzo 2026, número 277",
+        "url": "https://revista.dgt.es/es/test/",
+        "note": "La revista permite reproducir textos citando fuente; no reproducir dibujos, gráficos, infografías, esquemas o fotografías sin autorización escrita."
+      },
+      "createdAt": "2026-05-18T00:00:00.000Z",
+      "updatedAt": "2026-05-18T00:00:00.000Z",
+      "imageUrl": "https://revista.dgt.es/Galerias/test/N-277/Test-277-P03-250x226.jpg"
+    },
+    {
+      "id": "ref-dgt-2026-03-004",
+      "license": "B",
+      "status": "reference_only",
+      "topic": "velocidad-distancias",
+      "subtopic": "distancia-frenado",
+      "question": "La distancia de frenado está determinada por...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "un único factor, la velocidad a la que se circula."
+        },
+        {
+          "id": "B",
+          "text": "varios factores, como la velocidad, el estado de la vía o el del vehículo."
+        },
+        {
+          "id": "C",
+          "text": "un único factor, el estado del vehículo."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "La distancia de frenado depende de varios factores: velocidad, estado de la vía, estado del vehículo, adherencia y reacción del conductor.",
+      "difficulty": "easy",
+      "tags": [
+        "marzo-2026",
+        "frenado",
+        "seguridad"
+      ],
+      "sourceType": "dgt_public",
+      "source": {
+        "title": "Test Revista Tráfico y Seguridad Vial - DGT, marzo 2026, número 277",
+        "url": "https://revista.dgt.es/es/test/",
+        "note": "La revista permite reproducir textos citando fuente; no reproducir dibujos, gráficos, infografías, esquemas o fotografías sin autorización escrita."
+      },
+      "createdAt": "2026-05-18T00:00:00.000Z",
+      "updatedAt": "2026-05-18T00:00:00.000Z",
+      "imageUrl": "https://revista.dgt.es/Galerias/test/N-277/Test-277-P04-250x226.jpg"
+    },
+    {
+      "id": "ref-dgt-2026-03-005",
+      "license": "B",
+      "status": "reference_only",
+      "topic": "seguridad",
+      "subtopic": "cinturon",
+      "question": "Si tiene un accidente y no lleva puesto el cinturón de seguridad, las posibilidades de resultar muerto en el siniestro son casi el doble en...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "la plaza del conductor, únicamente."
+        },
+        {
+          "id": "B",
+          "text": "las plazas delanteras, únicamente."
+        },
+        {
+          "id": "C",
+          "text": "todas las plazas del vehículo."
+        }
+      ],
+      "correctAnswerId": "C",
+      "explanation": "El cinturón reduce el riesgo de muerte en cualquier plaza del vehículo, no solo en las delanteras.",
+      "difficulty": "easy",
+      "tags": [
+        "marzo-2026",
+        "cinturon",
+        "accidentes"
+      ],
+      "sourceType": "dgt_public",
+      "source": {
+        "title": "Test Revista Tráfico y Seguridad Vial - DGT, marzo 2026, número 277",
+        "url": "https://revista.dgt.es/es/test/",
+        "note": "La revista permite reproducir textos citando fuente; no reproducir dibujos, gráficos, infografías, esquemas o fotografías sin autorización escrita."
+      },
+      "createdAt": "2026-05-18T00:00:00.000Z",
+      "updatedAt": "2026-05-18T00:00:00.000Z",
+      "imageUrl": "https://revista.dgt.es/Galerias/test/N-277/Test-277-P05-250x226.jpg"
+    },
+    {
+      "id": "ref-dgt-2026-03-006",
+      "license": "B",
+      "status": "reference_only",
+      "topic": "accidentes",
+      "subtopic": "chaleco",
+      "question": "En un turismo, ¿es obligatorio llevar dos chalecos reflectantes, uno para el conductor del vehículo y otro para su acompañante?",
+      "answers": [
+        {
+          "id": "A",
+          "text": "Sólo es obligatorio en motocicletas, pero no en turismos."
+        },
+        {
+          "id": "B",
+          "text": "Sí, se debe llevar un chaleco por cada plaza del vehículo."
+        },
+        {
+          "id": "C",
+          "text": "No."
+        }
+      ],
+      "correctAnswerId": "C",
+      "explanation": "No es obligatorio llevar dos chalecos reflectantes en un turismo. Debe poder usarse al salir del vehículo en situaciones de emergencia cuando corresponda.",
+      "difficulty": "medium",
+      "tags": [
+        "marzo-2026",
+        "chaleco",
+        "emergencia"
+      ],
+      "sourceType": "dgt_public",
+      "source": {
+        "title": "Test Revista Tráfico y Seguridad Vial - DGT, marzo 2026, número 277",
+        "url": "https://revista.dgt.es/es/test/",
+        "note": "La revista permite reproducir textos citando fuente; no reproducir dibujos, gráficos, infografías, esquemas o fotografías sin autorización escrita."
+      },
+      "createdAt": "2026-05-18T00:00:00.000Z",
+      "updatedAt": "2026-05-18T00:00:00.000Z",
+      "imageUrl": "https://revista.dgt.es/Galerias/test/N-277/Test-277-P06-250x226.jpg"
+    },
+    {
+      "id": "ref-dgt-2026-03-007",
+      "license": "B",
+      "status": "reference_only",
+      "topic": "prioridad",
+      "subtopic": "interseccion-saturada",
+      "question": "Si una intersección con prioridad de paso está saturada y es previsible que se quede detenido sin terminar de atravesarla, impidiendo la circulación transversal, ¿qué debe hacer?",
+      "answers": [
+        {
+          "id": "A",
+          "text": "Entrar en la intersección, porque tiene prioridad de paso."
+        },
+        {
+          "id": "B",
+          "text": "Tocar el claxon con insistencia hasta que los otros conductores le dejen pasar."
+        },
+        {
+          "id": "C",
+          "text": "No entrar en la intersección."
+        }
+      ],
+      "correctAnswerId": "C",
+      "explanation": "Aunque se tenga prioridad, no se debe entrar en una intersección si es previsible quedar detenido y bloquear la circulación transversal.",
+      "difficulty": "medium",
+      "tags": [
+        "marzo-2026",
+        "prioridad",
+        "intersecciones",
+        "atasco"
+      ],
+      "sourceType": "dgt_public",
+      "source": {
+        "title": "Test Revista Tráfico y Seguridad Vial - DGT, marzo 2026, número 277",
+        "url": "https://revista.dgt.es/es/test/",
+        "note": "La revista permite reproducir textos citando fuente; no reproducir dibujos, gráficos, infografías, esquemas o fotografías sin autorización escrita."
+      },
+      "createdAt": "2026-05-18T00:00:00.000Z",
+      "updatedAt": "2026-05-18T00:00:00.000Z",
+      "imageUrl": "https://revista.dgt.es/Galerias/test/N-277/Test-277-P07-250x226.jpg"
+    },
+    {
+      "id": "ref-dgt-2026-03-008",
+      "license": "B",
+      "status": "reference_only",
+      "topic": "senales",
+      "subtopic": "semaforos",
+      "question": "Una luz roja intermitente o dos luces rojas alternativamente intermitentes de un semáforo...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "permiten el paso con precaución."
+        },
+        {
+          "id": "B",
+          "text": "prohíben temporalmente el paso."
+        },
+        {
+          "id": "C",
+          "text": "obligan a moderar la velocidad antes de pasar."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "La luz roja intermitente, o dos luces rojas alternativamente intermitentes, prohíben temporalmente el paso.",
+      "difficulty": "medium",
+      "tags": [
+        "marzo-2026",
+        "semaforo",
+        "luz-roja"
+      ],
+      "sourceType": "dgt_public",
+      "source": {
+        "title": "Test Revista Tráfico y Seguridad Vial - DGT, marzo 2026, número 277",
+        "url": "https://revista.dgt.es/es/test/",
+        "note": "La revista permite reproducir textos citando fuente; no reproducir dibujos, gráficos, infografías, esquemas o fotografías sin autorización escrita."
+      },
+      "createdAt": "2026-05-18T00:00:00.000Z",
+      "updatedAt": "2026-05-18T00:00:00.000Z",
+      "imageUrl": "https://revista.dgt.es/Galerias/test/N-277/Test-277-P08-250x226.jpg"
+    },
+    {
+      "id": "ref-dgt-2026-03-009",
+      "license": "B",
+      "status": "reference_only",
+      "topic": "estado-conductor",
+      "subtopic": "depresion",
+      "question": "En general, un conductor que sufre un trastorno depresivo...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "recoge mejor la información relevante, especialmente en un entorno de tráfico complejo."
+        },
+        {
+          "id": "B",
+          "text": "es más fácil que se distraiga y que sufra somnolencia."
+        },
+        {
+          "id": "C",
+          "text": "se concentra con mayor facilidad."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "La depresión puede afectar a la atención y favorecer la somnolencia, aumentando el riesgo en la conducción.",
+      "difficulty": "medium",
+      "tags": [
+        "marzo-2026",
+        "salud",
+        "depresion",
+        "somnolencia"
+      ],
+      "sourceType": "dgt_public",
+      "source": {
+        "title": "Test Revista Tráfico y Seguridad Vial - DGT, marzo 2026, número 277",
+        "url": "https://revista.dgt.es/es/test/",
+        "note": "La revista permite reproducir textos citando fuente; no reproducir dibujos, gráficos, infografías, esquemas o fotografías sin autorización escrita."
+      },
+      "createdAt": "2026-05-18T00:00:00.000Z",
+      "updatedAt": "2026-05-18T00:00:00.000Z",
+      "imageUrl": "https://revista.dgt.es/Galerias/test/N-277/Test-277-P09-250x226.jpg"
+    },
+    {
+      "id": "ref-dgt-2026-03-010",
+      "license": "B",
+      "status": "reference_only",
+      "topic": "velocidad-distancias",
+      "subtopic": "separacion-50m",
+      "question": "En esta vía de doble sentido, ¿qué vehículos deben guardar una separación mínima de 50 metros con el vehículo de delante cuando no pretendan adelantar?",
+      "answers": [
+        {
+          "id": "A",
+          "text": "Todos los camiones, con independencia de su M.M.A."
+        },
+        {
+          "id": "B",
+          "text": "Los conjuntos de vehículos de más de 10 metros de longitud."
+        },
+        {
+          "id": "C",
+          "text": "Los turismos."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "En determinados casos, los conjuntos de vehículos de más de 10 metros deben guardar una separación mínima de 50 metros si no pretenden adelantar.",
+      "difficulty": "hard",
+      "tags": [
+        "marzo-2026",
+        "separacion",
+        "50-metros",
+        "conjunto-vehiculos"
+      ],
+      "sourceType": "dgt_public",
+      "source": {
+        "title": "Test Revista Tráfico y Seguridad Vial - DGT, marzo 2026, número 277",
+        "url": "https://revista.dgt.es/es/test/",
+        "note": "La revista permite reproducir textos citando fuente; no reproducir dibujos, gráficos, infografías, esquemas o fotografías sin autorización escrita."
+      },
+      "createdAt": "2026-05-18T00:00:00.000Z",
+      "updatedAt": "2026-05-18T00:00:00.000Z",
+      "imageUrl": "https://revista.dgt.es/Galerias/test/N-277/Test-277-P010-250x226.jpg"
+    },
+    {
+      "id": "ref-dgt-2026-03-011",
+      "license": "B",
+      "status": "reference_only",
+      "topic": "personas-cargas",
+      "subtopic": "menores",
+      "question": "En un turismo de nueve plazas, incluida la del conductor, ¿pueden viajar nueve menores de edad?",
+      "answers": [
+        {
+          "id": "A",
+          "text": "No, porque se supera el número de plazas autorizado."
+        },
+        {
+          "id": "B",
+          "text": "Sólo si los niños son menores de 12 años."
+        },
+        {
+          "id": "C",
+          "text": "Sí, siempre que el conductor sea su padre, madre o tutor."
+        }
+      ],
+      "correctAnswerId": "A",
+      "explanation": "Un turismo de nueve plazas incluye la plaza del conductor; nueve menores como pasajeros superarían el número de plazas autorizado.",
+      "difficulty": "medium",
+      "tags": [
+        "marzo-2026",
+        "menores",
+        "plazas",
+        "turismo"
+      ],
+      "sourceType": "dgt_public",
+      "source": {
+        "title": "Test Revista Tráfico y Seguridad Vial - DGT, marzo 2026, número 277",
+        "url": "https://revista.dgt.es/es/test/",
+        "note": "La revista permite reproducir textos citando fuente; no reproducir dibujos, gráficos, infografías, esquemas o fotografías sin autorización escrita."
+      },
+      "createdAt": "2026-05-18T00:00:00.000Z",
+      "updatedAt": "2026-05-18T00:00:00.000Z",
+      "imageUrl": "https://revista.dgt.es/Galerias/test/N-277/Test-277-P011-250x226.jpg"
+    },
+    {
+      "id": "ref-dgt-2026-03-012",
+      "license": "B",
+      "status": "reference_only",
+      "topic": "vehiculo",
+      "subtopic": "motocicleta-carenado",
+      "question": "¿Qué puede verse afectado si cambia el carenado de una motocicleta?",
+      "answers": [
+        {
+          "id": "A",
+          "text": "La estética, exclusivamente."
+        },
+        {
+          "id": "B",
+          "text": "La aerodinámica y el consumo."
+        },
+        {
+          "id": "C",
+          "text": "La visibilidad del vehículo."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "El carenado influye en la aerodinámica de la motocicleta y puede afectar al consumo.",
+      "difficulty": "medium",
+      "tags": [
+        "marzo-2026",
+        "motocicleta",
+        "carenado",
+        "aerodinamica"
+      ],
+      "sourceType": "dgt_public",
+      "source": {
+        "title": "Test Revista Tráfico y Seguridad Vial - DGT, marzo 2026, número 277",
+        "url": "https://revista.dgt.es/es/test/",
+        "note": "La revista permite reproducir textos citando fuente; no reproducir dibujos, gráficos, infografías, esquemas o fotografías sin autorización escrita."
+      },
+      "createdAt": "2026-05-18T00:00:00.000Z",
+      "updatedAt": "2026-05-18T00:00:00.000Z",
+      "imageUrl": "https://revista.dgt.es/Galerias/test/N-277/Test-277-P012-250x226.jpg"
+    },
+    {
+      "id": "ref-dgt-2026-03-013",
+      "license": "B",
+      "status": "reference_only",
+      "topic": "estado-conductor",
+      "subtopic": "manos-libres",
+      "question": "¿Existe riesgo de accidente si un conductor utiliza un dispositivo de manos libres para hablar por teléfono mientras conduce?",
+      "answers": [
+        {
+          "id": "A",
+          "text": "No; el dispositivo está pensado para que no exista ningún riesgo."
+        },
+        {
+          "id": "B",
+          "text": "Sólo si la conversación dura más de cinco minutos."
+        },
+        {
+          "id": "C",
+          "text": "Sí, hay cierto riesgo porque disminuye la atención."
+        }
+      ],
+      "correctAnswerId": "C",
+      "explanation": "Aunque no se usen las manos, hablar por teléfono puede reducir la atención y aumentar el riesgo de accidente.",
+      "difficulty": "easy",
+      "tags": [
+        "marzo-2026",
+        "manos-libres",
+        "distraccion",
+        "telefono"
+      ],
+      "sourceType": "dgt_public",
+      "source": {
+        "title": "Test Revista Tráfico y Seguridad Vial - DGT, marzo 2026, número 277",
+        "url": "https://revista.dgt.es/es/test/",
+        "note": "La revista permite reproducir textos citando fuente; no reproducir dibujos, gráficos, infografías, esquemas o fotografías sin autorización escrita."
+      },
+      "createdAt": "2026-05-18T00:00:00.000Z",
+      "updatedAt": "2026-05-18T00:00:00.000Z",
+      "imageUrl": "https://revista.dgt.es/Galerias/test/N-277/Test-277-P013-250x226.jpg"
+    },
+    {
+      "id": "ref-dgt-2026-03-014",
+      "license": "B",
+      "status": "reference_only",
+      "topic": "accidentes",
+      "subtopic": "factor-humano",
+      "question": "¿Qué factor de riesgo ocasiona un mayor número de accidentes de tráfico?",
+      "answers": [
+        {
+          "id": "A",
+          "text": "El factor humano."
+        },
+        {
+          "id": "B",
+          "text": "El factor vía y su entorno."
+        },
+        {
+          "id": "C",
+          "text": "El factor vehículo."
+        }
+      ],
+      "correctAnswerId": "A",
+      "explanation": "El factor humano es el principal factor de riesgo en la mayoría de los accidentes de tráfico.",
+      "difficulty": "easy",
+      "tags": [
+        "marzo-2026",
+        "factor-humano",
+        "accidentes"
+      ],
+      "sourceType": "dgt_public",
+      "source": {
+        "title": "Test Revista Tráfico y Seguridad Vial - DGT, marzo 2026, número 277",
+        "url": "https://revista.dgt.es/es/test/",
+        "note": "La revista permite reproducir textos citando fuente; no reproducir dibujos, gráficos, infografías, esquemas o fotografías sin autorización escrita."
+      },
+      "createdAt": "2026-05-18T00:00:00.000Z",
+      "updatedAt": "2026-05-18T00:00:00.000Z",
+      "imageUrl": "https://revista.dgt.es/Galerias/test/N-277/Test-277-P014-250x226.jpg"
+    },
+    {
+      "id": "ref-dgt-2026-03-015",
+      "license": "B",
+      "status": "reference_only",
+      "topic": "via",
+      "subtopic": "travesia",
+      "question": "Como norma general, ¿cómo se denomina el tramo de carretera que discurre por poblado?",
+      "answers": [
+        {
+          "id": "A",
+          "text": "Carretera convencional."
+        },
+        {
+          "id": "B",
+          "text": "Travesía."
+        },
+        {
+          "id": "C",
+          "text": "Autovía."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "Una travesía es, como norma general, el tramo de carretera que discurre por poblado.",
+      "difficulty": "easy",
+      "tags": [
+        "marzo-2026",
+        "travesia",
+        "via"
+      ],
+      "sourceType": "dgt_public",
+      "source": {
+        "title": "Test Revista Tráfico y Seguridad Vial - DGT, marzo 2026, número 277",
+        "url": "https://revista.dgt.es/es/test/",
+        "note": "La revista permite reproducir textos citando fuente; no reproducir dibujos, gráficos, infografías, esquemas o fotografías sin autorización escrita."
+      },
+      "createdAt": "2026-05-18T00:00:00.000Z",
+      "updatedAt": "2026-05-18T00:00:00.000Z",
+      "imageUrl": "https://revista.dgt.es/Galerias/test/N-277/Test-277-P15-250x226.jpg"
+    }
+  ],
+  "generatedQuestions": [
+    {
+      "id": "own-doc-001",
+      "license": "B",
+      "status": "draft",
+      "topic": "documentacion",
+      "subtopic": "permiso-b",
+      "question": "Con el permiso B, ¿cuál de estos vehículos puede conducir como norma general?",
+      "answers": [
+        {
+          "id": "A",
+          "text": "Un automóvil de hasta nueve plazas, incluida la del conductor."
+        },
+        {
+          "id": "B",
+          "text": "Un autobús de más de nueve plazas."
+        },
+        {
+          "id": "C",
+          "text": "Una motocicleta de cualquier cilindrada."
+        }
+      ],
+      "correctAnswerId": "A",
+      "explanation": "El permiso B permite conducir automóviles de hasta nueve plazas incluida la del conductor, además de otros vehículos dentro de sus límites.",
+      "difficulty": "easy",
+      "tags": [
+        "permiso-b",
+        "documentacion",
+        "basica"
+      ],
+      "sourceType": "own_generated",
+      "source": {
+        "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
+        "note": "Usado como fuente pedagógica. Preguntas redactadas de forma propia."
+      },
+      "createdAt": "2026-05-18T00:00:00.000Z",
+      "updatedAt": "2026-05-18T00:00:00.000Z"
+    },
+    {
+      "id": "own-doc-002",
+      "license": "B",
+      "status": "draft",
+      "topic": "documentacion",
+      "subtopic": "renovacion-permiso",
+      "question": "Si tiene menos de 65 años, ¿cada cuánto debe renovar normalmente el permiso de conducir B?",
+      "answers": [
+        {
+          "id": "A",
+          "text": "Cada 5 años."
+        },
+        {
+          "id": "B",
+          "text": "Cada 10 años."
+        },
+        {
+          "id": "C",
+          "text": "Cada 15 años."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "El permiso B se renueva normalmente cada 10 años para conductores menores de 65 años.",
+      "difficulty": "easy",
+      "tags": [
+        "permiso-b",
+        "renovacion",
+        "documentacion"
+      ],
+      "sourceType": "own_generated",
+      "source": {
+        "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
+        "note": "Usado como fuente pedagógica. Preguntas redactadas de forma propia."
+      },
+      "createdAt": "2026-05-18T00:00:00.000Z",
+      "updatedAt": "2026-05-18T00:00:00.000Z"
+    },
+    {
+      "id": "own-doc-003",
+      "license": "B",
+      "status": "draft",
+      "topic": "documentacion",
+      "subtopic": "novel",
+      "question": "Durante el primer año con permiso de conducir, el conductor novel debe llevar...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "una placa verde con una L blanca visible en la parte trasera del coche."
+        },
+        {
+          "id": "B",
+          "text": "una placa roja con una N blanca en la parte delantera."
+        },
+        {
+          "id": "C",
+          "text": "un distintivo azul en el parabrisas delantero."
+        }
+      ],
+      "correctAnswerId": "A",
+      "explanation": "El conductor novel debe llevar la placa verde con la L blanca visible en la parte trasera del vehículo.",
+      "difficulty": "easy",
+      "tags": [
+        "novel",
+        "l",
+        "documentacion"
+      ],
+      "sourceType": "own_generated",
+      "source": {
+        "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
+        "note": "Usado como fuente pedagógica. Preguntas redactadas de forma propia."
+      },
+      "createdAt": "2026-05-18T00:00:00.000Z",
+      "updatedAt": "2026-05-18T00:00:00.000Z"
+    },
+    {
+      "id": "own-doc-004",
+      "license": "B",
+      "status": "draft",
+      "topic": "documentacion",
+      "subtopic": "permiso-circulacion",
+      "question": "¿Qué documento confirma que un vehículo tiene matrícula y está autorizado a circular?",
+      "answers": [
+        {
+          "id": "A",
+          "text": "El permiso de circulación."
+        },
+        {
+          "id": "B",
+          "text": "El recibo del impuesto municipal."
+        },
+        {
+          "id": "C",
+          "text": "El permiso de conducir del titular."
+        }
+      ],
+      "correctAnswerId": "A",
+      "explanation": "El permiso de circulación identifica el vehículo y confirma que está autorizado a circular.",
+      "difficulty": "easy",
+      "tags": [
+        "permiso-circulacion",
+        "documentacion"
+      ],
+      "sourceType": "own_generated",
+      "source": {
+        "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
+        "note": "Usado como fuente pedagógica. Preguntas redactadas de forma propia."
+      },
+      "createdAt": "2026-05-18T00:00:00.000Z",
+      "updatedAt": "2026-05-18T00:00:00.000Z"
+    },
+    {
+      "id": "own-veh-001",
+      "license": "B",
+      "status": "draft",
+      "topic": "definiciones",
+      "subtopic": "derivado-turismo",
+      "question": "Un derivado de turismo se caracteriza por...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "estar destinado al transporte exclusivo de mercancías o servicios."
+        },
+        {
+          "id": "B",
+          "text": "tener siempre más de nueve plazas."
+        },
+        {
+          "id": "C",
+          "text": "ser una motocicleta con sidecar."
+        }
+      ],
+      "correctAnswerId": "A",
+      "explanation": "El derivado de turismo tiene carrocería de turismo, pero se destina a mercancías o servicios y normalmente solo conserva una fila de asientos.",
+      "difficulty": "medium",
+      "tags": [
+        "derivado-turismo",
+        "definiciones",
+        "hueso"
+      ],
+      "sourceType": "own_generated",
+      "source": {
+        "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
+        "note": "Usado como fuente pedagógica. Preguntas redactadas de forma propia."
+      },
+      "createdAt": "2026-05-18T00:00:00.000Z",
+      "updatedAt": "2026-05-18T00:00:00.000Z"
+    },
+    {
+      "id": "own-veh-002",
+      "license": "B",
+      "status": "draft",
+      "topic": "definiciones",
+      "subtopic": "turismo",
+      "question": "Un turismo puede tener como máximo...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "cinco plazas contando al conductor."
+        },
+        {
+          "id": "B",
+          "text": "nueve plazas contando al conductor."
+        },
+        {
+          "id": "C",
+          "text": "nueve plazas sin contar al conductor."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "El turismo es un automóvil para transportar personas y puede tener hasta nueve plazas, incluida la del conductor.",
+      "difficulty": "easy",
+      "tags": [
+        "turismo",
+        "plazas",
+        "definiciones"
+      ],
+      "sourceType": "own_generated",
+      "source": {
+        "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
+        "note": "Usado como fuente pedagógica. Preguntas redactadas de forma propia."
+      },
+      "createdAt": "2026-05-18T00:00:00.000Z",
+      "updatedAt": "2026-05-18T00:00:00.000Z"
+    },
+    {
+      "id": "own-vmp-001",
+      "license": "B",
+      "status": "draft",
+      "topic": "movilidad-personal",
+      "subtopic": "vmp",
+      "question": "Un vehículo de movilidad personal está diseñado, como norma general, para transportar...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "a una sola persona."
+        },
+        {
+          "id": "B",
+          "text": "a dos personas si el trayecto es urbano."
+        },
+        {
+          "id": "C",
+          "text": "a tantas personas como permita la plataforma."
+        }
+      ],
+      "correctAnswerId": "A",
+      "explanation": "Los VMP están pensados para el desplazamiento individual, no para transportar pasajeros.",
+      "difficulty": "easy",
+      "tags": [
+        "vmp",
+        "movilidad-personal"
+      ],
+      "sourceType": "own_generated",
+      "source": {
+        "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
+        "note": "Usado como fuente pedagógica. Preguntas redactadas de forma propia."
+      },
+      "createdAt": "2026-05-18T00:00:00.000Z",
+      "updatedAt": "2026-05-18T00:00:00.000Z"
+    },
+    {
+      "id": "own-prio-001",
+      "license": "B",
+      "status": "draft",
+      "topic": "prioridad",
+      "subtopic": "intersecciones-sin-senalizar",
+      "question": "En una intersección sin señales de prioridad, ¿a quién debe ceder el paso como norma general?",
+      "answers": [
+        {
+          "id": "A",
+          "text": "A los vehículos que se aproximen por la derecha."
+        },
+        {
+          "id": "B",
+          "text": "A los vehículos que se aproximen por la izquierda."
+        },
+        {
+          "id": "C",
+          "text": "Solo a los vehículos pesados."
+        }
+      ],
+      "correctAnswerId": "A",
+      "explanation": "Si no hay señal que regule la prioridad, la regla general es ceder el paso a los vehículos que se aproximan por la derecha.",
+      "difficulty": "easy",
+      "tags": [
+        "prioridad",
+        "intersecciones",
+        "basica"
+      ],
+      "sourceType": "own_generated",
+      "source": {
+        "title": "Reglamento General de Circulación, RD 1428/2003",
+        "note": "Texto normativo usado para generar preguntas propias."
+      },
+      "createdAt": "2026-05-18T00:00:00.000Z",
+      "updatedAt": "2026-05-18T00:00:00.000Z"
+    },
+    {
+      "id": "own-prio-002",
+      "license": "B",
+      "status": "draft",
+      "topic": "prioridad",
+      "subtopic": "glorietas",
+      "question": "Al entrar en una glorieta sin señalización específica, ¿quién tiene prioridad?",
+      "answers": [
+        {
+          "id": "A",
+          "text": "El vehículo que accede por la derecha."
+        },
+        {
+          "id": "B",
+          "text": "Los vehículos que ya circulan dentro de la glorieta."
+        },
+        {
+          "id": "C",
+          "text": "El vehículo que entra a mayor velocidad."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "En las glorietas tienen preferencia los vehículos que ya están dentro de la vía circular.",
+      "difficulty": "medium",
+      "tags": [
+        "prioridad",
+        "glorietas",
+        "frecuente"
+      ],
+      "sourceType": "own_generated",
+      "source": {
+        "title": "Reglamento General de Circulación, RD 1428/2003",
+        "note": "Texto normativo usado para generar preguntas propias."
+      },
+      "createdAt": "2026-05-18T00:00:00.000Z",
+      "updatedAt": "2026-05-18T00:00:00.000Z"
+    },
+    {
+      "id": "own-prio-003",
+      "license": "B",
+      "status": "draft",
+      "topic": "prioridad",
+      "subtopic": "interseccion-saturada",
+      "question": "Aunque tenga prioridad, ¿puede entrar en una intersección si es previsible que quedará detenido bloqueando la circulación transversal?",
+      "answers": [
+        {
+          "id": "A",
+          "text": "Sí, porque tiene prioridad."
+        },
+        {
+          "id": "B",
+          "text": "No, debe esperar antes de entrar."
+        },
+        {
+          "id": "C",
+          "text": "Sí, pero solo si toca el claxon."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "No debe entrar en una intersección o paso si previsiblemente quedará detenido y bloqueará la circulación transversal.",
+      "difficulty": "medium",
+      "tags": [
+        "prioridad",
+        "interseccion-saturada",
+        "trampa"
+      ],
+      "sourceType": "own_generated",
+      "source": {
+        "title": "Reglamento General de Circulación, RD 1428/2003",
+        "note": "Texto normativo usado para generar preguntas propias."
+      },
+      "createdAt": "2026-05-18T00:00:00.000Z",
+      "updatedAt": "2026-05-18T00:00:00.000Z"
+    },
+    {
+      "id": "own-prio-004",
+      "license": "B",
+      "status": "draft",
+      "topic": "prioridad",
+      "subtopic": "via-pavimentada",
+      "question": "En una intersección sin señalizar entre una vía pavimentada y otra sin pavimentar, tiene preferencia...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "el vehículo que circula por la vía pavimentada."
+        },
+        {
+          "id": "B",
+          "text": "el vehículo que circula por la vía sin pavimentar."
+        },
+        {
+          "id": "C",
+          "text": "el vehículo que llegue por la izquierda."
+        }
+      ],
+      "correctAnswerId": "A",
+      "explanation": "Como excepción a la regla de la derecha, tiene preferencia quien circula por la vía pavimentada frente al que procede de una vía sin pavimentar.",
+      "difficulty": "medium",
+      "tags": [
+        "prioridad",
+        "via-pavimentada",
+        "trampa"
+      ],
+      "sourceType": "own_generated",
+      "source": {
+        "title": "Reglamento General de Circulación, RD 1428/2003",
+        "note": "Texto normativo usado para generar preguntas propias."
+      },
+      "createdAt": "2026-05-18T00:00:00.000Z",
+      "updatedAt": "2026-05-18T00:00:00.000Z"
+    },
+    {
+      "id": "own-mani-001",
+      "license": "B",
+      "status": "draft",
+      "topic": "maniobras",
+      "subtopic": "marcha-atras",
+      "question": "La marcha atrás como maniobra complementaria de estacionamiento, parada o incorporación...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "puede hacerse sin límite de distancia si se señaliza."
+        },
+        {
+          "id": "B",
+          "text": "no puede superar 15 metros ni invadir un cruce de vías."
+        },
+        {
+          "id": "C",
+          "text": "está siempre prohibida en vías urbanas."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "La marcha atrás complementaria debe limitarse al recorrido mínimo indispensable, no superar 15 metros ni invadir cruces de vías.",
+      "difficulty": "medium",
+      "tags": [
+        "marcha-atras",
+        "maniobras",
+        "frecuente"
+      ],
+      "sourceType": "own_generated",
+      "source": {
+        "title": "Reglamento General de Circulación, RD 1428/2003",
+        "note": "Texto normativo usado para generar preguntas propias."
+      },
+      "createdAt": "2026-05-18T00:00:00.000Z",
+      "updatedAt": "2026-05-18T00:00:00.000Z"
+    },
+    {
+      "id": "own-mani-002",
+      "license": "B",
+      "status": "draft",
+      "topic": "maniobras",
+      "subtopic": "marcha-atras-autopista",
+      "question": "¿Está permitida la marcha atrás en autopistas y autovías?",
+      "answers": [
+        {
+          "id": "A",
+          "text": "Sí, si se realiza por el arcén."
+        },
+        {
+          "id": "B",
+          "text": "No, está prohibida."
+        },
+        {
+          "id": "C",
+          "text": "Sí, si no se superan 15 metros."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "La marcha atrás está prohibida en autopistas y autovías.",
+      "difficulty": "easy",
+      "tags": [
+        "marcha-atras",
+        "autopista",
+        "autovia"
+      ],
+      "sourceType": "own_generated",
+      "source": {
+        "title": "Reglamento General de Circulación, RD 1428/2003",
+        "note": "Texto normativo usado para generar preguntas propias."
+      },
+      "createdAt": "2026-05-18T00:00:00.000Z",
+      "updatedAt": "2026-05-18T00:00:00.000Z"
+    },
+    {
+      "id": "own-mani-003",
+      "license": "B",
+      "status": "draft",
+      "topic": "maniobras",
+      "subtopic": "cambio-sentido",
+      "question": "Si al esperar para cambiar de sentido impide la marcha de los vehículos que circulan detrás, debe...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "salir de la calzada por la derecha si es posible y esperar a poder realizar la maniobra."
+        },
+        {
+          "id": "B",
+          "text": "permanecer detenido hasta que pueda girar."
+        },
+        {
+          "id": "C",
+          "text": "hacer señales con el brazo para que lo adelanten."
+        }
+      ],
+      "correctAnswerId": "A",
+      "explanation": "Si esperar en la calzada bloquea a los vehículos de detrás, debe salir por la derecha si es posible hasta que pueda hacer la maniobra con seguridad.",
+      "difficulty": "medium",
+      "tags": [
+        "cambio-sentido",
+        "maniobras",
+        "trampa"
+      ],
+      "sourceType": "own_generated",
+      "source": {
+        "title": "Reglamento General de Circulación, RD 1428/2003",
+        "note": "Texto normativo usado para generar preguntas propias."
+      },
+      "createdAt": "2026-05-18T00:00:00.000Z",
+      "updatedAt": "2026-05-18T00:00:00.000Z"
+    },
+    {
+      "id": "own-adel-001",
+      "license": "B",
+      "status": "draft",
+      "topic": "maniobras",
+      "subtopic": "adelantamiento",
+      "question": "Como norma general, el adelantamiento debe realizarse...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "por la izquierda del vehículo que se pretende adelantar."
+        },
+        {
+          "id": "B",
+          "text": "por la derecha, porque es el lado más seguro."
+        },
+        {
+          "id": "C",
+          "text": "por el arcén si hay espacio suficiente."
+        }
+      ],
+      "correctAnswerId": "A",
+      "explanation": "La norma general es adelantar por la izquierda, salvo excepciones reguladas.",
+      "difficulty": "easy",
+      "tags": [
+        "adelantamiento",
+        "maniobras"
+      ],
+      "sourceType": "own_generated",
+      "source": {
+        "title": "Reglamento General de Circulación, RD 1428/2003",
+        "note": "Texto normativo usado para generar preguntas propias."
+      },
+      "createdAt": "2026-05-18T00:00:00.000Z",
+      "updatedAt": "2026-05-18T00:00:00.000Z"
+    },
+    {
+      "id": "own-alc-001",
+      "license": "B",
+      "status": "draft",
+      "topic": "estado-conductor",
+      "subtopic": "alcohol",
+      "question": "¿Puede circular un conductor con una tasa de alcohol superior a la permitida?",
+      "answers": [
+        {
+          "id": "A",
+          "text": "No."
+        },
+        {
+          "id": "B",
+          "text": "Sí, si conduce despacio."
+        },
+        {
+          "id": "C",
+          "text": "Sí, si el trayecto es corto."
+        }
+      ],
+      "correctAnswerId": "A",
+      "explanation": "Está prohibido circular con una tasa de alcohol superior a la reglamentariamente establecida.",
+      "difficulty": "easy",
+      "tags": [
+        "alcohol",
+        "estado-conductor"
+      ],
+      "sourceType": "own_generated",
+      "source": {
+        "title": "Texto refundido de la Ley sobre Tráfico, Circulación de Vehículos a Motor y Seguridad Vial, RDL 6/2015",
+        "note": "Texto normativo usado para generar preguntas propias."
+      },
+      "createdAt": "2026-05-18T00:00:00.000Z",
+      "updatedAt": "2026-05-18T00:00:00.000Z"
+    },
+    {
+      "id": "own-alc-002",
+      "license": "B",
+      "status": "draft",
+      "topic": "estado-conductor",
+      "subtopic": "drogas",
+      "question": "¿Puede conducir con presencia de drogas en el organismo?",
+      "answers": [
+        {
+          "id": "A",
+          "text": "No, salvo sustancias prescritas con finalidad terapéutica y siempre que esté en condiciones de conducir."
+        },
+        {
+          "id": "B",
+          "text": "Sí, si no ha bebido alcohol."
+        },
+        {
+          "id": "C",
+          "text": "Sí, si la droga no produce sueño."
+        }
+      ],
+      "correctAnswerId": "A",
+      "explanation": "La ley prohíbe conducir con presencia de drogas, salvo excepciones terapéuticas bajo prescripción y siempre que no impidan conducir con diligencia.",
+      "difficulty": "medium",
+      "tags": [
+        "drogas",
+        "estado-conductor",
+        "trampa"
+      ],
+      "sourceType": "own_generated",
+      "source": {
+        "title": "Texto refundido de la Ley sobre Tráfico, Circulación de Vehículos a Motor y Seguridad Vial, RDL 6/2015",
+        "note": "Texto normativo usado para generar preguntas propias."
+      },
+      "createdAt": "2026-05-18T00:00:00.000Z",
+      "updatedAt": "2026-05-18T00:00:00.000Z"
+    },
+    {
+      "id": "own-alc-003",
+      "license": "B",
+      "status": "draft",
+      "topic": "estado-conductor",
+      "subtopic": "pruebas-alcohol-drogas",
+      "question": "Si un agente le requiere una prueba de alcohol o drogas, el conductor...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "está obligado a someterse a la prueba."
+        },
+        {
+          "id": "B",
+          "text": "puede negarse si no ha cometido ninguna infracción."
+        },
+        {
+          "id": "C",
+          "text": "solo está obligado si ha tenido un accidente."
+        }
+      ],
+      "correctAnswerId": "A",
+      "explanation": "El conductor está obligado a someterse a las pruebas de detección de alcohol o drogas requeridas por los agentes encargados de la vigilancia del tráfico.",
+      "difficulty": "medium",
+      "tags": [
+        "alcohol",
+        "drogas",
+        "pruebas",
+        "obligaciones"
+      ],
+      "sourceType": "own_generated",
+      "source": {
+        "title": "Texto refundido de la Ley sobre Tráfico, Circulación de Vehículos a Motor y Seguridad Vial, RDL 6/2015",
+        "note": "Texto normativo usado para generar preguntas propias."
+      },
+      "createdAt": "2026-05-18T00:00:00.000Z",
+      "updatedAt": "2026-05-18T00:00:00.000Z"
+    },
+    {
+      "id": "own-mov-001",
+      "license": "B",
+      "status": "draft",
+      "topic": "puntos-sanciones",
+      "subtopic": "telefono-movil",
+      "question": "Durante la conducción, usar manualmente el teléfono móvil...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "está permitido si el vehículo circula a baja velocidad."
+        },
+        {
+          "id": "B",
+          "text": "está prohibido."
+        },
+        {
+          "id": "C",
+          "text": "solo está prohibido en carretera."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "La utilización manual de dispositivos de telefonía móvil durante la conducción está prohibida.",
+      "difficulty": "easy",
+      "tags": [
+        "movil",
+        "distraccion",
+        "sanciones"
+      ],
+      "sourceType": "own_generated",
+      "source": {
+        "title": "Texto refundido de la Ley sobre Tráfico, Circulación de Vehículos a Motor y Seguridad Vial, RDL 6/2015",
+        "note": "Texto normativo usado para generar preguntas propias."
+      },
+      "createdAt": "2026-05-18T00:00:00.000Z",
+      "updatedAt": "2026-05-18T00:00:00.000Z"
+    },
+    {
+      "id": "own-mov-002",
+      "license": "B",
+      "status": "draft",
+      "topic": "estado-conductor",
+      "subtopic": "manos-libres",
+      "question": "Aunque el manos libres no exige sujetar el teléfono, hablar por teléfono mientras conduce...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "puede reducir la atención."
+        },
+        {
+          "id": "B",
+          "text": "elimina cualquier riesgo de distracción."
+        },
+        {
+          "id": "C",
+          "text": "mejora la concentración del conductor."
+        }
+      ],
+      "correctAnswerId": "A",
+      "explanation": "La conversación puede distraer al conductor aunque no sujete el teléfono con la mano.",
+      "difficulty": "easy",
+      "tags": [
+        "manos-libres",
+        "distraccion",
+        "seguridad"
+      ],
+      "sourceType": "own_generated",
+      "source": {
+        "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
+        "note": "Usado como fuente pedagógica. Preguntas redactadas de forma propia."
+      },
+      "createdAt": "2026-05-18T00:00:00.000Z",
+      "updatedAt": "2026-05-18T00:00:00.000Z"
+    },
+    {
+      "id": "own-seg-001",
+      "license": "B",
+      "status": "draft",
+      "topic": "seguridad",
+      "subtopic": "cinturon",
+      "question": "El cinturón de seguridad debe utilizarse...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "solo en las plazas delanteras."
+        },
+        {
+          "id": "B",
+          "text": "en todas las plazas donde sea obligatorio y esté instalado."
+        },
+        {
+          "id": "C",
+          "text": "solo fuera de poblado."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "El cinturón es un elemento básico de seguridad y debe usarse en las plazas donde sea obligatorio y esté disponible.",
+      "difficulty": "easy",
+      "tags": [
+        "cinturon",
+        "seguridad"
+      ],
+      "sourceType": "own_generated",
+      "source": {
+        "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
+        "note": "Usado como fuente pedagógica. Preguntas redactadas de forma propia."
+      },
+      "createdAt": "2026-05-18T00:00:00.000Z",
+      "updatedAt": "2026-05-18T00:00:00.000Z"
+    },
+    {
+      "id": "own-seg-002",
+      "license": "B",
+      "status": "draft",
+      "topic": "accidentes",
+      "subtopic": "factor-humano",
+      "question": "El factor que más suele intervenir en los accidentes de tráfico es...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "el factor humano."
+        },
+        {
+          "id": "B",
+          "text": "el color del vehículo."
+        },
+        {
+          "id": "C",
+          "text": "la marca del vehículo."
+        }
+      ],
+      "correctAnswerId": "A",
+      "explanation": "La conducta del conductor y de los usuarios de la vía es un factor decisivo en la seguridad vial.",
+      "difficulty": "easy",
+      "tags": [
+        "factor-humano",
+        "accidentes"
+      ],
+      "sourceType": "own_generated",
+      "source": {
+        "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
+        "note": "Usado como fuente pedagógica. Preguntas redactadas de forma propia."
+      },
+      "createdAt": "2026-05-18T00:00:00.000Z",
+      "updatedAt": "2026-05-18T00:00:00.000Z"
+    },
+    {
+      "id": "own-via-001",
+      "license": "B",
+      "status": "draft",
+      "topic": "via",
+      "subtopic": "travesia",
+      "question": "Una travesía es, como norma general...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "un tramo de carretera que discurre por poblado."
+        },
+        {
+          "id": "B",
+          "text": "una carretera exclusiva para automóviles."
+        },
+        {
+          "id": "C",
+          "text": "una vía urbana sin aceras."
+        }
+      ],
+      "correctAnswerId": "A",
+      "explanation": "La travesía es el tramo de carretera que discurre por poblado, salvo excepciones normativas.",
+      "difficulty": "easy",
+      "tags": [
+        "travesia",
+        "via"
+      ],
+      "sourceType": "own_generated",
+      "source": {
+        "title": "Reglamento General de Circulación, RD 1428/2003",
+        "note": "Texto normativo usado para generar preguntas propias."
+      },
+      "createdAt": "2026-05-18T00:00:00.000Z",
+      "updatedAt": "2026-05-18T00:00:00.000Z"
+    },
+    {
+      "id": "own-vel-001",
+      "license": "B",
+      "status": "draft",
+      "topic": "velocidad-distancias",
+      "subtopic": "distancia-frenado",
+      "question": "La distancia de frenado aumenta especialmente cuando...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "aumenta la velocidad o empeora la adherencia."
+        },
+        {
+          "id": "B",
+          "text": "el conductor usa cinturón."
+        },
+        {
+          "id": "C",
+          "text": "el vehículo lleva la ITV en vigor."
+        }
+      ],
+      "correctAnswerId": "A",
+      "explanation": "La velocidad, el estado de la vía, la adherencia y el estado del vehículo influyen en la distancia de frenado.",
+      "difficulty": "easy",
+      "tags": [
+        "frenado",
+        "velocidad",
+        "seguridad"
+      ],
+      "sourceType": "own_generated",
+      "source": {
+        "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
+        "note": "Usado como fuente pedagógica. Preguntas redactadas de forma propia."
+      },
+      "createdAt": "2026-05-18T00:00:00.000Z",
+      "updatedAt": "2026-05-18T00:00:00.000Z"
+    },
+    {
+      "id": "own-vel-002",
+      "license": "B",
+      "status": "draft",
+      "topic": "velocidad-distancias",
+      "subtopic": "plataforma-unica",
+      "question": "En una vía urbana de plataforma única de calzada y acera, la velocidad máxima general para turismos es...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "20 km/h."
+        },
+        {
+          "id": "B",
+          "text": "30 km/h."
+        },
+        {
+          "id": "C",
+          "text": "50 km/h."
+        }
+      ],
+      "correctAnswerId": "A",
+      "explanation": "En vías urbanas con plataforma única de calzada y acera, el límite general es 20 km/h.",
+      "difficulty": "medium",
+      "tags": [
+        "velocidad",
+        "via-urbana",
+        "plataforma-unica",
+        "hueso"
+      ],
+      "sourceType": "own_generated",
+      "source": {
+        "title": "Reglamento General de Circulación, RD 1428/2003",
+        "note": "Texto normativo usado para generar preguntas propias."
+      },
+      "createdAt": "2026-05-18T00:00:00.000Z",
+      "updatedAt": "2026-05-18T00:00:00.000Z"
+    },
+    {
+      "id": "own-luces-001",
+      "license": "B",
+      "status": "draft",
+      "topic": "senales",
+      "subtopic": "semaforo-rojo-intermitente",
+      "question": "Una luz roja intermitente en un semáforo significa...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "pasar con precaución."
+        },
+        {
+          "id": "B",
+          "text": "prohibición temporal de paso."
+        },
+        {
+          "id": "C",
+          "text": "obligación de acelerar para liberar la vía."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "La luz roja intermitente prohíbe temporalmente el paso.",
+      "difficulty": "medium",
+      "tags": [
+        "semaforo",
+        "luz-roja",
+        "senales"
+      ],
+      "sourceType": "own_generated",
+      "source": {
+        "title": "Reglamento General de Circulación, RD 1428/2003",
+        "note": "Texto normativo usado para generar preguntas propias."
+      },
+      "createdAt": "2026-05-18T00:00:00.000Z",
+      "updatedAt": "2026-05-18T00:00:00.000Z"
+    },
+    {
+      "id": "own-seg-003",
+      "license": "B",
+      "status": "draft",
+      "topic": "seguridad",
+      "subtopic": "adas-alerta-trafico-cruzado",
+      "question": "El sistema de alerta de tráfico cruzado al salir marcha atrás sirve principalmente para...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "avisar al conductor de la presencia de tráfico aproximándose."
+        },
+        {
+          "id": "B",
+          "text": "garantizar que el vehículo se detendrá siempre solo."
+        },
+        {
+          "id": "C",
+          "text": "sustituir la observación directa del conductor."
+        }
+      ],
+      "correctAnswerId": "A",
+      "explanation": "Este sistema ayuda mediante avisos, pero no sustituye la vigilancia ni la responsabilidad del conductor.",
+      "difficulty": "medium",
+      "tags": [
+        "adas",
+        "marcha-atras",
+        "seguridad"
+      ],
+      "sourceType": "own_generated",
+      "source": {
+        "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
+        "note": "Usado como fuente pedagógica. Preguntas redactadas de forma propia."
+      },
+      "createdAt": "2026-05-18T00:00:00.000Z",
+      "updatedAt": "2026-05-18T00:00:00.000Z"
+    },
+    {
+      "id": "own-doc-005",
+      "license": "B",
+      "status": "draft",
+      "topic": "documentacion",
+      "subtopic": "itv",
+      "question": "La tarjeta ITV sirve para acreditar que...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "el vehículo cumple condiciones técnicas y registra sus inspecciones."
+        },
+        {
+          "id": "B",
+          "text": "el conductor ha aprobado el examen teórico."
+        },
+        {
+          "id": "C",
+          "text": "el seguro está pagado."
+        }
+      ],
+      "correctAnswerId": "A",
+      "explanation": "La tarjeta de inspección técnica recoge características del vehículo y el registro de inspecciones superadas.",
+      "difficulty": "easy",
+      "tags": [
+        "itv",
+        "documentacion"
+      ],
+      "sourceType": "own_generated",
+      "source": {
+        "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
+        "note": "Usado como fuente pedagógica. Preguntas redactadas de forma propia."
+      },
+      "createdAt": "2026-05-18T00:00:00.000Z",
+      "updatedAt": "2026-05-18T00:00:00.000Z"
+    },
+    {
+      "id": "own-doc-006",
+      "license": "B",
+      "status": "draft",
+      "topic": "documentacion",
+      "subtopic": "seguro",
+      "question": "Para circular, el vehículo debe tener...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "seguro obligatorio de responsabilidad civil."
+        },
+        {
+          "id": "B",
+          "text": "seguro a todo riesgo obligatorio."
+        },
+        {
+          "id": "C",
+          "text": "seguro solo si circula por autopista."
+        }
+      ],
+      "correctAnswerId": "A",
+      "explanation": "El seguro obligatorio de responsabilidad civil es uno de los documentos/requisitos básicos del vehículo.",
+      "difficulty": "easy",
+      "tags": [
+        "seguro",
+        "documentacion"
+      ],
+      "sourceType": "own_generated",
+      "source": {
+        "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
+        "note": "Usado como fuente pedagógica. Preguntas redactadas de forma propia."
+      },
+      "createdAt": "2026-05-18T00:00:00.000Z",
+      "updatedAt": "2026-05-18T00:00:00.000Z"
+    },
+    {
+      "id": "own-medio-001",
+      "license": "B",
+      "status": "draft",
+      "topic": "medio-ambiente",
+      "subtopic": "distintivo-ambiental",
+      "question": "El distintivo ambiental sirve principalmente para...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "clasificar vehículos según su impacto ambiental y facilitar restricciones o beneficios de circulación."
+        },
+        {
+          "id": "B",
+          "text": "indicar la antigüedad exacta del conductor."
+        },
+        {
+          "id": "C",
+          "text": "sustituir la ITV."
+        }
+      ],
+      "correctAnswerId": "A",
+      "explanation": "El distintivo ambiental se usa para clasificar los vehículos en función de criterios ambientales y puede afectar a restricciones de circulación.",
+      "difficulty": "medium",
+      "tags": [
+        "distintivo-ambiental",
+        "zbe",
+        "medio-ambiente"
+      ],
+      "sourceType": "own_generated",
+      "source": {
+        "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
+        "note": "Usado como fuente pedagógica. Preguntas redactadas de forma propia."
+      },
+      "createdAt": "2026-05-18T00:00:00.000Z",
+      "updatedAt": "2026-05-18T00:00:00.000Z"
+    },
+    {
+      "id": "own-acc-001",
+      "license": "B",
+      "status": "draft",
+      "topic": "accidentes",
+      "subtopic": "pas",
+      "question": "Ante un accidente de tráfico, la conducta general PAS significa...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "Proteger, Avisar y Socorrer."
+        },
+        {
+          "id": "B",
+          "text": "Parar, Acelerar y Salir."
+        },
+        {
+          "id": "C",
+          "text": "Preguntar, Arrancar y Seguir."
+        }
+      ],
+      "correctAnswerId": "A",
+      "explanation": "PAS resume el orden básico de actuación ante un accidente: proteger la zona, avisar a emergencias y socorrer si procede.",
+      "difficulty": "easy",
+      "tags": [
+        "accidentes",
+        "pas",
+        "emergencia"
+      ],
+      "sourceType": "own_generated",
+      "source": {
+        "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
+        "note": "Usado como fuente pedagógica. Preguntas redactadas de forma propia."
+      },
+      "createdAt": "2026-05-18T00:00:00.000Z",
+      "updatedAt": "2026-05-18T00:00:00.000Z"
+    },
+    {
+      "id": "own-veh-003",
+      "license": "B",
+      "status": "draft",
+      "topic": "vehiculo",
+      "subtopic": "remolque-ligero",
+      "question": "Un remolque ligero es el que tiene una masa máxima autorizada de...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "hasta 750 kg."
+        },
+        {
+          "id": "B",
+          "text": "hasta 1.500 kg."
+        },
+        {
+          "id": "C",
+          "text": "más de 3.500 kg."
+        }
+      ],
+      "correctAnswerId": "A",
+      "explanation": "El remolque ligero es el que no supera 750 kg de masa máxima autorizada.",
+      "difficulty": "easy",
+      "tags": [
+        "remolque",
+        "vehiculo",
+        "permiso-b"
+      ],
+      "sourceType": "own_generated",
+      "source": {
+        "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
+        "note": "Usado como fuente pedagógica. Preguntas redactadas de forma propia."
+      },
+      "createdAt": "2026-05-18T00:00:00.000Z",
+      "updatedAt": "2026-05-18T00:00:00.000Z"
+    }
+  ],
+  "examConfig": {
+    "realExam": {
+      "mode": "real_exam",
+      "label": "Simulacro DGT",
+      "questionCount": 30,
+      "timeLimitSeconds": 1800,
+      "maxErrors": 3,
+      "feedback": "after_finish",
+      "allowBackNavigation": true,
+      "showTimer": true,
+      "passCondition": "wrongCount <= 3",
+      "recommendedQuestionDistribution": {
+        "senales": 5,
+        "velocidad-distancias": 4,
+        "prioridad": 4,
+        "maniobras": 3,
+        "documentacion": 2,
+        "seguridad": 3,
+        "luces": 2,
+        "puntos-sanciones": 2,
+        "estado-conductor": 2,
+        "accidentes": 1,
+        "vehiculo": 1,
+        "medio-ambiente": 1
+      },
+      "notes": [
+        "No mostrar respuesta ni explicación hasta finalizar.",
+        "Aprobado con 0, 1, 2 o 3 errores.",
+        "Suspendido con 4 o más errores.",
+        "Evitar repetir demasiadas preguntas en simulacros consecutivos."
+      ]
+    }
+  }
+}

@@ -1,0 +1,102 @@
+[
+  {
+    "id": "definiciones",
+    "label": "Definiciones",
+    "description": "Tipos de vehículos, personas usuarias de la vía y conceptos básicos."
+  },
+  {
+    "id": "documentacion",
+    "label": "Documentación",
+    "description": "Permiso de conducir, permiso de circulación, ITV y seguro obligatorio."
+  },
+  {
+    "id": "estado-conductor",
+    "label": "Estado del conductor",
+    "description": "Alcohol, drogas, medicamentos, fatiga, sueño, enfermedades y distracciones."
+  },
+  {
+    "id": "obligaciones",
+    "label": "Obligaciones",
+    "description": "Obligaciones de conductores, titulares, peatones y otros usuarios."
+  },
+  {
+    "id": "seguridad",
+    "label": "Seguridad",
+    "description": "Cinturón, casco, sistemas de retención, ADAS y seguridad pasiva/activa."
+  },
+  {
+    "id": "vehiculo",
+    "label": "Vehículo",
+    "description": "Elementos del vehículo, mantenimiento, carga, remolques y clasificación."
+  },
+  {
+    "id": "luces",
+    "label": "Luces",
+    "description": "Alumbrado obligatorio, antiniebla, posición, cruce, carretera y señalización luminosa."
+  },
+  {
+    "id": "senales",
+    "label": "Señales",
+    "description": "Señales verticales, semáforos, marcas viales, balizamiento y agentes."
+  },
+  {
+    "id": "via",
+    "label": "La vía",
+    "description": "Vías urbanas/interurbanas, travesías, autopistas, autovías, carriles y arcenes."
+  },
+  {
+    "id": "velocidad-distancias",
+    "label": "Velocidad y distancias",
+    "description": "Límites, velocidad adecuada, distancia de seguridad, frenado y separación."
+  },
+  {
+    "id": "maniobras",
+    "label": "Maniobras",
+    "description": "Incorporación, cambio de carril, giro, cambio de sentido, marcha atrás y adelantamiento."
+  },
+  {
+    "id": "prioridad",
+    "label": "Prioridad",
+    "description": "Intersecciones, glorietas, tramos estrechos, peatones, ciclistas y vehículos prioritarios."
+  },
+  {
+    "id": "personas-cargas",
+    "label": "Personas y cargas",
+    "description": "Transporte de personas, menores, cargas, dimensiones y señalización de cargas."
+  },
+  {
+    "id": "conduccion-segura",
+    "label": "Conducción segura",
+    "description": "Conducción preventiva, percepción de riesgo, distancia, observación y anticipación."
+  },
+  {
+    "id": "mecanica",
+    "label": "Mecánica y mantenimiento",
+    "description": "Neumáticos, frenos, limpiaparabrisas, sistemas básicos y mantenimiento."
+  },
+  {
+    "id": "accidentes",
+    "label": "Accidentes",
+    "description": "Conducta PAS, emergencia, avería, ayuda, chaleco, señalización y primeros auxilios."
+  },
+  {
+    "id": "conduccion-preventiva",
+    "label": "Conducción preventiva y eficiente",
+    "description": "Conducción eficiente, ahorro, contaminación, anticipación y fluidez."
+  },
+  {
+    "id": "puntos-sanciones",
+    "label": "Puntos y sanciones",
+    "description": "Permiso por puntos, infracciones, multas y pérdida/recuperación de puntos."
+  },
+  {
+    "id": "movilidad-personal",
+    "label": "Movilidad personal",
+    "description": "VMP, bicicletas, ciclomotores y vehículos de movilidad reducida."
+  },
+  {
+    "id": "medio-ambiente",
+    "label": "Medio ambiente",
+    "description": "Distintivos ambientales, ZBE, contaminación y conducción eficiente."
+  }
+]

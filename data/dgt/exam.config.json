@@ -1,0 +1,33 @@
+{
+  "realExam": {
+    "mode": "real_exam",
+    "label": "Simulacro DGT",
+    "questionCount": 30,
+    "timeLimitSeconds": 1800,
+    "maxErrors": 3,
+    "feedback": "after_finish",
+    "allowBackNavigation": true,
+    "showTimer": true,
+    "passCondition": "wrongCount <= 3",
+    "recommendedQuestionDistribution": {
+      "senales": 5,
+      "velocidad-distancias": 4,
+      "prioridad": 4,
+      "maniobras": 3,
+      "documentacion": 2,
+      "seguridad": 3,
+      "luces": 2,
+      "puntos-sanciones": 2,
+      "estado-conductor": 2,
+      "accidentes": 1,
+      "vehiculo": 1,
+      "medio-ambiente": 1
+    },
+    "notes": [
+      "No mostrar respuesta ni explicación hasta finalizar.",
+      "Aprobado con 0, 1, 2 o 3 errores.",
+      "Suspendido con 4 o más errores.",
+      "Evitar repetir demasiadas preguntas en simulacros consecutivos."
+    ]
+  }
+}

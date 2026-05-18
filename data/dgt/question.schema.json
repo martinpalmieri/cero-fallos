@@ -1,0 +1,154 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DGT Permiso B Question",
+  "type": "object",
+  "required": [
+    "id",
+    "license",
+    "status",
+    "topic",
+    "question",
+    "answers",
+    "correctAnswerId",
+    "explanation",
+    "difficulty",
+    "tags",
+    "sourceType",
+    "createdAt",
+    "updatedAt"
+  ],
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "license": {
+      "enum": [
+        "B"
+      ]
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "reviewed",
+        "published",
+        "archived",
+        "reference_only"
+      ]
+    },
+    "topic": {
+      "enum": [
+        "definiciones",
+        "documentacion",
+        "estado-conductor",
+        "obligaciones",
+        "seguridad",
+        "vehiculo",
+        "luces",
+        "senales",
+        "via",
+        "velocidad-distancias",
+        "maniobras",
+        "prioridad",
+        "personas-cargas",
+        "conduccion-segura",
+        "mecanica",
+        "accidentes",
+        "conduccion-preventiva",
+        "puntos-sanciones",
+        "movilidad-personal",
+        "medio-ambiente"
+      ]
+    },
+    "subtopic": {
+      "type": "string"
+    },
+    "question": {
+      "type": "string"
+    },
+    "imageUrl": {
+      "type": "string"
+    },
+    "answers": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "text"
+        ],
+        "properties": {
+          "id": {
+            "enum": [
+              "A",
+              "B",
+              "C"
+            ]
+          },
+          "text": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "correctAnswerId": {
+      "enum": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    "explanation": {
+      "type": "string"
+    },
+    "difficulty": {
+      "enum": [
+        "easy",
+        "medium",
+        "hard"
+      ]
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "sourceType": {
+      "enum": [
+        "law",
+        "manual",
+        "dgt_public",
+        "public_reference",
+        "own_generated"
+      ]
+    },
+    "source": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "article": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    },
+    "createdAt": {
+      "type": "string"
+    },
+    "updatedAt": {
+      "type": "string"
+    }
+  }
+}

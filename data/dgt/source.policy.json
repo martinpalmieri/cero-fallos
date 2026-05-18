@@ -1,0 +1,24 @@
+{
+  "copyrightWorkingPolicy": {
+    "revistaDgt": {
+      "status": "usable_text_with_attribution",
+      "rule": "El aviso legal de la Revista Tráfico y Seguridad Vial autoriza reproducción total o parcial de los textos citando la revista como fuente. No autoriza dibujos, gráficos, infografías, esquemas o fotografías sin permiso escrito.",
+      "recommendedUse": "Guardar preguntas como dgt_public con source.url y attribution visible o en metadata. No descargar ni republicar imágenes; generar imágenes propias."
+    },
+    "manualDgtLecturaFacil": {
+      "status": "use_as_reference_not_literal_copy",
+      "rule": "El PDF incluye aviso de reproducción/comunicación/transformación con procedencia y remite a CEDRO para fotocopiar/escanear fragmentos.",
+      "recommendedUse": "No copiar texto largo ni imágenes; usar como base pedagógica para preguntas propias."
+    },
+    "boeLaws": {
+      "status": "best_source_for_own_questions",
+      "rule": "Usar normativa oficial para generar preguntas propias con trazabilidad por artículo.",
+      "recommendedUse": "Generar preguntas own_generated/law, con source.article cuando sea posible."
+    },
+    "thirdPartyQuestionBanks": {
+      "status": "avoid_copying",
+      "rule": "Preguntas de Practicatest, PONS GO, AEOL, TodoTest u otras plataformas pueden estar protegidas aunque traten sobre normas públicas.",
+      "recommendedUse": "Usar solo como investigación de temas/dificultad, no como contenido publicado salvo licencia o autorización."
+    }
+  }
+}
