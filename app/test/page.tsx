@@ -1,57 +1,98 @@
-import Link from "next/link";
+import { QuestionCard } from "@/components/QuestionCard";
 import { getPublishedQuestions } from "@/lib/questions/loadQuestions";
 import { getTopicLabel } from "@/lib/questions/topics";
 
+const containerClass =
+  "mx-auto w-full max-w-6xl px-4 py-6 sm:px-6 lg:px-8";
+
 export default function TestPage() {
-  const pool = getPublishedQuestions();
-  const questions = pool.slice(0, 30);
+  const questions = getPublishedQuestions().slice(0, 30);
+  const current = questions[0];
+
+  if (!current) {
+    return (
+      <main className={`${containerClass} flex flex-1 flex-col py-12`}>
+        <p className="text-muted-foreground">
+          No hay preguntas disponibles para el simulacro.
+        </p>
+      </main>
+    );
+  }
 
   return (
-    <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-8 px-5 py-10 sm:py-16">
-      <header className="flex flex-col gap-2">
-        <Link
-          href="/"
-          className="text-sm text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-50"
-        >
-          ← Volver
-        </Link>
-        <h1 className="text-3xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-50">
-          Simulacro DGT
-        </h1>
-        <p className="text-sm text-zinc-600 dark:text-zinc-400">
-          30 preguntas · 30 minutos · máximo 3 fallos
-        </p>
-      </header>
+    <main className="flex flex-1 flex-col">
+      <div className={`${containerClass} flex flex-col gap-8 pb-12 pt-4`}>
+        <header className="flex flex-col gap-1">
+          <h1 className="font-serif text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+            Simulacro DGT
+          </h1>
+          <p className="text-sm text-muted-foreground">
+            30 preguntas · 30 minutos · máximo 3 fallos
+          </p>
+        </header>
 
-      <ol className="flex flex-col gap-6">
-        {questions.map((q, index) => (
-          <li
-            key={q.id}
-            className="flex flex-col gap-3 rounded-lg border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-950"
-          >
-            <div className="flex items-center justify-between text-xs text-zinc-500 dark:text-zinc-400">
-              <span className="font-mono">#{index + 1}</span>
-              <span>{getTopicLabel(q.topic)}</span>
-            </div>
-            <p className="text-base font-medium text-zinc-900 dark:text-zinc-50">
-              {q.question}
-            </p>
-            <ul className="flex flex-col gap-2">
-              {q.answers.map((a) => (
+        <div className="flex items-center justify-between gap-4 rounded-2xl border border-border bg-surface-strong px-4 py-3 text-white sm:px-6">
+          <span className="text-sm font-semibold">Pregunta 1/30</span>
+          <span className="rounded-lg bg-white/15 px-3 py-1 font-mono text-sm font-semibold tabular-nums">
+            30:00
+          </span>
+        </div>
+
+        <QuestionCard
+          question={current}
+          index={1}
+          topicLabel={getTopicLabel(current.topic)}
+        />
+
+        <p className="rounded-xl border border-border bg-muted/50 px-4 py-3 text-sm leading-relaxed text-muted-foreground">
+          Durante el simulacro no verás si acertaste o fallaste. Al terminar
+          podrás repasar tus errores.
+        </p>
+
+        <section className="flex flex-col gap-3">
+          <h2 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">
+            Preguntas del simulacro
+          </h2>
+          <ol className="flex flex-col gap-2">
+            {questions.map((q, i) => {
+              const num = i + 1;
+              const isActive = num === 1;
+              return (
                 <li
-                  key={a.id}
-                  className="flex gap-3 rounded-md border border-zinc-200 px-3 py-2 text-sm text-zinc-700 dark:border-zinc-800 dark:text-zinc-300"
+                  key={q.id}
+                  className={`flex items-start gap-3 rounded-xl border px-4 py-3 text-sm ${
+                    isActive
+                      ? "border-primary bg-primary/5"
+                      : "border-border bg-surface"
+                  }`}
                 >
-                  <span className="font-mono font-semibold text-zinc-500 dark:text-zinc-400">
-                    {a.id}
+                  <span
+                    className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-xs font-semibold ${
+                      isActive
+                        ? "bg-primary text-primary-foreground"
+                        : "bg-muted text-muted-foreground"
+                    }`}
+                  >
+                    {num}
                   </span>
-                  <span>{a.text}</span>
+                  <div className="min-w-0 flex-1">
+                    <p
+                      className={`line-clamp-2 font-medium ${
+                        isActive ? "text-foreground" : "text-muted-foreground"
+                      }`}
+                    >
+                      {q.question}
+                    </p>
+                    <p className="mt-0.5 text-xs text-muted-foreground">
+                      {getTopicLabel(q.topic)}
+                    </p>
+                  </div>
                 </li>
-              ))}
-            </ul>
-          </li>
-        ))}
-      </ol>
+              );
+            })}
+          </ol>
+        </section>
+      </div>
     </main>
   );
 }
