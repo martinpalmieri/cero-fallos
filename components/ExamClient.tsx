@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { recordAnswer } from "@/lib/progress/localProgress";
 import type { Question } from "@/lib/questions/schema";
 import { getTopicLabel } from "@/lib/questions/topics";
 
@@ -55,6 +56,7 @@ export function ExamClient({ questions }: ExamClientProps) {
   const transitionTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(
     null,
   );
+  const recordedRef = useRef(false);
 
   useEffect(() => {
     secondsLeftRef.current = secondsLeft;
@@ -103,6 +105,22 @@ export function ExamClient({ questions }: ExamClientProps) {
   useEffect(() => {
     finishExamRef.current = finishExam;
   }, [finishExam]);
+
+  useEffect(() => {
+    if (status !== "finished") return;
+    if (recordedRef.current) return;
+
+    recordedRef.current = true;
+    for (const question of questions) {
+      const selected = answers[question.id];
+      if (!selected) continue;
+      recordAnswer({
+        questionId: question.id,
+        selectedAnswerId: selected,
+        correctAnswerId: question.correctAnswerId,
+      });
+    }
+  }, [status, questions, answers]);
 
   useEffect(() => {
     if (status !== "in_progress") return;

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { recordAnswer } from "@/lib/progress/localProgress";
 import type { Question } from "@/lib/questions/schema";
 import { getTopicLabel } from "@/lib/questions/topics";
 
@@ -73,6 +74,12 @@ export function PracticeClient({ questions }: PracticeClientProps) {
         isCorrect: answerId === currentQuestion.correctAnswerId,
       },
     ]);
+
+    recordAnswer({
+      questionId: currentQuestion.id,
+      selectedAnswerId: answerId,
+      correctAnswerId: currentQuestion.correctAnswerId,
+    });
   }
 
   function goNext() {

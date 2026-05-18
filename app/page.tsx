@@ -84,7 +84,7 @@ export default function Home() {
           <ModeCard
             title="Repasar fallos"
             description="Volvé sobre las preguntas que más te cuestan."
-            href="/test"
+            href="/mistakes"
             variant="strong"
           />
           <ModeCard

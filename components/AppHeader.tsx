@@ -6,12 +6,16 @@ import { usePathname } from "next/navigation";
 const navLinks = [
   { href: "/practice", label: "Practicar" },
   { href: "/test", label: "Simulacro" },
+  { href: "/mistakes", label: "Fallos" },
   { href: "/#temas", label: "Temas" },
 ] as const;
 
 export function AppHeader() {
   const pathname = usePathname();
-  const isExamPage = pathname === "/test" || pathname === "/practice";
+  const isExamPage =
+    pathname === "/test" ||
+    pathname === "/practice" ||
+    pathname === "/mistakes";
 
   return (
     <header className="border-b border-border bg-surface/80 backdrop-blur-sm">
