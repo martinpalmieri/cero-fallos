@@ -1,13 +1,26 @@
 import type { MetadataRoute } from "next";
 import { siteConfig } from "@/lib/site";
 
+const publicDisallow = ["/mistakes", "/dev"];
+
 export default function robots(): MetadataRoute.Robots {
+  const crawlers = [
+    "*",
+    "OAI-SearchBot",
+    "ChatGPT-User",
+    "GPTBot",
+    "PerplexityBot",
+    "ClaudeBot",
+    "Googlebot",
+    "Bingbot",
+  ] as const;
+
   return {
-    rules: {
-      userAgent: "*",
+    rules: crawlers.map((userAgent) => ({
+      userAgent,
       allow: "/",
-      disallow: ["/mistakes", "/dev"],
-    },
+      disallow: publicDisallow,
+    })),
     sitemap: `${siteConfig.url}/sitemap.xml`,
     host: siteConfig.url,
   };

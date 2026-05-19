@@ -34,6 +34,12 @@ Sin estas variables, los reportes de preguntas se guardan solo en `localStorage`
 
 Ver [`docs/deploy.md`](docs/deploy.md) para Vercel, dominio `cerofallos.es`, migración de Supabase y smoke test en producción.
 
+## AI discoverability e indexación
+
+- [`/llms.txt`](https://cerofallos.es/llms.txt) — resumen conciso para crawlers y asistentes IA.
+- [`/llms-full.txt`](https://cerofallos.es/llms-full.txt) — descripción ampliada con URLs de temas y guías.
+- [`docs/indexing.md`](docs/indexing.md) — checklist para Search Console, Bing e IndexNow.
+
 ## Dataset
 
 Todos los JSON viven en [`data/dgt/`](data/dgt/):

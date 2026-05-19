@@ -1,19 +1,10 @@
 import type { MetadataRoute } from "next";
-import { getPublishedQuestions } from "@/lib/questions/loadQuestions";
+import { GUIDE_SLUGS, getTopicIds } from "@/lib/indexnow/urls";
 import { siteConfig } from "@/lib/site";
-
-const GUIDE_SLUGS = [
-  "como-aprobar-teorico-permiso-b",
-  "cuantos-fallos-examen-teorico",
-  "cuanto-dura-examen-teorico",
-] as const;
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
-
-  const topicIds = Array.from(
-    new Set(getPublishedQuestions().map((question) => question.topic)),
-  ).sort();
+  const topicIds = getTopicIds();
 
   return [
     {
@@ -58,5 +49,29 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly" as const,
       priority: 0.5,
     })),
+    {
+      url: `${siteConfig.url}/sobre`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.5,
+    },
+    {
+      url: `${siteConfig.url}/fuentes`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.5,
+    },
+    {
+      url: `${siteConfig.url}/llms.txt`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.3,
+    },
+    {
+      url: `${siteConfig.url}/llms-full.txt`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.3,
+    },
   ];
 }

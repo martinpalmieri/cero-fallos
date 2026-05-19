@@ -14,9 +14,16 @@ type GuidePageProps = {
   intro?: ReactNode;
   children: ReactNode;
   ctas?: GuideCta[];
+  breadcrumb?: { href: string; label: string } | null;
 };
 
-export function GuidePage({ title, intro, children, ctas }: GuidePageProps) {
+export function GuidePage({
+  title,
+  intro,
+  children,
+  ctas,
+  breadcrumb = { href: "/guias", label: "Guías" },
+}: GuidePageProps) {
   return (
     <main className="flex flex-1 flex-col">
       <article className={`${containerClass} py-10 sm:py-12`}>
@@ -27,10 +34,14 @@ export function GuidePage({ title, intro, children, ctas }: GuidePageProps) {
           <Link href="/" className="hover:text-foreground">
             Inicio
           </Link>
-          <span aria-hidden>/</span>
-          <Link href="/guias" className="hover:text-foreground">
-            Guías
-          </Link>
+          {breadcrumb ? (
+            <>
+              <span aria-hidden>/</span>
+              <Link href={breadcrumb.href} className="hover:text-foreground">
+                {breadcrumb.label}
+              </Link>
+            </>
+          ) : null}
         </nav>
 
         <header className="mb-8">

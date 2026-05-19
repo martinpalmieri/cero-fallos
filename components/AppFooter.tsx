@@ -6,6 +6,8 @@ const footerLinks = [
   { href: "/test", label: "Simulacro" },
   { href: "/temas", label: "Temas" },
   { href: "/guias", label: "Guías" },
+  { href: "/sobre", label: "Sobre" },
+  { href: "/fuentes", label: "Fuentes" },
 ] as const;
 
 export function AppFooter() {
@@ -31,8 +33,17 @@ export function AppFooter() {
           </nav>
         </div>
         <p className="max-w-3xl text-xs leading-relaxed text-muted-foreground">
-          Cero Fallos no está afiliado a la DGT. Las preguntas están redactadas
-          para practicar con formato tipo examen y se revisan de forma continua.
+          Cero Fallos no está afiliado a la DGT ni a ninguna autoescuela. Las
+          preguntas están redactadas para practicar con formato tipo examen y se
+          revisan de forma continua.
+        </p>
+        <p className="text-xs text-muted-foreground/80">
+          <Link
+            href="/llms.txt"
+            className="transition-colors hover:text-muted-foreground"
+          >
+            llms.txt
+          </Link>
         </p>
       </div>
     </footer>
