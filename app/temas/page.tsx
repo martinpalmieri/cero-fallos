@@ -51,7 +51,7 @@ export default function TopicsIndexPage() {
             Practicar por temas
           </h1>
           <p className="max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-            Elegí un tema concreto para reforzar lo que más te cuesta.
+            Elige un tema concreto para reforzar lo que más te cuesta.
           </p>
           <div>
             <Link

@@ -207,7 +207,7 @@ export function MistakesClient({ questions }: MistakesClientProps) {
               Repasar fallos
             </h1>
             <p className="text-sm text-muted-foreground">
-              Volvé sobre las preguntas que más te cuestan.
+              Vuelve sobre las preguntas que más te cuestan.
             </p>
           </header>
 
@@ -340,7 +340,7 @@ export function MistakesClient({ questions }: MistakesClientProps) {
           </div>
           {currentIndex === 0 && !hasAnswered ? (
             <p className="text-sm text-muted-foreground">
-              Volvé sobre las preguntas que más te cuestan.
+              Vuelve sobre las preguntas que más te cuestan.
             </p>
           ) : null}
         </div>

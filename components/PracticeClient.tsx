@@ -112,7 +112,7 @@ export function PracticeClient({ questions }: PracticeClientProps) {
               Sesión terminada
             </h1>
             <p className="text-sm text-muted-foreground">
-              Repasá los errores antes de la próxima sesión.
+              Repasa los errores antes de la próxima sesión.
             </p>
           </header>
 
@@ -135,7 +135,7 @@ export function PracticeClient({ questions }: PracticeClientProps) {
             </p>
             <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
               {passed
-                ? "Buen ritmo. Ya podés probar un simulacro completo."
+                ? "Buen ritmo. Ya puedes probar un simulacro completo."
                 : "Conviene seguir practicando antes de hacer un simulacro completo."}
             </p>
           </div>
@@ -168,7 +168,7 @@ export function PracticeClient({ questions }: PracticeClientProps) {
             </h2>
             {mistakes.length === 0 ? (
               <p className="text-sm text-muted-foreground">
-                No tuviste errores en esta sesión.
+                No has tenido errores en esta sesión.
               </p>
             ) : (
               <ul className="flex flex-col gap-4">
@@ -248,7 +248,7 @@ export function PracticeClient({ questions }: PracticeClientProps) {
           </div>
           {showIntroCopy ? (
             <p className="text-sm text-muted-foreground">
-              Respondé y revisá la explicación al instante.
+              Responde y revisa la explicación al instante.
             </p>
           ) : null}
         </div>

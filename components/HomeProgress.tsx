@@ -153,7 +153,7 @@ export function HomeProgress({ questions }: HomeProgressProps) {
 
       <p className="rounded-xl border border-border bg-background px-4 py-3 text-xs leading-relaxed text-muted-foreground">
         Cero Fallos no sustituye a una autoescuela ni garantiza el aprobado. Te
-        ayuda a practicar, detectar fallos y medir si estás preparado.
+        ayuda a practicar, detectar fallos y medir tu preparación.
       </p>
     </div>
   );

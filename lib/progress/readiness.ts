@@ -170,35 +170,35 @@ const COPY_BY_LEVEL: Record<ReadinessLevel, LevelCopy> = {
   no_data: {
     title: "Todavía no sabemos tu nivel.",
     message:
-      "Respondé algunas preguntas para que Cero Fallos detecte qué temas te cuestan.",
+      "Responde algunas preguntas para que Cero Fallos detecte qué temas te cuestan más.",
     primaryAction: { label: "Practicar preguntas", href: "/practice" },
     secondaryAction: { label: "Ver temas", href: "/temas" },
   },
   starting: {
     title: "Estás empezando.",
     message:
-      "Todavía hay pocos datos. Hacé algunas sesiones rápidas antes de medir tu nivel con un simulacro.",
+      "Todavía hay pocos datos. Haz algunas sesiones rápidas antes de medir tu nivel con un simulacro.",
     primaryAction: { label: "Practicar preguntas", href: "/practice" },
     secondaryAction: { label: "Practicar por temas", href: "/temas" },
   },
   needs_review: {
     title: "Primero conviene repasar fallos.",
     message:
-      "Tenés preguntas y temas que se repiten en tus errores. Repasalos antes de hacer otro simulacro.",
+      "Tienes preguntas y temas que se repiten en tus errores. Repásalos antes de hacer otro simulacro.",
     primaryAction: { label: "Repasar fallos", href: "/mistakes" },
     secondaryAction: { label: "Practicar por temas", href: "/temas" },
   },
   keep_practicing: {
     title: "Vas bien, pero todavía falta regularidad.",
     message:
-      "Seguí practicando hasta sostener buenos resultados con menos fallos repetidos.",
+      "Sigue practicando hasta sostener buenos resultados con menos fallos repetidos.",
     primaryAction: { label: "Practicar preguntas", href: "/practice" },
     secondaryAction: { label: "Hacer simulacro", href: "/test" },
   },
   exam_ready: {
-    title: "Buen nivel. Probá un simulacro completo.",
+    title: "Buen nivel. Prueba un simulacro completo.",
     message:
-      "Tu precisión viene sólida. Ahora medite con 30 preguntas, 30 minutos y sin feedback hasta el final.",
+      "Tu precisión es sólida. Ahora mídete con 30 preguntas, 30 minutos y sin feedback hasta el final.",
     primaryAction: { label: "Hacer simulacro", href: "/test" },
     secondaryAction: { label: "Repasar fallos", href: "/mistakes" },
   },

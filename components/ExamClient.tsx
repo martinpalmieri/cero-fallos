@@ -89,7 +89,7 @@ export function ExamClient({ questions }: ExamClientProps) {
 
       if (!force && unansweredCount > 0) {
         const confirmed = window.confirm(
-          `Te quedan ${unansweredCount} preguntas sin responder. ¿Querés terminar el simulacro igual?`,
+          `Te quedan ${unansweredCount} preguntas sin responder. ¿Quieres terminar el simulacro de todas formas?`,
         );
         if (!confirmed) return;
       }
@@ -217,8 +217,8 @@ export function ExamClient({ questions }: ExamClientProps) {
             </p>
             <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
               {passed
-                ? "Buen resultado. Para ir con margen, intentá aprobar varios simulacros seguidos con 0-2 fallos."
-                : "Todavía no estás listo. Revisá los errores y repetí otro simulacro."}
+                ? "Buen resultado. Para ir con margen, intenta aprobar varios simulacros seguidos con 0-2 fallos."
+                : "Todavía no estás del todo listo. Revisa los errores y repite otro simulacro."}
             </p>
           </div>
 
@@ -244,7 +244,7 @@ export function ExamClient({ questions }: ExamClientProps) {
             </h2>
             {errors.length === 0 ? (
               <p className="text-sm text-muted-foreground">
-                No tuviste errores en este simulacro.
+                No has tenido errores en este simulacro.
               </p>
             ) : (
               <ul className="flex flex-col gap-4">

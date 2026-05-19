@@ -46,11 +46,11 @@ export default function Home() {
         <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-12">
           <div className="flex flex-col gap-6">
             <h1 className="font-serif text-4xl font-semibold leading-tight tracking-tight text-foreground sm:text-5xl">
-              Aprobá el teórico practicando hasta llegar a cero fallos.
+              Aprueba el teórico practicando hasta llegar a cero fallos.
             </h1>
             <p className="max-w-lg text-lg leading-relaxed text-muted-foreground">
               Tests tipo DGT para el permiso B, repaso de errores y simulacros
-              de 30 preguntas con timer.
+              de 30 preguntas cronometrados.
             </p>
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
               <Link
@@ -85,8 +85,8 @@ export default function Home() {
                 Sin feedback hasta el final
               </p>
               <p className="mt-2 text-sm leading-relaxed opacity-90">
-                Igual que en la DGT: respondés las 30 y al terminar ves el
-                resultado.
+                Como en el examen oficial: respondes las 30 y al terminar ves
+                el resultado.
               </p>
             </div>
           </div>
@@ -109,7 +109,7 @@ export default function Home() {
           />
           <ModeCard
             title="Repasar fallos"
-            description="Volvé sobre las preguntas que más te cuestan."
+            description="Vuelve sobre las preguntas que más te cuestan."
             href="/mistakes"
             variant="strong"
           />

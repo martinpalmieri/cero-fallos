@@ -115,7 +115,7 @@ export function TopicPracticeClient({
               Tema repasado
             </h1>
             <p className="text-sm text-muted-foreground">
-              {topicLabel} · revisá los errores y volvé a practicar.
+              {topicLabel} · revisa los errores y vuelve a practicar.
             </p>
           </header>
 
@@ -138,7 +138,7 @@ export function TopicPracticeClient({
             </p>
             <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
               {passed
-                ? "Buen dominio del tema. Probá con otro o pasá al simulacro."
+                ? "Buen dominio del tema. Prueba con otro o pasa al simulacro."
                 : "Conviene seguir repasando este tema antes del simulacro."}
             </p>
           </div>
@@ -177,7 +177,7 @@ export function TopicPracticeClient({
             </h2>
             {mistakes.length === 0 ? (
               <p className="text-sm text-muted-foreground">
-                No tuviste errores en esta sesión.
+                No has tenido errores en esta sesión.
               </p>
             ) : (
               <ul className="flex flex-col gap-4">

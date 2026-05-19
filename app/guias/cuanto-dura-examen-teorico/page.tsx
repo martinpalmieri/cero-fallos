@@ -51,9 +51,9 @@ export default function CuantoDuraPage() {
 
       <h2>Practicar con simulacros ayuda a medir el ritmo</h2>
       <p>
-        Hacer simulacros con timer es la forma más fiel de prepararte para la
-        sensación real del examen. Te ayudan a saber cuánto tardas, cuándo te
-        bloqueas y si llegas con margen. Puedes hacer uno aquí:{" "}
+        Hacer simulacros cronometrados es la forma más fiel de prepararte para
+        la sensación real del examen. Te ayudan a saber cuánto tardas, cuándo
+        te bloqueas y si llegas con margen. Puedes hacer uno aquí:{" "}
         <Link href="/test">simulacro DGT</Link>.
       </p>
     </GuidePage>
