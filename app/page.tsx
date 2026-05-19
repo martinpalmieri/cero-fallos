@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { HomeProgress } from "@/components/HomeProgress";
 import { ModeCard } from "@/components/ModeCard";
 import { StatCard } from "@/components/StatCard";
 import { TopicChip } from "@/components/TopicChip";
@@ -69,6 +70,10 @@ export default function Home() {
             </div>
           </div>
         </div>
+      </section>
+
+      <section className={`${containerClass} py-8`}>
+        <HomeProgress />
       </section>
 
       <section className={`${containerClass} py-8`}>
