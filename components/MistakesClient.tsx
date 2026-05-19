@@ -8,6 +8,8 @@ import {
   useState,
   useSyncExternalStore,
 } from "react";
+import { CopyResultButton } from "@/components/CopyResultButton";
+import { QuestionTrustPanel } from "@/components/QuestionTrustPanel";
 import {
   getProgressServerSnapshot,
   getProgressSnapshot,
@@ -17,8 +19,10 @@ import {
   type QuestionProgress,
   type QuestionProgressMap,
 } from "@/lib/progress/localProgress";
+import { recordPracticeDay } from "@/lib/progress/streak";
 import type { Question } from "@/lib/questions/schema";
 import { getTopicLabel } from "@/lib/questions/topics";
+import { siteConfig } from "@/lib/site";
 
 const containerClass =
   "mx-auto w-full max-w-6xl px-4 py-6 sm:px-6 lg:px-8";
@@ -162,6 +166,7 @@ export function MistakesClient({ questions }: MistakesClientProps) {
       selectedAnswerId: answerId,
       correctAnswerId: currentQuestion.correctAnswerId,
     });
+    recordPracticeDay();
   }
 
   function goNext() {
@@ -242,6 +247,7 @@ export function MistakesClient({ questions }: MistakesClientProps) {
   if (status === "finished") {
     const correctCount = answers.filter((a) => a.isCorrect).length;
     const allCorrect = correctCount === questionCount && questionCount > 0;
+    const shareText = `He repasado mis fallos del teórico en Cero Fallos: ${correctCount}/${questionCount} correctas.\n${siteConfig.url}`;
 
     return (
       <main className="flex flex-1 flex-col">
@@ -299,6 +305,7 @@ export function MistakesClient({ questions }: MistakesClientProps) {
             >
               Ver mi preparación
             </Link>
+            <CopyResultButton text={shareText} />
           </div>
         </div>
       </main>
@@ -458,6 +465,11 @@ export function MistakesClient({ questions }: MistakesClientProps) {
                   {currentQuestion.explanation}
                 </p>
               </div>
+              <QuestionTrustPanel
+                questionId={currentQuestion.id}
+                sourceType={currentQuestion.sourceType}
+                source={currentQuestion.source}
+              />
             </div>
           ) : null}
 

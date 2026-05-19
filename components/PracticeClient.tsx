@@ -2,9 +2,13 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { CopyResultButton } from "@/components/CopyResultButton";
+import { QuestionTrustPanel } from "@/components/QuestionTrustPanel";
 import { recordAnswer } from "@/lib/progress/localProgress";
+import { recordPracticeDay } from "@/lib/progress/streak";
 import type { Question } from "@/lib/questions/schema";
 import { getTopicLabel } from "@/lib/questions/topics";
+import { siteConfig } from "@/lib/site";
 
 const containerClass =
   "mx-auto w-full max-w-6xl px-4 py-6 sm:px-6 lg:px-8";
@@ -80,6 +84,7 @@ export function PracticeClient({ questions }: PracticeClientProps) {
       selectedAnswerId: answerId,
       correctAnswerId: currentQuestion.correctAnswerId,
     });
+    recordPracticeDay();
   }
 
   function goNext() {
@@ -103,6 +108,7 @@ export function PracticeClient({ questions }: PracticeClientProps) {
     const mistakes = answers.filter((a) => !a.isCorrect);
     const questionById = new Map(questions.map((q) => [q.id, q]));
     const passed = percentage >= 80;
+    const shareText = `He practicado el teórico en Cero Fallos: ${correctCount}/${questionCount} correctas.\n${siteConfig.url}`;
 
     return (
       <main className="flex flex-1 flex-col">
@@ -160,6 +166,7 @@ export function PracticeClient({ questions }: PracticeClientProps) {
             >
               Ver mi preparación
             </Link>
+            <CopyResultButton text={shareText} />
           </div>
 
           <section className="flex flex-col gap-4">
@@ -203,6 +210,11 @@ export function PracticeClient({ questions }: PracticeClientProps) {
                       <p className="text-sm leading-relaxed text-muted-foreground">
                         {question.explanation}
                       </p>
+                      <QuestionTrustPanel
+                        questionId={question.id}
+                        sourceType={question.sourceType}
+                        source={question.source}
+                      />
                     </li>
                   );
                 })}
@@ -345,6 +357,11 @@ export function PracticeClient({ questions }: PracticeClientProps) {
                   {currentQuestion.explanation}
                 </p>
               </div>
+              <QuestionTrustPanel
+                questionId={currentQuestion.id}
+                sourceType={currentQuestion.sourceType}
+                source={currentQuestion.source}
+              />
             </div>
           ) : null}
 

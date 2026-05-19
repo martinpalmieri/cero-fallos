@@ -2,9 +2,13 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { CopyResultButton } from "@/components/CopyResultButton";
+import { QuestionTrustPanel } from "@/components/QuestionTrustPanel";
 import { recordAnswer } from "@/lib/progress/localProgress";
+import { recordPracticeDay } from "@/lib/progress/streak";
 import type { Question } from "@/lib/questions/schema";
 import { getTopicLabel } from "@/lib/questions/topics";
+import { siteConfig } from "@/lib/site";
 
 const EXAM_TIME_SECONDS = 30 * 60;
 const MAX_ERRORS = 3;
@@ -164,6 +168,7 @@ export function ExamClient({ questions }: ExamClientProps) {
 
     setAnswers((prev) => ({ ...prev, [questionId]: answerId }));
     setIsAnswering(true);
+    recordPracticeDay();
 
     const questionIndex = questions.findIndex((q) => q.id === questionId);
     const isLastQuestion = questionIndex === questionCount - 1;
@@ -185,6 +190,14 @@ export function ExamClient({ questions }: ExamClientProps) {
   }
 
   if (status === "finished" && secondsUsed !== null) {
+    const shareText = passed
+      ? `He hecho un simulacro del teórico en Cero Fallos: ${wrongCount} ${
+          wrongCount === 1 ? "fallo" : "fallos"
+        } de ${questionCount}. Aprobado.\n${siteConfig.url}`
+      : `He hecho un simulacro del teórico en Cero Fallos: ${wrongCount} ${
+          wrongCount === 1 ? "fallo" : "fallos"
+        } de ${questionCount}. Toca repasar.\n${siteConfig.url}`;
+
     return (
       <main className="flex flex-1 flex-col">
         <div className={`${containerClass} flex flex-col gap-8 pb-12 pt-4`}>
@@ -236,6 +249,7 @@ export function ExamClient({ questions }: ExamClientProps) {
             >
               Ver mi preparación
             </Link>
+            <CopyResultButton text={shareText} />
           </div>
 
           <section className="flex flex-col gap-4">
@@ -282,6 +296,11 @@ export function ExamClient({ questions }: ExamClientProps) {
                     <p className="text-sm leading-relaxed text-muted-foreground">
                       {result.question.explanation}
                     </p>
+                    <QuestionTrustPanel
+                      questionId={result.question.id}
+                      sourceType={result.question.sourceType}
+                      source={result.question.source}
+                    />
                   </li>
                 ))}
               </ul>

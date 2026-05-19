@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { DailyRecommendation } from "@/components/DailyRecommendation";
 import { HomeProgress } from "@/components/HomeProgress";
 import { ModeCard } from "@/components/ModeCard";
 import { StatCard } from "@/components/StatCard";
@@ -94,7 +95,10 @@ export default function Home() {
       </section>
 
       <section className={`${containerClass} py-8`}>
-        <HomeProgress questions={publishedQuestions} />
+        <div className="grid items-stretch gap-6 lg:grid-cols-2">
+          <DailyRecommendation questions={publishedQuestions} />
+          <HomeProgress questions={publishedQuestions} />
+        </div>
       </section>
 
       <section className={`${containerClass} py-8`}>

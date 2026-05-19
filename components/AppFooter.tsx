@@ -13,21 +13,27 @@ export function AppFooter() {
 
   return (
     <footer className="mt-auto border-t border-border bg-surface/60">
-      <div className="mx-auto flex w-full max-w-6xl flex-col gap-4 px-4 py-8 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
-        <p className="text-sm text-muted-foreground">
-          © {year} {siteConfig.name}
+      <div className="mx-auto flex w-full max-w-6xl flex-col gap-4 px-4 py-8 sm:px-6 lg:px-8">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-sm text-muted-foreground">
+            © {year} {siteConfig.name}
+          </p>
+          <nav className="flex flex-wrap gap-x-5 gap-y-2" aria-label="Pie">
+            {footerLinks.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+              >
+                {link.label}
+              </Link>
+            ))}
+          </nav>
+        </div>
+        <p className="max-w-3xl text-xs leading-relaxed text-muted-foreground">
+          Cero Fallos no está afiliado a la DGT. Las preguntas están redactadas
+          para practicar con formato tipo examen y se revisan de forma continua.
         </p>
-        <nav className="flex flex-wrap gap-x-5 gap-y-2" aria-label="Pie">
-          {footerLinks.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
-            >
-              {link.label}
-            </Link>
-          ))}
-        </nav>
       </div>
     </footer>
   );
