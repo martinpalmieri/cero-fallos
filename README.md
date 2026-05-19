@@ -26,10 +26,13 @@ Todos los JSON viven en [`data/dgt/`](data/dgt/):
 - `topics.json` — catálogo de temas.
 - `question.schema.json` — JSON Schema de referencia para las preguntas.
 - `questions.reference.seed.json` — preguntas marcadas como `reference_only` (no se sirven en tests).
-- `questions.generated.batch-001.json` — preguntas propias en estado `draft`.
-- `combined.seed.json` — unión de los dos anteriores más `topics` y `examConfig`. **Es el seed que consume la app.**
+- `questions.generated.batch-001.json` — primer lote de preguntas propias en estado `draft`.
+- `questions.generated.batch-002.json` — segundo lote de preguntas propias en estado `draft` (≥120 nuevas, cubriendo señales, velocidad, prioridad, maniobras, etc.).
+- `combined.seed.json` — unión de los anteriores más `topics` y `examConfig`. **Es el seed que consume la app.** El array `generatedQuestions` concatena los batches en orden y debe mantenerse sin IDs repetidos.
 - `exam.config.json` — configuración del simulacro real (30 preguntas, 30 minutos, 3 fallos máx.).
 - `source.policy.json` — política de fuentes admitidas.
+
+Las preguntas generadas se redactan con texto propio a partir del Manual del Permiso B en Lectura Fácil (DGT/ETRASA), el Reglamento General de Circulación y la Ley sobre Tráfico, Circulación de Vehículos a Motor y Seguridad Vial. No se copian preguntas de bancos privados (Practicatest, TodoTest, AEOL, PONS GO, etc.) ni se incluyen imágenes de terceros.
 
 El loader vive en [`lib/questions/loadQuestions.ts`](lib/questions/loadQuestions.ts), el schema en [`lib/questions/schema.ts`](lib/questions/schema.ts) y las stats en [`lib/questions/stats.ts`](lib/questions/stats.ts).
 
