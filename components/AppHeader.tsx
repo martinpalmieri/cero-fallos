@@ -7,7 +7,7 @@ const navLinks = [
   { href: "/practice", label: "Practicar" },
   { href: "/test", label: "Simulacro" },
   { href: "/mistakes", label: "Fallos" },
-  { href: "/#temas", label: "Temas" },
+  { href: "/temas", label: "Temas" },
 ] as const;
 
 export function AppHeader() {

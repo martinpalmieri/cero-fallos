@@ -3,6 +3,7 @@ import { HomeProgress } from "@/components/HomeProgress";
 import { ModeCard } from "@/components/ModeCard";
 import { StatCard } from "@/components/StatCard";
 import { TopicChip } from "@/components/TopicChip";
+import { getPublishedQuestions } from "@/lib/questions/loadQuestions";
 import { getQuestionStats } from "@/lib/questions/stats";
 import { getTopicLabel, getTopics } from "@/lib/questions/topics";
 
@@ -13,9 +14,18 @@ export default function Home() {
   const stats = getQuestionStats();
   const topics = getTopics();
 
-  const topicRows = Object.entries(stats.byTopic).sort(
-    ([, a], [, b]) => b - a,
-  );
+  const publishedByTopic = new Map<string, number>();
+  for (const question of getPublishedQuestions()) {
+    publishedByTopic.set(
+      question.topic,
+      (publishedByTopic.get(question.topic) ?? 0) + 1,
+    );
+  }
+
+  const topicRows = [...publishedByTopic.entries()].sort(([idA, a], [idB, b]) => {
+    if (b !== a) return b - a;
+    return getTopicLabel(idA).localeCompare(getTopicLabel(idB), "es");
+  });
 
   const referenceCount = stats.byStatus.reference_only ?? 0;
 
@@ -114,15 +124,24 @@ export default function Home() {
       </section>
 
       <section id="temas" className={`${containerClass} py-8`}>
-        <h2 className="mb-6 font-serif text-2xl font-semibold text-foreground">
-          Temas disponibles
-        </h2>
+        <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
+          <h2 className="font-serif text-2xl font-semibold text-foreground">
+            Temas disponibles
+          </h2>
+          <Link
+            href="/temas"
+            className="text-sm font-semibold text-primary hover:opacity-80"
+          >
+            Ver todos los temas →
+          </Link>
+        </div>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {topicRows.map(([topicId, count]) => (
             <TopicChip
               key={topicId}
               label={getTopicLabel(topicId)}
               count={count}
+              href={`/temas/${topicId}`}
             />
           ))}
         </div>
