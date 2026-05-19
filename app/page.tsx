@@ -23,9 +23,10 @@ export const metadata: Metadata = {
 export default function Home() {
   const stats = getQuestionStats();
   const topics = getTopics();
+  const publishedQuestions = getPublishedQuestions();
 
   const publishedByTopic = new Map<string, number>();
-  for (const question of getPublishedQuestions()) {
+  for (const question of publishedQuestions) {
     publishedByTopic.set(
       question.topic,
       (publishedByTopic.get(question.topic) ?? 0) + 1,
@@ -93,7 +94,7 @@ export default function Home() {
       </section>
 
       <section className={`${containerClass} py-8`}>
-        <HomeProgress />
+        <HomeProgress questions={publishedQuestions} />
       </section>
 
       <section className={`${containerClass} py-8`}>

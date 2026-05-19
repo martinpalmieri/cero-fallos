@@ -6,67 +6,16 @@ import {
   getProgressServerSnapshot,
   getProgressSnapshot,
   subscribeProgress,
-  type QuestionProgressMap,
 } from "@/lib/progress/localProgress";
+import {
+  getReadinessSummary,
+  type ReadinessSummary,
+} from "@/lib/progress/readiness";
+import type { Question } from "@/lib/questions/schema";
+import { getTopicLabel } from "@/lib/questions/topics";
 
-type ProgressState =
-  | "empty"
-  | "has_mistakes"
-  | "ready_for_exam"
-  | "keep_practicing";
-
-type ProgressMetrics = {
-  answeredQuestions: number;
-  totalCorrect: number;
-  totalWrong: number;
-  totalAttempts: number;
-  accuracy: number | null;
-  mistakeQuestions: number;
-  lastAnsweredAt: string | null;
-};
-
-type CtaCopy = {
-  title: string;
-  copy: string;
-  ctaLabel: string;
-  href: string;
-};
-
-const EMPTY_METRICS: ProgressMetrics = {
-  answeredQuestions: 0,
-  totalCorrect: 0,
-  totalWrong: 0,
-  totalAttempts: 0,
-  accuracy: null,
-  mistakeQuestions: 0,
-  lastAnsweredAt: null,
-};
-
-const CTA_BY_STATE: Record<ProgressState, CtaCopy> = {
-  empty: {
-    title: "Todavía no hay progreso guardado.",
-    copy: "Empezá con una práctica rápida para que Cero Fallos detecte qué temas te cuestan.",
-    ctaLabel: "Practicar preguntas",
-    href: "/practice",
-  },
-  has_mistakes: {
-    title: "Tenés preguntas para repasar.",
-    copy: "Volvé sobre los fallos antes de hacer otro simulacro.",
-    ctaLabel: "Repasar fallos",
-    href: "/mistakes",
-  },
-  ready_for_exam: {
-    title: "Buen ritmo. Probá un simulacro completo.",
-    copy: "Tu precisión viene bien. Medite ahora con 30 preguntas y 30 minutos.",
-    ctaLabel: "Hacer simulacro",
-    href: "/test",
-  },
-  keep_practicing: {
-    title: "Seguí practicando.",
-    copy: "Cuantas más preguntas respondas, mejor va a ser tu lista de repaso.",
-    ctaLabel: "Practicar preguntas",
-    href: "/practice",
-  },
+type HomeProgressProps = {
+  questions: readonly Question[];
 };
 
 function subscribeNoop(): () => void {
@@ -81,117 +30,131 @@ function getFalse(): boolean {
   return false;
 }
 
-function computeMetrics(progress: QuestionProgressMap): ProgressMetrics {
-  const rows = Object.values(progress);
-  if (rows.length === 0) return EMPTY_METRICS;
-
-  let totalCorrect = 0;
-  let totalWrong = 0;
-  let mistakeQuestions = 0;
-  let lastAnsweredAt: string | null = null;
-
-  for (const row of rows) {
-    totalCorrect += row.timesCorrect;
-    totalWrong += row.timesWrong;
-    if (row.timesWrong > 0) mistakeQuestions += 1;
-    if (!lastAnsweredAt || row.lastAnsweredAt > lastAnsweredAt) {
-      lastAnsweredAt = row.lastAnsweredAt;
-    }
-  }
-
-  const totalAttempts = totalCorrect + totalWrong;
-  const accuracy =
-    totalAttempts > 0 ? Math.round((totalCorrect / totalAttempts) * 100) : null;
-
-  return {
-    answeredQuestions: rows.length,
-    totalCorrect,
-    totalWrong,
-    totalAttempts,
-    accuracy,
-    mistakeQuestions,
-    lastAnsweredAt,
-  };
-}
-
-function deriveState(metrics: ProgressMetrics): ProgressState {
-  if (metrics.totalAttempts === 0) return "empty";
-  if (metrics.mistakeQuestions > 0) return "has_mistakes";
-  if (
-    metrics.totalAttempts >= 20 &&
-    metrics.accuracy !== null &&
-    metrics.accuracy >= 85
-  ) {
-    return "ready_for_exam";
-  }
-  return "keep_practicing";
-}
-
-function formatLastAnsweredAt(iso: string | null): string | null {
-  if (!iso) return null;
-  const date = new Date(iso);
-  if (Number.isNaN(date.getTime())) return null;
-  return date.toLocaleDateString("es-ES", {
-    day: "numeric",
-    month: "short",
-    year: "numeric",
-  });
-}
-
-export function HomeProgress() {
+export function HomeProgress({ questions }: HomeProgressProps) {
   const progress = useSyncExternalStore(
     subscribeProgress,
     getProgressSnapshot,
     getProgressServerSnapshot,
   );
+  // `useSyncExternalStore` with a static client/server pair gives us a
+  // hydration-safe boolean: `false` on the server and during the first client
+  // render, then `true` after hydration.
   const hydrated = useSyncExternalStore(subscribeNoop, getTrue, getFalse);
 
-  const metrics = hydrated ? computeMetrics(progress) : EMPTY_METRICS;
-  const state = deriveState(metrics);
-  const cta = CTA_BY_STATE[state];
+  const summary: ReadinessSummary = getReadinessSummary({
+    progress: hydrated ? progress : {},
+    questions,
+    getTopicLabel,
+  });
 
   const accuracyLabel =
-    metrics.accuracy === null ? "—" : `${metrics.accuracy}%`;
-  const lastAnsweredLabel = hydrated
-    ? formatLastAnsweredAt(metrics.lastAnsweredAt)
-    : null;
+    summary.accuracy === null ? "—" : `${summary.accuracy}%`;
+  const showWeakTopicsBlock = hydrated && summary.level !== "no_data";
 
   return (
     <div className="flex flex-col gap-6 rounded-2xl border border-border bg-surface p-6 sm:p-8">
       <div className="flex flex-col gap-3">
         <span className="inline-flex w-fit items-center rounded-full bg-accent px-3 py-1 text-xs font-semibold uppercase tracking-wide text-foreground">
-          Tu progreso
+          Tu preparación
         </span>
         <div className="flex flex-col gap-2">
           <h2 className="font-serif text-2xl font-semibold leading-tight text-foreground sm:text-3xl">
-            {cta.title}
+            {summary.title}
           </h2>
           <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
-            {cta.copy}
+            {summary.message}
           </p>
         </div>
       </div>
 
+      <div className="flex flex-col gap-3 rounded-2xl border border-border bg-background p-5">
+        <div className="flex items-baseline justify-between gap-3">
+          <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+            Preparación
+          </span>
+          <span className="font-serif text-2xl font-semibold tabular-nums text-foreground">
+            {summary.score}
+            <span className="text-base font-medium text-muted-foreground">
+              /100
+            </span>
+          </span>
+        </div>
+        <div
+          className="h-3 w-full overflow-hidden rounded-full bg-muted"
+          role="progressbar"
+          aria-valuenow={summary.score}
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-label="Estado de preparación"
+        >
+          <div
+            className="h-full rounded-full bg-primary transition-[width] duration-500"
+            style={{ width: `${summary.score}%` }}
+          />
+        </div>
+        <p className="text-xs leading-relaxed text-muted-foreground">
+          Este cálculo es orientativo y se basa solo en tus respuestas en este
+          dispositivo.
+        </p>
+      </div>
+
       <dl className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-        <Metric label="Preguntas vistas" value={metrics.answeredQuestions} />
-        <Metric label="Intentos" value={metrics.totalAttempts} />
+        <Metric label="Preguntas vistas" value={summary.answeredQuestions} />
+        <Metric label="Intentos" value={summary.totalAttempts} />
         <Metric label="Precisión" value={accuracyLabel} />
-        <Metric label="Para repasar" value={metrics.mistakeQuestions} />
+        <Metric label="Para repasar" value={summary.mistakeQuestions} />
       </dl>
 
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      {showWeakTopicsBlock ? (
+        <div className="flex flex-col gap-3">
+          <h3 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">
+            Temas a reforzar
+          </h3>
+          {summary.weakTopics.length === 0 ? (
+            <p className="text-sm text-muted-foreground">
+              No hay temas débiles claros por ahora.
+            </p>
+          ) : (
+            <ul className="flex flex-wrap gap-2">
+              {summary.weakTopics.map((weak) => (
+                <li key={weak.topic}>
+                  <Link
+                    href={`/temas/${weak.topic}`}
+                    className="inline-flex items-center gap-2 rounded-full border border-border bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:border-danger/40 hover:bg-danger/5"
+                  >
+                    <span>{weak.label}</span>
+                    <span className="tabular-nums text-danger">
+                      · {weak.accuracy}%
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      ) : null}
+
+      <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
         <Link
-          href={cta.href}
-          className="inline-flex h-12 items-center justify-center rounded-full bg-primary px-6 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90 sm:w-auto"
+          href={summary.primaryAction.href}
+          className="inline-flex h-12 items-center justify-center rounded-full bg-primary px-6 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90"
         >
-          {cta.ctaLabel}
+          {summary.primaryAction.label}
         </Link>
-        {lastAnsweredLabel ? (
-          <p className="text-xs text-muted-foreground sm:text-sm">
-            Última práctica: {lastAnsweredLabel}
-          </p>
+        {summary.secondaryAction ? (
+          <Link
+            href={summary.secondaryAction.href}
+            className="inline-flex h-12 items-center justify-center rounded-full border border-border bg-surface px-6 text-sm font-semibold text-foreground transition-colors hover:border-foreground/30"
+          >
+            {summary.secondaryAction.label}
+          </Link>
         ) : null}
       </div>
+
+      <p className="rounded-xl border border-border bg-background px-4 py-3 text-xs leading-relaxed text-muted-foreground">
+        Cero Fallos no sustituye a una autoescuela ni garantiza el aprobado. Te
+        ayuda a practicar, detectar fallos y medir si estás preparado.
+      </p>
     </div>
   );
 }
