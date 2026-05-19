@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Analytics } from "@vercel/analytics/next";
 import { Fraunces, Inter } from "next/font/google";
 import { AppFooter } from "@/components/AppFooter";
 import { AppHeader } from "@/components/AppHeader";
@@ -55,6 +56,7 @@ export default function RootLayout({
         <AppHeader />
         {children}
         <AppFooter />
+        <Analytics />
       </body>
     </html>
   );

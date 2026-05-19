@@ -4,6 +4,10 @@ import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { CopyResultButton } from "@/components/CopyResultButton";
 import { QuestionTrustPanel } from "@/components/QuestionTrustPanel";
+import {
+  trackTopicPracticeCompleted,
+  trackTopicPracticeStarted,
+} from "@/lib/analytics/events";
 import { recordAnswer } from "@/lib/progress/localProgress";
 import { recordPracticeDay } from "@/lib/progress/streak";
 import type { Question } from "@/lib/questions/schema";
@@ -24,6 +28,7 @@ type TopicAnswer = {
 type TopicStatus = "in_progress" | "finished";
 
 type TopicPracticeClientProps = {
+  topic: string;
   topicLabel: string;
   questions: readonly Question[];
 };
@@ -34,6 +39,7 @@ function getAnswerText(question: Question, answerId: AnswerId): string {
 }
 
 export function TopicPracticeClient({
+  topic,
   topicLabel,
   questions,
 }: TopicPracticeClientProps) {
@@ -44,6 +50,11 @@ export function TopicPracticeClient({
   const [status, setStatus] = useState<TopicStatus>("in_progress");
 
   const nextButtonRef = useRef<HTMLButtonElement | null>(null);
+  const completedTrackedRef = useRef(false);
+
+  useEffect(() => {
+    trackTopicPracticeStarted({ topic, topicLabel, total: questionCount });
+  }, [topic, topicLabel, questionCount]);
 
   const answerByQuestionId = useMemo(() => {
     const map = new Map<string, TopicAnswer>();
@@ -68,6 +79,27 @@ export function TopicPracticeClient({
     });
     nextButtonRef.current.focus({ preventScroll: true });
   }, [hasAnswered, currentIndex]);
+
+  useEffect(() => {
+    if (status !== "finished" || completedTrackedRef.current) return;
+
+    const correctCount = answers.filter((a) => a.isCorrect).length;
+    const wrongCount = questionCount - correctCount;
+    const percentage =
+      questionCount === 0
+        ? 0
+        : Math.round((correctCount / questionCount) * 100);
+
+    completedTrackedRef.current = true;
+    trackTopicPracticeCompleted({
+      topic,
+      topicLabel,
+      total: questionCount,
+      correct: correctCount,
+      wrong: wrongCount,
+      percentage,
+    });
+  }, [status, answers, questionCount, topic, topicLabel]);
 
   function selectAnswer(answerId: AnswerId) {
     if (!currentQuestion || hasAnswered) return;
@@ -175,7 +207,7 @@ export function TopicPracticeClient({
             >
               Ver mi preparación
             </Link>
-            <CopyResultButton text={shareText} />
+            <CopyResultButton text={shareText} context="topic" />
           </div>
 
           <section className="flex flex-col gap-4">

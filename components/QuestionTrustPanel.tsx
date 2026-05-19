@@ -5,6 +5,7 @@ import {
   reportQuestion,
   type QuestionReportReason,
 } from "@/lib/questionReports/localQuestionReports";
+import { trackQuestionReported } from "@/lib/analytics/events";
 import { submitQuestionReport } from "@/lib/questionReports/submitQuestionReport";
 
 type QuestionTrustPanelProps = {
@@ -105,6 +106,7 @@ export function QuestionTrustPanel({
     });
 
     if (result.ok && result.remote) {
+      trackQuestionReported({ questionId, reason, remote: true });
       setSuccessMessage(
         "Gracias. Hemos recibido el reporte para revisar esta pregunta.",
       );
@@ -114,6 +116,7 @@ export function QuestionTrustPanel({
         reason,
         note: trimmedNote,
       });
+      trackQuestionReported({ questionId, reason, remote: false });
       setSuccessMessage(
         "Gracias. El reporte quedó guardado localmente para revisar.",
       );

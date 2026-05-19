@@ -62,6 +62,7 @@ export default async function TopicPracticePage({
 
   return (
     <TopicPracticeClient
+      topic={topic}
       topicLabel={getTopicLabel(topic)}
       questions={questions}
     />

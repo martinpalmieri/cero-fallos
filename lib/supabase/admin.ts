@@ -1,4 +1,5 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import { env } from "@/lib/env";
 
 let adminClient: SupabaseClient | null | undefined;
 
@@ -12,8 +13,8 @@ export function getSupabaseAdmin(): SupabaseClient | null {
     return adminClient;
   }
 
-  const rawUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  const rawUrl = env.supabaseUrl;
+  const serviceRoleKey = env.supabaseServiceRoleKey;
 
   if (!rawUrl || !serviceRoleKey) {
     adminClient = null;

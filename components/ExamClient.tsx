@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { CopyResultButton } from "@/components/CopyResultButton";
 import { QuestionTrustPanel } from "@/components/QuestionTrustPanel";
+import { trackExamCompleted, trackExamStarted } from "@/lib/analytics/events";
 import { recordAnswer } from "@/lib/progress/localProgress";
 import { recordPracticeDay } from "@/lib/progress/streak";
 import type { Question } from "@/lib/questions/schema";
@@ -61,6 +62,11 @@ export function ExamClient({ questions }: ExamClientProps) {
     null,
   );
   const recordedRef = useRef(false);
+  const completedTrackedRef = useRef(false);
+
+  useEffect(() => {
+    trackExamStarted();
+  }, []);
 
   useEffect(() => {
     secondsLeftRef.current = secondsLeft;
@@ -159,6 +165,28 @@ export function ExamClient({ questions }: ExamClientProps) {
   const passed = wrongCount <= MAX_ERRORS;
   const errors = results.filter((r) => !r.isCorrect);
 
+  useEffect(() => {
+    if (status !== "finished" || secondsUsed === null || completedTrackedRef.current) {
+      return;
+    }
+
+    completedTrackedRef.current = true;
+    trackExamCompleted({
+      total: questionCount,
+      correct: correctCount,
+      wrong: wrongCount,
+      passed,
+      secondsUsed,
+    });
+  }, [
+    status,
+    secondsUsed,
+    questionCount,
+    correctCount,
+    wrongCount,
+    passed,
+  ]);
+
   function selectAnswer(questionId: string, answerId: "A" | "B" | "C") {
     if (isAnswering || status !== "in_progress") return;
 
@@ -249,7 +277,7 @@ export function ExamClient({ questions }: ExamClientProps) {
             >
               Ver mi preparación
             </Link>
-            <CopyResultButton text={shareText} />
+            <CopyResultButton text={shareText} context="exam" />
           </div>
 
           <section className="flex flex-col gap-4">

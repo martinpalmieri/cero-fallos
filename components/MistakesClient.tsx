@@ -11,6 +11,10 @@ import {
 import { CopyResultButton } from "@/components/CopyResultButton";
 import { QuestionTrustPanel } from "@/components/QuestionTrustPanel";
 import {
+  trackMistakesCompleted,
+  trackMistakesOpened,
+} from "@/lib/analytics/events";
+import {
   getProgressServerSnapshot,
   getProgressSnapshot,
   recordAnswer,
@@ -120,6 +124,29 @@ export function MistakesClient({ questions }: MistakesClientProps) {
   const [status, setStatus] = useState<MistakeStatus>("in_progress");
 
   const nextButtonRef = useRef<HTMLButtonElement | null>(null);
+  const openedTrackedRef = useRef(false);
+  const completedTrackedRef = useRef(false);
+
+  useEffect(() => {
+    if (!hydrated || sessionList === null || openedTrackedRef.current) return;
+
+    openedTrackedRef.current = true;
+    trackMistakesOpened({ count: sessionList.length });
+  }, [hydrated, sessionList]);
+
+  useEffect(() => {
+    if (status !== "finished" || completedTrackedRef.current) return;
+
+    const correctCount = answers.filter((a) => a.isCorrect).length;
+    const wrongCount = questionCount - correctCount;
+
+    completedTrackedRef.current = true;
+    trackMistakesCompleted({
+      total: questionCount,
+      correct: correctCount,
+      wrong: wrongCount,
+    });
+  }, [status, answers, questionCount]);
 
   const currentQuestion = mistakeQuestions[currentIndex];
 
@@ -305,7 +332,7 @@ export function MistakesClient({ questions }: MistakesClientProps) {
             >
               Ver mi preparación
             </Link>
-            <CopyResultButton text={shareText} />
+            <CopyResultButton text={shareText} context="mistakes" />
           </div>
         </div>
       </main>

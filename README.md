@@ -19,6 +19,21 @@ Otros scripts disponibles:
 - `pnpm start` — sirve el build.
 - `pnpm lint` — ESLint.
 
+## Environment variables
+
+Copia `.env.example` a `.env.local` y rellena:
+
+```txt
+NEXT_PUBLIC_SUPABASE_URL
+SUPABASE_SERVICE_ROLE_KEY
+```
+
+Sin estas variables, los reportes de preguntas se guardan solo en `localStorage` (la API responde 503).
+
+## Deploy
+
+Ver [`docs/deploy.md`](docs/deploy.md) para Vercel, dominio `cerofallos.es`, migración de Supabase y smoke test en producción.
+
 ## Dataset
 
 Todos los JSON viven en [`data/dgt/`](data/dgt/):
@@ -52,14 +67,27 @@ produzca un simulacro distinto.
 
 ## Question reports
 
-Question reports are submitted through `/api/question-reports`.
+Los reportes se envían a `/api/question-reports`. Requieren las variables de entorno anteriores; si faltan, la API devuelve 503 y el cliente usa `localStorage`.
 
-Required env vars for remote saving:
+Comprueba la configuración en producción con `/api/health`.
 
-- `NEXT_PUBLIC_SUPABASE_URL`
-- `SUPABASE_SERVICE_ROLE_KEY`
+## Analytics
 
-If these are missing, reports fall back to localStorage.
+The app uses Vercel Web Analytics.
+
+Tracked custom events:
+- practice_started
+- practice_completed
+- exam_started
+- exam_completed
+- mistakes_opened
+- mistakes_completed
+- topic_practice_started
+- topic_practice_completed
+- question_reported
+- result_copied
+
+No personal data or free-text report notes are sent as analytics properties.
 
 ## Próximos pasos
 

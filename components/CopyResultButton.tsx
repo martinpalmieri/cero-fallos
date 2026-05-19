@@ -1,16 +1,18 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { trackResultCopied } from "@/lib/analytics/events";
 
 type CopyResultButtonProps = {
   text: string;
+  context?: "practice" | "exam" | "topic" | "mistakes";
 };
 
 type CopyState = "idle" | "copied" | "error";
 
 const FEEDBACK_MS = 2000;
 
-export function CopyResultButton({ text }: CopyResultButtonProps) {
+export function CopyResultButton({ text, context }: CopyResultButtonProps) {
   const [state, setState] = useState<CopyState>("idle");
   const resetTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -44,6 +46,9 @@ export function CopyResultButton({ text }: CopyResultButtonProps) {
       }
       await navigator.clipboard.writeText(text);
       setState("copied");
+      if (context) {
+        trackResultCopied({ context });
+      }
       scheduleReset();
     } catch {
       setState("error");
