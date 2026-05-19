@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { HomeProgress } from "@/components/HomeProgress";
 import { ModeCard } from "@/components/ModeCard";
@@ -9,6 +10,15 @@ import { getTopicLabel, getTopics } from "@/lib/questions/topics";
 
 const containerClass =
   "mx-auto w-full max-w-6xl px-4 py-6 sm:px-6 lg:px-8";
+
+export const metadata: Metadata = {
+  title: "Test teórico permiso B gratis",
+  description:
+    "Practica preguntas tipo DGT, haz simulacros de 30 preguntas y repasa tus fallos para preparar el examen teórico del permiso B.",
+  alternates: {
+    canonical: "/",
+  },
+};
 
 export default function Home() {
   const stats = getQuestionStats();

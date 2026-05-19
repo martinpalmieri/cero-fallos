@@ -1,0 +1,34 @@
+import Link from "next/link";
+import { siteConfig } from "@/lib/site";
+
+const footerLinks = [
+  { href: "/practice", label: "Practicar" },
+  { href: "/test", label: "Simulacro" },
+  { href: "/temas", label: "Temas" },
+  { href: "/guias", label: "Guías" },
+] as const;
+
+export function AppFooter() {
+  const year = new Date().getFullYear();
+
+  return (
+    <footer className="mt-auto border-t border-border bg-surface/60">
+      <div className="mx-auto flex w-full max-w-6xl flex-col gap-4 px-4 py-8 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
+        <p className="text-sm text-muted-foreground">
+          © {year} {siteConfig.name}
+        </p>
+        <nav className="flex flex-wrap gap-x-5 gap-y-2" aria-label="Pie">
+          {footerLinks.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+            >
+              {link.label}
+            </Link>
+          ))}
+        </nav>
+      </div>
+    </footer>
+  );
+}

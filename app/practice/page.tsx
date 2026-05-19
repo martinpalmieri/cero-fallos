@@ -1,8 +1,18 @@
+import type { Metadata } from "next";
 import { PracticeClient } from "@/components/PracticeClient";
 import { createExamQuestions } from "@/lib/questions/createExam";
 import { getPublishedQuestions } from "@/lib/questions/loadQuestions";
 
 export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  title: "Práctica rápida del teórico permiso B",
+  description:
+    "Responde preguntas del teórico del permiso B con feedback inmediato y explicación después de cada respuesta.",
+  alternates: {
+    canonical: "/practice",
+  },
+};
 
 const PRACTICE_QUESTION_COUNT = 10;
 

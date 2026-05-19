@@ -25,15 +25,18 @@ export async function generateMetadata({
 
   if (topicQuestions.length === 0) {
     return {
-      title: "Tema no encontrado | Cero Fallos",
+      title: "Tema no encontrado",
     };
   }
 
   const topicLabel = getTopicLabel(topic);
 
   return {
-    title: `Test de ${topicLabel} para el permiso B | Cero Fallos`,
+    title: `Test de ${topicLabel} para el permiso B`,
     description: `Practica preguntas de ${topicLabel} para preparar el examen teórico del permiso B.`,
+    alternates: {
+      canonical: `/temas/${topic}`,
+    },
   };
 }
 

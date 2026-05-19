@@ -1,8 +1,18 @@
+import type { Metadata } from "next";
 import { ExamClient } from "@/components/ExamClient";
 import { createExamQuestions } from "@/lib/questions/createExam";
 import { getPublishedQuestions } from "@/lib/questions/loadQuestions";
 
 export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  title: "Simulacro DGT permiso B",
+  description:
+    "Haz un simulacro del examen teórico del permiso B con 30 preguntas, 30 minutos y máximo 3 fallos.",
+  alternates: {
+    canonical: "/test",
+  },
+};
 
 const containerClass =
   "mx-auto w-full max-w-6xl px-4 py-6 sm:px-6 lg:px-8";

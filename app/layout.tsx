@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Fraunces, Inter } from "next/font/google";
+import { AppFooter } from "@/components/AppFooter";
 import { AppHeader } from "@/components/AppHeader";
+import { siteConfig } from "@/lib/site";
 import "./globals.css";
 
 const inter = Inter({
@@ -14,9 +16,29 @@ const fraunces = Fraunces({
 });
 
 export const metadata: Metadata = {
-  title: "Cero Fallos — Test Permiso B",
-  description:
-    "Tests tipo DGT para el permiso B, repaso de errores y simulacros de 30 preguntas.",
+  metadataBase: new URL(siteConfig.url),
+  title: {
+    default: "Cero Fallos | Test teórico permiso B",
+    template: "%s | Cero Fallos",
+  },
+  description: siteConfig.description,
+  applicationName: siteConfig.name,
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    type: "website",
+    locale: "es_ES",
+    url: siteConfig.url,
+    siteName: siteConfig.name,
+    title: "Cero Fallos | Test teórico permiso B",
+    description: siteConfig.description,
+  },
+  twitter: {
+    card: "summary",
+    title: "Cero Fallos | Test teórico permiso B",
+    description: siteConfig.description,
+  },
 };
 
 export default function RootLayout({
@@ -32,6 +54,7 @@ export default function RootLayout({
       <body className="flex min-h-full flex-col bg-background font-sans text-foreground">
         <AppHeader />
         {children}
+        <AppFooter />
       </body>
     </html>
   );

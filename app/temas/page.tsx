@@ -7,9 +7,12 @@ const containerClass =
   "mx-auto w-full max-w-6xl px-4 py-6 sm:px-6 lg:px-8";
 
 export const metadata: Metadata = {
-  title: "Tests por tema para el permiso B | Cero Fallos",
+  title: "Tests por tema para el permiso B",
   description:
-    "Practica señales, prioridad, velocidades, documentación y otros temas del examen teórico del permiso B.",
+    "Practica señales, prioridad, velocidades, documentación, maniobras y otros temas del examen teórico del permiso B.",
+  alternates: {
+    canonical: "/temas",
+  },
 };
 
 type TopicRow = {
