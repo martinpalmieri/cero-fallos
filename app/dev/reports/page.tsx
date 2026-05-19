@@ -32,8 +32,9 @@ export default function DevReportsPage() {
             Reportes locales
           </h1>
           <p className="text-sm text-muted-foreground">
-            Página interna para revisar reportes guardados en este navegador.
-            No se sincroniza con ningún servidor.
+            Esta página muestra solo reportes guardados localmente en este
+            navegador. Los reportes enviados a Supabase se revisan desde la base
+            de datos.
           </p>
         </header>
 

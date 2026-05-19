@@ -5,6 +5,7 @@ import {
   reportQuestion,
   type QuestionReportReason,
 } from "@/lib/questionReports/localQuestionReports";
+import { submitQuestionReport } from "@/lib/questionReports/submitQuestionReport";
 
 type QuestionTrustPanelProps = {
   questionId: string;
@@ -62,6 +63,8 @@ export function QuestionTrustPanel({
   const [reason, setReason] = useState<QuestionReportReason>("wrong_answer");
   const [note, setNote] = useState("");
   const [submitted, setSubmitted] = useState(false);
+  const [successMessage, setSuccessMessage] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const sourceTypeLabel = getSourceTypeLabel(sourceType);
   const sourceTitle = source?.title?.trim();
@@ -73,6 +76,7 @@ export function QuestionTrustPanel({
   function handleOpenForm() {
     setIsFormOpen(true);
     setSubmitted(false);
+    setSuccessMessage("");
   }
 
   function handleCancel() {
@@ -81,17 +85,45 @@ export function QuestionTrustPanel({
     setNote("");
   }
 
-  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    reportQuestion({
+    if (isSubmitting) return;
+
+    setIsSubmitting(true);
+
+    const trimmedNote = note.trim() ? note.trim() : undefined;
+    const pageUrl =
+      typeof window !== "undefined" ? window.location.href : undefined;
+
+    const result = await submitQuestionReport({
       questionId,
       reason,
-      note: note.trim() ? note : undefined,
+      note: trimmedNote,
+      sourceType,
+      sourceTitle: source?.title,
+      pageUrl,
     });
+
+    if (result.ok && result.remote) {
+      setSuccessMessage(
+        "Gracias. Hemos recibido el reporte para revisar esta pregunta.",
+      );
+    } else {
+      reportQuestion({
+        questionId,
+        reason,
+        note: trimmedNote,
+      });
+      setSuccessMessage(
+        "Gracias. El reporte quedó guardado localmente para revisar.",
+      );
+    }
+
     setIsFormOpen(false);
     setReason("wrong_answer");
     setNote("");
     setSubmitted(true);
+    setIsSubmitting(false);
   }
 
   return (
@@ -147,7 +179,7 @@ export function QuestionTrustPanel({
           aria-live="polite"
           className="rounded-lg border border-success/30 bg-success/10 px-3 py-2 text-success"
         >
-          Gracias. La pregunta quedó marcada para revisar.
+          {successMessage}
         </p>
       ) : isFormOpen ? (
         <form
@@ -187,9 +219,10 @@ export function QuestionTrustPanel({
           <div className="flex flex-wrap gap-2">
             <button
               type="submit"
-              className="cursor-pointer rounded-full bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground hover:opacity-90"
+              disabled={isSubmitting}
+              className="cursor-pointer rounded-full bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
             >
-              Enviar
+              {isSubmitting ? "Enviando…" : "Enviar"}
             </button>
             <button
               type="button"

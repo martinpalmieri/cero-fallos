@@ -50,6 +50,17 @@ intenta balancear temas, evita duplicados y excluye preguntas `reference_only`.
 La página `/test` se renderiza como `force-dynamic` para que cada visita
 produzca un simulacro distinto.
 
+## Question reports
+
+Question reports are submitted through `/api/question-reports`.
+
+Required env vars for remote saving:
+
+- `NEXT_PUBLIC_SUPABASE_URL`
+- `SUPABASE_SERVICE_ROLE_KEY`
+
+If these are missing, reports fall back to localStorage.
+
 ## Próximos pasos
 
 - Motor de test: selección, navegación, corrección y temporizador.
