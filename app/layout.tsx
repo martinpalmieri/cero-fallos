@@ -24,6 +24,9 @@ export const metadata: Metadata = {
   },
   description: siteConfig.description,
   applicationName: siteConfig.name,
+  verification: {
+    google: "JF4OX_dw1vkGaIVZipbAyCCsm0lsgTK07Yl0G-uryHo",
+  },
   alternates: {
     canonical: "/",
   },
