@@ -10,6 +10,7 @@ import { submitQuestionReport } from "@/lib/questionReports/submitQuestionReport
 
 type QuestionTrustPanelProps = {
   questionId: string;
+  topic: string;
   sourceType: string;
   source?: {
     title?: string;
@@ -57,6 +58,7 @@ function isSafeExternalUrl(url: string): boolean {
 
 export function QuestionTrustPanel({
   questionId,
+  topic,
   sourceType,
   source,
 }: QuestionTrustPanelProps) {
@@ -106,7 +108,7 @@ export function QuestionTrustPanel({
     });
 
     if (result.ok && result.remote) {
-      trackQuestionReported({ questionId, reason, remote: true });
+      trackQuestionReported({ questionId, topic, reason });
       setSuccessMessage(
         "Gracias. Hemos recibido el reporte para revisar esta pregunta.",
       );
@@ -116,7 +118,7 @@ export function QuestionTrustPanel({
         reason,
         note: trimmedNote,
       });
-      trackQuestionReported({ questionId, reason, remote: false });
+      trackQuestionReported({ questionId, topic, reason });
       setSuccessMessage(
         "Gracias. El reporte quedó guardado localmente para revisar.",
       );

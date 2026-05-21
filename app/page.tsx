@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { FirstCarTrackedLink } from "@/components/FirstCarTrackedLink";
 import { DailyRecommendation } from "@/components/DailyRecommendation";
 import { HomeProgress } from "@/components/HomeProgress";
 import { ModeCard } from "@/components/ModeCard";
@@ -128,6 +129,28 @@ export default function Home() {
             description="Convierte el repaso en un trayecto: responde preguntas para avanzar y deja que el instructor te corrija cuando falles."
             href="/jugar"
           />
+        </div>
+      </section>
+
+      <section className={`${containerClass} py-8`}>
+        <div className="flex flex-col gap-4 rounded-2xl border border-border bg-surface p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+          <div>
+            <h2 className="font-serif text-2xl font-semibold text-foreground">
+              Después del teórico: elegir tu primer coche
+            </h2>
+            <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted-foreground">
+              Cuando empiezas a conducir, elegir coche puede ser más difícil que
+              aprobar el examen. Hemos preparado una guía para encontrar una
+              opción barata, fiable y sensata.
+            </p>
+          </div>
+          <FirstCarTrackedLink
+            href="/primer-coche"
+            source="homepage"
+            className="inline-flex h-11 shrink-0 cursor-pointer items-center justify-center rounded-full border border-border bg-background px-5 text-sm font-semibold text-foreground transition-colors hover:border-foreground/30 hover:bg-muted/30"
+          >
+            Ver guía de primer coche
+          </FirstCarTrackedLink>
         </div>
       </section>
 

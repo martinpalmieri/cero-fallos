@@ -5,6 +5,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { CopyResultButton } from "@/components/CopyResultButton";
 import { QuestionTrustPanel } from "@/components/QuestionTrustPanel";
 import {
+  trackTopicPracticeAnswered,
   trackTopicPracticeCompleted,
   trackTopicPracticeStarted,
 } from "@/lib/analytics/events";
@@ -50,11 +51,14 @@ export function TopicPracticeClient({
   const [status, setStatus] = useState<TopicStatus>("in_progress");
 
   const nextButtonRef = useRef<HTMLButtonElement | null>(null);
+  const startedTrackedRef = useRef(false);
   const completedTrackedRef = useRef(false);
 
   useEffect(() => {
-    trackTopicPracticeStarted({ topic, topicLabel, total: questionCount });
-  }, [topic, topicLabel, questionCount]);
+    if (startedTrackedRef.current) return;
+    startedTrackedRef.current = true;
+    trackTopicPracticeStarted({ topic, total: questionCount });
+  }, [topic, questionCount]);
 
   const answerByQuestionId = useMemo(() => {
     const map = new Map<string, TopicAnswer>();
@@ -93,16 +97,17 @@ export function TopicPracticeClient({
     completedTrackedRef.current = true;
     trackTopicPracticeCompleted({
       topic,
-      topicLabel,
       total: questionCount,
       correct: correctCount,
       wrong: wrongCount,
       percentage,
     });
-  }, [status, answers, questionCount, topic, topicLabel]);
+  }, [status, answers, questionCount, topic]);
 
   function selectAnswer(answerId: AnswerId) {
     if (!currentQuestion || hasAnswered) return;
+
+    const isCorrect = answerId === currentQuestion.correctAnswerId;
 
     setAnswers((current) => [
       ...current,
@@ -110,9 +115,17 @@ export function TopicPracticeClient({
         questionId: currentQuestion.id,
         selectedAnswerId: answerId,
         correctAnswerId: currentQuestion.correctAnswerId,
-        isCorrect: answerId === currentQuestion.correctAnswerId,
+        isCorrect,
       },
     ]);
+
+    trackTopicPracticeAnswered({
+      questionId: currentQuestion.id,
+      topic: currentQuestion.topic,
+      isCorrect,
+      index: currentIndex,
+      total: questionCount,
+    });
 
     recordAnswer({
       questionId: currentQuestion.id,
@@ -253,6 +266,7 @@ export function TopicPracticeClient({
                       </p>
                       <QuestionTrustPanel
                         questionId={question.id}
+                        topic={question.topic}
                         sourceType={question.sourceType}
                         source={question.source}
                       />
@@ -400,6 +414,7 @@ export function TopicPracticeClient({
               </div>
               <QuestionTrustPanel
                 questionId={currentQuestion.id}
+                topic={currentQuestion.topic}
                 sourceType={currentQuestion.sourceType}
                 source={currentQuestion.source}
               />

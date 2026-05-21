@@ -3,6 +3,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { Fraunces, Inter } from "next/font/google";
 import { AppFooter } from "@/components/AppFooter";
 import { AppHeader } from "@/components/AppHeader";
+import { PostHogProvider } from "@/components/PostHogProvider";
 import { siteConfig } from "@/lib/site";
 import "./globals.css";
 
@@ -56,9 +57,11 @@ export default function RootLayout({
       className={`${inter.variable} ${fraunces.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-background font-sans text-foreground">
-        <AppHeader />
-        {children}
-        <AppFooter />
+        <PostHogProvider>
+          <AppHeader />
+          {children}
+          <AppFooter />
+        </PostHogProvider>
         <Analytics />
       </body>
     </html>

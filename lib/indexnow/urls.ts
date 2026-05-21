@@ -23,6 +23,7 @@ export function getIndexableUrls(): string[] {
     `${base}/test`,
     `${base}/temas`,
     ...getTopicIds().map((topic) => `${base}/temas/${topic}`),
+    `${base}/primer-coche`,
     `${base}/guias`,
     ...GUIDE_SLUGS.map((slug) => `${base}/guias/${slug}`),
     `${base}/sobre`,

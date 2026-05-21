@@ -1,26 +1,50 @@
-import { track } from "@vercel/analytics";
 import posthog from "posthog-js";
 
-function safeTrack(
-  name: string,
-  properties?: Record<string, string | number | boolean>,
-): void {
-  try {
-    track(name, properties);
-  } catch {
-    // no-op
-  }
-  try {
-    posthog.capture(name, properties);
-  } catch {
-    // no-op
-  }
+type AnalyticsProperties = Record<
+  string,
+  string | number | boolean | null | undefined
+>;
+
+const isBrowser = typeof window !== "undefined";
+
+const posthogKey =
+  process.env.NEXT_PUBLIC_POSTHOG_KEY ??
+  process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN;
+
+function cleanProperties(properties?: AnalyticsProperties) {
+  if (!properties) return undefined;
+
+  return Object.fromEntries(
+    Object.entries(properties).filter(([, value]) => value !== undefined),
+  ) as Record<string, string | number | boolean | null>;
 }
 
-export function trackPracticeStarted(args?: {
-  source?: "home" | "header" | "direct" | "topic" | "mistakes";
+export function trackEvent(name: string, properties?: AnalyticsProperties) {
+  if (!isBrowser) return;
+
+  const cleaned = cleanProperties(properties);
+
+  if (process.env.NEXT_PUBLIC_ANALYTICS_DEBUG === "true") {
+    console.info("[analytics]", name, cleaned ?? {});
+  }
+
+  if (!posthogKey) return;
+
+  posthog.capture(name, cleaned);
+}
+
+export function trackPracticeStarted(args: { total: number }): void {
+  trackEvent("practice_started", args);
+}
+
+export function trackPracticeAnswered(args: {
+  questionId: string;
+  topic: string;
+  isCorrect: boolean;
+  index: number;
+  total: number;
 }): void {
-  safeTrack("practice_started", args?.source ? { source: args.source } : undefined);
+  trackEvent("practice_answered", args);
 }
 
 export function trackPracticeCompleted(args: {
@@ -29,11 +53,95 @@ export function trackPracticeCompleted(args: {
   wrong: number;
   percentage: number;
 }): void {
-  safeTrack("practice_completed", args);
+  trackEvent("practice_completed", args);
+}
+
+export function trackExamStarted(args: { total: number }): void {
+  trackEvent("exam_started", args);
+}
+
+export function trackExamAnswered(args: {
+  questionId: string;
+  topic: string;
+  index: number;
+  total: number;
+}): void {
+  trackEvent("exam_answered", args);
+}
+
+export function trackExamCompleted(args: {
+  total: number;
+  correct: number;
+  wrong: number;
+  unanswered: number;
+  percentage: number;
+  passed: boolean;
+}): void {
+  trackEvent("exam_completed", args);
+}
+
+export function trackTopicPracticeStarted(args: {
+  topic: string;
+  total: number;
+}): void {
+  trackEvent("topic_practice_started", args);
+}
+
+export function trackTopicPracticeAnswered(args: {
+  questionId: string;
+  topic: string;
+  isCorrect: boolean;
+  index: number;
+  total: number;
+}): void {
+  trackEvent("topic_practice_answered", args);
+}
+
+export function trackTopicPracticeCompleted(args: {
+  topic: string;
+  total: number;
+  correct: number;
+  wrong: number;
+  percentage: number;
+}): void {
+  trackEvent("topic_practice_completed", args);
+}
+
+export function trackMistakesStarted(args: { total: number }): void {
+  trackEvent("mistakes_started", args);
+}
+
+export function trackMistakesAnswered(args: {
+  questionId: string;
+  topic: string;
+  isCorrect: boolean;
+  index: number;
+  total: number;
+}): void {
+  trackEvent("mistakes_answered", args);
+}
+
+export function trackMistakesCompleted(args: {
+  total: number;
+  correct: number;
+  wrong: number;
+  percentage: number;
+}): void {
+  trackEvent("mistakes_completed", args);
 }
 
 export function trackDrivingGameStarted(args: { total: number }): void {
-  safeTrack("driving_game_started", args);
+  trackEvent("driving_game_started", args);
+}
+
+export function trackDrivingGameAnswered(args: {
+  questionId: string;
+  topic: string;
+  isCorrect: boolean;
+  index: number;
+  total: number;
+}): void {
+  trackEvent("driving_game_answered", args);
 }
 
 export function trackDrivingGameCompleted(args: {
@@ -41,65 +149,48 @@ export function trackDrivingGameCompleted(args: {
   correct: number;
   wrong: number;
   percentage: number;
+  passedRoute: boolean;
 }): void {
-  safeTrack("driving_game_completed", args);
+  trackEvent("driving_game_completed", args);
 }
 
-export function trackExamStarted(): void {
-  safeTrack("exam_started");
+export function trackFirstCarQuizStarted(): void {
+  trackEvent("first_car_quiz_started");
 }
 
-export function trackExamCompleted(args: {
-  total: number;
-  correct: number;
-  wrong: number;
-  passed: boolean;
-  secondsUsed: number;
+export function trackFirstCarQuizCompleted(args: {
+  budget: string;
+  useCase: string;
+  confidence: string;
+  fuel: string;
+  priority: string;
+  resultIds: string;
 }): void {
-  safeTrack("exam_completed", args);
+  trackEvent("first_car_quiz_completed", args);
 }
 
-export function trackMistakesOpened(args: { count: number }): void {
-  safeTrack("mistakes_opened", args);
-}
+export type FirstCarCtaSource =
+  | "hero"
+  | "quiz_result"
+  | "review_listing_placeholder"
+  | "homepage";
 
-export function trackMistakesCompleted(args: {
-  total: number;
-  correct: number;
-  wrong: number;
+export function trackFirstCarCtaClicked(args: {
+  source: FirstCarCtaSource;
 }): void {
-  safeTrack("mistakes_completed", args);
-}
-
-export function trackTopicPracticeStarted(args: {
-  topic: string;
-  topicLabel: string;
-  total: number;
-}): void {
-  safeTrack("topic_practice_started", args);
-}
-
-export function trackTopicPracticeCompleted(args: {
-  topic: string;
-  topicLabel: string;
-  total: number;
-  correct: number;
-  wrong: number;
-  percentage: number;
-}): void {
-  safeTrack("topic_practice_completed", args);
+  trackEvent("first_car_cta_clicked", args);
 }
 
 export function trackQuestionReported(args: {
   questionId: string;
+  topic: string;
   reason: string;
-  remote: boolean;
 }): void {
-  safeTrack("question_reported", args);
+  trackEvent("question_reported", args);
 }
 
 export function trackResultCopied(args: {
   context: "practice" | "exam" | "topic" | "mistakes" | "game";
 }): void {
-  safeTrack("result_copied", args);
+  trackEvent("result_copied", args);
 }

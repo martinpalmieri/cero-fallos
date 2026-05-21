@@ -11,8 +11,9 @@ import {
 import { CopyResultButton } from "@/components/CopyResultButton";
 import { QuestionTrustPanel } from "@/components/QuestionTrustPanel";
 import {
+  trackMistakesAnswered,
   trackMistakesCompleted,
-  trackMistakesOpened,
+  trackMistakesStarted,
 } from "@/lib/analytics/events";
 import {
   getProgressServerSnapshot,
@@ -124,14 +125,15 @@ export function MistakesClient({ questions }: MistakesClientProps) {
   const [status, setStatus] = useState<MistakeStatus>("in_progress");
 
   const nextButtonRef = useRef<HTMLButtonElement | null>(null);
-  const openedTrackedRef = useRef(false);
+  const startedTrackedRef = useRef(false);
   const completedTrackedRef = useRef(false);
 
   useEffect(() => {
-    if (!hydrated || sessionList === null || openedTrackedRef.current) return;
+    if (!hydrated || sessionList === null || startedTrackedRef.current) return;
+    if (sessionList.length === 0) return;
 
-    openedTrackedRef.current = true;
-    trackMistakesOpened({ count: sessionList.length });
+    startedTrackedRef.current = true;
+    trackMistakesStarted({ total: sessionList.length });
   }, [hydrated, sessionList]);
 
   useEffect(() => {
@@ -139,12 +141,17 @@ export function MistakesClient({ questions }: MistakesClientProps) {
 
     const correctCount = answers.filter((a) => a.isCorrect).length;
     const wrongCount = questionCount - correctCount;
+    const percentage =
+      questionCount === 0
+        ? 0
+        : Math.round((correctCount / questionCount) * 100);
 
     completedTrackedRef.current = true;
     trackMistakesCompleted({
       total: questionCount,
       correct: correctCount,
       wrong: wrongCount,
+      percentage,
     });
   }, [status, answers, questionCount]);
 
@@ -187,6 +194,14 @@ export function MistakesClient({ questions }: MistakesClientProps) {
         isCorrect,
       },
     ]);
+
+    trackMistakesAnswered({
+      questionId: currentQuestion.id,
+      topic: currentQuestion.topic,
+      isCorrect,
+      index: currentIndex,
+      total: questionCount,
+    });
 
     recordAnswer({
       questionId: currentQuestion.id,
@@ -494,6 +509,7 @@ export function MistakesClient({ questions }: MistakesClientProps) {
               </div>
               <QuestionTrustPanel
                 questionId={currentQuestion.id}
+                topic={currentQuestion.topic}
                 sourceType={currentQuestion.sourceType}
                 source={currentQuestion.source}
               />

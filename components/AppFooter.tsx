@@ -7,6 +7,7 @@ const footerLinks = [
   { href: "/test", label: "Simulacro" },
   { href: "/temas", label: "Temas" },
   { href: "/guias", label: "Guías" },
+  { href: "/primer-coche", label: "Primer coche" },
   { href: "/sobre", label: "Sobre" },
   { href: "/fuentes", label: "Fuentes" },
 ] as const;

@@ -5,6 +5,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { CopyResultButton } from "@/components/CopyResultButton";
 import { DrivingScene, type DrivingDialogue } from "@/components/DrivingScene";
 import {
+  trackDrivingGameAnswered,
   trackDrivingGameCompleted,
   trackDrivingGameStarted,
 } from "@/lib/analytics/events";
@@ -130,6 +131,7 @@ export function DrivingGameClient({ questions }: DrivingGameClientProps) {
       correct: scoreStats.correct,
       wrong: scoreStats.wrong,
       percentage: scoreStats.percentage,
+      passedRoute: scoreStats.wrong < 3,
     });
   }, [status, questionCount, scoreStats]);
 
@@ -146,6 +148,14 @@ export function DrivingGameClient({ questions }: DrivingGameClientProps) {
     setAnswers((prev) => ({ ...prev, [currentQuestion.id]: answerId }));
     setSelectedAnswerId(answerId);
     setLastAnswerCorrect(isCorrect);
+
+    trackDrivingGameAnswered({
+      questionId: currentQuestion.id,
+      topic: currentQuestion.topic,
+      isCorrect,
+      index: currentIndex,
+      total: questionCount,
+    });
 
     recordAnswer({
       questionId: currentQuestion.id,

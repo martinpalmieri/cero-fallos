@@ -38,6 +38,7 @@ Herramienta de estudio independiente para quien quiere practicar el teórico del
 - Práctica filtrada por tema.
 - Progreso guardado en el navegador y puntuación de preparación.
 - Reporte de preguntas confusas, incorrectas o desactualizadas.
+- Guía de primer coche con recomendador orientativo y checklist de compra de segunda mano.
 
 ## Formato del examen teórico (referencia)
 
@@ -60,6 +61,7 @@ Herramienta de estudio independiente para quien quiere practicar el teórico del
 - Ruta de autoescuela: ${base}/jugar
 - Simulacro: ${base}/test
 - Temas: ${base}/temas
+- Primer coche: ${base}/primer-coche
 - Guías: ${base}/guias
 - Sobre: ${base}/sobre
 - Fuentes: ${base}/fuentes

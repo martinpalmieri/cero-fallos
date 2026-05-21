@@ -4,7 +4,11 @@ import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { CopyResultButton } from "@/components/CopyResultButton";
 import { QuestionTrustPanel } from "@/components/QuestionTrustPanel";
-import { trackExamCompleted, trackExamStarted } from "@/lib/analytics/events";
+import {
+  trackExamAnswered,
+  trackExamCompleted,
+  trackExamStarted,
+} from "@/lib/analytics/events";
 import { recordAnswer } from "@/lib/progress/localProgress";
 import { recordPracticeDay } from "@/lib/progress/streak";
 import type { Question } from "@/lib/questions/schema";
@@ -62,11 +66,14 @@ export function ExamClient({ questions }: ExamClientProps) {
     null,
   );
   const recordedRef = useRef(false);
+  const startedTrackedRef = useRef(false);
   const completedTrackedRef = useRef(false);
 
   useEffect(() => {
-    trackExamStarted();
-  }, []);
+    if (startedTrackedRef.current) return;
+    startedTrackedRef.current = true;
+    trackExamStarted({ total: questionCount });
+  }, [questionCount]);
 
   useEffect(() => {
     secondsLeftRef.current = secondsLeft;
@@ -170,13 +177,19 @@ export function ExamClient({ questions }: ExamClientProps) {
       return;
     }
 
+    const percentage =
+      questionCount === 0
+        ? 0
+        : Math.round((correctCount / questionCount) * 100);
+
     completedTrackedRef.current = true;
     trackExamCompleted({
       total: questionCount,
       correct: correctCount,
       wrong: wrongCount,
+      unanswered: unansweredCount,
+      percentage,
       passed,
-      secondsUsed,
     });
   }, [
     status,
@@ -184,6 +197,7 @@ export function ExamClient({ questions }: ExamClientProps) {
     questionCount,
     correctCount,
     wrongCount,
+    unansweredCount,
     passed,
   ]);
 
@@ -199,6 +213,15 @@ export function ExamClient({ questions }: ExamClientProps) {
     recordPracticeDay();
 
     const questionIndex = questions.findIndex((q) => q.id === questionId);
+    const question = questions[questionIndex];
+    if (question) {
+      trackExamAnswered({
+        questionId: question.id,
+        topic: question.topic,
+        index: questionIndex,
+        total: questionCount,
+      });
+    }
     const isLastQuestion = questionIndex === questionCount - 1;
 
     transitionTimeoutRef.current = setTimeout(() => {
@@ -326,6 +349,7 @@ export function ExamClient({ questions }: ExamClientProps) {
                     </p>
                     <QuestionTrustPanel
                       questionId={result.question.id}
+                      topic={result.question.topic}
                       sourceType={result.question.sourceType}
                       source={result.question.source}
                     />

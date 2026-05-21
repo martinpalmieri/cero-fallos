@@ -23,6 +23,7 @@ Web: ${siteConfig.url}
 - Ruta de autoescuela: ${siteConfig.url}/jugar
 - Simulacro: ${siteConfig.url}/test
 - Temas: ${siteConfig.url}/temas
+- Primer coche: ${siteConfig.url}/primer-coche
 - Guías: ${siteConfig.url}/guias
 - Cómo aprobar el teórico: ${siteConfig.url}/guias/como-aprobar-teorico-permiso-b
 - Fallos permitidos: ${siteConfig.url}/guias/cuantos-fallos-examen-teorico

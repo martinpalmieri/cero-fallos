@@ -5,6 +5,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { CopyResultButton } from "@/components/CopyResultButton";
 import { QuestionTrustPanel } from "@/components/QuestionTrustPanel";
 import {
+  trackPracticeAnswered,
   trackPracticeCompleted,
   trackPracticeStarted,
 } from "@/lib/analytics/events";
@@ -45,11 +46,14 @@ export function PracticeClient({ questions }: PracticeClientProps) {
   const [status, setStatus] = useState<PracticeStatus>("in_progress");
 
   const nextButtonRef = useRef<HTMLButtonElement | null>(null);
+  const startedTrackedRef = useRef(false);
   const completedTrackedRef = useRef(false);
 
   useEffect(() => {
-    trackPracticeStarted({ source: "direct" });
-  }, []);
+    if (startedTrackedRef.current) return;
+    startedTrackedRef.current = true;
+    trackPracticeStarted({ total: questionCount });
+  }, [questionCount]);
 
   const answerByQuestionId = useMemo(() => {
     const map = new Map<string, PracticeAnswer>();
@@ -97,15 +101,25 @@ export function PracticeClient({ questions }: PracticeClientProps) {
   function selectAnswer(answerId: AnswerId) {
     if (!currentQuestion || hasAnswered) return;
 
+    const isCorrect = answerId === currentQuestion.correctAnswerId;
+
     setAnswers((current) => [
       ...current,
       {
         questionId: currentQuestion.id,
         selectedAnswerId: answerId,
         correctAnswerId: currentQuestion.correctAnswerId,
-        isCorrect: answerId === currentQuestion.correctAnswerId,
+        isCorrect,
       },
     ]);
+
+    trackPracticeAnswered({
+      questionId: currentQuestion.id,
+      topic: currentQuestion.topic,
+      isCorrect,
+      index: currentIndex,
+      total: questionCount,
+    });
 
     recordAnswer({
       questionId: currentQuestion.id,
@@ -240,6 +254,7 @@ export function PracticeClient({ questions }: PracticeClientProps) {
                       </p>
                       <QuestionTrustPanel
                         questionId={question.id}
+                        topic={question.topic}
                         sourceType={question.sourceType}
                         source={question.source}
                       />
@@ -387,6 +402,7 @@ export function PracticeClient({ questions }: PracticeClientProps) {
               </div>
               <QuestionTrustPanel
                 questionId={currentQuestion.id}
+                topic={currentQuestion.topic}
                 sourceType={currentQuestion.sourceType}
                 source={currentQuestion.source}
               />
