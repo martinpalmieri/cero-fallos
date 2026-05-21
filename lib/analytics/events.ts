@@ -26,6 +26,19 @@ export function trackPracticeCompleted(args: {
   safeTrack("practice_completed", args);
 }
 
+export function trackDrivingGameStarted(args: { total: number }): void {
+  safeTrack("driving_game_started", args);
+}
+
+export function trackDrivingGameCompleted(args: {
+  total: number;
+  correct: number;
+  wrong: number;
+  percentage: number;
+}): void {
+  safeTrack("driving_game_completed", args);
+}
+
 export function trackExamStarted(): void {
   safeTrack("exam_started");
 }
@@ -80,7 +93,7 @@ export function trackQuestionReported(args: {
 }
 
 export function trackResultCopied(args: {
-  context: "practice" | "exam" | "topic" | "mistakes";
+  context: "practice" | "exam" | "topic" | "mistakes" | "game";
 }): void {
   safeTrack("result_copied", args);
 }

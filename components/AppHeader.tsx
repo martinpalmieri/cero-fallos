@@ -8,6 +8,7 @@ const navLinks = [
   { href: "/test", label: "Simulacro" },
   { href: "/mistakes", label: "Fallos" },
   { href: "/temas", label: "Temas" },
+  { href: "/jugar", label: "Jugar" },
 ] as const;
 
 export function AppHeader() {
@@ -15,7 +16,8 @@ export function AppHeader() {
   const isExamPage =
     pathname === "/test" ||
     pathname === "/practice" ||
-    pathname === "/mistakes";
+    pathname === "/mistakes" ||
+    pathname === "/jugar";
 
   return (
     <header className="border-b border-border bg-surface/80 backdrop-blur-sm">

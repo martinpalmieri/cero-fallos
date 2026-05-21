@@ -5,14 +5,26 @@ import { trackResultCopied } from "@/lib/analytics/events";
 
 type CopyResultButtonProps = {
   text: string;
-  context?: "practice" | "exam" | "topic" | "mistakes";
+  context?: "practice" | "exam" | "topic" | "mistakes" | "game";
+  variant?: "default" | "arcade";
+};
+
+const variantClassName = {
+  default:
+    "inline-flex items-center justify-center rounded-full border border-border bg-surface px-6 py-3 text-sm font-semibold text-foreground transition-colors hover:bg-muted/50",
+  arcade:
+    "inline-flex min-h-11 cursor-pointer items-center justify-center rounded-sm border-2 border-border bg-surface px-4 py-2 text-sm font-semibold text-foreground shadow-[2px_2px_0_0_var(--foreground)] transition-colors hover:bg-muted/50",
 };
 
 type CopyState = "idle" | "copied" | "error";
 
 const FEEDBACK_MS = 2000;
 
-export function CopyResultButton({ text, context }: CopyResultButtonProps) {
+export function CopyResultButton({
+  text,
+  context,
+  variant = "default",
+}: CopyResultButtonProps) {
   const [state, setState] = useState<CopyState>("idle");
   const resetTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -65,7 +77,7 @@ export function CopyResultButton({ text, context }: CopyResultButtonProps) {
       type="button"
       onClick={handleCopy}
       aria-live="polite"
-      className="inline-flex items-center justify-center rounded-full border border-border bg-surface px-6 py-3 text-sm font-semibold text-foreground transition-colors hover:bg-muted/50"
+      className={variantClassName[variant]}
     >
       {label}
     </button>

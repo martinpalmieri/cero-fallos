@@ -105,7 +105,7 @@ export default function Home() {
         <h2 className="mb-6 font-serif text-2xl font-semibold text-foreground">
           Modos de práctica
         </h2>
-        <div className="grid gap-4 md:grid-cols-3">
+        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
           <ModeCard
             title="Práctica rápida"
             description="Pregunta por pregunta con feedback inmediato."
@@ -122,6 +122,11 @@ export default function Home() {
             description="30 preguntas, 30 minutos, resultado al final."
             href="/test"
             variant="primary"
+          />
+          <ModeCard
+            title="Ruta de autoescuela"
+            description="Convierte el repaso en un trayecto: responde preguntas para avanzar y deja que el instructor te corrija cuando falles."
+            href="/jugar"
           />
         </div>
       </section>

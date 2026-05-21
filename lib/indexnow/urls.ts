@@ -19,6 +19,7 @@ export function getIndexableUrls(): string[] {
   return [
     `${base}/`,
     `${base}/practice`,
+    `${base}/jugar`,
     `${base}/test`,
     `${base}/temas`,
     ...getTopicIds().map((topic) => `${base}/temas/${topic}`),

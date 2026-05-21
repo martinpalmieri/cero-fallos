@@ -32,6 +32,7 @@ Herramienta de estudio independiente para quien quiere practicar el teórico del
 ## Funcionalidades
 
 - Modo práctica con feedback inmediato tras cada respuesta.
+- Ruta de autoescuela: modo juego con preguntas reales y feedback del instructor al fallar.
 - Simulacros de 30 preguntas, 30 minutos y máximo 3 fallos (formato tipo examen).
 - Repaso de preguntas falladas.
 - Práctica filtrada por tema.
@@ -56,6 +57,7 @@ Herramienta de estudio independiente para quien quiere practicar el teórico del
 
 - Inicio: ${base}/
 - Práctica: ${base}/practice
+- Ruta de autoescuela: ${base}/jugar
 - Simulacro: ${base}/test
 - Temas: ${base}/temas
 - Guías: ${base}/guias

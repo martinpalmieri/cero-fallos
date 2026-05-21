@@ -20,6 +20,7 @@ Web: ${siteConfig.url}
 
 - Inicio: ${siteConfig.url}/
 - Práctica: ${siteConfig.url}/practice
+- Ruta de autoescuela: ${siteConfig.url}/jugar
 - Simulacro: ${siteConfig.url}/test
 - Temas: ${siteConfig.url}/temas
 - Guías: ${siteConfig.url}/guias

@@ -3,6 +3,7 @@ import { siteConfig } from "@/lib/site";
 
 const footerLinks = [
   { href: "/practice", label: "Practicar" },
+  { href: "/jugar", label: "Jugar" },
   { href: "/test", label: "Simulacro" },
   { href: "/temas", label: "Temas" },
   { href: "/guias", label: "Guías" },
