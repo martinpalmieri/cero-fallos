@@ -1,4 +1,5 @@
 import { track } from "@vercel/analytics";
+import posthog from "posthog-js";
 
 function safeTrack(
   name: string,
@@ -6,6 +7,11 @@ function safeTrack(
 ): void {
   try {
     track(name, properties);
+  } catch {
+    // no-op
+  }
+  try {
+    posthog.capture(name, properties);
   } catch {
     // no-op
   }
