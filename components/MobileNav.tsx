@@ -90,7 +90,7 @@ export function MobileNav() {
                 href={link.href}
                 className={`block px-4 py-3 text-sm font-medium transition-colors hover:bg-muted/40 ${
                   isActive
-                    ? "text-foreground"
+                    ? "bg-warning-soft font-bold text-foreground"
                     : "text-muted-foreground hover:text-foreground"
                 }`}
                 onClick={() => setOpen(false)}

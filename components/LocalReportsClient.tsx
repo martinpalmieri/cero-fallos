@@ -112,7 +112,7 @@ export function LocalReportsClient({ questions }: LocalReportsClientProps) {
   if (totalReports === 0) {
     return (
       <div className="flex flex-col gap-4 rounded-2xl border border-border bg-surface p-6">
-        <p className="font-serif text-2xl font-semibold text-foreground">
+        <p className="font-heading text-2xl font-semibold text-foreground">
           No hay reportes locales.
         </p>
         <p className="text-sm leading-relaxed text-muted-foreground">

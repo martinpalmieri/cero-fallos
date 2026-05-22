@@ -24,7 +24,7 @@ export default function PrimerCochePage() {
     <main className="flex flex-1 flex-col">
       <section className={`${containerClass} pb-8 pt-4 sm:pt-8`}>
         <div className="flex flex-col gap-6">
-          <h1 className="font-serif text-3xl font-semibold leading-tight tracking-tight text-foreground sm:text-4xl lg:text-5xl">
+          <h1 className="font-heading text-3xl font-semibold leading-tight tracking-tight text-foreground sm:text-4xl lg:text-5xl">
             Tu primer coche sin jugártela
           </h1>
           <p className="max-w-2xl text-lg leading-relaxed text-muted-foreground">
@@ -35,7 +35,7 @@ export default function PrimerCochePage() {
             <FirstCarTrackedAnchor
               href="#recomendador"
               source="hero"
-              className="inline-flex min-h-11 w-full cursor-pointer items-center justify-center rounded-full bg-primary px-6 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90 sm:w-auto"
+              className="inline-flex min-h-11 w-full cursor-pointer items-center justify-center rounded-full bg-primary px-6 text-sm font-semibold text-primary-foreground transition-opacity hover:bg-primary-hover shadow-soft sm:w-auto"
             >
               Encontrar mi primer coche
             </FirstCarTrackedAnchor>
@@ -65,7 +65,7 @@ export default function PrimerCochePage() {
 
       <section className={`${containerClass} py-8`}>
         <div className="rounded-2xl border border-border bg-surface p-6 sm:p-8">
-          <h2 className="font-serif text-2xl font-semibold text-foreground">
+          <h2 className="font-heading text-2xl font-semibold text-foreground">
             Por qué existe esta guía
           </h2>
           <p className="mt-4 max-w-3xl text-base leading-relaxed text-muted-foreground">
@@ -80,14 +80,14 @@ export default function PrimerCochePage() {
       </section>
 
       <section id="recomendador" className={`${containerClass} py-8`}>
-        <h2 className="mb-2 font-serif text-2xl font-semibold text-foreground">
+        <h2 className="mb-2 font-heading text-2xl font-semibold text-foreground">
           Recomendador de primer coche
         </h2>
         <FirstCarAdvisorClient />
       </section>
 
       <section className={`${containerClass} py-8`}>
-        <h2 className="mb-2 font-serif text-2xl font-semibold text-foreground">
+        <h2 className="mb-2 font-heading text-2xl font-semibold text-foreground">
           Perfiles de primer coche
         </h2>
         <p className="mb-6 max-w-2xl text-sm leading-relaxed text-muted-foreground">
@@ -98,7 +98,7 @@ export default function PrimerCochePage() {
       </section>
 
       <section id="checklist" className={`${containerClass} py-8`}>
-        <h2 className="font-serif text-2xl font-semibold text-foreground">
+        <h2 className="font-heading text-2xl font-semibold text-foreground">
           Antes de comprar, revisa esto
         </h2>
         <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground">
@@ -131,7 +131,7 @@ export default function PrimerCochePage() {
           <p className="inline-flex rounded-full bg-white/15 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-white/90">
             Próximamente
           </p>
-          <h2 className="mt-3 font-serif text-xl font-semibold sm:text-2xl">
+          <h2 className="mt-3 font-heading text-xl font-semibold text-inherit sm:text-2xl">
             ¿Tienes un anuncio visto?
           </h2>
           <p className="mt-3 max-w-2xl text-sm leading-relaxed text-white/85">
@@ -203,7 +203,7 @@ export default function PrimerCochePage() {
       </section>
 
       <section className={`${containerClass} py-8 pb-12`}>
-        <h2 className="font-serif text-2xl font-semibold text-foreground">
+        <h2 className="font-heading text-2xl font-semibold text-foreground">
           Preguntas frecuentes
         </h2>
         <dl className="mt-6 flex flex-col gap-6">
@@ -212,7 +212,7 @@ export default function PrimerCochePage() {
               key={item.question}
               className="rounded-2xl border border-border bg-surface p-5"
             >
-              <dt className="font-serif text-lg font-semibold text-foreground">
+              <dt className="font-heading text-lg font-semibold text-foreground">
                 {item.question}
               </dt>
               <dd className="mt-2 text-sm leading-relaxed text-muted-foreground">

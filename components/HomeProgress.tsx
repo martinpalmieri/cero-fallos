@@ -52,13 +52,13 @@ export function HomeProgress({ questions }: HomeProgressProps) {
   const showWeakTopicsBlock = hydrated && summary.level !== "no_data";
 
   return (
-    <div className="flex flex-col gap-6 rounded-2xl border border-border bg-surface p-6 sm:p-8">
+    <div className="flex flex-col gap-6 rounded-card border border-border bg-surface p-6 shadow-card sm:p-8">
       <div className="flex flex-col gap-3">
-        <span className="inline-flex w-fit items-center rounded-full bg-accent px-3 py-1 text-xs font-semibold uppercase tracking-wide text-foreground">
+        <span className="badge inline-flex w-fit items-center rounded-full bg-muted px-3 py-1 text-xs font-bold uppercase tracking-[0.08em] text-foreground">
           Tu preparación
         </span>
         <div className="flex flex-col gap-2">
-          <h2 className="font-serif text-2xl font-semibold leading-tight text-foreground sm:text-3xl">
+          <h2 className="font-heading text-2xl font-extrabold leading-tight tracking-tight text-foreground sm:text-3xl">
             {summary.title}
           </h2>
           <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
@@ -72,7 +72,7 @@ export function HomeProgress({ questions }: HomeProgressProps) {
           <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
             Preparación
           </span>
-          <span className="font-serif text-2xl font-semibold tabular-nums text-foreground">
+          <span className="stat-number font-heading text-2xl font-extrabold tabular-nums tracking-tight text-foreground">
             {summary.score}
             <span className="text-base font-medium text-muted-foreground">
               /100
@@ -134,17 +134,17 @@ export function HomeProgress({ questions }: HomeProgressProps) {
         </div>
       ) : null}
 
-      <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+      <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-start">
         <Link
           href={summary.primaryAction.href}
-          className="inline-flex h-12 items-center justify-center rounded-full bg-primary px-6 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90"
+          className="inline-flex min-h-11 w-fit items-center justify-center rounded-full bg-primary px-6 py-2.5 text-sm font-extrabold text-primary-foreground shadow-soft transition-colors hover:bg-primary-hover"
         >
           {summary.primaryAction.label}
         </Link>
         {summary.secondaryAction ? (
           <Link
             href={summary.secondaryAction.href}
-            className="inline-flex h-12 items-center justify-center rounded-full border border-border bg-surface px-6 text-sm font-semibold text-foreground transition-colors hover:border-foreground/30"
+            className="inline-flex min-h-11 w-fit items-center justify-center rounded-full border border-border-strong bg-surface px-6 py-2.5 text-sm font-bold text-foreground transition-colors hover:border-foreground hover:bg-muted"
           >
             {summary.secondaryAction.label}
           </Link>

@@ -1,25 +1,46 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f7f2df;
-  --foreground: #102819;
+  /* Brand palette */
+  --color-asphalt: #061e33;
+  --color-asphalt-soft: #0b2a44;
+  --color-yellow: #ffc400;
+  --color-yellow-dark: #d99a00;
+  --color-paper: #fffdf7;
+  --color-surface: #ffffff;
+  --color-surface-soft: #f6f3ea;
+  --color-text: #061e33;
+  --color-muted: #627082;
+  --color-subtle: #8a96a6;
+  --color-border: #e2e6ea;
+  --color-border-strong: #c9d1da;
+  --color-success: #22a95a;
+  --color-success-soft: #eaf8f0;
+  --color-warning: #f59e0b;
+  --color-warning-soft: #fff6db;
+  --color-danger: #e5484d;
+  --color-danger-soft: #fdecec;
+  --color-road-line: #ffffff;
 
-  --surface: #fffaf0;
-  --surface-strong: #14351f;
-
-  --primary: #ff5a14;
-  --primary-foreground: #ffffff;
-
-  --accent: #d8ff4f;
-  --accent-soft: #e8c3ff;
-
-  --muted: #e9e1c9;
-  --muted-foreground: #66705f;
-
-  --danger: #d9472f;
-  --success: #087f4f;
-
-  --border: #d7cdb2;
+  /* Semantic tokens (mapped to brand) */
+  --background: var(--color-paper);
+  --foreground: var(--color-text);
+  --surface: var(--color-surface);
+  --surface-strong: var(--color-asphalt-soft);
+  --primary: var(--color-yellow);
+  --primary-hover: var(--color-yellow-dark);
+  --primary-foreground: var(--color-asphalt);
+  --accent: var(--color-warning-soft);
+  --accent-soft: var(--color-surface-soft);
+  --muted: var(--color-surface-soft);
+  --muted-foreground: var(--color-muted);
+  --danger: var(--color-danger);
+  --success: var(--color-success);
+  --success-soft: var(--color-success-soft);
+  --warning-soft: var(--color-warning-soft);
+  --danger-soft: var(--color-danger-soft);
+  --border: var(--color-border);
+  --border-strong: var(--color-border-strong);
 }
 
 @theme inline {
@@ -28,22 +49,59 @@
   --color-surface: var(--surface);
   --color-surface-strong: var(--surface-strong);
   --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
   --color-primary-foreground: var(--primary-foreground);
   --color-accent: var(--accent);
   --color-accent-soft: var(--accent-soft);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
   --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
   --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning-soft: var(--warning-soft);
   --color-border: var(--border);
-  --font-sans: var(--font-inter);
-  --font-serif: var(--font-fraunces);
+  --color-border-strong: var(--border-strong);
+  --font-sans: var(--font-body), Inter, system-ui, sans-serif;
+  --font-heading: var(--font-sora), Sora, Inter, system-ui, sans-serif;
+  --shadow-card: 0 12px 32px rgba(6, 30, 51, 0.08);
+  --shadow-soft: 0 8px 24px rgba(6, 30, 51, 0.06);
+  --radius-brand: 1.25rem;
+  --radius-card: 1.5rem;
+}
+
+html {
+  background: var(--background);
 }
 
 body {
-  background: var(--background);
+  min-height: 100vh;
+  background:
+    radial-gradient(
+      circle at top left,
+      rgba(255, 196, 0, 0.1),
+      transparent 32rem
+    ),
+    var(--background);
   color: var(--foreground);
-  font-family: var(--font-sans), system-ui, sans-serif;
+  font-family: var(--font-sans);
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4,
+.brand-heading {
+  font-family: var(--font-heading);
+  letter-spacing: -0.035em;
+}
+
+button,
+.badge,
+.nav-link,
+.stat-number {
+  font-family: var(--font-heading);
 }
 
 .pixelated {

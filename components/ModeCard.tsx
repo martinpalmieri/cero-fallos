@@ -1,19 +1,21 @@
 import Link from "next/link";
+import { ModeIconChip, type ModeIconKey } from "@/lib/ui/icons";
 
 type ModeCardProps = {
   title: string;
   description: string;
   href: string;
   variant?: "default" | "strong" | "primary";
+  icon?: ModeIconKey;
 };
 
 const variantClasses = {
   default:
-    "border-border bg-surface hover:border-foreground/20",
+    "border-border bg-surface shadow-card hover:border-border-strong hover:bg-muted/50",
   strong:
-    "border-surface-strong bg-surface-strong text-white hover:opacity-95",
+    "border-surface-strong bg-surface-strong text-white shadow-card hover:opacity-95",
   primary:
-    "border-primary bg-primary text-primary-foreground hover:opacity-95",
+    "border-primary bg-primary text-primary-foreground shadow-soft hover:bg-primary-hover",
 };
 
 export function ModeCard({
@@ -21,15 +23,19 @@ export function ModeCard({
   description,
   href,
   variant = "default",
+  icon,
 }: ModeCardProps) {
   const isAccent = variant !== "default";
 
   return (
     <Link
       href={href}
-      className={`flex flex-col gap-2 rounded-2xl border p-6 transition-colors ${variantClasses[variant]}`}
+      className={`flex flex-col gap-2 rounded-card border p-6 transition-colors ${variantClasses[variant]}`}
     >
-      <h3 className="text-lg font-semibold">{title}</h3>
+      {icon ? <ModeIconChip mode={icon} variant={variant} /> : null}
+      <h3 className="font-heading text-lg font-bold tracking-tight text-inherit">
+        {title}
+      </h3>
       <p
         className={`text-sm leading-relaxed ${isAccent ? "text-white/85" : "text-muted-foreground"}`}
       >

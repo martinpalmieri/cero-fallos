@@ -44,7 +44,7 @@ export default function GuidesIndexPage() {
     <main className="flex flex-1 flex-col">
       <section className={`${containerClass} pb-8 pt-4 sm:pt-8`}>
         <div className="flex flex-col gap-4">
-          <h1 className="font-serif text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+          <h1 className="font-heading text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
             Guías para preparar el teórico del permiso B
           </h1>
           <p className="max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
@@ -54,13 +54,13 @@ export default function GuidesIndexPage() {
           <div className="flex flex-wrap gap-3">
             <Link
               href="/practice"
-              className="inline-flex h-11 items-center justify-center rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90"
+              className="inline-flex h-11 items-center justify-center rounded-full bg-primary px-5 text-sm font-extrabold text-primary-foreground shadow-soft transition-colors hover:bg-primary-hover"
             >
               Practicar preguntas
             </Link>
             <Link
               href="/test"
-              className="inline-flex h-11 items-center justify-center rounded-full border border-border bg-surface px-5 text-sm font-semibold text-foreground transition-colors hover:border-foreground/30"
+              className="inline-flex h-11 items-center justify-center rounded-full border border-border-strong bg-surface px-5 text-sm font-bold text-foreground transition-colors hover:border-foreground hover:bg-muted"
             >
               Hacer simulacro
             </Link>
@@ -76,7 +76,7 @@ export default function GuidesIndexPage() {
                 href={guide.href}
                 className="flex h-full flex-col gap-3 rounded-2xl border border-border bg-surface p-5 transition-colors hover:border-foreground/30"
               >
-                <h2 className="font-serif text-lg font-semibold text-foreground">
+                <h2 className="font-heading text-lg font-semibold text-foreground">
                   {guide.title}
                 </h2>
                 <p className="text-sm leading-relaxed text-muted-foreground">

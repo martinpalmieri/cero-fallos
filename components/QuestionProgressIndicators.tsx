@@ -26,15 +26,15 @@ export function QuestionProgressIndicators({
         let label = "Pendiente";
 
         if (status === "correct") {
-          stateClass = "border-success/40 bg-success/15 text-success";
+          stateClass = "border-success bg-success-soft text-success";
           label = "Correcta";
         } else if (status === "wrong") {
-          stateClass = "border-danger/40 bg-danger/15 text-danger";
+          stateClass = "border-danger bg-danger-soft text-danger";
           label = "Incorrecta";
         }
 
         if (isCurrent) {
-          stateClass = `${stateClass} border-foreground font-bold text-foreground`;
+          stateClass = `${stateClass} border-primary font-bold text-foreground ring-2 ring-primary`;
           label = `${label} · actual`;
         }
 

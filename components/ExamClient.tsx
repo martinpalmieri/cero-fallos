@@ -5,6 +5,13 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { CopyResultButton } from "@/components/CopyResultButton";
 import { QuestionTrustPanel } from "@/components/QuestionTrustPanel";
 import {
+  answerOptionDefaultBadgeClass,
+  answerOptionDefaultClass,
+  answerOptionSelectedBadgeClass,
+  answerOptionSelectedClass,
+} from "@/lib/ui/answerOptionStyles";
+import { primaryButtonBaseClass } from "@/lib/ui/buttonClasses";
+import {
   trackExamAnswered,
   trackExamCompleted,
   trackExamStarted,
@@ -246,7 +253,7 @@ export function ExamClient({ questions }: ExamClientProps) {
       <main className="flex flex-1 flex-col">
         <div className={`${containerClass} flex flex-col gap-8 pb-12 pt-4`}>
           <header className="flex flex-col gap-1">
-            <h1 className="font-serif text-2xl font-semibold tracking-tight text-foreground sm:text-3xl lg:text-4xl">
+            <h1 className="font-heading text-2xl font-semibold tracking-tight text-foreground sm:text-3xl lg:text-4xl">
               Resultado del simulacro
             </h1>
           </header>
@@ -254,12 +261,12 @@ export function ExamClient({ questions }: ExamClientProps) {
           <div
             className={`rounded-2xl border px-6 py-8 text-center ${
               passed
-                ? "border-success/30 bg-success/10"
-                : "border-danger/30 bg-danger/10"
+                ? "border-success bg-success-soft"
+                : "border-danger bg-danger-soft"
             }`}
           >
             <p
-              className={`font-serif text-3xl font-semibold ${
+              className={`font-heading text-3xl font-semibold ${
                 passed ? "text-success" : "text-danger"
               }`}
             >
@@ -283,7 +290,7 @@ export function ExamClient({ questions }: ExamClientProps) {
             <button
               type="button"
               onClick={() => window.location.reload()}
-              className="rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground hover:opacity-90"
+              className="rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground hover:bg-primary-hover"
             >
               Repetir simulacro
             </button>
@@ -318,7 +325,7 @@ export function ExamClient({ questions }: ExamClientProps) {
                       {result.question.question}
                     </p>
                     <div className="flex flex-col gap-2 text-sm">
-                      <p className="rounded-xl border border-danger/30 bg-danger/5 px-4 py-3">
+                      <p className="rounded-xl border border-danger bg-danger-soft px-4 py-3">
                         <span className="font-semibold text-danger">
                           Tu respuesta:{" "}
                         </span>
@@ -327,7 +334,7 @@ export function ExamClient({ questions }: ExamClientProps) {
                           result.selectedAnswerId,
                         )}
                       </p>
-                      <p className="rounded-xl border border-success/30 bg-success/5 px-4 py-3">
+                      <p className="rounded-xl border border-success bg-success-soft px-4 py-3">
                         <span className="font-semibold text-success">
                           Respuesta correcta:{" "}
                         </span>
@@ -360,7 +367,7 @@ export function ExamClient({ questions }: ExamClientProps) {
     <main className="flex flex-1 flex-col">
       <div className={`${containerClass} flex flex-col gap-4 pb-12 pt-4 sm:gap-6 lg:gap-8`}>
         <header className="flex flex-col gap-0.5 sm:gap-1">
-          <h1 className="font-serif text-2xl font-semibold tracking-tight text-foreground sm:text-3xl lg:text-4xl">
+          <h1 className="font-heading text-2xl font-semibold tracking-tight text-foreground sm:text-3xl lg:text-4xl">
             Simulacro DGT
           </h1>
           <p className="hidden text-sm text-muted-foreground sm:block">
@@ -410,23 +417,23 @@ export function ExamClient({ questions }: ExamClientProps) {
                     }
                     disabled={isAnswering}
                     aria-pressed={isSelected}
-                    className={`flex min-h-11 w-full items-start gap-3 rounded-xl border px-4 py-3.5 text-left text-base ease-out disabled:cursor-default sm:gap-4 sm:py-4 ${
+                    className={`flex min-h-11 w-full items-start gap-3 px-4 py-3.5 text-left text-base ease-out disabled:cursor-default sm:gap-4 sm:py-4 ${
                       isConfirming
-                        ? "scale-[1.02] cursor-pointer border-primary bg-primary/15 ring-2 ring-primary/50 shadow-sm transition-all duration-500"
+                        ? `scale-[1.02] shadow-sm transition-all duration-500 ${answerOptionSelectedClass}`
                         : isSelected
-                          ? "cursor-pointer border-primary bg-primary/5 transition-all duration-300"
+                          ? `transition-all duration-300 ${answerOptionSelectedClass}`
                           : isDimmed
-                            ? "scale-[0.99] cursor-pointer border-border bg-background opacity-40 transition-all duration-500"
-                            : "cursor-pointer border-border bg-background transition-all duration-300 hover:bg-muted/30"
+                            ? "scale-[0.99] cursor-pointer rounded-2xl border border-border bg-surface opacity-40 transition-all duration-500"
+                            : `${answerOptionDefaultClass} transition-all duration-300`
                     }`}
                   >
                     <span
-                      className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-sm font-semibold transition-all duration-500 ${
+                      className={`transition-all duration-500 ${
                         isConfirming
-                          ? "scale-110 bg-primary text-primary-foreground"
+                          ? `scale-110 ${answerOptionSelectedBadgeClass}`
                           : isSelected
-                            ? "bg-primary text-primary-foreground"
-                            : "bg-muted text-foreground"
+                            ? answerOptionSelectedBadgeClass
+                            : answerOptionDefaultBadgeClass
                       }`}
                     >
                       {answer.id}
@@ -460,7 +467,7 @@ export function ExamClient({ questions }: ExamClientProps) {
               type="button"
               onClick={() => finishExam()}
               disabled={isAnswering || !allAnswered}
-              className="inline-flex min-h-11 w-full cursor-pointer items-center justify-center rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60 sm:ml-auto sm:w-auto"
+              className={`${primaryButtonBaseClass} w-full cursor-pointer px-5 sm:ml-auto sm:w-auto`}
             >
               Terminar simulacro
             </button>

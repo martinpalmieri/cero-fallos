@@ -96,7 +96,7 @@ export function FirstCarAdvisorClient() {
         <button
           type="button"
           onClick={startQuiz}
-          className="inline-flex min-h-11 w-full cursor-pointer items-center justify-center rounded-full bg-primary px-6 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90 sm:w-fit"
+          className="inline-flex min-h-11 w-full cursor-pointer items-center justify-center rounded-full bg-primary px-6 text-sm font-semibold text-primary-foreground transition-opacity hover:bg-primary-hover sm:w-fit"
         >
           Empezar recomendador
         </button>
@@ -137,7 +137,7 @@ export function FirstCarAdvisorClient() {
           />
         </div>
         <fieldset className="flex flex-col gap-4">
-          <legend className="font-serif text-xl font-semibold text-foreground sm:text-2xl">
+          <legend className="font-heading text-xl font-semibold text-foreground sm:text-2xl">
             {currentQuestion.question}
           </legend>
           <div className="flex flex-col gap-2 sm:grid sm:grid-cols-2">
@@ -151,7 +151,7 @@ export function FirstCarAdvisorClient() {
                   aria-pressed={isSelected}
                   className={`inline-flex min-h-11 w-full cursor-pointer items-center rounded-xl border px-4 py-3 text-left text-sm font-medium transition-colors ${
                     isSelected
-                      ? "border-primary bg-primary/10 text-foreground ring-2 ring-primary ring-offset-2"
+                      ? "border-primary bg-warning-soft text-foreground ring-2 ring-primary ring-offset-2"
                       : "border-border bg-surface text-foreground hover:border-foreground/30 hover:bg-muted/30"
                   }`}
                 >
@@ -169,7 +169,7 @@ export function FirstCarAdvisorClient() {
     return (
       <div className="flex flex-col gap-8">
         <div className="rounded-2xl border border-border bg-surface p-6">
-          <h3 className="font-serif text-xl font-semibold text-foreground">
+          <h3 className="font-heading text-xl font-semibold text-foreground">
             Tu perfil
           </h3>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
@@ -195,7 +195,7 @@ export function FirstCarAdvisorClient() {
         </ul>
 
         <div className="rounded-2xl border border-border bg-surface p-6">
-          <h3 className="font-serif text-lg font-semibold text-foreground">
+          <h3 className="font-heading text-lg font-semibold text-foreground">
             Qué evitar
           </h3>
           <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-muted-foreground">
@@ -206,7 +206,7 @@ export function FirstCarAdvisorClient() {
         </div>
 
         <div className="rounded-2xl border border-border bg-accent/30 p-6">
-          <h3 className="font-serif text-lg font-semibold text-foreground">
+          <h3 className="font-heading text-lg font-semibold text-foreground">
             Checklist rápida
           </h3>
           <ul className="mt-3 grid gap-2 sm:grid-cols-2">
@@ -238,7 +238,7 @@ export function FirstCarAdvisorClient() {
             onClick={() =>
               trackFirstCarCtaClicked({ source: "quiz_result" })
             }
-            className="inline-flex min-h-11 w-full cursor-pointer items-center justify-center rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90 sm:w-auto"
+            className="inline-flex min-h-11 w-full cursor-pointer items-center justify-center rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground transition-opacity hover:bg-primary-hover sm:w-auto"
           >
             Revisar un anuncio (próximamente)
           </a>
@@ -261,7 +261,7 @@ function ProfileCard({ profile }: { profile: FirstCarProfile }) {
   return (
     <article className="flex h-full flex-col gap-4 rounded-2xl border border-border bg-surface p-5">
       <div>
-        <h3 className="font-serif text-lg font-semibold text-foreground">
+        <h3 className="font-heading text-lg font-semibold text-foreground">
           {profile.name}
         </h3>
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">

@@ -7,6 +7,7 @@ import {
 } from "@/lib/questionReports/localQuestionReports";
 import { trackQuestionReported } from "@/lib/analytics/events";
 import { submitQuestionReport } from "@/lib/questionReports/submitQuestionReport";
+import { primaryButtonBaseClass } from "@/lib/ui/buttonClasses";
 
 type QuestionTrustPanelProps = {
   questionId: string;
@@ -181,7 +182,7 @@ export function QuestionTrustPanel({
         <p
           role="status"
           aria-live="polite"
-          className="rounded-lg border border-success/30 bg-success/10 px-3 py-2 text-success"
+          className="rounded-lg border border-success bg-success-soft px-3 py-2 text-success"
         >
           {successMessage}
         </p>
@@ -190,7 +191,7 @@ export function QuestionTrustPanel({
           onSubmit={handleSubmit}
           className="flex flex-col gap-3 rounded-lg border border-border bg-background px-3 py-3 text-sm text-foreground"
         >
-          <h3 className="font-serif text-base font-semibold text-foreground">
+          <h3 className="font-heading text-base font-semibold text-foreground">
             Avisar de un posible error
           </h3>
           <label className="flex flex-col gap-1">
@@ -227,7 +228,7 @@ export function QuestionTrustPanel({
             <button
               type="submit"
               disabled={isSubmitting}
-              className="cursor-pointer rounded-full bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
+              className={`${primaryButtonBaseClass} cursor-pointer px-4 py-2 text-xs`}
             >
               {isSubmitting ? "Enviando…" : "Enviar aviso"}
             </button>

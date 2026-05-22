@@ -196,7 +196,7 @@ export function DrivingGameClient({ questions }: DrivingGameClientProps) {
       <main className="flex flex-1 flex-col">
         <div className={`${shellClass} pb-8`}>
           <header>
-            <h1 className="font-serif text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
+            <h1 className="font-heading text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
               {passedRoute ? "Ruta completada" : "Ruta terminada"}
             </h1>
           </header>
@@ -217,7 +217,7 @@ export function DrivingGameClient({ questions }: DrivingGameClientProps) {
                 ? "Buena ruta. Has llegado con menos de 3 fallos."
                 : "Has llegado, pero conviene repasar antes de hacer un simulacro."}
             </p>
-            <p className="font-serif text-lg font-semibold text-foreground">
+            <p className="font-heading text-lg font-semibold text-foreground">
               {correctCount} correctas de {questionCount}
             </p>
             <p className="text-sm text-muted-foreground">
@@ -229,7 +229,7 @@ export function DrivingGameClient({ questions }: DrivingGameClientProps) {
               <button
                 type="button"
                 onClick={() => window.location.reload()}
-                className="inline-flex min-h-11 w-full cursor-pointer items-center justify-center rounded-sm border-2 border-foreground bg-primary px-4 text-sm font-semibold text-primary-foreground shadow-[3px_3px_0_0_var(--foreground)] hover:opacity-90 sm:w-auto"
+                className="inline-flex min-h-11 w-full cursor-pointer items-center justify-center rounded-sm border-2 border-foreground bg-primary px-4 text-sm font-semibold text-primary-foreground shadow-[3px_3px_0_0_var(--foreground)] hover:bg-primary-hover sm:w-auto"
               >
                 Jugar otra vez
               </button>
@@ -268,7 +268,7 @@ export function DrivingGameClient({ questions }: DrivingGameClientProps) {
     <main className="flex flex-1 flex-col">
       <div className={`${shellClass} pb-8`}>
         <header className="space-y-0.5">
-          <h1 className="font-serif text-base font-semibold tracking-tight text-foreground sm:text-xl">
+          <h1 className="font-heading text-base font-semibold tracking-tight text-foreground sm:text-xl">
             Ruta de autoescuela
           </h1>
           <p className="text-xs font-medium text-muted-foreground sm:hidden">
@@ -323,15 +323,15 @@ export function DrivingGameClient({ questions }: DrivingGameClientProps) {
               if (hasAnswered) {
                 if (isSelected && lastAnswerCorrect) {
                   stateClass =
-                    "cursor-default border-success bg-success/10 ring-1 ring-success/50";
+                    "cursor-default border-success bg-success-soft ring-1 ring-success/50";
                   badgeClass = "bg-success text-white";
                 } else if (isSelected && !lastAnswerCorrect) {
                   stateClass =
-                    "cursor-default border-danger bg-danger/10 ring-1 ring-danger/50";
+                    "cursor-default border-danger bg-danger-soft ring-1 ring-danger/50";
                   badgeClass = "bg-danger text-white";
                 } else if (isCorrectAnswer && !lastAnswerCorrect) {
                   stateClass =
-                    "cursor-default border-success bg-success/10";
+                    "cursor-default border-success bg-success-soft";
                   badgeClass = "bg-success text-white";
                 } else {
                   stateClass =
@@ -367,7 +367,7 @@ export function DrivingGameClient({ questions }: DrivingGameClientProps) {
               ref={nextButtonRef}
               type="button"
               onClick={goNext}
-              className="mt-4 inline-flex min-h-11 w-full cursor-pointer items-center justify-center rounded-sm border-2 border-foreground bg-primary px-4 text-sm font-semibold text-primary-foreground shadow-[2px_2px_0_0_#102819] hover:opacity-90"
+              className="mt-4 inline-flex min-h-11 w-full cursor-pointer items-center justify-center rounded-sm border-2 border-foreground bg-primary px-4 text-sm font-semibold text-primary-foreground shadow-[2px_2px_0_0_#061E33] hover:bg-primary-hover"
             >
               {status === "feedback"
                 ? "Entendido, seguimos"

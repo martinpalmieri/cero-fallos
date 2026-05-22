@@ -6,6 +6,17 @@ import { CopyResultButton } from "@/components/CopyResultButton";
 import { QuestionProgressIndicators } from "@/components/QuestionProgressIndicators";
 import { QuestionTrustPanel } from "@/components/QuestionTrustPanel";
 import {
+  answerOptionCorrectBadgeClass,
+  answerOptionCorrectClass,
+  answerOptionCorrectRevealClass,
+  answerOptionDefaultBadgeClass,
+  answerOptionDefaultClass,
+  answerOptionDimmedClass,
+  answerOptionWrongBadgeClass,
+  answerOptionWrongClass,
+} from "@/lib/ui/answerOptionStyles";
+import { primaryButtonBaseClass } from "@/lib/ui/buttonClasses";
+import {
   trackPracticeAnswered,
   trackPracticeCompleted,
   trackPracticeStarted,
@@ -171,7 +182,7 @@ export function PracticeClient({ questions }: PracticeClientProps) {
       <main className="flex flex-1 flex-col">
         <div className={`${containerClass} flex flex-col gap-8 pb-12 pt-4`}>
           <header className="flex flex-col gap-1">
-            <h1 className="font-serif text-2xl font-semibold tracking-tight text-foreground sm:text-3xl lg:text-4xl">
+            <h1 className="font-heading text-2xl font-semibold tracking-tight text-foreground sm:text-3xl lg:text-4xl">
               Sesión terminada
             </h1>
             <p className="text-sm text-muted-foreground">
@@ -182,12 +193,12 @@ export function PracticeClient({ questions }: PracticeClientProps) {
           <div
             className={`rounded-2xl border px-6 py-8 text-center ${
               passed
-                ? "border-success/30 bg-success/10"
-                : "border-danger/30 bg-danger/10"
+                ? "border-success bg-success-soft"
+                : "border-danger bg-danger-soft"
             }`}
           >
             <p
-              className={`font-serif text-3xl font-semibold ${
+              className={`font-heading text-3xl font-semibold ${
                 passed ? "text-success" : "text-danger"
               }`}
             >
@@ -207,7 +218,7 @@ export function PracticeClient({ questions }: PracticeClientProps) {
             <button
               type="button"
               onClick={() => window.location.reload()}
-              className="inline-flex min-h-11 w-full cursor-pointer items-center justify-center rounded-full bg-primary px-6 text-sm font-semibold text-primary-foreground hover:opacity-90 sm:w-auto"
+              className="inline-flex min-h-11 w-full cursor-pointer items-center justify-center rounded-full bg-primary px-6 text-sm font-semibold text-primary-foreground hover:bg-primary-hover sm:w-auto"
             >
               Practicar otra vez
             </button>
@@ -242,7 +253,7 @@ export function PracticeClient({ questions }: PracticeClientProps) {
                   return (
                     <li
                       key={question.id}
-                      className="flex flex-col gap-4 rounded-2xl border border-border bg-surface p-6"
+                      className="flex flex-col gap-4 rounded-card border border-border bg-surface shadow-card p-6"
                     >
                       <p className="text-xs text-muted-foreground">
                         {getTopicLabel(question.topic)}
@@ -251,13 +262,13 @@ export function PracticeClient({ questions }: PracticeClientProps) {
                         {question.question}
                       </p>
                       <div className="flex flex-col gap-2 text-sm">
-                        <p className="rounded-xl border border-danger/30 bg-danger/5 px-4 py-3">
+                        <p className="rounded-xl border border-danger bg-danger-soft px-4 py-3">
                           <span className="font-semibold text-danger">
                             Tu respuesta:{" "}
                           </span>
                           {getAnswerText(question, mistake.selectedAnswerId)}
                         </p>
-                        <p className="rounded-xl border border-success/30 bg-success/5 px-4 py-3">
+                        <p className="rounded-xl border border-success bg-success-soft px-4 py-3">
                           <span className="font-semibold text-success">
                             Respuesta correcta:{" "}
                           </span>
@@ -329,7 +340,7 @@ export function PracticeClient({ questions }: PracticeClientProps) {
           ) : null}
         </div>
 
-        <article className="flex flex-col gap-4 rounded-2xl border border-border bg-surface p-4 sm:gap-5 sm:p-6 lg:p-8">
+        <article className="flex flex-col gap-4 rounded-card border border-border bg-surface shadow-card p-4 sm:gap-5 sm:p-6 lg:p-8">
           <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-muted-foreground">
             <span className="font-medium">Pregunta {currentIndex + 1}</span>
             <span>{getTopicLabel(currentQuestion.topic)}</span>
@@ -345,26 +356,22 @@ export function PracticeClient({ questions }: PracticeClientProps) {
               const isCorrectAnswer =
                 answer.id === currentQuestion.correctAnswerId;
 
-              let stateClass =
-                "cursor-pointer border-border bg-background hover:bg-muted/30";
-              let badgeClass = "bg-muted text-foreground";
+              let stateClass = answerOptionDefaultClass;
+              let badgeClass = answerOptionDefaultBadgeClass;
 
               if (hasAnswered) {
                 if (isSelected && currentAnswer?.isCorrect) {
-                  stateClass =
-                    "cursor-default border-success bg-success/10 ring-2 ring-success/40";
-                  badgeClass = "bg-success text-white";
+                  stateClass = answerOptionCorrectClass;
+                  badgeClass = answerOptionCorrectBadgeClass;
                 } else if (isSelected && !currentAnswer?.isCorrect) {
-                  stateClass =
-                    "cursor-default border-danger bg-danger/10 ring-2 ring-danger/40";
-                  badgeClass = "bg-danger text-white";
+                  stateClass = answerOptionWrongClass;
+                  badgeClass = answerOptionWrongBadgeClass;
                 } else if (isCorrectAnswer) {
-                  stateClass =
-                    "cursor-default border-success bg-success/10";
-                  badgeClass = "bg-success text-white";
+                  stateClass = answerOptionCorrectRevealClass;
+                  badgeClass = answerOptionCorrectBadgeClass;
                 } else {
-                  stateClass =
-                    "cursor-default border-border bg-background opacity-60";
+                  stateClass = answerOptionDimmedClass;
+                  badgeClass = answerOptionDefaultBadgeClass;
                 }
               }
 
@@ -377,9 +384,7 @@ export function PracticeClient({ questions }: PracticeClientProps) {
                     aria-pressed={isSelected}
                     className={`flex min-h-11 w-full items-start gap-3 rounded-xl border px-4 py-3.5 text-left text-base transition-colors disabled:cursor-default sm:gap-4 sm:py-4 ${stateClass}`}
                   >
-                    <span
-                      className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-sm font-semibold ${badgeClass}`}
-                    >
+                    <span className={badgeClass}>
                       {answer.id}
                     </span>
                     <span className="pt-1 leading-relaxed text-foreground">
@@ -395,11 +400,11 @@ export function PracticeClient({ questions }: PracticeClientProps) {
             <div
               aria-live="polite"
               className={`flex flex-col gap-3 rounded-xl p-4 ${
-                currentAnswer.isCorrect ? "bg-success/10" : "bg-danger/10"
+                currentAnswer.isCorrect ? "bg-success-soft" : "bg-danger-soft"
               }`}
             >
               <p
-                className={`font-serif text-lg font-semibold ${
+                className={`font-heading text-lg font-semibold ${
                   currentAnswer.isCorrect ? "text-success" : "text-danger"
                 }`}
               >
@@ -436,7 +441,7 @@ export function PracticeClient({ questions }: PracticeClientProps) {
               type="button"
               onClick={goNext}
               disabled={!hasAnswered}
-              className="inline-flex min-h-11 w-full cursor-pointer items-center justify-center rounded-full bg-primary px-6 text-sm font-semibold text-primary-foreground hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40 sm:w-auto"
+              className={`${primaryButtonBaseClass} w-full cursor-pointer sm:w-auto`}
             >
               {isLastQuestion ? "Ver resultado" : "Siguiente pregunta"}
             </button>

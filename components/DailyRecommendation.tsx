@@ -128,13 +128,13 @@ export function DailyRecommendation({ questions }: DailyRecommendationProps) {
     : null;
 
   return (
-    <div className="flex h-full flex-col gap-5 rounded-2xl border border-border bg-surface p-6 sm:p-8">
+    <div className="flex flex-col gap-5 rounded-card border border-border bg-surface p-6 shadow-card sm:p-8">
       <div className="flex flex-col gap-3">
-        <span className="inline-flex w-fit items-center rounded-full bg-accent px-3 py-1 text-xs font-semibold uppercase tracking-wide text-foreground">
+        <span className="badge inline-flex w-fit items-center rounded-full bg-muted px-3 py-1 text-xs font-bold uppercase tracking-[0.08em] text-foreground">
           Sesión recomendada
         </span>
         <div className="flex flex-col gap-2">
-          <h2 className="font-serif text-2xl font-semibold leading-tight text-foreground sm:text-3xl">
+          <h2 className="font-heading text-2xl font-extrabold leading-tight tracking-tight text-foreground sm:text-3xl">
             {recommendation.title}
           </h2>
           <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
@@ -146,13 +146,13 @@ export function DailyRecommendation({ questions }: DailyRecommendationProps) {
       <div>
         <Link
           href={recommendation.ctaHref}
-          className="inline-flex h-12 items-center justify-center rounded-full bg-primary px-6 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90"
+          className="inline-flex min-h-11 w-fit items-center justify-center rounded-full bg-primary px-6 py-2.5 text-sm font-extrabold text-primary-foreground shadow-soft transition-colors hover:bg-primary-hover"
         >
           {recommendation.ctaLabel}
         </Link>
       </div>
 
-      <dl className="mt-auto flex flex-col gap-1 rounded-xl border border-border bg-background px-4 py-3 text-sm text-muted-foreground">
+      <dl className="flex flex-col gap-1 rounded-xl border border-border bg-background px-4 py-3 text-sm text-muted-foreground">
         <div className="flex items-baseline justify-between gap-3">
           <dt className="text-xs font-semibold uppercase tracking-wide">
             Constancia

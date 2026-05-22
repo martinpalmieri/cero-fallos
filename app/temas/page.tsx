@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { TopicIconChip } from "@/lib/ui/icons";
 import { getPublishedQuestions } from "@/lib/questions/loadQuestions";
 import { getTopicLabel } from "@/lib/questions/topics";
 
@@ -47,7 +48,7 @@ export default function TopicsIndexPage() {
     <main className="flex flex-1 flex-col">
       <section className={`${containerClass} pb-8 pt-4 sm:pt-8`}>
         <div className="flex flex-col gap-4">
-          <h1 className="font-serif text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+          <h1 className="font-heading text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
             Practicar por temas
           </h1>
           <p className="max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
@@ -75,16 +76,17 @@ export default function TopicsIndexPage() {
               <li key={row.id}>
                 <Link
                   href={`/temas/${row.id}`}
-                  className="flex min-h-[5.5rem] flex-col gap-3 rounded-2xl border border-border bg-surface p-4 transition-colors hover:border-foreground/30 sm:p-5"
+                  className="flex min-h-[5.5rem] flex-col gap-3 rounded-card border border-border bg-surface p-4 shadow-soft transition-colors hover:border-border-strong hover:bg-muted/60 sm:p-5"
                 >
                   <div className="flex items-start justify-between gap-3">
-                    <h2 className="font-serif text-lg font-semibold text-foreground">
-                      {row.label}
-                    </h2>
-                    <span className="rounded-full bg-muted px-2.5 py-0.5 text-xs font-semibold tabular-nums text-muted-foreground">
+                    <TopicIconChip topicId={row.id} />
+                    <span className="font-heading rounded-full bg-muted px-3 py-1 text-xs font-bold tabular-nums text-muted-foreground">
                       {row.count}
                     </span>
                   </div>
+                  <h2 className="font-heading text-lg font-semibold text-foreground">
+                    {row.label}
+                  </h2>
                   <p className="text-sm text-muted-foreground">
                     {row.count} {row.count === 1 ? "pregunta" : "preguntas"}
                   </p>
