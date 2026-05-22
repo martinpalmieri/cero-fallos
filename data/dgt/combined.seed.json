@@ -8100,6 +8100,5512 @@
       },
       "createdAt": "2026-05-19T00:00:00.000Z",
       "updatedAt": "2026-05-19T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-senales-001",
+      "license": "B",
+      "status": "draft",
+      "topic": "senales",
+      "subtopic": "semaforo-amarillo",
+      "question": "En un semáforo, la luz amarilla fija indica que...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "debe acelerar para pasar antes de que cambie a rojo."
+        },
+        {
+          "id": "B",
+          "text": "el semáforo va a cambiar a rojo y, si puede detenerse con seguridad, debe hacerlo."
+        },
+        {
+          "id": "C",
+          "text": "tiene prioridad sobre los peatones que crucen."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "El amarillo fijo anuncia el cambio inminente a rojo. Si aún puede detenerse sin riesgo ni frenazo brusco, debe hacerlo; solo continúa si ya está tan cerca que parar sería peligroso.",
+      "difficulty": "medium",
+      "tags": [
+        "semaforo",
+        "amarillo-fijo",
+        "senales"
+      ],
+      "sourceType": "law",
+      "source": {
+        "title": "Reglamento General de Circulación",
+        "note": "Pregunta redactada con texto propio a partir de la normativa."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-senales-002",
+      "license": "B",
+      "status": "draft",
+      "topic": "senales",
+      "subtopic": "semaforo-amarillo",
+      "question": "Un semáforo con luz amarilla intermitente significa que...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "debe detenerse obligatoriamente antes de la línea de detención."
+        },
+        {
+          "id": "B",
+          "text": "debe extremar la precaución y ceder el paso si fuera necesario, como en una intersección sin señalizar."
+        },
+        {
+          "id": "C",
+          "text": "tiene prioridad absoluta frente a cualquier otro usuario."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "El amarillo intermitente no obliga a detenerse siempre: advierte de peligro o intersección conflictiva y exige circular con prudencia y ceder el paso cuando corresponda, no confundirlo con el amarillo fijo previo al rojo.",
+      "difficulty": "hard",
+      "tags": [
+        "semaforo",
+        "amarillo-intermitente",
+        "senales"
+      ],
+      "sourceType": "law",
+      "source": {
+        "title": "Reglamento General de Circulación",
+        "note": "Pregunta redactada con texto propio a partir de la normativa."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-senales-003",
+      "license": "B",
+      "status": "draft",
+      "topic": "senales",
+      "subtopic": "linea-continua",
+      "question": "Una línea longitudinal continua blanca entre carriles del mismo sentido...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "permite cambiar de carril si no viene nadie."
+        },
+        {
+          "id": "B",
+          "text": "prohíbe traspasarla para adelantar o cambiar de carril, salvo excepciones como adelantar ciclistas."
+        },
+        {
+          "id": "C",
+          "text": "solo indica que la calzada está mojada."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "La línea continua separa sentidos o carriles y no puede traspasarse para adelantar o cambiar de carril. Confundirla con una discontinua es un error habitual en el examen.",
+      "difficulty": "hard",
+      "tags": [
+        "marcas",
+        "linea-continua",
+        "senales"
+      ],
+      "sourceType": "law",
+      "source": {
+        "title": "Reglamento General de Circulación",
+        "note": "Pregunta redactada con texto propio a partir de la normativa."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-senales-004",
+      "license": "B",
+      "status": "draft",
+      "topic": "senales",
+      "subtopic": "linea-discontinua",
+      "question": "Una línea discontinua longitudinal en la calzada...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "prohíbe siempre el cambio de carril."
+        },
+        {
+          "id": "B",
+          "text": "permite cambiar de carril o adelantar cuando sea seguro."
+        },
+        {
+          "id": "C",
+          "text": "obliga a circular por el arcén."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "La línea discontinua delimita carriles y permite cambiar de carril o adelantar si las condiciones lo permiten. La continua, en cambio, lo prohíbe salvo casos muy concretos.",
+      "difficulty": "medium",
+      "tags": [
+        "marcas",
+        "linea-discontinua",
+        "senales"
+      ],
+      "sourceType": "law",
+      "source": {
+        "title": "Reglamento General de Circulación",
+        "note": "Pregunta redactada con texto propio a partir de la normativa."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-senales-005",
+      "license": "B",
+      "status": "draft",
+      "topic": "senales",
+      "subtopic": "prohibicion",
+      "question": "Las señales circulares con fondo blanco, borde rojo y pictograma negro son de...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "prohibición."
+        },
+        {
+          "id": "B",
+          "text": "obligación."
+        },
+        {
+          "id": "C",
+          "text": "advertencia de peligro."
+        }
+      ],
+      "correctAnswerId": "A",
+      "explanation": "El fondo blanco con borde rojo y símbolo negro identifica señales de prohibición. Las de obligación suelen ser azules y las de peligro triangulares.",
+      "difficulty": "easy",
+      "tags": [
+        "senal-prohibicion",
+        "senales"
+      ],
+      "sourceType": "manual",
+      "source": {
+        "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
+        "note": "Usado como fuente pedagógica. Pregunta redactada de forma propia."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-senales-006",
+      "license": "B",
+      "status": "draft",
+      "topic": "senales",
+      "subtopic": "obligacion",
+      "question": "Las señales circulares azules con pictograma blanco indican...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "peligro próximo."
+        },
+        {
+          "id": "B",
+          "text": "obligación de realizar la maniobra o trayectoria que señalan."
+        },
+        {
+          "id": "C",
+          "text": "información turística."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "Las señales azules circulares son de obligación: imponen una conducta concreta, como girar a la derecha o usar un carril determinado.",
+      "difficulty": "easy",
+      "tags": [
+        "senal-obligacion",
+        "senales"
+      ],
+      "sourceType": "manual",
+      "source": {
+        "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
+        "note": "Usado como fuente pedagógica. Pregunta redactada de forma propia."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-senales-007",
+      "license": "B",
+      "status": "draft",
+      "topic": "senales",
+      "subtopic": "peligro",
+      "question": "Las señales triangulares con borde rojo y fondo blanco advierten de...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "peligro en la vía o en sus proximidades."
+        },
+        {
+          "id": "B",
+          "text": "fin de una prohibición."
+        },
+        {
+          "id": "C",
+          "text": "obligación de detenerse."
+        }
+      ],
+      "correctAnswerId": "A",
+      "explanation": "El triángulo con borde rojo es la señal de peligro: advierte de un riesgo al que debe adaptar la velocidad y la atención.",
+      "difficulty": "easy",
+      "tags": [
+        "senal-peligro",
+        "senales"
+      ],
+      "sourceType": "manual",
+      "source": {
+        "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
+        "note": "Usado como fuente pedagógica. Pregunta redactada de forma propia."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-senales-008",
+      "license": "B",
+      "status": "draft",
+      "topic": "senales",
+      "subtopic": "stop",
+      "question": "Ante una señal STOP, el conductor debe...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "reducir la velocidad y seguir si no circula nadie."
+        },
+        {
+          "id": "B",
+          "text": "detener el vehículo por completo y ceder el paso antes de continuar."
+        },
+        {
+          "id": "C",
+          "text": "detenerse solo si hay un agente presente."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "STOP exige detención total, no basta con reducir. Después debe ceder el paso a quien tenga prioridad en la vía a la que se incorpora.",
+      "difficulty": "easy",
+      "tags": [
+        "stop",
+        "senales"
+      ],
+      "sourceType": "law",
+      "source": {
+        "title": "Reglamento General de Circulación",
+        "note": "Pregunta redactada con texto propio a partir de la normativa."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-senales-009",
+      "license": "B",
+      "status": "draft",
+      "topic": "senales",
+      "subtopic": "ceda-paso",
+      "question": "La señal de CEDA EL PASO obliga a...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "detener siempre el vehículo aunque no circule nadie."
+        },
+        {
+          "id": "B",
+          "text": "ceder el paso a los vehículos que circulen por la vía a la que se accede, deteniéndose si es necesario."
+        },
+        {
+          "id": "C",
+          "text": "tener prioridad sobre todos los vehículos."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "Ceda el paso implica ceder a quien circule por la vía preferente; solo hay que detenerse si hace falta. No es igual que STOP, que exige detención siempre.",
+      "difficulty": "easy",
+      "tags": [
+        "ceda-paso",
+        "senales"
+      ],
+      "sourceType": "law",
+      "source": {
+        "title": "Reglamento General de Circulación",
+        "note": "Pregunta redactada con texto propio a partir de la normativa."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-senales-010",
+      "license": "B",
+      "status": "draft",
+      "topic": "senales",
+      "subtopic": "agente",
+      "question": "Si las indicaciones de un agente regulan el tráfico contradicen un semáforo o una señal, debe obedecer...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "el semáforo, porque es automático."
+        },
+        {
+          "id": "B",
+          "text": "el agente, porque sus señales prevalecen en ese momento."
+        },
+        {
+          "id": "C",
+          "text": "la señal vertical, porque es permanente."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "Las órdenes del agente prevalecen sobre semáforos y señales cuando regulan el tráfico. Ignorar al agente por obedecer un semáforo en rojo que él indica saltar es un error grave.",
+      "difficulty": "medium",
+      "tags": [
+        "agente",
+        "senalizacion",
+        "senales"
+      ],
+      "sourceType": "law",
+      "source": {
+        "title": "Reglamento General de Circulación",
+        "note": "Pregunta redactada con texto propio a partir de la normativa."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-senales-011",
+      "license": "B",
+      "status": "draft",
+      "topic": "senales",
+      "subtopic": "balizamiento",
+      "question": "Conos o balizas que delimitan un carril obligan a...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "circular por el carril que dejan libre y no invadir el tramo señalizado."
+        },
+        {
+          "id": "B",
+          "text": "detenerse inmediatamente en cualquier caso."
+        },
+        {
+          "id": "C",
+          "text": "adelantar por el arcén si hay prisa."
+        }
+      ],
+      "correctAnswerId": "A",
+      "explanation": "El balizamiento delimita un trazado provisional u obra: hay que seguir el carril permitido y no invadir la zona señalizada, aunque parezca despejada.",
+      "difficulty": "medium",
+      "tags": [
+        "conos",
+        "balizamiento",
+        "senales"
+      ],
+      "sourceType": "law",
+      "source": {
+        "title": "Reglamento General de Circulación",
+        "note": "Pregunta redactada con texto propio a partir de la normativa."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-senales-012",
+      "license": "B",
+      "status": "draft",
+      "topic": "senales",
+      "subtopic": "paso-nivel",
+      "question": "En un paso a nivel, si las barreras o semibarreras están en movimiento o ya cerradas, debe...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "acelerar para pasar antes de que bajen del todo."
+        },
+        {
+          "id": "B",
+          "text": "detenerse y no intentar pasar hasta que estén completamente abiertas."
+        },
+        {
+          "id": "C",
+          "text": "pasar con precaución por el hueco que quede."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "Cuando las barreras bajan o están cerradas, está prohibido entrar en el paso a nivel. Adelantar o colarse es una de las maniobras más peligrosas y sancionadas.",
+      "difficulty": "hard",
+      "tags": [
+        "paso-nivel",
+        "barreras",
+        "senales"
+      ],
+      "sourceType": "law",
+      "source": {
+        "title": "Reglamento General de Circulación",
+        "note": "Pregunta redactada con texto propio a partir de la normativa."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-senales-013",
+      "license": "B",
+      "status": "draft",
+      "topic": "senales",
+      "subtopic": "paso-nivel",
+      "question": "La señal de CRUZ DE SAN ANDRÉS o la baliza de paso a nivel advierten de...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "un cruce ferroviario con o sin barreras."
+        },
+        {
+          "id": "B",
+          "text": "una zona escolar exclusivamente."
+        },
+        {
+          "id": "C",
+          "text": "un estrechamiento de calzada."
+        }
+      ],
+      "correctAnswerId": "A",
+      "explanation": "Estas señales marcan la proximidad de un cruce con vía férrea. Debe reducir la velocidad y estar preparado para detenerse si procede.",
+      "difficulty": "medium",
+      "tags": [
+        "paso-nivel",
+        "senal-peligro",
+        "senales"
+      ],
+      "sourceType": "manual",
+      "source": {
+        "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
+        "note": "Usado como fuente pedagógica. Pregunta redactada de forma propia."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-senales-014",
+      "license": "B",
+      "status": "draft",
+      "topic": "senales",
+      "subtopic": "agente-luz",
+      "question": "Si un agente balancea una luz roja o amarilla hacia su vehículo, debe...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "acelerar para pasar antes de que cambie la señal."
+        },
+        {
+          "id": "B",
+          "text": "detenerse ante la señal del agente, respetando su posición y alcance."
+        },
+        {
+          "id": "C",
+          "text": "ignorarla si el semáforo está en verde."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "La señal luminosa del agente obliga a detenerse a quien se dirige. No se puede usar el semáforo para contradecir una orden expresa del agente que regula el tráfico.",
+      "difficulty": "hard",
+      "tags": [
+        "agente",
+        "senal-luminosa",
+        "senales"
+      ],
+      "sourceType": "law",
+      "source": {
+        "title": "Reglamento General de Circulación",
+        "note": "Pregunta redactada con texto propio a partir de la normativa."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-senales-015",
+      "license": "B",
+      "status": "draft",
+      "topic": "senales",
+      "subtopic": "fin-prohibicion",
+      "question": "Una señal circular con franjas negras diagonales sobre fondo blanco y borde rojo indica...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "peligro por obras."
+        },
+        {
+          "id": "B",
+          "text": "fin de la prohibición señalizada anteriormente."
+        },
+        {
+          "id": "C",
+          "text": "obligación de girar."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "Es la señal de fin de prohibición: levanta la restricción que había una señal previa, por ejemplo fin de prohibido adelantar.",
+      "difficulty": "medium",
+      "tags": [
+        "fin-prohibicion",
+        "senales"
+      ],
+      "sourceType": "manual",
+      "source": {
+        "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
+        "note": "Usado como fuente pedagógica. Pregunta redactada de forma propia."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-senales-016",
+      "license": "B",
+      "status": "draft",
+      "topic": "senales",
+      "subtopic": "carril",
+      "question": "Flechas reversibles pintadas en el pavimento sobre fondo rojo indican que...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "el carril es reversible y solo puede usarse cuando las señales lo permitan."
+        },
+        {
+          "id": "B",
+          "text": "el carril es siempre de sentido contrario al habitual."
+        },
+        {
+          "id": "C",
+          "text": "puede circular por él a cualquier hora."
+        }
+      ],
+      "correctAnswerId": "A",
+      "explanation": "El carril reversible cambia de sentido según señalización luminosa o paneles. Usarlo cuando está cerrado para su sentido supone circular en contra y es muy peligroso.",
+      "difficulty": "hard",
+      "tags": [
+        "carril-reversible",
+        "marcas",
+        "senales"
+      ],
+      "sourceType": "law",
+      "source": {
+        "title": "Reglamento General de Circulación",
+        "note": "Pregunta redactada con texto propio a partir de la normativa."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-senales-017",
+      "license": "B",
+      "status": "draft",
+      "topic": "senales",
+      "subtopic": "carril-vao",
+      "question": "Un carril VAO está destinado, como norma general, a vehículos con...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "más de dos ocupantes u otros vehículos autorizados según la señalización."
+        },
+        {
+          "id": "B",
+          "text": "cualquier turismo aunque vaya solo el conductor."
+        },
+        {
+          "id": "C",
+          "text": "solo vehículos eléctricos sin más condiciones."
+        }
+      ],
+      "correctAnswerId": "A",
+      "explanation": "El carril VAO busca compartir vehículo: su uso depende de la señal, pero lo habitual es ocupación múltiple o vehículos autorizados. Circular solo cuando exige compañeros es infracción.",
+      "difficulty": "hard",
+      "tags": [
+        "carril-vao",
+        "senales"
+      ],
+      "sourceType": "law",
+      "source": {
+        "title": "Ley sobre Tráfico, Circulación de Vehículos a Motor y Seguridad Vial",
+        "note": "Pregunta redactada con texto propio a partir de la normativa."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-senales-018",
+      "license": "B",
+      "status": "draft",
+      "topic": "senales",
+      "subtopic": "carril-adicional",
+      "question": "Un carril adicional circunstancial delimitado por marcas en zigzag...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "es permanente en autopista."
+        },
+        {
+          "id": "B",
+          "text": "solo puede usarse cuando la señalización lo habilita y desaparece cuando deja de estar operativo."
+        },
+        {
+          "id": "C",
+          "text": "sirve para aparcar en emergencia."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "El carril adicional se abre y cierra según necesidad de capacidad. Cuando deja de estar activo, debe abandonarse conforme a las señales, no tratarlo como carril normal siempre.",
+      "difficulty": "hard",
+      "tags": [
+        "carril-adicional",
+        "senales"
+      ],
+      "sourceType": "law",
+      "source": {
+        "title": "Reglamento General de Circulación",
+        "note": "Pregunta redactada con texto propio a partir de la normativa."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-senales-019",
+      "license": "B",
+      "status": "draft",
+      "topic": "senales",
+      "subtopic": "peatones",
+      "question": "Ante un paso para peatones señalizado sin semáforo, si un peatón va a entrar o está cruzando...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "tiene prioridad el vehículo si circula a poca velocidad."
+        },
+        {
+          "id": "B",
+          "text": "debe cederle el paso."
+        },
+        {
+          "id": "C",
+          "text": "solo debe ceder si el peatón lleva bastón blanco."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "En pasos señalizados debe ceder el paso al peatón que vaya a cruzar o esté cruzando. No esperar a que esté en mitad de la calzada si ya manifestó intención.",
+      "difficulty": "medium",
+      "tags": [
+        "paso-peatones",
+        "senales"
+      ],
+      "sourceType": "law",
+      "source": {
+        "title": "Reglamento General de Circulación",
+        "note": "Pregunta redactada con texto propio a partir de la normativa."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-senales-020",
+      "license": "B",
+      "status": "draft",
+      "topic": "senales",
+      "subtopic": "bicicleta",
+      "question": "Un carril bici delimitado por marcas o señales está reservado a...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "ciclos y, según normativa local, a VMP autorizados; no es un carril extra para adelantar con turismo."
+        },
+        {
+          "id": "B",
+          "text": "cualquier vehículo que quiera esquivar el tráfico."
+        },
+        {
+          "id": "C",
+          "text": "motocicletas de gran cilindrada siempre."
+        }
+      ],
+      "correctAnswerId": "A",
+      "explanation": "El carril bici protege a ciclistas y usuarios autorizados. Invadirlo con turismo para adelantar o esquivar colas está prohibido salvo cruce puntual en intersección.",
+      "difficulty": "medium",
+      "tags": [
+        "carril-bici",
+        "senales"
+      ],
+      "sourceType": "law",
+      "source": {
+        "title": "Reglamento General de Circulación",
+        "note": "Pregunta redactada con texto propio a partir de la normativa."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-senales-021",
+      "license": "B",
+      "status": "draft",
+      "topic": "senales",
+      "subtopic": "prohibido-estacionar",
+      "question": "La señal de prohibido estacionar significa que...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "no puede dejar el vehículo inmovilizado en esa zona, pero sí parar brevemente para subir o bajar personas."
+        },
+        {
+          "id": "B",
+          "text": "no puede ni detenerse ni estacionar en ningún caso."
+        },
+        {
+          "id": "C",
+          "text": "solo afecta a camiones."
+        }
+      ],
+      "correctAnswerId": "A",
+      "explanation": "Prohibido estacionar impide dejar el vehículo, pero la parada momentánea para embarque o desembarque puede estar permitida si no hay señal que también prohíba parar.",
+      "difficulty": "medium",
+      "tags": [
+        "estacionamiento",
+        "senal",
+        "senales"
+      ],
+      "sourceType": "law",
+      "source": {
+        "title": "Reglamento General de Circulación",
+        "note": "Pregunta redactada con texto propio a partir de la normativa."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-senales-022",
+      "license": "B",
+      "status": "draft",
+      "topic": "senales",
+      "subtopic": "prohibido-parar",
+      "question": "La señal de prohibido parar y estacionar implica que...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "puede estacionar si enciende las luces de emergencia."
+        },
+        {
+          "id": "B",
+          "text": "no puede detener el vehículo ni siquiera momentáneamente, salvo fuerza mayor."
+        },
+        {
+          "id": "C",
+          "text": "solo prohíbe aparcar de noche."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "Prohibido parar y estacionar es más restrictivo: no admite la parada breve. Confundirlo con solo prohibido estacionar es un clásico del examen teórico.",
+      "difficulty": "medium",
+      "tags": [
+        "parada",
+        "senal",
+        "senales"
+      ],
+      "sourceType": "law",
+      "source": {
+        "title": "Reglamento General de Circulación",
+        "note": "Pregunta redactada con texto propio a partir de la normativa."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-senales-023",
+      "license": "B",
+      "status": "draft",
+      "topic": "senales",
+      "subtopic": "velocidad-maxima",
+      "question": "Una señal circular con borde rojo y número negro sobre fondo blanco indica...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "velocidad mínima obligatoria."
+        },
+        {
+          "id": "B",
+          "text": "velocidad máxima permitida en ese tramo."
+        },
+        {
+          "id": "C",
+          "text": "velocidad recomendada sin carácter obligatorio."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "Es la señal de limitación de velocidad máxima: no puede superar ese valor en el tramo señalizado, aunque las condiciones parezcan permitir más.",
+      "difficulty": "easy",
+      "tags": [
+        "limite-velocidad",
+        "senales"
+      ],
+      "sourceType": "law",
+      "source": {
+        "title": "Reglamento General de Circulación",
+        "note": "Pregunta redactada con texto propio a partir de la normativa."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-senales-024",
+      "license": "B",
+      "status": "draft",
+      "topic": "senales",
+      "subtopic": "velocidad-minima",
+      "question": "Una señal circular azul con número blanco indica...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "velocidad mínima obligatoria en ese tramo."
+        },
+        {
+          "id": "B",
+          "text": "velocidad máxima permitida."
+        },
+        {
+          "id": "C",
+          "text": "distancia hasta la próxima salida."
+        }
+      ],
+      "correctAnswerId": "A",
+      "explanation": "La señal azul circular con número impone velocidad mínima: circular muy por debajo sin causa justificada puede obstaculizar el tráfico e incumplir la norma.",
+      "difficulty": "medium",
+      "tags": [
+        "velocidad-minima",
+        "senales"
+      ],
+      "sourceType": "law",
+      "source": {
+        "title": "Reglamento General de Circulación",
+        "note": "Pregunta redactada con texto propio a partir de la normativa."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-senales-025",
+      "license": "B",
+      "status": "draft",
+      "topic": "senales",
+      "subtopic": "calzada-resbaladiza",
+      "question": "La señal de calzada resbaladiza obliga principalmente a...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "aumentar la velocidad para salir pronto del tramo."
+        },
+        {
+          "id": "B",
+          "text": "moderar la velocidad y evitar frenadas o aceleraciones bruscas."
+        },
+        {
+          "id": "C",
+          "text": "circular por el arcén obligatoriamente."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "Advierte de baja adherencia: debe reducir velocidad y manejar suavemente volante, freno y acelerador para no perder control.",
+      "difficulty": "easy",
+      "tags": [
+        "peligro",
+        "adherencia",
+        "senales"
+      ],
+      "sourceType": "manual",
+      "source": {
+        "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
+        "note": "Usado como fuente pedagógica. Pregunta redactada de forma propia."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-prioridad-001",
+      "license": "B",
+      "status": "draft",
+      "topic": "prioridad",
+      "subtopic": "glorieta",
+      "question": "Al entrar en una glorieta, como norma general debe...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "tener prioridad sobre quien ya circula dentro."
+        },
+        {
+          "id": "B",
+          "text": "ceder el paso a los vehículos que ya circulan por la glorieta."
+        },
+        {
+          "id": "C",
+          "text": "detenerse siempre en el centro aunque esté vacía."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "En la glorieta tienen prioridad quienes ya circulan por ella. Al entrar debe cederles el paso, salvo señalización específica que indique lo contrario.",
+      "difficulty": "medium",
+      "tags": [
+        "glorieta",
+        "incorporacion",
+        "prioridad"
+      ],
+      "sourceType": "law",
+      "source": {
+        "title": "Reglamento General de Circulación",
+        "note": "Pregunta redactada con texto propio a partir de la normativa."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-prioridad-002",
+      "license": "B",
+      "status": "draft",
+      "topic": "prioridad",
+      "subtopic": "glorieta",
+      "question": "Dentro de una glorieta, si va a abandonarla por la segunda salida, debe señalizar...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "la salida con el intermitente derecho con antelación suficiente."
+        },
+        {
+          "id": "B",
+          "text": "solo al salir, sin señalizar antes."
+        },
+        {
+          "id": "C",
+          "text": "con luces de larga alcance."
+        }
+      ],
+      "correctAnswerId": "A",
+      "explanation": "Debe indicar con antelación la salida que tomará, normalmente con el intermitente derecho, para que otros usuarios anticipen su maniobra.",
+      "difficulty": "hard",
+      "tags": [
+        "glorieta",
+        "salida",
+        "prioridad"
+      ],
+      "sourceType": "law",
+      "source": {
+        "title": "Reglamento General de Circulación",
+        "note": "Pregunta redactada con texto propio a partir de la normativa."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-prioridad-003",
+      "license": "B",
+      "status": "draft",
+      "topic": "prioridad",
+      "subtopic": "interseccion",
+      "question": "En una intersección sin señalizar, si dos vehículos se aproximan por sendas perpendiculares...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "tiene prioridad quien circule por la derecha del otro."
+        },
+        {
+          "id": "B",
+          "text": "siempre tiene prioridad el que llegue primero."
+        },
+        {
+          "id": "C",
+          "text": "tiene prioridad el vehículo más grande."
+        }
+      ],
+      "correctAnswerId": "A",
+      "explanation": "La regla general es ceder el paso a quien venga por la derecha. No confundir con glorietas ni con vías principales señalizadas.",
+      "difficulty": "hard",
+      "tags": [
+        "interseccion",
+        "sin-senalizar",
+        "prioridad"
+      ],
+      "sourceType": "law",
+      "source": {
+        "title": "Reglamento General de Circulación",
+        "note": "Pregunta redactada con texto propio a partir de la normativa."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-prioridad-004",
+      "license": "B",
+      "status": "draft",
+      "topic": "prioridad",
+      "subtopic": "interseccion",
+      "question": "Si accede a una intersección desde una vía sin prioridad y hay señal de ceda el paso...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "puede entrar sin mirar si no ve coches."
+        },
+        {
+          "id": "B",
+          "text": "debe ceder el paso a quien circule por la vía prioritaria."
+        },
+        {
+          "id": "C",
+          "text": "tiene prioridad sobre los que vienen por la derecha."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "La señal indica que su vía es secundaria: debe ceder a quien circule por la prioritaria, deteniéndose si hace falta.",
+      "difficulty": "medium",
+      "tags": [
+        "interseccion",
+        "via-prioritaria",
+        "prioridad"
+      ],
+      "sourceType": "law",
+      "source": {
+        "title": "Reglamento General de Circulación",
+        "note": "Pregunta redactada con texto propio a partir de la normativa."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-prioridad-005",
+      "license": "B",
+      "status": "draft",
+      "topic": "prioridad",
+      "subtopic": "peaton",
+      "question": "Un peatón que va a cruzar la calzada fuera de paso señalizado...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "nunca tiene prioridad."
+        },
+        {
+          "id": "B",
+          "text": "debe ser respetado: el conductor debe moderar la velocidad y detenerse si fuera necesario para evitar un atropello."
+        },
+        {
+          "id": "C",
+          "text": "puede ser ignorado si el semáforo está en verde para vehículos."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "Aunque cruce mal, el conductor debe hacer todo lo posible para evitar el atropello. La prioridad del semáforo no exime de la diligencia debida.",
+      "difficulty": "medium",
+      "tags": [
+        "peaton",
+        "acera",
+        "prioridad"
+      ],
+      "sourceType": "law",
+      "source": {
+        "title": "Reglamento General de Circulación",
+        "note": "Pregunta redactada con texto propio a partir de la normativa."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-prioridad-006",
+      "license": "B",
+      "status": "draft",
+      "topic": "prioridad",
+      "subtopic": "ciclista",
+      "question": "En una intersección, si un ciclista va a cruzar por un carril bici señalizado y usted gira a la derecha...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "tiene prioridad porque va en coche."
+        },
+        {
+          "id": "B",
+          "text": "debe ceder el paso al ciclista que cruce conforme a la señalización."
+        },
+        {
+          "id": "C",
+          "text": "solo debe ceder si el ciclista toca la bocina."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "Al girar debe ceder a ciclistas y peatones que crucen legalmente. Los ángulos muertos con ciclistas son foco frecuente de siniestros y preguntas de examen.",
+      "difficulty": "hard",
+      "tags": [
+        "ciclista",
+        "interseccion",
+        "prioridad"
+      ],
+      "sourceType": "law",
+      "source": {
+        "title": "Reglamento General de Circulación",
+        "note": "Pregunta redactada con texto propio a partir de la normativa."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-prioridad-007",
+      "license": "B",
+      "status": "draft",
+      "topic": "prioridad",
+      "subtopic": "vehiculo-prioritario",
+      "question": "Si un vehículo prioritario se aproxima con señales luminosas y acústicas en servicio urgente...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "debe facilitarle el paso, incluso invadiendo el arcén o deteniéndose si es necesario."
+        },
+        {
+          "id": "B",
+          "text": "puede ignorarlo si lleva prisa."
+        },
+        {
+          "id": "C",
+          "text": "solo debe apartarse en autopista."
+        }
+      ],
+      "correctAnswerId": "A",
+      "explanation": "Debe ceder el paso y facilitar su circulación sin poner en riesgo a otros usuarios. No bloquear cruces ni intersecciones al apartarse.",
+      "difficulty": "medium",
+      "tags": [
+        "prioritario",
+        "sirena",
+        "prioridad"
+      ],
+      "sourceType": "law",
+      "source": {
+        "title": "Ley sobre Tráfico, Circulación de Vehículos a Motor y Seguridad Vial",
+        "note": "Pregunta redactada con texto propio a partir de la normativa."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-prioridad-008",
+      "license": "B",
+      "status": "draft",
+      "topic": "prioridad",
+      "subtopic": "tranvia",
+      "question": "En una vía con raíles de tranvía al mismo nivel, el tranvía...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "nunca tiene prioridad."
+        },
+        {
+          "id": "B",
+          "text": "tiene prioridad salvo indicación contraria, señales o agente."
+        },
+        {
+          "id": "C",
+          "text": "solo tiene prioridad de noche."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "Como norma general el tranvía tiene prioridad. Debe tenerlo en cuenta al girar o cruzar sus raíles.",
+      "difficulty": "medium",
+      "tags": [
+        "tranvia",
+        "prioridad"
+      ],
+      "sourceType": "law",
+      "source": {
+        "title": "Reglamento General de Circulación",
+        "note": "Pregunta redactada con texto propio a partir de la normativa."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-prioridad-009",
+      "license": "B",
+      "status": "draft",
+      "topic": "prioridad",
+      "subtopic": "tramo-estrecho",
+      "question": "En un estrechamiento sin señalizar de prioridad, si dos vehículos se encuentran...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "cede el paso quien tenga el obstáculo a su lado derecho."
+        },
+        {
+          "id": "B",
+          "text": "cede el paso quien tenga el obstáculo a su lado izquierdo, salvo señal que indique lo contrario."
+        },
+        {
+          "id": "C",
+          "text": "siempre cede el turismo al camión."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "La regla del obstáculo a la izquierda determina quién debe esperar. Las señales de prioridad en estrechamientos modifican esta regla.",
+      "difficulty": "hard",
+      "tags": [
+        "estrechamiento",
+        "prioridad"
+      ],
+      "sourceType": "law",
+      "source": {
+        "title": "Reglamento General de Circulación",
+        "note": "Pregunta redactada con texto propio a partir de la normativa."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-prioridad-010",
+      "license": "B",
+      "status": "draft",
+      "topic": "prioridad",
+      "subtopic": "autopista-incorporacion",
+      "question": "Al incorporarse a una autopista por el carril de aceleración...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "tiene prioridad sobre quien circula por la autopista."
+        },
+        {
+          "id": "B",
+          "text": "debe ceder el paso a los vehículos que ya circulan y adaptar su velocidad."
+        },
+        {
+          "id": "C",
+          "text": "puede detenerse al final del carril de aceleración sin riesgo."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "Quien se incorpora cede el paso. Debe acelerar en el carril de entrada y buscar un hueco sin obligar a frenar bruscamente a quien ya va por la vía principal.",
+      "difficulty": "medium",
+      "tags": [
+        "incorporacion",
+        "autopista",
+        "prioridad"
+      ],
+      "sourceType": "law",
+      "source": {
+        "title": "Reglamento General de Circulación",
+        "note": "Pregunta redactada con texto propio a partir de la normativa."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-prioridad-011",
+      "license": "B",
+      "status": "draft",
+      "topic": "prioridad",
+      "subtopic": "salida-incorporacion",
+      "question": "Si va a abandonar la autopista, debe señalizar y desplazarse al carril de salida...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "con antelación, sin cortar a otros vehículos bruscamente."
+        },
+        {
+          "id": "B",
+          "text": "solo cuando ya esté en la línea continua."
+        },
+        {
+          "id": "C",
+          "text": "sin señalizar si no hay tráfico."
+        }
+      ],
+      "correctAnswerId": "A",
+      "explanation": "La salida exige señalizar con tiempo y no frenar en el carril principal. Las colisiones por incorporaciones y salidas tardías son muy habituales.",
+      "difficulty": "medium",
+      "tags": [
+        "salida",
+        "autopista",
+        "prioridad"
+      ],
+      "sourceType": "law",
+      "source": {
+        "title": "Reglamento General de Circulación",
+        "note": "Pregunta redactada con texto propio a partir de la normativa."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-prioridad-012",
+      "license": "B",
+      "status": "draft",
+      "topic": "prioridad",
+      "subtopic": "rotonda-agente",
+      "question": "Si un agente en una glorieta le indica detenerse aunque la vía parezca libre...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "puede ignorarle si no ve peligro."
+        },
+        {
+          "id": "B",
+          "text": "debe obedecer la señal del agente."
+        },
+        {
+          "id": "C",
+          "text": "solo debe obedecer si el semáforo está en rojo."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "Las indicaciones del agente prevalecen. La glorieta puede tener condiciones que usted no percibe desde su posición.",
+      "difficulty": "hard",
+      "tags": [
+        "agente",
+        "glorieta",
+        "prioridad"
+      ],
+      "sourceType": "law",
+      "source": {
+        "title": "Reglamento General de Circulación",
+        "note": "Pregunta redactada con texto propio a partir de la normativa."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-prioridad-013",
+      "license": "B",
+      "status": "draft",
+      "topic": "prioridad",
+      "subtopic": "escolar",
+      "question": "Un autobús escolar parado con señal de transporte escolar encendida y señalización de parada...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "puede adelantarlo siempre por la izquierda."
+        },
+        {
+          "id": "B",
+          "text": "exige extremar precaución; en muchos casos está prohibido adelantar cuando los niños suben o bajan."
+        },
+        {
+          "id": "C",
+          "text": "no requiere ninguna precaución especial."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "Los autobuses escolares concentran maniobras de niños imprevisibles. La norma protege su entrada y salida; adelantar sin mirar es muy arriesgado.",
+      "difficulty": "medium",
+      "tags": [
+        "transporte-escolar",
+        "prioridad"
+      ],
+      "sourceType": "law",
+      "source": {
+        "title": "Ley sobre Tráfico, Circulación de Vehículos a Motor y Seguridad Vial",
+        "note": "Pregunta redactada con texto propio a partir de la normativa."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-prioridad-014",
+      "license": "B",
+      "status": "draft",
+      "topic": "prioridad",
+      "subtopic": "emergencia",
+      "question": "Un vehículo detenido en el arcén por emergencia...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "puede adelantarse siempre a máxima velocidad."
+        },
+        {
+          "id": "B",
+          "text": "debe rebasarlo con precaución, reduciendo velocidad y separándose si es posible."
+        },
+        {
+          "id": "C",
+          "text": "obliga a detenerse a todos los conductores."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "Debe proteger a quien está parado en el arcén, especialmente si hay personas fuera del vehículo. La norma de separación lateral refuerza este caso.",
+      "difficulty": "medium",
+      "tags": [
+        "averia",
+        "arcen",
+        "prioridad"
+      ],
+      "sourceType": "law",
+      "source": {
+        "title": "Reglamento General de Circulación",
+        "note": "Pregunta redactada con texto propio a partir de la normativa."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-prioridad-015",
+      "license": "B",
+      "status": "draft",
+      "topic": "prioridad",
+      "subtopic": "cruce-senalizado",
+      "question": "En un cruce regulado por semáforo en verde para usted, un peatón sigue cruzando en rojo...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "puede arrancar y apartarlo con el vehículo."
+        },
+        {
+          "id": "B",
+          "text": "debe esperar si su paso impide hacerlo con seguridad, aunque tenga verde."
+        },
+        {
+          "id": "C",
+          "text": "tiene derecho a tocar el claxon sin reducir velocidad."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "El verde no autoriza atropellar: si el peatón ocupa la calzada, debe evitar el conflicto. La prioridad semafórica no elimina el deber de no causar daño.",
+      "difficulty": "medium",
+      "tags": [
+        "cruce",
+        "senal",
+        "prioridad"
+      ],
+      "sourceType": "law",
+      "source": {
+        "title": "Reglamento General de Circulación",
+        "note": "Pregunta redactada con texto propio a partir de la normativa."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-prioridad-016",
+      "license": "B",
+      "status": "draft",
+      "topic": "prioridad",
+      "subtopic": "interseccion-salida",
+      "question": "Al salir de un garaje, aparcamiento o camino privado hacia la vía pública...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "tiene prioridad sobre la vía si sale despacio."
+        },
+        {
+          "id": "B",
+          "text": "debe ceder el paso a todos los usuarios de la vía, incluidos peatones y ciclistas."
+        },
+        {
+          "id": "C",
+          "text": "solo cede a vehículos motorizados."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "Quien sale de un inmueble o camino sin dominio público cede el paso a todos. Es una de las reglas de prioridad más preguntadas.",
+      "difficulty": "hard",
+      "tags": [
+        "salida-garaje",
+        "prioridad"
+      ],
+      "sourceType": "law",
+      "source": {
+        "title": "Reglamento General de Circulación",
+        "note": "Pregunta redactada con texto propio a partir de la normativa."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-prioridad-017",
+      "license": "B",
+      "status": "draft",
+      "topic": "prioridad",
+      "subtopic": "interseccion-cambio-sentido",
+      "question": "Si realiza un cambio de sentido en una intersección...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "tiene prioridad sobre quien circule recto."
+        },
+        {
+          "id": "B",
+          "text": "debe ceder el paso a los vehículos que circulen por la vía a la que accede, salvo norma distinta."
+        },
+        {
+          "id": "C",
+          "text": "no necesita señalizar si no hay tráfico."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "El cambio de sentido es una maniobra compleja: debe ceder a quien circule por la vía que cruza y señalizar con antelación.",
+      "difficulty": "hard",
+      "tags": [
+        "cambio-sentido",
+        "prioridad"
+      ],
+      "sourceType": "law",
+      "source": {
+        "title": "Reglamento General de Circulación",
+        "note": "Pregunta redactada con texto propio a partir de la normativa."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-prioridad-018",
+      "license": "B",
+      "status": "draft",
+      "topic": "prioridad",
+      "subtopic": "interseccion-giro",
+      "question": "Si gira a la izquierda en una intersección con tráfico opuesto...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "tiene prioridad sobre el sentido contrario si entra primero."
+        },
+        {
+          "id": "B",
+          "text": "debe ceder el paso al tráfico que circule en sentido contrario recto o gire a la derecha, salvo señal que indique otra cosa."
+        },
+        {
+          "id": "C",
+          "text": "solo cede a los peatones de su lado."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "El giro a la izquierda suele implicar ceder al tráfico frontal. Cruzar cuando el opuesto está encima provoca colisiones frontales graves.",
+      "difficulty": "medium",
+      "tags": [
+        "giro-izquierda",
+        "prioridad"
+      ],
+      "sourceType": "law",
+      "source": {
+        "title": "Reglamento General de Circulación",
+        "note": "Pregunta redactada con texto propio a partir de la normativa."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-prioridad-019",
+      "license": "B",
+      "status": "draft",
+      "topic": "prioridad",
+      "subtopic": "montana",
+      "question": "En una pendiente muy pronunciada señalizada con prioridad de paso de montaña...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "debe obedecer la señal que indique qué sentido tiene prioridad."
+        },
+        {
+          "id": "B",
+          "text": "siempre tiene prioridad el que sube."
+        },
+        {
+          "id": "C",
+          "text": "puede seguir si el otro vehículo es más pequeño."
+        }
+      ],
+      "correctAnswerId": "A",
+      "explanation": "Cuando hay señal de prioridad en pendiente, rige esa señal. Sin señal, intervienen otras reglas como el obstáculo o la imposibilidad de retroceder.",
+      "difficulty": "hard",
+      "tags": [
+        "pendiente",
+        "prioridad"
+      ],
+      "sourceType": "law",
+      "source": {
+        "title": "Reglamento General de Circulación",
+        "note": "Pregunta redactada con texto propio a partir de la normativa."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-prioridad-020",
+      "license": "B",
+      "status": "draft",
+      "topic": "prioridad",
+      "subtopic": "respeto-agente",
+      "question": "Desobedecer las señales de un agente en el ejercicio de sus funciones...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "no es infracción si no coincide con el semáforo."
+        },
+        {
+          "id": "B",
+          "text": "constituye infracción grave a la circulación."
+        },
+        {
+          "id": "C",
+          "text": "solo es infracción en autopista."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "Ignorar al agente es sancionable. En el examen se insiste en que sus órdenes prevalecen sobre señales y semáforos mientras regula el tráfico.",
+      "difficulty": "easy",
+      "tags": [
+        "agente",
+        "prioridad"
+      ],
+      "sourceType": "law",
+      "source": {
+        "title": "Ley sobre Tráfico, Circulación de Vehículos a Motor y Seguridad Vial",
+        "note": "Pregunta redactada con texto propio a partir de la normativa."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-velocidad-distancias-001",
+      "license": "B",
+      "status": "draft",
+      "topic": "velocidad-distancias",
+      "subtopic": "limite-urbano",
+      "question": "En vía urbana, la velocidad genérica máxima para un turismo, salvo señal que indique otra cosa, es de...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "30 km/h."
+        },
+        {
+          "id": "B",
+          "text": "50 km/h."
+        },
+        {
+          "id": "C",
+          "text": "90 km/h."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "En calles urbanas sin señal específica el límite genérico es 50 km/h. Confundirlo con 30 (zonas especiales) o con interurbano es habitual en el test.",
+      "difficulty": "easy",
+      "tags": [
+        "velocidad",
+        "urbano",
+        "velocidad-distancias"
+      ],
+      "sourceType": "law",
+      "source": {
+        "title": "Reglamento General de Circulación",
+        "note": "Pregunta redactada con texto propio a partir de la normativa."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-velocidad-distancias-002",
+      "license": "B",
+      "status": "draft",
+      "topic": "velocidad-distancias",
+      "subtopic": "limite-urbano-30",
+      "question": "En una calle señalizada con límite 30 km/h...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "puede circular a 50 km/h si no hay tráfico."
+        },
+        {
+          "id": "B",
+          "text": "no debe superar los 30 km/h en ese tramo."
+        },
+        {
+          "id": "C",
+          "text": "el límite es solo recomendado."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "La señal impone un máximo legal de 30 km/h en ese tramo, aunque la vía parezca despejada.",
+      "difficulty": "medium",
+      "tags": [
+        "velocidad",
+        "zona-30",
+        "velocidad-distancias"
+      ],
+      "sourceType": "law",
+      "source": {
+        "title": "Reglamento General de Circulación",
+        "note": "Pregunta redactada con texto propio a partir de la normativa."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-velocidad-distancias-003",
+      "license": "B",
+      "status": "draft",
+      "topic": "velocidad-distancias",
+      "subtopic": "autopista",
+      "question": "En autopista, la velocidad máxima genérica para turismos es de...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "100 km/h."
+        },
+        {
+          "id": "B",
+          "text": "120 km/h."
+        },
+        {
+          "id": "C",
+          "text": "140 km/h."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "El límite genérico en autopista es 120 km/h para turismos, salvo señal distinta. Autovía es 120 también genéricamente pero son vías distintas.",
+      "difficulty": "easy",
+      "tags": [
+        "autopista",
+        "velocidad",
+        "velocidad-distancias"
+      ],
+      "sourceType": "law",
+      "source": {
+        "title": "Reglamento General de Circulación",
+        "note": "Pregunta redactada con texto propio a partir de la normativa."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-velocidad-distancias-004",
+      "license": "B",
+      "status": "draft",
+      "topic": "velocidad-distancias",
+      "subtopic": "autovia",
+      "question": "En autovía, si no hay señal que limite la velocidad, un turismo puede circular como máximo a...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "90 km/h."
+        },
+        {
+          "id": "B",
+          "text": "120 km/h."
+        },
+        {
+          "id": "C",
+          "text": "80 km/h."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "Autopista y autovía comparten el 120 km/h genérico para turismos. La diferencia entre ambas no es el límite genérico sino el tipo de vía y accesos.",
+      "difficulty": "medium",
+      "tags": [
+        "autovia",
+        "velocidad",
+        "velocidad-distancias"
+      ],
+      "sourceType": "law",
+      "source": {
+        "title": "Reglamento General de Circulación",
+        "note": "Pregunta redactada con texto propio a partir de la normativa."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-velocidad-distancias-005",
+      "license": "B",
+      "status": "draft",
+      "topic": "velocidad-distancias",
+      "subtopic": "convencional",
+      "question": "En carretera convencional fuera de poblado, el límite genérico para turismo es...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "90 km/h."
+        },
+        {
+          "id": "B",
+          "text": "120 km/h."
+        },
+        {
+          "id": "C",
+          "text": "70 km/h."
+        }
+      ],
+      "correctAnswerId": "A",
+      "explanation": "Fuera de poblado en carretera convencional el genérico es 90 km/h. Mezclar 90 con 120 de autovía o 50 urbano es un error típico.",
+      "difficulty": "medium",
+      "tags": [
+        "carretera",
+        "velocidad",
+        "velocidad-distancias"
+      ],
+      "sourceType": "law",
+      "source": {
+        "title": "Reglamento General de Circulación",
+        "note": "Pregunta redactada con texto propio a partir de la normativa."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-velocidad-distancias-006",
+      "license": "B",
+      "status": "draft",
+      "topic": "velocidad-distancias",
+      "subtopic": "remolque",
+      "question": "Un turismo que arrastra un remolque ligero en autopista, como norma general, no debe superar...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "120 km/h."
+        },
+        {
+          "id": "B",
+          "text": "90 km/h."
+        },
+        {
+          "id": "C",
+          "text": "70 km/h."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "Con remolque el límite en autopista y autovía baja a 90 km/h. Seguir a 120 con remolque es una trampa frecuente del examen.",
+      "difficulty": "hard",
+      "tags": [
+        "remolque",
+        "velocidad",
+        "velocidad-distancias"
+      ],
+      "sourceType": "law",
+      "source": {
+        "title": "Reglamento General de Circulación",
+        "note": "Pregunta redactada con texto propio a partir de la normativa."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-velocidad-distancias-007",
+      "license": "B",
+      "status": "draft",
+      "topic": "velocidad-distancias",
+      "subtopic": "velocidad-adecuada",
+      "question": "La velocidad adecuada es aquella que...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "siempre coincide con el límite máximo de la vía."
+        },
+        {
+          "id": "B",
+          "text": "permite controlar el vehículo y detenerlo dentro de su campo de visión ante cualquier obstáculo previsible."
+        },
+        {
+          "id": "C",
+          "text": "es la más alta permitida en todo momento."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "Aunque respete el límite, debe adaptar la velocidad a visibilidad, tráfico, meteorología y estado de la vía. Circular a 120 con niebla densa no es adecuado.",
+      "difficulty": "medium",
+      "tags": [
+        "velocidad-adecuada",
+        "condiciones",
+        "velocidad-distancias"
+      ],
+      "sourceType": "law",
+      "source": {
+        "title": "Reglamento General de Circulación",
+        "note": "Pregunta redactada con texto propio a partir de la normativa."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-velocidad-distancias-008",
+      "license": "B",
+      "status": "draft",
+      "topic": "velocidad-distancias",
+      "subtopic": "distancia-seguridad",
+      "question": "La distancia de seguridad debe permitir...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "detener el vehículo sin colisionar si el de delante frena bruscamente."
+        },
+        {
+          "id": "B",
+          "text": "mantener dos vehículos de longitud solo en ciudad."
+        },
+        {
+          "id": "C",
+          "text": "adelantar en cualquier momento."
+        }
+      ],
+      "correctAnswerId": "A",
+      "explanation": "Debe dejar margen para reaccionar y frenar sin golpear al precedente. En lluvia o hielo esa distancia debe aumentar.",
+      "difficulty": "medium",
+      "tags": [
+        "distancia",
+        "seguridad",
+        "velocidad-distancias"
+      ],
+      "sourceType": "manual",
+      "source": {
+        "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
+        "note": "Usado como fuente pedagógica. Pregunta redactada de forma propia."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-velocidad-distancias-009",
+      "license": "B",
+      "status": "draft",
+      "topic": "velocidad-distancias",
+      "subtopic": "distancia-seguridad",
+      "question": "Con lluvia intensa en autopista, además de reducir velocidad, debe...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "acortar la distancia para que otros no se cuelen."
+        },
+        {
+          "id": "B",
+          "text": "aumentar la distancia de seguridad respecto al vehículo precedente."
+        },
+        {
+          "id": "C",
+          "text": "circular por el arcén."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "La adherencia y la visibilidad empeoran: más distancia y menos velocidad. Pegarse al de delante en lluvia multiplica el riesgo de alcance.",
+      "difficulty": "hard",
+      "tags": [
+        "distancia",
+        "lluvia",
+        "velocidad-distancias"
+      ],
+      "sourceType": "law",
+      "source": {
+        "title": "Reglamento General de Circulación",
+        "note": "Pregunta redactada con texto propio a partir de la normativa."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-velocidad-distancias-010",
+      "license": "B",
+      "status": "draft",
+      "topic": "velocidad-distancias",
+      "subtopic": "tiempo-distancia",
+      "question": "Como referencia práctica en buenas condiciones, se recomienda mantener al menos...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "medio segundo de separación a cualquier velocidad."
+        },
+        {
+          "id": "B",
+          "text": "tres segundos de separación con el vehículo precedente."
+        },
+        {
+          "id": "C",
+          "text": "cincuenta metros en ciudad sin importar la velocidad."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "La regla de los tres segundos ayuda a adaptar la distancia a la velocidad. A mayor velocidad, más metros se recorren en ese tiempo.",
+      "difficulty": "medium",
+      "tags": [
+        "tiempo",
+        "seguridad",
+        "velocidad-distancias"
+      ],
+      "sourceType": "manual",
+      "source": {
+        "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
+        "note": "Usado como fuente pedagógica. Pregunta redactada de forma propia."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-velocidad-distancias-011",
+      "license": "B",
+      "status": "draft",
+      "topic": "velocidad-distancias",
+      "subtopic": "travesia",
+      "question": "Al atravesar un pueblo señalizado como travesía en carretera convencional...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "mantiene 90 km/h si la calzada es ancha."
+        },
+        {
+          "id": "B",
+          "text": "debe respetar el límite de la travesía, generalmente 50 km/h si no hay otra señal."
+        },
+        {
+          "id": "C",
+          "text": "puede circular a 120 km/h."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "La travesía reduce el límite al de poblado salvo señal distinta. No mantener el 90 de carretera al pasar por el casco urbano.",
+      "difficulty": "medium",
+      "tags": [
+        "travesia",
+        "velocidad",
+        "velocidad-distancias"
+      ],
+      "sourceType": "law",
+      "source": {
+        "title": "Reglamento General de Circulación",
+        "note": "Pregunta redactada con texto propio a partir de la normativa."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-velocidad-distancias-012",
+      "license": "B",
+      "status": "draft",
+      "topic": "velocidad-distancias",
+      "subtopic": "frenada",
+      "question": "La distancia de frenado aumenta cuando...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "disminuye la velocidad."
+        },
+        {
+          "id": "B",
+          "text": "aumenta la velocidad o disminuye la adherencia del pavimento."
+        },
+        {
+          "id": "C",
+          "text": "usa neumáticos nuevos."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "A más velocidad o menos adherencia, más metros necesita para detenerse. Por eso la distancia de seguridad no es fija en metros.",
+      "difficulty": "hard",
+      "tags": [
+        "frenada",
+        "distancia",
+        "velocidad-distancias"
+      ],
+      "sourceType": "manual",
+      "source": {
+        "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
+        "note": "Usado como fuente pedagógica. Pregunta redactada de forma propia."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-velocidad-distancias-013",
+      "license": "B",
+      "status": "draft",
+      "topic": "velocidad-distancias",
+      "subtopic": "velocidad-minima",
+      "question": "En autopista, circular muy por debajo del mínimo señalizado sin causa justificada...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "es siempre recomendable por ahorro."
+        },
+        {
+          "id": "B",
+          "text": "puede ser peligroso y contrario a la norma si obstaculiza la circulación."
+        },
+        {
+          "id": "C",
+          "text": "está permitido en el carril derecho siempre."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "Circular demasiado lento en vía rápida genera diferencias de velocidad y riesgo de alcance. Las vías rápidas exigen fluidez segura.",
+      "difficulty": "medium",
+      "tags": [
+        "velocidad-minima",
+        "autopista",
+        "velocidad-distancias"
+      ],
+      "sourceType": "law",
+      "source": {
+        "title": "Reglamento General de Circulación",
+        "note": "Pregunta redactada con texto propio a partir de la normativa."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-velocidad-distancias-014",
+      "license": "B",
+      "status": "draft",
+      "topic": "velocidad-distancias",
+      "subtopic": "escuela",
+      "question": "En zonas escolares o entornos con niños señalizados, debe...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "mantener siempre 90 km/h."
+        },
+        {
+          "id": "B",
+          "text": "moderar especialmente la velocidad y estar preparado para detenerse."
+        },
+        {
+          "id": "C",
+          "text": "usar el claxon continuamente."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "La presencia de niños exige máxima atención y velocidad muy reducida, aunque no siempre haya un límite específico pintado.",
+      "difficulty": "medium",
+      "tags": [
+        "zona-escolar",
+        "velocidad",
+        "velocidad-distancias"
+      ],
+      "sourceType": "law",
+      "source": {
+        "title": "Ley sobre Tráfico, Circulación de Vehículos a Motor y Seguridad Vial",
+        "note": "Pregunta redactada con texto propio a partir de la normativa."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-velocidad-distancias-015",
+      "license": "B",
+      "status": "draft",
+      "topic": "velocidad-distancias",
+      "subtopic": "niebla",
+      "question": "Con niebla densa que limita mucho la visibilidad, debe...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "circular a la velocidad máxima permitida para no crear colas."
+        },
+        {
+          "id": "B",
+          "text": "reducir la velocidad hasta poder detenerse en el tramo visible y usar luces adecuadas."
+        },
+        {
+          "id": "C",
+          "text": "detenerse obligatoriamente en el carril sin salir del vehículo nunca."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "Debe poder parar dentro de lo que ve. Si la niebla es extremo, buscar lugar seguro fuera de calzada; circular rápido ciego provoca alcances múltiples.",
+      "difficulty": "hard",
+      "tags": [
+        "niebla",
+        "velocidad",
+        "velocidad-distancias"
+      ],
+      "sourceType": "law",
+      "source": {
+        "title": "Reglamento General de Circulación",
+        "note": "Pregunta redactada con texto propio a partir de la normativa."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-velocidad-distancias-016",
+      "license": "B",
+      "status": "draft",
+      "topic": "velocidad-distancias",
+      "subtopic": "hielo",
+      "question": "Ante calzada con hielo o nieve, la velocidad adecuada suele ser...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "la máxima permitida para terminar pronto el trayecto."
+        },
+        {
+          "id": "B",
+          "text": "muy inferior al límite legal, adaptada a la adherencia real."
+        },
+        {
+          "id": "C",
+          "text": "igual que en verano si lleva neumáticos nuevos."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "El límite legal no garantiza que sea seguro circular a esa velocidad. Con hielo la adherencia cae y la distancia de frenado se multiplica.",
+      "difficulty": "hard",
+      "tags": [
+        "hielo",
+        "velocidad",
+        "velocidad-distancias"
+      ],
+      "sourceType": "manual",
+      "source": {
+        "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
+        "note": "Usado como fuente pedagógica. Pregunta redactada de forma propia."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-velocidad-distancias-017",
+      "license": "B",
+      "status": "draft",
+      "topic": "velocidad-distancias",
+      "subtopic": "adelantamiento-velocidad",
+      "question": "Al adelantar, ¿puede superar temporalmente la velocidad máxima de la vía?",
+      "answers": [
+        {
+          "id": "A",
+          "text": "sí, hasta 20 km/h más."
+        },
+        {
+          "id": "B",
+          "text": "no, no debe superar el límite de velocidad de la vía."
+        },
+        {
+          "id": "C",
+          "text": "sí, si el vehículo adelantado va muy lento."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "El adelantamiento no autoriza exceder el límite. Debe planificar la maniobra dentro de la velocidad permitida y la distancia disponible.",
+      "difficulty": "medium",
+      "tags": [
+        "adelantamiento",
+        "limite",
+        "velocidad-distancias"
+      ],
+      "sourceType": "law",
+      "source": {
+        "title": "Reglamento General de Circulación",
+        "note": "Pregunta redactada con texto propio a partir de la normativa."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-velocidad-distancias-018",
+      "license": "B",
+      "status": "draft",
+      "topic": "velocidad-distancias",
+      "subtopic": "tunel",
+      "question": "Dentro de un túnel, además de la velocidad adecuada, debe mantener...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "distancia de seguridad con el precedente y luces de cruce encendidas."
+        },
+        {
+          "id": "B",
+          "text": "distancia cero para aprovechar el viento."
+        },
+        {
+          "id": "C",
+          "text": "luces antiniebla traseras siempre."
+        }
+      ],
+      "correctAnswerId": "A",
+      "explanation": "En túnel se exige mayor prudencia: visibilidad reducida, sin arcén en muchos casos y riesgo alto si hay alcance. Las luces de cruce son obligatorias.",
+      "difficulty": "medium",
+      "tags": [
+        "tunel",
+        "distancia",
+        "velocidad-distancias"
+      ],
+      "sourceType": "law",
+      "source": {
+        "title": "Reglamento General de Circulación",
+        "note": "Pregunta redactada con texto propio a partir de la normativa."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-maniobras-001",
+      "license": "B",
+      "status": "draft",
+      "topic": "maniobras",
+      "subtopic": "parar-estacionar",
+      "question": "Parar el vehículo es...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "dejarlo inmovilizado por tiempo superior a dos minutos."
+        },
+        {
+          "id": "B",
+          "text": "inmovilizarlo por necesidades de la circulación o por menos de dos minutos sin abandonar el puesto de conducción."
+        },
+        {
+          "id": "C",
+          "text": "lo mismo que estacionar siempre."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "Parar es breve y ligada a la circulación; estacionar implica permanencia mayor o abandonar el vehículo. Confundir ambos es trampa clásica del examen.",
+      "difficulty": "hard",
+      "tags": [
+        "parada",
+        "estacionamiento",
+        "maniobras"
+      ],
+      "sourceType": "law",
+      "source": {
+        "title": "Reglamento General de Circulación",
+        "note": "Pregunta redactada con texto propio a partir de la normativa."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-maniobras-002",
+      "license": "B",
+      "status": "draft",
+      "topic": "maniobras",
+      "subtopic": "parar-estacionar",
+      "question": "Estacionar un vehículo es...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "detenerlo menos de un minuto para consultar el móvil."
+        },
+        {
+          "id": "B",
+          "text": "dejarlo inmovilizado sin estar sujeto a las exigencias de la circulación, o por más de dos minutos."
+        },
+        {
+          "id": "C",
+          "text": "detenerse ante un semáforo en rojo."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "Estacionar supone permanencia o abandono del puesto. Detenerse en semáforo es parada por circulación, no estacionamiento.",
+      "difficulty": "hard",
+      "tags": [
+        "estacionamiento",
+        "maniobras"
+      ],
+      "sourceType": "law",
+      "source": {
+        "title": "Reglamento General de Circulación",
+        "note": "Pregunta redactada con texto propio a partir de la normativa."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-maniobras-003",
+      "license": "B",
+      "status": "draft",
+      "topic": "maniobras",
+      "subtopic": "adelantamiento",
+      "question": "Al adelantar a un ciclista en una vía de un carril por sentido, debe dejar una separación lateral de al menos...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "0,5 metros."
+        },
+        {
+          "id": "B",
+          "text": "1,5 metros (o más si la norma local exige mayor margen)."
+        },
+        {
+          "id": "C",
+          "text": "puede rozar el ciclo si no hay tráfico."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "La norma exige margen lateral suficiente con ciclistas. Si no hay espacio, debe esperar. Adelantar rozando es muy peligroso y sancionable.",
+      "difficulty": "medium",
+      "tags": [
+        "adelantamiento",
+        "ciclista",
+        "maniobras"
+      ],
+      "sourceType": "law",
+      "source": {
+        "title": "Reglamento General de Circulación",
+        "note": "Pregunta redactada con texto propio a partir de la normativa."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-maniobras-004",
+      "license": "B",
+      "status": "draft",
+      "topic": "maniobras",
+      "subtopic": "adelantamiento",
+      "question": "Está prohibido adelantar cuando...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "la visibilidad es insuficiente, hay señal que lo prohíbe o el vehículo precedente ya está adelantando."
+        },
+        {
+          "id": "B",
+          "text": "el vehículo precedente circula a la velocidad máxima."
+        },
+        {
+          "id": "C",
+          "text": "es de día y la calzada está seca."
+        }
+      ],
+      "correctAnswerId": "A",
+      "explanation": "Sin visibilidad, con prohibición o si quien va delante ya adelanta no debe iniciar la maniobra. La impaciencia en curvas o pasos es causa frecuente de accidentes.",
+      "difficulty": "hard",
+      "tags": [
+        "adelantamiento",
+        "visibilidad",
+        "maniobras"
+      ],
+      "sourceType": "law",
+      "source": {
+        "title": "Reglamento General de Circulación",
+        "note": "Pregunta redactada con texto propio a partir de la normativa."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-maniobras-005",
+      "license": "B",
+      "status": "draft",
+      "topic": "maniobras",
+      "subtopic": "cambio-carril",
+      "question": "Antes de cambiar de carril debe...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "señalizar con antelación, comprobar espejos y ángulo muerto, y asegurarse de que no molesta a otros."
+        },
+        {
+          "id": "B",
+          "text": "girar el volante sin mirar si el carril parece libre."
+        },
+        {
+          "id": "C",
+          "text": "frenar bruscamente en su carril."
+        }
+      ],
+      "correctAnswerId": "A",
+      "explanation": "El cambio de carril exige información y señalización. No mirar el ángulo muerto es causa habitual de colisiones laterales.",
+      "difficulty": "medium",
+      "tags": [
+        "cambio-carril",
+        "maniobras"
+      ],
+      "sourceType": "law",
+      "source": {
+        "title": "Reglamento General de Circulación",
+        "note": "Pregunta redactada con texto propio a partir de la normativa."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-maniobras-006",
+      "license": "B",
+      "status": "draft",
+      "topic": "maniobras",
+      "subtopic": "marcha-atras",
+      "question": "La marcha atrás, como norma general...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "está permitida en autopista si se ha pasado la salida."
+        },
+        {
+          "id": "B",
+          "text": "solo está permitida cuando no sea posible avanzar o para estacionar, recorriendo la distancia mínima indispensable."
+        },
+        {
+          "id": "C",
+          "text": "puede usarse para adelantar en ciudad."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "Marcha atrás es excepcional y corta. En autopista está prohibida salvo fuerza mayor; si se pasa la salida, debe ir a la siguiente.",
+      "difficulty": "medium",
+      "tags": [
+        "marcha-atras",
+        "maniobras"
+      ],
+      "sourceType": "law",
+      "source": {
+        "title": "Reglamento General de Circulación",
+        "note": "Pregunta redactada con texto propio a partir de la normativa."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-maniobras-007",
+      "license": "B",
+      "status": "draft",
+      "topic": "maniobras",
+      "subtopic": "incorporacion",
+      "question": "Al final de un carril de aceleración si no ha podido incorporarse...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "debe detenerse y esperar un hueco seguro, sin invadir la vía principal de forma brusca."
+        },
+        {
+          "id": "B",
+          "text": "debe entrar forzando para no perder tiempo."
+        },
+        {
+          "id": "C",
+          "text": "puede circular marcha atrás por la autopista."
+        }
+      ],
+      "correctAnswerId": "A",
+      "explanation": "Si no hay hueco, detenerse al final es preferible a cortar la vía a alta velocidad. Planificar la incorporación con antelación evita esta situación.",
+      "difficulty": "medium",
+      "tags": [
+        "incorporacion",
+        "maniobras"
+      ],
+      "sourceType": "law",
+      "source": {
+        "title": "Reglamento General de Circulación",
+        "note": "Pregunta redactada con texto propio a partir de la normativa."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-maniobras-008",
+      "license": "B",
+      "status": "draft",
+      "topic": "maniobras",
+      "subtopic": "detencion-emergencia",
+      "question": "Si debe detenerse por emergencia en autopista...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "puede hacerlo en el carril de circulación si enciende las luces de emergencia."
+        },
+        {
+          "id": "B",
+          "text": "debe salir al arcén o lugar habilitado, señalizar y ocupar el vehículo con chaleco fuera por el lado seguro."
+        },
+        {
+          "id": "C",
+          "text": "puede bajarse siempre por el lado izquierdo."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "La autopista exige salir de los carriles de circulación. La señalización V16 o triángulos y el chaleco refuerzan la visibilidad; bajar por el lado del tráfico es mortal.",
+      "difficulty": "medium",
+      "tags": [
+        "detencion",
+        "emergencia",
+        "maniobras"
+      ],
+      "sourceType": "law",
+      "source": {
+        "title": "Reglamento General de Circulación",
+        "note": "Pregunta redactada con texto propio a partir de la normativa."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-maniobras-009",
+      "license": "B",
+      "status": "draft",
+      "topic": "maniobras",
+      "subtopic": "giro",
+      "question": "Antes de girar a la derecha o izquierda debe...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "señalizar la maniobra con suficiente antelación."
+        },
+        {
+          "id": "B",
+          "text": "girar sin señalizar si va despacio."
+        },
+        {
+          "id": "C",
+          "text": "usar solo el freno de mano."
+        }
+      ],
+      "correctAnswerId": "A",
+      "explanation": "La señalización anticipada informa a otros usuarios. Girar sin indicar convierte la maniobra en imprevisible.",
+      "difficulty": "easy",
+      "tags": [
+        "giro",
+        "senalizar",
+        "maniobras"
+      ],
+      "sourceType": "law",
+      "source": {
+        "title": "Reglamento General de Circulación",
+        "note": "Pregunta redactada con texto propio a partir de la normativa."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-maniobras-010",
+      "license": "B",
+      "status": "draft",
+      "topic": "maniobras",
+      "subtopic": "arcen",
+      "question": "El arcén de una autovía o autopista...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "puede usarse para adelantar si hay prisa."
+        },
+        {
+          "id": "B",
+          "text": "no debe usarse para circular ni adelantar, salvo emergencia, vehículos lentos autorizados o indicación."
+        },
+        {
+          "id": "C",
+          "text": "es un carril más para turismos."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "El arcén no es carril de circulación habitual. Usarlo para adelantar o esquivar colas está prohibido y muy sancionado.",
+      "difficulty": "hard",
+      "tags": [
+        "arcen",
+        "maniobras"
+      ],
+      "sourceType": "law",
+      "source": {
+        "title": "Reglamento General de Circulación",
+        "note": "Pregunta redactada con texto propio a partir de la normativa."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-maniobras-011",
+      "license": "B",
+      "status": "draft",
+      "topic": "maniobras",
+      "subtopic": "detencion-bus",
+      "question": "Si un autobús de transporte urbano se detiene en parada y no hay isleta refugio...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "puede adelantarlo por la derecha a cualquier velocidad."
+        },
+        {
+          "id": "B",
+          "text": "debe extremar precaución; en muchos casos está prohibido adelantar cuando puedan subir o bajar viajeros."
+        },
+        {
+          "id": "C",
+          "text": "tiene prioridad para adelantar por la izquierda siempre."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "Los viajeros pueden cruzar delante del bus. Adelantar sin mirar es muy arriesgado; la norma protege la subida y bajada.",
+      "difficulty": "medium",
+      "tags": [
+        "autobus",
+        "adelantamiento",
+        "maniobras"
+      ],
+      "sourceType": "law",
+      "source": {
+        "title": "Reglamento General de Circulación",
+        "note": "Pregunta redactada con texto propio a partir de la normativa."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-maniobras-012",
+      "license": "B",
+      "status": "draft",
+      "topic": "maniobras",
+      "subtopic": "parada-doble-fila",
+      "question": "Parar el vehículo en doble fila de forma que obstaculiza gravemente la circulación...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "está permitido si enciende las luces de emergencia."
+        },
+        {
+          "id": "B",
+          "text": "está prohibido y puede ser motivo de sanción por estacionamiento peligroso."
+        },
+        {
+          "id": "C",
+          "text": "solo está prohibido en autopista."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "La doble fila bloquea carriles y dificulta maniobras de otros conductores. Es una infracción frecuente en examen y en ciudad, distinta de una parada breve legal.",
+      "difficulty": "medium",
+      "tags": [
+        "parada",
+        "doble-fila",
+        "maniobras"
+      ],
+      "sourceType": "law",
+      "source": {
+        "title": "Reglamento General de Circulación",
+        "note": "Pregunta redactada con texto propio a partir de la normativa."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-maniobras-013",
+      "license": "B",
+      "status": "draft",
+      "topic": "maniobras",
+      "subtopic": "cambio-sentido",
+      "question": "El cambio de sentido está prohibido...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "solo en túneles."
+        },
+        {
+          "id": "B",
+          "text": "donde lo prohíba la señalización, la visibilidad sea insuficiente o pueda poner en peligro a otros usuarios."
+        },
+        {
+          "id": "C",
+          "text": "en ningún caso en vía urbana."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "No puede cambiar de sentido si hay prohibición, poca visibilidad o riesgo. Es una maniobra lenta que cruza todo el tráfico contrario.",
+      "difficulty": "hard",
+      "tags": [
+        "cambio-sentido",
+        "prohibicion",
+        "maniobras"
+      ],
+      "sourceType": "law",
+      "source": {
+        "title": "Reglamento General de Circulación",
+        "note": "Pregunta redactada con texto propio a partir de la normativa."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-maniobras-014",
+      "license": "B",
+      "status": "draft",
+      "topic": "maniobras",
+      "subtopic": "detencion-semaforo",
+      "question": "Está prohibido adelantar a un vehículo detenido en un semáforo en rojo...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "solo si hay policía."
+        },
+        {
+          "id": "B",
+          "text": "porque debe respetar la misma señal y esperar detrás."
+        },
+        {
+          "id": "C",
+          "text": "salvo que sea bicicleta."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "No puede saltarse la orden del semáforo adelantando la cola. Debe esperar su turno detrás del vehículo que respeta el rojo.",
+      "difficulty": "medium",
+      "tags": [
+        "adelantamiento",
+        "semaforo",
+        "maniobras"
+      ],
+      "sourceType": "law",
+      "source": {
+        "title": "Reglamento General de Circulación",
+        "note": "Pregunta redactada con texto propio a partir de la normativa."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-maniobras-015",
+      "license": "B",
+      "status": "draft",
+      "topic": "maniobras",
+      "subtopic": "carril-bus",
+      "question": "Un carril reservado a autobuses...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "puede usarse por turismos para adelantar si hay prisa."
+        },
+        {
+          "id": "B",
+          "text": "solo puede ser usado por los vehículos autorizados según la señal, salvo incorporación o salida puntuales señalizados."
+        },
+        {
+          "id": "C",
+          "text": "es carril VAO para cualquier turismo."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "El carril bus está limitado a vehículos indicados en la señal. Usarlo como atajo es infracción salvo excepciones locales muy concretas.",
+      "difficulty": "hard",
+      "tags": [
+        "carril-bus",
+        "maniobras"
+      ],
+      "sourceType": "law",
+      "source": {
+        "title": "Reglamento General de Circulación",
+        "note": "Pregunta redactada con texto propio a partir de la normativa."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-maniobras-016",
+      "license": "B",
+      "status": "draft",
+      "topic": "maniobras",
+      "subtopic": "detencion-peatones",
+      "question": "Debe detenerse antes de un paso de peatones señalizado cuando...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "un peatón vaya a entrar o esté cruzando."
+        },
+        {
+          "id": "B",
+          "text": "solo si el semáforo peatonal está en rojo para ellos."
+        },
+        {
+          "id": "C",
+          "text": "nunca, los peatones deben esquivar."
+        }
+      ],
+      "correctAnswerId": "A",
+      "explanation": "En pasos señalizados la prioridad peatonal es clara. Detenerse antes de invadir el paso evita atropellos.",
+      "difficulty": "medium",
+      "tags": [
+        "paso-peatones",
+        "detencion",
+        "maniobras"
+      ],
+      "sourceType": "law",
+      "source": {
+        "title": "Reglamento General de Circulación",
+        "note": "Pregunta redactada con texto propio a partir de la normativa."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-maniobras-017",
+      "license": "B",
+      "status": "draft",
+      "topic": "maniobras",
+      "subtopic": "incorporacion-redonda",
+      "question": "En una glorieta de varios carriles, antes de salir debe...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "señalizar y colocarse en el carril adecuado con antelación."
+        },
+        {
+          "id": "B",
+          "text": "cruzar varios carriles sin mirar en el último momento."
+        },
+        {
+          "id": "C",
+          "text": "detenerse en el centro de la glorieta."
+        }
+      ],
+      "correctAnswerId": "A",
+      "explanation": "Planificar la salida evita frenazos y cortes. Cambiar de carril dentro de la glorieta requiere la misma cautela que en cualquier vía.",
+      "difficulty": "medium",
+      "tags": [
+        "glorieta",
+        "carril",
+        "maniobras"
+      ],
+      "sourceType": "law",
+      "source": {
+        "title": "Reglamento General de Circulación",
+        "note": "Pregunta redactada con texto propio a partir de la normativa."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-maniobras-018",
+      "license": "B",
+      "status": "draft",
+      "topic": "maniobras",
+      "subtopic": "uso-movil-maniobra",
+      "question": "Mientras realiza una maniobra, ¿puede usar el teléfono móvil sujetándolo con la mano?",
+      "answers": [
+        {
+          "id": "A",
+          "text": "sí, si la maniobra es corta."
+        },
+        {
+          "id": "B",
+          "text": "no, está prohibido usar el móvil con la mano en la mano mientras conduce, salvo emergencias muy concretas."
+        },
+        {
+          "id": "C",
+          "text": "sí, si va a menos de 30 km/h."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "El uso manual del móvil distrae y está prohibido. Los sistemas manos libres homologados son la vía legal; maniobrar con el móvil en la mano sigue siendo conducción.",
+      "difficulty": "hard",
+      "tags": [
+        "movil",
+        "maniobras"
+      ],
+      "sourceType": "law",
+      "source": {
+        "title": "Ley sobre Tráfico, Circulación de Vehículos a Motor y Seguridad Vial",
+        "note": "Pregunta redactada con texto propio a partir de la normativa."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-luces-001",
+      "license": "B",
+      "status": "draft",
+      "topic": "luces",
+      "subtopic": "cruce",
+      "question": "Circulando de noche fuera de poblado, debe llevar encendidas como mínimo...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "solo las luces de posición."
+        },
+        {
+          "id": "B",
+          "text": "las luces de cruce o las de carretera si no deslumbra."
+        },
+        {
+          "id": "C",
+          "text": "solo las luces antiniebla delanteras."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "De noche se exige alumbrado de cruce o carretera según deslumbramiento. Solo posición es insuficiente para ver y ser visto.",
+      "difficulty": "easy",
+      "tags": [
+        "luces-cruce",
+        "noche",
+        "luces"
+      ],
+      "sourceType": "law",
+      "source": {
+        "title": "Reglamento General de Circulación",
+        "note": "Pregunta redactada con texto propio a partir de la normativa."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-luces-002",
+      "license": "B",
+      "status": "draft",
+      "topic": "luces",
+      "subtopic": "carretera",
+      "question": "Las luces de carretera (largas) deben sustituirse por las de cruce cuando...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "circule por autopista siempre."
+        },
+        {
+          "id": "B",
+          "text": "pueda deslumbrar a otros usuarios, esté siguiendo a otro vehículo o haya suficiente iluminación."
+        },
+        {
+          "id": "C",
+          "text": "llueva ligeramente."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "Las largas deslumbran. Debe pasar a cruce al cruzarse, seguir de cerca o en vías bien iluminadas.",
+      "difficulty": "medium",
+      "tags": [
+        "luces-carretera",
+        "deslumbramiento",
+        "luces"
+      ],
+      "sourceType": "law",
+      "source": {
+        "title": "Reglamento General de Circulación",
+        "note": "Pregunta redactada con texto propio a partir de la normativa."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-luces-003",
+      "license": "B",
+      "status": "draft",
+      "topic": "luces",
+      "subtopic": "antiniebla-delantera",
+      "question": "La luz antiniebla delantera se utiliza principalmente cuando...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "hay niebla espesa, lluvia intensa o nieve y la visibilidad es muy reducida."
+        },
+        {
+          "id": "B",
+          "text": "circula de noche en ciudad con buena visibilidad."
+        },
+        {
+          "id": "C",
+          "text": "quiere adelantar en autopista siempre."
+        }
+      ],
+      "correctAnswerId": "A",
+      "explanation": "La antiniebla delantera mejora visibilidad en condiciones graves. Usarla sin necesidad deslumbra; no sustituye a las luces de cruce habituales.",
+      "difficulty": "hard",
+      "tags": [
+        "antiniebla",
+        "delantera",
+        "luces"
+      ],
+      "sourceType": "law",
+      "source": {
+        "title": "Reglamento General de Circulación",
+        "note": "Pregunta redactada con texto propio a partir de la normativa."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-luces-004",
+      "license": "B",
+      "status": "draft",
+      "topic": "luces",
+      "subtopic": "antiniebla-trasera",
+      "question": "La luz antiniebla trasera es muy brillante y debe usarse...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "siempre que llueva un poco."
+        },
+        {
+          "id": "B",
+          "text": "solo cuando la visibilidad sea muy reducida; en lluvia ligera basta con la luz de cruce y puede deslumbrar."
+        },
+        {
+          "id": "C",
+          "text": "en lugar de las luces de freno."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "La antiniebla trasera deslumbra mucho. Se reserva a niebla o lluvia muy intensa; confundirla con la delantera es error típico.",
+      "difficulty": "hard",
+      "tags": [
+        "antiniebla",
+        "trasera",
+        "luces"
+      ],
+      "sourceType": "law",
+      "source": {
+        "title": "Reglamento General de Circulación",
+        "note": "Pregunta redactada con texto propio a partir de la normativa."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-luces-005",
+      "license": "B",
+      "status": "draft",
+      "topic": "luces",
+      "subtopic": "posicion",
+      "question": "Si estaciona de noche en una vía poco iluminada, ¿qué alumbrado mínimo debe dejar encendido?",
+      "answers": [
+        {
+          "id": "A",
+          "text": "ninguno si el freno de mano está puesto."
+        },
+        {
+          "id": "B",
+          "text": "las luces de posición u otro alumbrado que lo haga visible según la norma."
+        },
+        {
+          "id": "C",
+          "text": "solo las luces de carretera hacia delante."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "Un vehículo parado debe ser visible para evitar alcances. Las luces de posición marcan su presencia sin deslumbrar como las de cruce o carretera.",
+      "difficulty": "medium",
+      "tags": [
+        "luces-posicion",
+        "estacionamiento",
+        "luces"
+      ],
+      "sourceType": "law",
+      "source": {
+        "title": "Reglamento General de Circulación",
+        "note": "Pregunta redactada con texto propio a partir de la normativa."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-luces-006",
+      "license": "B",
+      "status": "draft",
+      "topic": "luces",
+      "subtopic": "emergencia",
+      "question": "Las luces de emergencia (warning) se usan para...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "avisar de una situación de peligro o inmovilización que obligue a advertir a otros usuarios."
+        },
+        {
+          "id": "B",
+          "text": "circular más rápido en autopista."
+        },
+        {
+          "id": "C",
+          "text": "sustituir las luces de freno."
+        }
+      ],
+      "correctAnswerId": "A",
+      "explanation": "Indican peligro o vehículo inmovilizado. No deben usarse para circular con normalidad ni para adelantar.",
+      "difficulty": "easy",
+      "tags": [
+        "luces-emergencia",
+        "luces"
+      ],
+      "sourceType": "law",
+      "source": {
+        "title": "Reglamento General de Circulación",
+        "note": "Pregunta redactada con texto propio a partir de la normativa."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-luces-007",
+      "license": "B",
+      "status": "draft",
+      "topic": "luces",
+      "subtopic": "tunel",
+      "question": "Al entrar en un túnel de día con buena visibilidad, debe...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "apagar todas las luces."
+        },
+        {
+          "id": "B",
+          "text": "encender las luces de cruce aunque sea de día."
+        },
+        {
+          "id": "C",
+          "text": "usar solo antiniebla trasera."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "En túnel es obligatorio el alumbrado de cruce aunque sea de día, para ser visible y ver el tramo oscuro.",
+      "difficulty": "medium",
+      "tags": [
+        "tunel",
+        "luces"
+      ],
+      "sourceType": "law",
+      "source": {
+        "title": "Reglamento General de Circulación",
+        "note": "Pregunta redactada con texto propio a partir de la normativa."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-luces-008",
+      "license": "B",
+      "status": "draft",
+      "topic": "luces",
+      "subtopic": "estacionamiento-noche",
+      "question": "Estacionado de noche en vía sin alumbrado público suficiente, debe dejar...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "luces de posición o las que marque la norma para visibilidad."
+        },
+        {
+          "id": "B",
+          "text": "todas las luces apagadas siempre."
+        },
+        {
+          "id": "C",
+          "text": "solo antiniebla delantera."
+        }
+      ],
+      "correctAnswerId": "A",
+      "explanation": "Un vehículo estacionado debe ser visible. Apagar todo en una vía oscura aumenta el riesgo de colisión.",
+      "difficulty": "medium",
+      "tags": [
+        "estacionamiento",
+        "luces"
+      ],
+      "sourceType": "law",
+      "source": {
+        "title": "Reglamento General de Circulación",
+        "note": "Pregunta redactada con texto propio a partir de la normativa."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-luces-009",
+      "license": "B",
+      "status": "draft",
+      "topic": "luces",
+      "subtopic": "retroceso",
+      "question": "Al circular marcha atrás, además de extremar precaución, debe...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "usar la luz blanca de marcha atrás si el vehículo la tiene."
+        },
+        {
+          "id": "B",
+          "text": "apagar todas las luces."
+        },
+        {
+          "id": "C",
+          "text": "usar luces de carretera hacia delante."
+        }
+      ],
+      "correctAnswerId": "A",
+      "explanation": "La luz de marcha atrás avisa de la maniobra. La marcha atrás solo cuando sea imprescindible y a velocidad mínima.",
+      "difficulty": "medium",
+      "tags": [
+        "marcha-atras",
+        "luces"
+      ],
+      "sourceType": "law",
+      "source": {
+        "title": "Reglamento General de Circulación",
+        "note": "Pregunta redactada con texto propio a partir de la normativa."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-luces-010",
+      "license": "B",
+      "status": "draft",
+      "topic": "luces",
+      "subtopic": "intermitente",
+      "question": "El intermitente debe usarse para...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "indicar cambios de carril, giros y maniobras con antelación suficiente."
+        },
+        {
+          "id": "B",
+          "text": "avisar de radar siempre."
+        },
+        {
+          "id": "C",
+          "text": "circular por autopista de noche en lugar de luces de cruce."
+        }
+      ],
+      "correctAnswerId": "A",
+      "explanation": "Informa a los demás de su intención. No usarlo o señalizar tarde impide que otros anticipen su maniobra.",
+      "difficulty": "easy",
+      "tags": [
+        "intermitente",
+        "senalizar",
+        "luces"
+      ],
+      "sourceType": "law",
+      "source": {
+        "title": "Reglamento General de Circulación",
+        "note": "Pregunta redactada con texto propio a partir de la normativa."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-luces-011",
+      "license": "B",
+      "status": "draft",
+      "topic": "luces",
+      "subtopic": "lluvia",
+      "question": "Con lluvia intensa que reduce mucho la visibilidad, además de reducir velocidad, lo más adecuado respecto a luces es...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "cruce y, si procede, antiniebla delantera; la trasera solo si la visibilidad es muy baja."
+        },
+        {
+          "id": "B",
+          "text": "solo posición."
+        },
+        {
+          "id": "C",
+          "text": "antiniebla trasera siempre aunque llueva poco."
+        }
+      ],
+      "correctAnswerId": "A",
+      "explanation": "Mejor visibilidad sin deslumbrar innecesariamente. La antiniebla trasera con lluvia moderada molesta mucho a quien va detrás.",
+      "difficulty": "medium",
+      "tags": [
+        "lluvia",
+        "visibilidad",
+        "luces"
+      ],
+      "sourceType": "manual",
+      "source": {
+        "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
+        "note": "Usado como fuente pedagógica. Pregunta redactada de forma propia."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-luces-012",
+      "license": "B",
+      "status": "draft",
+      "topic": "luces",
+      "subtopic": "dia-luces",
+      "question": "Algunos vehículos llevan luces diurnas (DRL) que...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "sustituyen al alumbrado de cruce de noche."
+        },
+        {
+          "id": "B",
+          "text": "mejoran la visibilidad de día pero no eximen del alumbrado obligatorio de noche o en túnel."
+        },
+        {
+          "id": "C",
+          "text": "sustituyen a los intermitentes."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "Las DRL ayudan a ser visto de día. De noche siguen siendo obligatorias las luces de cruce o carretera según el caso.",
+      "difficulty": "medium",
+      "tags": [
+        "luces-diurnas",
+        "dgt",
+        "luces"
+      ],
+      "sourceType": "law",
+      "source": {
+        "title": "Ley sobre Tráfico, Circulación de Vehículos a Motor y Seguridad Vial",
+        "note": "Pregunta redactada con texto propio a partir de la normativa."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-luces-013",
+      "license": "B",
+      "status": "draft",
+      "topic": "luces",
+      "subtopic": "bicicleta-luces",
+      "question": "De noche, un ciclista debe llevar...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "alumbrado blanco delantero y rojo trasero visible, además de elementos reflectantes."
+        },
+        {
+          "id": "B",
+          "text": "solo ropa oscura."
+        },
+        {
+          "id": "C",
+          "text": "luces de carretera de automóvil."
+        }
+      ],
+      "correctAnswerId": "A",
+      "explanation": "El ciclista debe ser visible. Como conductor debe asumir que puede no verlo si no cumple; aun así, debe extremar precaución.",
+      "difficulty": "medium",
+      "tags": [
+        "bicicleta",
+        "luces"
+      ],
+      "sourceType": "law",
+      "source": {
+        "title": "Reglamento General de Circulación",
+        "note": "Pregunta redactada con texto propio a partir de la normativa."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-luces-014",
+      "license": "B",
+      "status": "draft",
+      "topic": "luces",
+      "subtopic": "averia-noche",
+      "question": "Si su vehículo queda inmovilizado de noche en calzada, además de las luces de emergencia debe...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "señalizar la presencia con dispositivo luminoso homologado (V16 conectado) o, si la norma lo permite aún, triángulos, y salir del vehículo con chaleco."
+        },
+        {
+          "id": "B",
+          "text": "permanecer dentro sin avisar a nadie."
+        },
+        {
+          "id": "C",
+          "text": "encender solo luces de carretera hacia atrás."
+        }
+      ],
+      "correctAnswerId": "A",
+      "explanation": "Debe advertir a otros conductores y proteger la ocupación. La señalización y el chaleco reducen alcances en carretera.",
+      "difficulty": "hard",
+      "tags": [
+        "averia",
+        "senalizacion",
+        "luces"
+      ],
+      "sourceType": "law",
+      "source": {
+        "title": "Reglamento General de Circulación",
+        "note": "Pregunta redactada con texto propio a partir de la normativa."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-seguridad-001",
+      "license": "B",
+      "status": "draft",
+      "topic": "seguridad",
+      "subtopic": "cinturon",
+      "question": "El cinturón de seguridad debe usarse...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "solo en autopista."
+        },
+        {
+          "id": "B",
+          "text": "en todos los asientos donde exista, estando el vehículo en movimiento."
+        },
+        {
+          "id": "C",
+          "text": "solo el conductor."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "Es obligatorio para todos los ocupantes con cinturón disponible. Existen exenciones muy concretas, pero la regla general es llevarlo abrochado.",
+      "difficulty": "easy",
+      "tags": [
+        "cinturon",
+        "seguridad"
+      ],
+      "sourceType": "law",
+      "source": {
+        "title": "Ley sobre Tráfico, Circulación de Vehículos a Motor y Seguridad Vial",
+        "note": "Pregunta redactada con texto propio a partir de la normativa."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-seguridad-002",
+      "license": "B",
+      "status": "draft",
+      "topic": "seguridad",
+      "subtopic": "cinturon-trasero",
+      "question": "Los ocupantes de los asientos traseros...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "no necesitan cinturón si van cerca."
+        },
+        {
+          "id": "B",
+          "text": "deben usar el cinturón si el vehículo lo tiene instalado."
+        },
+        {
+          "id": "C",
+          "text": "solo deben llevarlo en viajes de más de 100 km."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "El cinturón trasero protege a ocupantes y evita que proyecten a los delanteros. No llevarlo es infracción y muy peligroso.",
+      "difficulty": "medium",
+      "tags": [
+        "cinturon",
+        "trasero",
+        "seguridad"
+      ],
+      "sourceType": "law",
+      "source": {
+        "title": "Ley sobre Tráfico, Circulación de Vehículos a Motor y Seguridad Vial",
+        "note": "Pregunta redactada con texto propio a partir de la normativa."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-seguridad-003",
+      "license": "B",
+      "status": "draft",
+      "topic": "seguridad",
+      "subtopic": "sri",
+      "question": "Los menores de estatura deben viajar con...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "sistema de retención infantil homologado y adecuado a su talla y peso."
+        },
+        {
+          "id": "B",
+          "text": "cinturón normal sin adaptación si van en brazos."
+        },
+        {
+          "id": "C",
+          "text": "solo cojín elevador sin homologar."
+        }
+      ],
+      "correctAnswerId": "A",
+      "explanation": "El cinturón adulto no protege a un niño pequeño. Debe usar SRI homologado hasta que el cinturón le quede bien en hombro y cadera.",
+      "difficulty": "medium",
+      "tags": [
+        "sri",
+        "menores",
+        "seguridad"
+      ],
+      "sourceType": "manual",
+      "source": {
+        "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
+        "note": "Usado como fuente pedagógica. Pregunta redactada de forma propia."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-seguridad-004",
+      "license": "B",
+      "status": "draft",
+      "topic": "seguridad",
+      "subtopic": "airbag",
+      "question": "Si el vehículo tiene airbag frontal del pasajero activo, un niño en silla orientada contramarcha en ese asiento...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "es la mejor opción siempre."
+        },
+        {
+          "id": "B",
+          "text": "puede ser mortal: debe desactivar el airbag o colocar la silla en asiento trasero."
+        },
+        {
+          "id": "C",
+          "text": "no requiere precaución especial."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "El airbag puede golpear la silla con fuerza extrema. Los menores pequeños van mejor en asientos traseros con SRI adecuado.",
+      "difficulty": "medium",
+      "tags": [
+        "airbag",
+        "sri",
+        "seguridad"
+      ],
+      "sourceType": "manual",
+      "source": {
+        "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
+        "note": "Usado como fuente pedagógica. Pregunta redactada de forma propia."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-seguridad-005",
+      "license": "B",
+      "status": "draft",
+      "topic": "seguridad",
+      "subtopic": "casco",
+      "question": "El conductor de una motocicleta debe llevar...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "casco homologado abrochado correctamente."
+        },
+        {
+          "id": "B",
+          "text": "casco solo en carretera."
+        },
+        {
+          "id": "C",
+          "text": "casco opcional si va despacio."
+        }
+      ],
+      "correctAnswerId": "A",
+      "explanation": "El casco homologado y bien abrochado es obligatorio en moto. En ciclomotor también rigen normas de protección.",
+      "difficulty": "easy",
+      "tags": [
+        "casco",
+        "moto",
+        "seguridad"
+      ],
+      "sourceType": "law",
+      "source": {
+        "title": "Ley sobre Tráfico, Circulación de Vehículos a Motor y Seguridad Vial",
+        "note": "Pregunta redactada con texto propio a partir de la normativa."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-seguridad-006",
+      "license": "B",
+      "status": "draft",
+      "topic": "seguridad",
+      "subtopic": "carga",
+      "question": "La carga transportada en un turismo debe...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "sobresalir sin señalizar si es ligera."
+        },
+        {
+          "id": "B",
+          "text": "ir sujeta y colocada de forma que no comprometa la estabilidad ni la visibilidad."
+        },
+        {
+          "id": "C",
+          "text": "viajar en los asientos traseros sueltos."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "Carga mal sujeta se desplaza en frenadas y puede golpear ocupantes. Sobresalidas requieren señalización reglamentaria.",
+      "difficulty": "medium",
+      "tags": [
+        "carga",
+        "seguridad"
+      ],
+      "sourceType": "law",
+      "source": {
+        "title": "Reglamento General de Circulación",
+        "note": "Pregunta redactada con texto propio a partir de la normativa."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-seguridad-007",
+      "license": "B",
+      "status": "draft",
+      "topic": "seguridad",
+      "subtopic": "neumaticos",
+      "question": "Una presión de neumáticos muy baja...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "mejora siempre el agarre."
+        },
+        {
+          "id": "B",
+          "text": "aumenta el riesgo de reventón, sobrecalentamiento y mayor distancia de frenado."
+        },
+        {
+          "id": "C",
+          "text": "solo afecta al consumo, no a la seguridad."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "Neumáticos bajos de presión se calientan y frenan peor. Revisar presión en frío según ficha del vehículo es mantenimiento básico de seguridad.",
+      "difficulty": "medium",
+      "tags": [
+        "neumaticos",
+        "presion",
+        "seguridad"
+      ],
+      "sourceType": "manual",
+      "source": {
+        "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
+        "note": "Usado como fuente pedagógica. Pregunta redactada de forma propia."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-seguridad-008",
+      "license": "B",
+      "status": "draft",
+      "topic": "seguridad",
+      "subtopic": "distancia-lateral",
+      "question": "Al adelantar, si un vehículo viene de frente, debe...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "mantener la separación lateral y abortar el adelantamiento si no hay espacio."
+        },
+        {
+          "id": "B",
+          "text": "acelerar para terminar aunque quede poco margen."
+        },
+        {
+          "id": "C",
+          "text": "tocar la línea continua si hace falta."
+        }
+      ],
+      "correctAnswerId": "A",
+      "explanation": "Adelantar con poco margen frontal y lateral es extremadamente peligroso. Si duda, debe renunciar a la maniobra.",
+      "difficulty": "hard",
+      "tags": [
+        "distancia-lateral",
+        "adelantamiento",
+        "seguridad"
+      ],
+      "sourceType": "law",
+      "source": {
+        "title": "Reglamento General de Circulación",
+        "note": "Pregunta redactada con texto propio a partir de la normativa."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-seguridad-009",
+      "license": "B",
+      "status": "draft",
+      "topic": "seguridad",
+      "subtopic": "reposacabezas",
+      "question": "El reposacabezas bien regulado sirve para...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "descansar mientras conduce."
+        },
+        {
+          "id": "B",
+          "text": "reducir el riesgo de latigazo cervical en un alcance trasero."
+        },
+        {
+          "id": "C",
+          "text": "sustituir al cinturón."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "Debe quedar cerca de la cabeza. Mal ajustado pierde eficacia en colisiones por alcance, muy frecuentes en ciudad.",
+      "difficulty": "medium",
+      "tags": [
+        "reposacabezas",
+        "seguridad"
+      ],
+      "sourceType": "manual",
+      "source": {
+        "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
+        "note": "Usado como fuente pedagógica. Pregunta redactada de forma propia."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-seguridad-010",
+      "license": "B",
+      "status": "draft",
+      "topic": "seguridad",
+      "subtopic": "ventanas",
+      "question": "Colocar objetos sueltos en la bandeja trasera puede ser peligroso porque...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "en una frenada o choque pueden proyectarse hacia delante."
+        },
+        {
+          "id": "B",
+          "text": "mejoran la aerodinámica."
+        },
+        {
+          "id": "C",
+          "text": "no afectan a la seguridad."
+        }
+      ],
+      "correctAnswerId": "A",
+      "explanation": "Objetos sueltos se convierten en proyectiles. Mejor sujetar la carga en maletero o zonas destinadas.",
+      "difficulty": "medium",
+      "tags": [
+        "ventanas",
+        "objetos",
+        "seguridad"
+      ],
+      "sourceType": "manual",
+      "source": {
+        "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
+        "note": "Usado como fuente pedagógica. Pregunta redactada de forma propia."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-seguridad-011",
+      "license": "B",
+      "status": "draft",
+      "topic": "seguridad",
+      "subtopic": "abs",
+      "question": "Si su vehículo tiene ABS y debe frenar a fondo en emergencia, debe...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "pulsar el freno con fuerza y mantenerlo, dejando que actúe el ABS."
+        },
+        {
+          "id": "B",
+          "text": "bombeer el freno repetidamente."
+        },
+        {
+          "id": "C",
+          "text": "tirar del freno de mano primero."
+        }
+      ],
+      "correctAnswerId": "A",
+      "explanation": "Con ABS se mantiene presión firme; el sistema evita el bloqueo. Bombeear es técnica antigua para vehículos sin ABS.",
+      "difficulty": "easy",
+      "tags": [
+        "abs",
+        "frenada",
+        "seguridad"
+      ],
+      "sourceType": "manual",
+      "source": {
+        "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
+        "note": "Usado como fuente pedagógica. Pregunta redactada de forma propia."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-seguridad-012",
+      "license": "B",
+      "status": "draft",
+      "topic": "seguridad",
+      "subtopic": "puertas",
+      "question": "Antes de abrir la puerta hacia la calzada, debe...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "comprobar que no pasan ciclistas u otros vehículos, usando espejo y visión directa."
+        },
+        {
+          "id": "B",
+          "text": "abrir de golpe para salir rápido."
+        },
+        {
+          "id": "C",
+          "text": "confiar en que nadie circula cerca."
+        }
+      ],
+      "correctAnswerId": "A",
+      "explanation": "El golpe de puerta a un ciclista es siniestro frecuente en ciudad. Método holandés: abrir con la mano más lejana para girar el cuerpo y mirar.",
+      "difficulty": "medium",
+      "tags": [
+        "puertas",
+        "salida",
+        "seguridad"
+      ],
+      "sourceType": "law",
+      "source": {
+        "title": "Reglamento General de Circulación",
+        "note": "Pregunta redactada con texto propio a partir de la normativa."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-seguridad-013",
+      "license": "B",
+      "status": "draft",
+      "topic": "seguridad",
+      "subtopic": "remolque",
+      "question": "Al circular con remolque ligero, además de límites de velocidad, debe...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "comprobar que la carga va bien sujeta y que las luces y placa del remolque son visibles."
+        },
+        {
+          "id": "B",
+          "text": "circular siempre en el carril izquierdo."
+        },
+        {
+          "id": "C",
+          "text": "no usar intermitentes."
+        }
+      ],
+      "correctAnswerId": "A",
+      "explanation": "El remolque modifica frenada y estabilidad. Luces y matrícula visibles son obligatorias; carga mal sujeta puede desestabilizar el conjunto.",
+      "difficulty": "hard",
+      "tags": [
+        "remolque",
+        "seguridad"
+      ],
+      "sourceType": "law",
+      "source": {
+        "title": "Reglamento General de Circulación",
+        "note": "Pregunta redactada con texto propio a partir de la normativa."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-seguridad-014",
+      "license": "B",
+      "status": "draft",
+      "topic": "seguridad",
+      "subtopic": "fatiga-conduccion",
+      "question": "¿Cuál de estos signos indica que debe dejar de conducir y descansar?",
+      "answers": [
+        {
+          "id": "A",
+          "text": "bostezos repetidos, pesadez de párpados o dificultad para mantener el carril."
+        },
+        {
+          "id": "B",
+          "text": "tener la radio a volumen alto."
+        },
+        {
+          "id": "C",
+          "text": "circular a la velocidad máxima permitida."
+        }
+      ],
+      "correctAnswerId": "A",
+      "explanation": "Somnolencia y desvíos involuntarios son avisos claros de riesgo de microsueño. Ningún estímulo superficial sustituye una parada en lugar seguro.",
+      "difficulty": "medium",
+      "tags": [
+        "fatiga",
+        "seguridad",
+        "microsueno"
+      ],
+      "sourceType": "manual",
+      "source": {
+        "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
+        "note": "Usado como fuente pedagógica. Pregunta redactada de forma propia."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-estado-conductor-001",
+      "license": "B",
+      "status": "draft",
+      "topic": "estado-conductor",
+      "subtopic": "alcohol",
+      "question": "Para un conductor con más de dos años de antigüedad, la tasa máxima de alcohol en aire espirado es...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "0,15 mg/l."
+        },
+        {
+          "id": "B",
+          "text": "0,25 mg/l."
+        },
+        {
+          "id": "C",
+          "text": "0,50 mg/l."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "La tasa general es 0,25 mg/l en aire. Conductores noveles y profesionales tienen límites más bajos; confundir tasas es muy habitual en examen.",
+      "difficulty": "easy",
+      "tags": [
+        "alcohol",
+        "tasa",
+        "estado-conductor"
+      ],
+      "sourceType": "law",
+      "source": {
+        "title": "Ley sobre Tráfico, Circulación de Vehículos a Motor y Seguridad Vial",
+        "note": "Pregunta redactada con texto propio a partir de la normativa."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-estado-conductor-002",
+      "license": "B",
+      "status": "draft",
+      "topic": "estado-conductor",
+      "subtopic": "alcohol-novato",
+      "question": "Un conductor novel (menos de dos años de permiso) tiene como límite en aire espirado...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "0,15 mg/l."
+        },
+        {
+          "id": "B",
+          "text": "0,25 mg/l."
+        },
+        {
+          "id": "C",
+          "text": "0,50 mg/l."
+        }
+      ],
+      "correctAnswerId": "A",
+      "explanation": "Los noveles tienen tasa reducida de 0,15 mg/l. Superarla conlleva sanciones y pérdida de puntos más severas que para conductores experimentados.",
+      "difficulty": "hard",
+      "tags": [
+        "alcohol",
+        "novato",
+        "estado-conductor"
+      ],
+      "sourceType": "law",
+      "source": {
+        "title": "Ley sobre Tráfico, Circulación de Vehículos a Motor y Seguridad Vial",
+        "note": "Pregunta redactada con texto propio a partir de la normativa."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-estado-conductor-003",
+      "license": "B",
+      "status": "draft",
+      "topic": "estado-conductor",
+      "subtopic": "drogas",
+      "question": "Conducir bajo influencia de drogas...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "solo es infracción si causa un accidente."
+        },
+        {
+          "id": "B",
+          "text": "está prohibido; pueden realizarse pruebas y aplicarse sanciones muy graves."
+        },
+        {
+          "id": "C",
+          "text": "está permitido si la droga es recetada siempre."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "Las drogas afectan la conducción igual que el alcohol. Medicamentos que alteren la capacidad también pueden impedir conducir.",
+      "difficulty": "medium",
+      "tags": [
+        "drogas",
+        "estado-conductor"
+      ],
+      "sourceType": "law",
+      "source": {
+        "title": "Ley sobre Tráfico, Circulación de Vehículos a Motor y Seguridad Vial",
+        "note": "Pregunta redactada con texto propio a partir de la normativa."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-estado-conductor-004",
+      "license": "B",
+      "status": "draft",
+      "topic": "estado-conductor",
+      "subtopic": "medicamentos",
+      "question": "Si un medicamento lleva pictograma de conducción prohibida o consulte con su médico...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "puede conducir si se siente bien."
+        },
+        {
+          "id": "B",
+          "text": "no debe conducir mientras le afecte, igual que con alcohol o drogas."
+        },
+        {
+          "id": "C",
+          "text": "solo afecta a camiones."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "Algunos medicamentos inducen sueño o reducen reflejos. Debe leer el prospecto y seguir indicación médica antes de conducir.",
+      "difficulty": "medium",
+      "tags": [
+        "medicamentos",
+        "estado-conductor"
+      ],
+      "sourceType": "manual",
+      "source": {
+        "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
+        "note": "Usado como fuente pedagógica. Pregunta redactada de forma propia."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-estado-conductor-005",
+      "license": "B",
+      "status": "draft",
+      "topic": "estado-conductor",
+      "subtopic": "movil",
+      "question": "Usar el teléfono móvil con la mano mientras conduce...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "está permitido en semáforos en rojo."
+        },
+        {
+          "id": "B",
+          "text": "está prohibido y supone pérdida de puntos y multa."
+        },
+        {
+          "id": "C",
+          "text": "solo está prohibido en autopista."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "El uso manual del móvil distrae mucho. Manos libres homologados reducen riesgo, pero la atención debe estar en la vía.",
+      "difficulty": "medium",
+      "tags": [
+        "movil",
+        "distraccion",
+        "estado-conductor"
+      ],
+      "sourceType": "law",
+      "source": {
+        "title": "Ley sobre Tráfico, Circulación de Vehículos a Motor y Seguridad Vial",
+        "note": "Pregunta redactada con texto propio a partir de la normativa."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-estado-conductor-006",
+      "license": "B",
+      "status": "draft",
+      "topic": "estado-conductor",
+      "subtopic": "fatiga",
+      "question": "Si nota somnolencia al volante, lo más seguro es...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "abrir ventanas y subir la música hasta llegar."
+        },
+        {
+          "id": "B",
+          "text": "detenerse en lugar seguro y descansar."
+        },
+        {
+          "id": "C",
+          "text": "aumentar la velocidad para llegar antes."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "Ningún truco sustituye al descanso. Microsueños de segundos bastan para un siniestro grave; debe parar.",
+      "difficulty": "medium",
+      "tags": [
+        "fatiga",
+        "sueño",
+        "estado-conductor"
+      ],
+      "sourceType": "manual",
+      "source": {
+        "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
+        "note": "Usado como fuente pedagógica. Pregunta redactada de forma propia."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-estado-conductor-007",
+      "license": "B",
+      "status": "draft",
+      "topic": "estado-conductor",
+      "subtopic": "sueño",
+      "question": "Un microsueño al volante...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "dura tanto que siempre se percibe completo."
+        },
+        {
+          "id": "B",
+          "text": "puede durar pocos segundos y causar un accidente sin reacción del conductor."
+        },
+        {
+          "id": "C",
+          "text": "solo ocurre estacionado."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "En pocos segundos el vehículo recorre muchos metros sin control. Por eso la somnolencia es tan peligrosa como otras alteraciones.",
+      "difficulty": "hard",
+      "tags": [
+        "microsueno",
+        "estado-conductor"
+      ],
+      "sourceType": "manual",
+      "source": {
+        "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
+        "note": "Usado como fuente pedagógica. Pregunta redactada de forma propia."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-estado-conductor-008",
+      "license": "B",
+      "status": "draft",
+      "topic": "estado-conductor",
+      "subtopic": "prueba-alcohol",
+      "question": "Si un agente solicita una prueba de alcoholemia, el conductor...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "puede negarse sin consecuencias."
+        },
+        {
+          "id": "B",
+          "text": "debe someterse; la negativa puede tener consecuencias como si hubiera dado positivo."
+        },
+        {
+          "id": "C",
+          "text": "solo debe si ha bebido."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "La negativa a pruebas reglamentarias se sanciona severamente. Las pruebas buscan proteger la seguridad vial.",
+      "difficulty": "medium",
+      "tags": [
+        "prueba",
+        "alcohol",
+        "estado-conductor"
+      ],
+      "sourceType": "law",
+      "source": {
+        "title": "Ley sobre Tráfico, Circulación de Vehículos a Motor y Seguridad Vial",
+        "note": "Pregunta redactada con texto propio a partir de la normativa."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-estado-conductor-009",
+      "license": "B",
+      "status": "draft",
+      "topic": "estado-conductor",
+      "subtopic": "cansancio-viaje",
+      "question": "En un viaje largo, se recomienda descansar al menos...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "cada dos horas o cuando aparezca fatiga."
+        },
+        {
+          "id": "B",
+          "text": "solo al final del viaje."
+        },
+        {
+          "id": "C",
+          "text": "cada diez minutos obligatoriamente."
+        }
+      ],
+      "correctAnswerId": "A",
+      "explanation": "Pausas regulares reducen somnolencia. Planificar el viaje evita conducir en las horas de máxima sueño si es posible.",
+      "difficulty": "easy",
+      "tags": [
+        "descanso",
+        "viaje",
+        "estado-conductor"
+      ],
+      "sourceType": "manual",
+      "source": {
+        "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
+        "note": "Usado como fuente pedagógica. Pregunta redactada de forma propia."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-estado-conductor-010",
+      "license": "B",
+      "status": "draft",
+      "topic": "estado-conductor",
+      "subtopic": "emociones",
+      "question": "Conducir bajo fuerte estrés o enfado...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "mejora los reflejos."
+        },
+        {
+          "id": "B",
+          "text": "empeora la percepción del riesgo y puede provocar conducción agresiva."
+        },
+        {
+          "id": "C",
+          "text": "no influye si conoce la ruta."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "Estado emocional altera decisiones. Conviene calmarse antes de conducir o detenerse si surge conflicto fuerte durante el trayecto.",
+      "difficulty": "medium",
+      "tags": [
+        "estres",
+        "emociones",
+        "estado-conductor"
+      ],
+      "sourceType": "manual",
+      "source": {
+        "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
+        "note": "Usado como fuente pedagógica. Pregunta redactada de forma propia."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-estado-conductor-011",
+      "license": "B",
+      "status": "draft",
+      "topic": "estado-conductor",
+      "subtopic": "gafas",
+      "question": "Si su permiso lleva código que obliga a gafas o lentillas...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "solo debe llevarlas de noche."
+        },
+        {
+          "id": "B",
+          "text": "debe usarlas siempre que conduzca."
+        },
+        {
+          "id": "C",
+          "text": "puede dejarlas si la vista mejora."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "Las limitaciones del permiso son vinculantes. Circular sin corrección cuando es obligatoria es infracción y peligrosa.",
+      "difficulty": "medium",
+      "tags": [
+        "gafas",
+        "permiso",
+        "estado-conductor"
+      ],
+      "sourceType": "law",
+      "source": {
+        "title": "Ley sobre Tráfico, Circulación de Vehículos a Motor y Seguridad Vial",
+        "note": "Pregunta redactada con texto propio a partir de la normativa."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-estado-conductor-012",
+      "license": "B",
+      "status": "draft",
+      "topic": "estado-conductor",
+      "subtopic": "distracciones",
+      "question": "Manipular la pantalla del navegador o del vehículo mientras conduce...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "es seguro si mira poco tiempo."
+        },
+        {
+          "id": "B",
+          "text": "distrae como el móvil y debe evitarse; configurar antes de circular o detenerse."
+        },
+        {
+          "id": "C",
+          "text": "está permitido a menos de 50 km/h."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "Cualquier distracción visual prolongada equivale a muchos metros sin control. Configure el GPS antes de moverse o pare en lugar seguro.",
+      "difficulty": "hard",
+      "tags": [
+        "distraccion",
+        "pantalla",
+        "estado-conductor"
+      ],
+      "sourceType": "manual",
+      "source": {
+        "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
+        "note": "Usado como fuente pedagógica. Pregunta redactada de forma propia."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-puntos-sanciones-001",
+      "license": "B",
+      "status": "draft",
+      "topic": "puntos-sanciones",
+      "subtopic": "saldo",
+      "question": "El permiso por puntos tiene un saldo inicial de...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "8 puntos."
+        },
+        {
+          "id": "B",
+          "text": "12 puntos."
+        },
+        {
+          "id": "C",
+          "text": "15 puntos."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "El saldo máximo habitual es 12 puntos (8 para noveles en su inicio). Perder puntos puede llevar a la pérdida de validez.",
+      "difficulty": "easy",
+      "tags": [
+        "puntos",
+        "saldo",
+        "puntos-sanciones"
+      ],
+      "sourceType": "law",
+      "source": {
+        "title": "Ley sobre Tráfico, Circulación de Vehículos a Motor y Seguridad Vial",
+        "note": "Pregunta redactada con texto propio a partir de la normativa."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-puntos-sanciones-002",
+      "license": "B",
+      "status": "draft",
+      "topic": "puntos-sanciones",
+      "subtopic": "perdida",
+      "question": "Si un conductor acumula la pérdida total de puntos...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "solo paga una multa leve."
+        },
+        {
+          "id": "B",
+          "text": "pierde la validez del permiso y debe realizar curso y pruebas para recuperarlo."
+        },
+        {
+          "id": "C",
+          "text": "puede seguir conduciendo sin límite."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "Agotar el saldo implica pérdida de validez. Recuperar el permiso exige curso en centro autorizado y superar pruebas.",
+      "difficulty": "medium",
+      "tags": [
+        "perdida-puntos",
+        "puntos-sanciones"
+      ],
+      "sourceType": "law",
+      "source": {
+        "title": "Ley sobre Tráfico, Circulación de Vehículos a Motor y Seguridad Vial",
+        "note": "Pregunta redactada con texto propio a partir de la normativa."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-puntos-sanciones-003",
+      "license": "B",
+      "status": "draft",
+      "topic": "puntos-sanciones",
+      "subtopic": "velocidad",
+      "question": "Los excesos de velocidad muy graves pueden suponer...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "solo advertencia verbal."
+        },
+        {
+          "id": "B",
+          "text": "multa económica y retirada de puntos según la gravedad."
+        },
+        {
+          "id": "C",
+          "text": "retirada inmediata del permiso en el acto siempre."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "La velocidad es uno de los principales motivos de sanción y puntos. Cuanto mayor el exceso, mayor la sanción.",
+      "difficulty": "hard",
+      "tags": [
+        "exceso-velocidad",
+        "puntos",
+        "puntos-sanciones"
+      ],
+      "sourceType": "law",
+      "source": {
+        "title": "Ley sobre Tráfico, Circulación de Vehículos a Motor y Seguridad Vial",
+        "note": "Pregunta redactada con texto propio a partir de la normativa."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-puntos-sanciones-004",
+      "license": "B",
+      "status": "draft",
+      "topic": "puntos-sanciones",
+      "subtopic": "alcohol-puntos",
+      "question": "Conducir con tasa de alcohol superior a la permitida conlleva, además de multa...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "pérdida de puntos del permiso."
+        },
+        {
+          "id": "B",
+          "text": "solo una llamada de atención."
+        },
+        {
+          "id": "C",
+          "text": "nada si es la primera vez."
+        }
+      ],
+      "correctAnswerId": "A",
+      "explanation": "El alcohol al volante tiene sanción económica y retirada de puntos, más grave si la tasa es muy alta o hay reincidencia.",
+      "difficulty": "hard",
+      "tags": [
+        "alcohol",
+        "puntos",
+        "puntos-sanciones"
+      ],
+      "sourceType": "law",
+      "source": {
+        "title": "Ley sobre Tráfico, Circulación de Vehículos a Motor y Seguridad Vial",
+        "note": "Pregunta redactada con texto propio a partir de la normativa."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-puntos-sanciones-005",
+      "license": "B",
+      "status": "draft",
+      "topic": "puntos-sanciones",
+      "subtopic": "cinturon-puntos",
+      "question": "No llevar el cinturón de seguridad puede suponer...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "multa y retirada de puntos."
+        },
+        {
+          "id": "B",
+          "text": "solo recomendación."
+        },
+        {
+          "id": "C",
+          "text": "multa sin puntos siempre."
+        }
+      ],
+      "correctAnswerId": "A",
+      "explanation": "Es infracción grave a la seguridad. También sanciona no llevar cinturón a menores o no usar SRI adecuado.",
+      "difficulty": "medium",
+      "tags": [
+        "cinturon",
+        "puntos",
+        "puntos-sanciones"
+      ],
+      "sourceType": "law",
+      "source": {
+        "title": "Ley sobre Tráfico, Circulación de Vehículos a Motor y Seguridad Vial",
+        "note": "Pregunta redactada con texto propio a partir de la normativa."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-puntos-sanciones-006",
+      "license": "B",
+      "status": "draft",
+      "topic": "puntos-sanciones",
+      "subtopic": "movil-puntos",
+      "question": "Usar el móvil con la mano mientras conduce supone, entre otras cosas...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "retirada de puntos y multa."
+        },
+        {
+          "id": "B",
+          "text": "solo una advertencia."
+        },
+        {
+          "id": "C",
+          "text": "infracción sin puntos."
+        }
+      ],
+      "correctAnswerId": "A",
+      "explanation": "La distracción por móvil es una de las causas de accidente y está severamente sancionada.",
+      "difficulty": "medium",
+      "tags": [
+        "movil",
+        "puntos",
+        "puntos-sanciones"
+      ],
+      "sourceType": "law",
+      "source": {
+        "title": "Ley sobre Tráfico, Circulación de Vehículos a Motor y Seguridad Vial",
+        "note": "Pregunta redactada con texto propio a partir de la normativa."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-puntos-sanciones-007",
+      "license": "B",
+      "status": "draft",
+      "topic": "puntos-sanciones",
+      "subtopic": "recuperacion",
+      "question": "Se pueden recuperar puntos parcialmente...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "conduciendo un año sin infracciones, dentro de límites legales."
+        },
+        {
+          "id": "B",
+          "text": "pagando cualquier cantidad en la DGT."
+        },
+        {
+          "id": "C",
+          "text": "automáticamente cada mes."
+        }
+      ],
+      "correctAnswerId": "A",
+      "explanation": "La recuperación parcial por periodo sin infracciones y los cursos autorizados están regulados. No se compran puntos.",
+      "difficulty": "medium",
+      "tags": [
+        "recuperacion",
+        "puntos",
+        "puntos-sanciones"
+      ],
+      "sourceType": "law",
+      "source": {
+        "title": "Ley sobre Tráfico, Circulación de Vehículos a Motor y Seguridad Vial",
+        "note": "Pregunta redactada con texto propio a partir de la normativa."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-puntos-sanciones-008",
+      "license": "B",
+      "status": "draft",
+      "topic": "puntos-sanciones",
+      "subtopic": "curso",
+      "question": "Tras perder la totalidad de puntos, para recuperar el permiso debe...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "realizar curso en centro autorizado y superar pruebas teórica y práctica."
+        },
+        {
+          "id": "B",
+          "text": "solo pagar la multa pendiente."
+        },
+        {
+          "id": "C",
+          "text": "esperar un mes sin hacer nada."
+        }
+      ],
+      "correctAnswerId": "A",
+      "explanation": "No basta con el tiempo: hay formación y pruebas. El objetivo es reeducar en seguridad vial.",
+      "difficulty": "medium",
+      "tags": [
+        "curso",
+        "recuperacion",
+        "puntos-sanciones"
+      ],
+      "sourceType": "law",
+      "source": {
+        "title": "Ley sobre Tráfico, Circulación de Vehículos a Motor y Seguridad Vial",
+        "note": "Pregunta redactada con texto propio a partir de la normativa."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-puntos-sanciones-009",
+      "license": "B",
+      "status": "draft",
+      "topic": "puntos-sanciones",
+      "subtopic": "estacionamiento",
+      "question": "Estacionar en lugar prohibido o peligroso puede suponer...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "solo una nota amable."
+        },
+        {
+          "id": "B",
+          "text": "multa y, según el caso, retirada de puntos o grúa."
+        },
+        {
+          "id": "C",
+          "text": "nunca sanción si enciende emergencias."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "Estacionar mal obstruye y genera riesgo. Hay infracciones leves y graves; algunas retiran puntos.",
+      "difficulty": "medium",
+      "tags": [
+        "estacionamiento",
+        "sancion",
+        "puntos-sanciones"
+      ],
+      "sourceType": "law",
+      "source": {
+        "title": "Ley sobre Tráfico, Circulación de Vehículos a Motor y Seguridad Vial",
+        "note": "Pregunta redactada con texto propio a partir de la normativa."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-puntos-sanciones-010",
+      "license": "B",
+      "status": "draft",
+      "topic": "puntos-sanciones",
+      "subtopic": "recuperacion-graves",
+      "question": "Tras una infracción muy grave, la recuperación total del saldo de puntos por plazo sin nuevas sanciones requiere, como norma general...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "seis meses sin infracciones."
+        },
+        {
+          "id": "B",
+          "text": "dos años sin cometer infracciones que supongan pérdida de puntos."
+        },
+        {
+          "id": "C",
+          "text": "no es posible recuperar puntos nunca."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "Las infracciones muy graves exigen un plazo largo sin nuevas sanciones con pérdida de puntos para recuperar el saldo completo. No confundir con la recuperación parcial de dos puntos.",
+      "difficulty": "hard",
+      "tags": [
+        "recuperacion",
+        "infraccion-grave",
+        "puntos-sanciones"
+      ],
+      "sourceType": "law",
+      "source": {
+        "title": "Ley sobre Tráfico, Circulación de Vehículos a Motor y Seguridad Vial",
+        "note": "Pregunta redactada con texto propio a partir de la normativa."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-documentacion-001",
+      "license": "B",
+      "status": "draft",
+      "topic": "documentacion",
+      "subtopic": "permiso-circulacion",
+      "question": "El permiso de circulación acredita que el vehículo...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "puede circular cumpliendo requisitos administrativos y técnicos."
+        },
+        {
+          "id": "B",
+          "text": "sustituye al seguro obligatorio."
+        },
+        {
+          "id": "C",
+          "text": "solo sirve para vender el coche."
+        }
+      ],
+      "correctAnswerId": "A",
+      "explanation": "Identifica el vehículo y su titular. No sustituye ITV ni seguro, que son obligaciones distintas.",
+      "difficulty": "easy",
+      "tags": [
+        "permiso-circulacion",
+        "documentacion"
+      ],
+      "sourceType": "law",
+      "source": {
+        "title": "Ley sobre Tráfico, Circulación de Vehículos a Motor y Seguridad Vial",
+        "note": "Pregunta redactada con texto propio a partir de la normativa."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-documentacion-002",
+      "license": "B",
+      "status": "draft",
+      "topic": "documentacion",
+      "subtopic": "itv",
+      "question": "Circular con la ITV caducada...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "está permitido un mes sin sanción."
+        },
+        {
+          "id": "B",
+          "text": "es infracción; la ITV acredita que el vehículo cumple condiciones mínimas de seguridad."
+        },
+        {
+          "id": "C",
+          "text": "solo importa en autopista."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "La ITV es obligatoria en plazo. El titular o arrendatario a largo plazo debe mantenerla al día.",
+      "difficulty": "medium",
+      "tags": [
+        "itv",
+        "documentacion"
+      ],
+      "sourceType": "law",
+      "source": {
+        "title": "Ley sobre Tráfico, Circulación de Vehículos a Motor y Seguridad Vial",
+        "note": "Pregunta redactada con texto propio a partir de la normativa."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-documentacion-003",
+      "license": "B",
+      "status": "draft",
+      "topic": "documentacion",
+      "subtopic": "seguro",
+      "question": "El seguro obligatorio de un turismo cubre principalmente...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "daños materiales propios siempre."
+        },
+        {
+          "id": "B",
+          "text": "responsabilidad civil frente a terceros por daños causados a personas y bienes."
+        },
+        {
+          "id": "C",
+          "text": "multas de tráfico."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "El SOA cubre daños a terceros. Daños propios requieren coberturas adicionales si se contratan.",
+      "difficulty": "medium",
+      "tags": [
+        "seguro",
+        "rc",
+        "documentacion"
+      ],
+      "sourceType": "law",
+      "source": {
+        "title": "Ley sobre Tráfico, Circulación de Vehículos a Motor y Seguridad Vial",
+        "note": "Pregunta redactada con texto propio a partir de la normativa."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-documentacion-004",
+      "license": "B",
+      "status": "draft",
+      "topic": "documentacion",
+      "subtopic": "lunas",
+      "question": "El tintado de lunas delanteras laterales debe respetar...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "cualquier porcentaje si el coche es negro."
+        },
+        {
+          "id": "B",
+          "text": "los límites reglamentarios de transmisión luminosa; un exceso puede ser motivo de inspección negativa."
+        },
+        {
+          "id": "C",
+          "text": "no hay norma."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "Lunas excesivamente tintadas reducen visibilidad y pueden impedir pasar ITV o circular legalmente.",
+      "difficulty": "hard",
+      "tags": [
+        "lunas",
+        "tintado",
+        "documentacion"
+      ],
+      "sourceType": "law",
+      "source": {
+        "title": "Ley sobre Tráfico, Circulación de Vehículos a Motor y Seguridad Vial",
+        "note": "Pregunta redactada con texto propio a partir de la normativa."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-documentacion-005",
+      "license": "B",
+      "status": "draft",
+      "topic": "documentacion",
+      "subtopic": "conducir-sin-permiso",
+      "question": "Conducir sin permiso o con el permiso retirado cautelarmente...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "es infracción muy grave con fuertes sanciones."
+        },
+        {
+          "id": "B",
+          "text": "solo es falta administrativa leve."
+        },
+        {
+          "id": "C",
+          "text": "está permitido en trayectos cortos."
+        }
+      ],
+      "correctAnswerId": "A",
+      "explanation": "Conducir sin autorización pone en riesgo a terceros y se sanciona severamente, incluida posible retirada del vehículo.",
+      "difficulty": "hard",
+      "tags": [
+        "permiso",
+        "sancion",
+        "documentacion"
+      ],
+      "sourceType": "law",
+      "source": {
+        "title": "Ley sobre Tráfico, Circulación de Vehículos a Motor y Seguridad Vial",
+        "note": "Pregunta redactada con texto propio a partir de la normativa."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-documentacion-006",
+      "license": "B",
+      "status": "draft",
+      "topic": "documentacion",
+      "subtopic": "datos-titular",
+      "question": "Si vende su vehículo, debe...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "comunicar la transferencia y no seguir figurando como responsable si ya no es titular."
+        },
+        {
+          "id": "B",
+          "text": "ignorar el trámite si el comprador promete hacerlo."
+        },
+        {
+          "id": "C",
+          "text": "mantener el seguro indefinidamente."
+        }
+      ],
+      "correctAnswerId": "A",
+      "explanation": "La transferencia debe comunicarse. Seguir como titular puede implicar responsabilidades por infracciones o impagos.",
+      "difficulty": "medium",
+      "tags": [
+        "titular",
+        "cambio",
+        "documentacion"
+      ],
+      "sourceType": "law",
+      "source": {
+        "title": "Ley sobre Tráfico, Circulación de Vehículos a Motor y Seguridad Vial",
+        "note": "Pregunta redactada con texto propio a partir de la normativa."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-documentacion-007",
+      "license": "B",
+      "status": "draft",
+      "topic": "documentacion",
+      "subtopic": "matricula",
+      "question": "Las placas de matrícula deben...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "ser legibles, estar colocadas correctamente y no estar alteradas."
+        },
+        {
+          "id": "B",
+          "text": "llevarse en el maletero si no gustan."
+        },
+        {
+          "id": "C",
+          "text": "taparse parcialmente si hace calor."
+        }
+      ],
+      "correctAnswerId": "A",
+      "explanation": "Matrícula ilegible u oculta impide identificar el vehículo y es infracción.",
+      "difficulty": "easy",
+      "tags": [
+        "matricula",
+        "documentacion"
+      ],
+      "sourceType": "law",
+      "source": {
+        "title": "Ley sobre Tráfico, Circulación de Vehículos a Motor y Seguridad Vial",
+        "note": "Pregunta redactada con texto propio a partir de la normativa."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-documentacion-008",
+      "license": "B",
+      "status": "draft",
+      "topic": "documentacion",
+      "subtopic": "recuperacion-puntos-doc",
+      "question": "Para renovar el permiso de conducir en plazo, como norma general debe...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "presentarse con la documentación requerida y cumplir requisitos de salud según edad."
+        },
+        {
+          "id": "B",
+          "text": "solo pagar sin más trámites."
+        },
+        {
+          "id": "C",
+          "text": "no renovar nunca si tiene puntos."
+        }
+      ],
+      "correctAnswerId": "A",
+      "explanation": "La renovación periódica verifica aptitud. Los plazos dependen de la edad; llevar documentación evita rechazos.",
+      "difficulty": "medium",
+      "tags": [
+        "documentacion",
+        "dgt"
+      ],
+      "sourceType": "law",
+      "source": {
+        "title": "Ley sobre Tráfico, Circulación de Vehículos a Motor y Seguridad Vial",
+        "note": "Pregunta redactada con texto propio a partir de la normativa."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-accidentes-001",
+      "license": "B",
+      "status": "draft",
+      "topic": "accidentes",
+      "subtopic": "pas",
+      "question": "Ante un accidente con heridos, lo primero en la conducta PAS es...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "Proteger el lugar para evitar nuevos atropellos o choques."
+        },
+        {
+          "id": "B",
+          "text": "Avisar antes de proteger siempre."
+        },
+        {
+          "id": "C",
+          "text": "Sacar a los heridos del vehículo inmediatamente."
+        }
+      ],
+      "correctAnswerId": "A",
+      "explanation": "Proteger evita un segundo siniestro. Luego avisar a emergencias y socorrer sin mover innecesariamente si hay traumatismo.",
+      "difficulty": "medium",
+      "tags": [
+        "pas",
+        "primeros-auxilios",
+        "accidentes"
+      ],
+      "sourceType": "manual",
+      "source": {
+        "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
+        "note": "Usado como fuente pedagógica. Pregunta redactada de forma propia."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-accidentes-002",
+      "license": "B",
+      "status": "draft",
+      "topic": "accidentes",
+      "subtopic": "chaleco",
+      "question": "Si debe ocupar la calzada tras una avería, debe ponerse el chaleco reflectante...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "antes de salir del vehículo, si es seguro hacerlo."
+        },
+        {
+          "id": "B",
+          "text": "solo si llueve."
+        },
+        {
+          "id": "C",
+          "text": "nunca, es opcional."
+        }
+      ],
+      "correctAnswerId": "A",
+      "explanation": "El chaleco mejora visibilidad. Salir sin él de noche o en autopista es muy arriesgado.",
+      "difficulty": "easy",
+      "tags": [
+        "chaleco",
+        "v16",
+        "accidentes"
+      ],
+      "sourceType": "law",
+      "source": {
+        "title": "Reglamento General de Circulación",
+        "note": "Pregunta redactada con texto propio a partir de la normativa."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-accidentes-003",
+      "license": "B",
+      "status": "draft",
+      "topic": "accidentes",
+      "subtopic": "triangulo-v16",
+      "question": "La señalización luminosa V16 conectada en avería...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "sustituye al chaleco reflectante."
+        },
+        {
+          "id": "B",
+          "text": "avisar a otros conductores; no sustituye la precaución ni el chaleco al ocupar la vía."
+        },
+        {
+          "id": "C",
+          "text": "solo es obligatoria en ciudad."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "La V16 mejora visibilidad del vehículo. El conductor sigue necesitando protegerse y señalizar conforme a la norma vigente.",
+      "difficulty": "hard",
+      "tags": [
+        "v16",
+        "senalizacion",
+        "accidentes"
+      ],
+      "sourceType": "law",
+      "source": {
+        "title": "Ley sobre Tráfico, Circulación de Vehículos a Motor y Seguridad Vial",
+        "note": "Pregunta redactada con texto propio a partir de la normativa."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-accidentes-004",
+      "license": "B",
+      "status": "draft",
+      "topic": "accidentes",
+      "subtopic": "socorro",
+      "question": "Si un herido tiene dolor de cuello o está inconsciente en el vehículo...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "debe moverlo rápidamente al arcén."
+        },
+        {
+          "id": "B",
+          "text": "no debe moverlo salvo peligro vital inminente (incendio, etc.)."
+        },
+        {
+          "id": "C",
+          "text": "debe darle de beber agua con prisa."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "Mover a un traumatizado puede agravar lesiones medulares. Solo se traslada si el lugar es absolutamente inseguro.",
+      "difficulty": "hard",
+      "tags": [
+        "herido",
+        "movimiento",
+        "accidentes"
+      ],
+      "sourceType": "manual",
+      "source": {
+        "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
+        "note": "Usado como fuente pedagógica. Pregunta redactada de forma propia."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-accidentes-005",
+      "license": "B",
+      "status": "draft",
+      "topic": "accidentes",
+      "subtopic": "telefono-emergencia",
+      "question": "En España, el teléfono de emergencias europeo unificado es...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "112."
+        },
+        {
+          "id": "B",
+          "text": "911."
+        },
+        {
+          "id": "C",
+          "text": "062 exclusivamente."
+        }
+      ],
+      "correctAnswerId": "A",
+      "explanation": "El 112 atiende emergencias. Al llamar indique lugar, número de víctimas y qué ocurrió.",
+      "difficulty": "easy",
+      "tags": [
+        "112",
+        "emergencia",
+        "accidentes"
+      ],
+      "sourceType": "manual",
+      "source": {
+        "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
+        "note": "Usado como fuente pedagógica. Pregunta redactada de forma propia."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-accidentes-006",
+      "license": "B",
+      "status": "draft",
+      "topic": "accidentes",
+      "subtopic": "obligacion-socorro",
+      "question": "Si interviene en un accidente, está obligado a...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "prestar auxilio posible y avisar a los servicios de emergencia si hay heridos."
+        },
+        {
+          "id": "B",
+          "text": "marcharse si no es culpable."
+        },
+        {
+          "id": "C",
+          "text": "grabar solo para redes sociales."
+        }
+      ],
+      "correctAnswerId": "A",
+      "explanation": "La obligación de socorro exige ayudar en la medida de lo posible y avisar. Abandonar puede ser delito.",
+      "difficulty": "medium",
+      "tags": [
+        "socorro",
+        "obligacion",
+        "accidentes"
+      ],
+      "sourceType": "law",
+      "source": {
+        "title": "Ley sobre Tráfico, Circulación de Vehículos a Motor y Seguridad Vial",
+        "note": "Pregunta redactada con texto propio a partir de la normativa."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-medio-ambiente-001",
+      "license": "B",
+      "status": "draft",
+      "topic": "medio-ambiente",
+      "subtopic": "distintivo",
+      "question": "En una ZBE que exige distintivo ambiental, circular sin el distintivo requerido...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "está permitido si el coche es nuevo."
+        },
+        {
+          "id": "B",
+          "text": "puede estar prohibido y sancionado según la ordenanza municipal."
+        },
+        {
+          "id": "C",
+          "text": "solo afecta a camiones."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "Las ZBE limitan acceso por emisiones. Debe consultar la señalización y el distintivo de su vehículo.",
+      "difficulty": "medium",
+      "tags": [
+        "distintivo",
+        "zbe",
+        "medio-ambiente"
+      ],
+      "sourceType": "law",
+      "source": {
+        "title": "Ley sobre Tráfico, Circulación de Vehículos a Motor y Seguridad Vial",
+        "note": "Pregunta redactada con texto propio a partir de la normativa."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-medio-ambiente-002",
+      "license": "B",
+      "status": "draft",
+      "topic": "medio-ambiente",
+      "subtopic": "conduccion-eficiente",
+      "question": "Una conducción eficiente busca...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "acelerar y frenar al máximo siempre."
+        },
+        {
+          "id": "B",
+          "text": "anticipar el tráfico, mantener velocidad estable y evitar acelerones y frenazos."
+        },
+        {
+          "id": "C",
+          "text": "circular siempre en el carril izquierdo."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "Anticipar reduce consumo y emisiones. Acelerar fuerte y frenar a fondo gasta más combustible y desgasta el vehículo.",
+      "difficulty": "easy",
+      "tags": [
+        "consumo",
+        "eficiente",
+        "medio-ambiente"
+      ],
+      "sourceType": "manual",
+      "source": {
+        "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
+        "note": "Usado como fuente pedagógica. Pregunta redactada de forma propia."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-medio-ambiente-003",
+      "license": "B",
+      "status": "draft",
+      "topic": "medio-ambiente",
+      "subtopic": "ralenti",
+      "question": "Mantener el motor al ralentí innecesariamente durante mucho tiempo...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "no consume combustible."
+        },
+        {
+          "id": "B",
+          "text": "gasta combustible y contamina sin desplazarse."
+        },
+        {
+          "id": "C",
+          "text": "es obligatorio en semáforos."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "El ralentí prolongado contamina y gasta. Si la parada es larga, cortar motor puede ser más eficiente y respetuoso.",
+      "difficulty": "medium",
+      "tags": [
+        "ralenti",
+        "contaminacion",
+        "medio-ambiente"
+      ],
+      "sourceType": "manual",
+      "source": {
+        "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
+        "note": "Usado como fuente pedagógica. Pregunta redactada de forma propia."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-medio-ambiente-004",
+      "license": "B",
+      "status": "draft",
+      "topic": "medio-ambiente",
+      "subtopic": "carga-vehiculo",
+      "question": "Transportar carga innecesaria en el vehículo...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "aumenta el consumo y las emisiones."
+        },
+        {
+          "id": "B",
+          "text": "no influye en el consumo."
+        },
+        {
+          "id": "C",
+          "text": "mejora la aerodinámica siempre."
+        }
+      ],
+      "correctAnswerId": "A",
+      "explanation": "Más peso exige más energía para moverse. Retirar portaequipajes o carga que no use mejora eficiencia.",
+      "difficulty": "medium",
+      "tags": [
+        "carga",
+        "consumo",
+        "medio-ambiente"
+      ],
+      "sourceType": "manual",
+      "source": {
+        "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
+        "note": "Usado como fuente pedagógica. Pregunta redactada de forma propia."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-003-medio-ambiente-005",
+      "license": "B",
+      "status": "draft",
+      "topic": "medio-ambiente",
+      "subtopic": "neumaticos-presion",
+      "question": "Neumáticos con presión incorrecta...",
+      "answers": [
+        {
+          "id": "A",
+          "text": "aumentan el consumo y el desgaste además de reducir seguridad."
+        },
+        {
+          "id": "B",
+          "text": "solo afectan al aspecto."
+        },
+        {
+          "id": "C",
+          "text": "reducen siempre las emisiones."
+        }
+      ],
+      "correctAnswerId": "A",
+      "explanation": "Presión baja o alta altera consumo, desgaste y adherencia. Revisar presión es mantenimiento ecológico y seguro.",
+      "difficulty": "medium",
+      "tags": [
+        "neumaticos",
+        "emisiones",
+        "medio-ambiente"
+      ],
+      "sourceType": "manual",
+      "source": {
+        "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
+        "note": "Usado como fuente pedagógica. Pregunta redactada de forma propia."
+      },
+      "createdAt": "2026-05-22T00:00:00.000Z",
+      "updatedAt": "2026-05-22T00:00:00.000Z"
     }
   ],
   "examConfig": {
