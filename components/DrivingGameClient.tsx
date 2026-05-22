@@ -14,18 +14,37 @@ import { recordPracticeDay } from "@/lib/progress/streak";
 import type { Question } from "@/lib/questions/schema";
 import { getTopicLabel } from "@/lib/questions/topics";
 import { siteConfig } from "@/lib/site";
+import {
+  answerOptionCorrectBadgeClass,
+  answerOptionCorrectClass,
+  answerOptionCorrectRevealClass,
+  answerOptionDefaultBadgeClass,
+  answerOptionDefaultClass,
+  answerOptionDimmedClass,
+  answerOptionWrongBadgeClass,
+  answerOptionWrongClass,
+} from "@/lib/ui/answerOptionStyles";
+import { primaryButtonBaseClass, secondaryLinkClass } from "@/lib/ui/buttonClasses";
 
 const shellClass =
-  "mx-auto flex w-full max-w-6xl flex-1 flex-col gap-2 px-4 py-2 sm:gap-4 sm:px-6 sm:py-4 lg:px-8";
+  "mx-auto flex w-full max-w-6xl flex-1 flex-col gap-3 px-4 py-4 sm:gap-5 sm:px-6 sm:py-6 lg:px-8";
 
 const sceneClass =
-  "aspect-[2/1] w-full max-h-[168px] min-h-0 sm:aspect-[5/3] sm:max-h-[min(40svh,300px)] sm:min-h-[200px]";
+  "aspect-[2/1] w-full max-h-[140px] min-h-0 sm:aspect-[5/3] sm:max-h-[min(36svh,260px)] sm:min-h-[180px]";
 
 type GameStatus = "playing" | "correct" | "feedback" | "finished";
 
 type DrivingGameClientProps = {
   questions: readonly Question[];
 };
+
+function StatChip({ children }: { children: React.ReactNode }) {
+  return (
+    <span className="inline-flex items-center rounded-full border border-border bg-surface px-3 py-1.5 font-heading text-sm font-bold text-foreground">
+      {children}
+    </span>
+  );
+}
 
 function getAnswerText(question: Question, answerId: AnswerId): string {
   const answer = question.answers.find((a) => a.id === answerId);
@@ -195,29 +214,43 @@ export function DrivingGameClient({ questions }: DrivingGameClientProps) {
     return (
       <main className="flex flex-1 flex-col">
         <div className={`${shellClass} pb-8`}>
-          <header>
-            <h1 className="font-heading text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
+          <header className="space-y-2">
+            <h1 className="font-heading text-xl font-extrabold tracking-tight text-foreground sm:text-2xl">
               {passedRoute ? "Ruta completada" : "Ruta terminada"}
             </h1>
           </header>
 
-          <div className={sceneClass}>
-            <DrivingScene
-              progress={100}
-              state="success"
-              wrongCount={wrongCountFinal}
-              questionIndex={questionCount}
-              questionTotal={questionCount}
-            />
+          <div className="rounded-card border border-border bg-surface p-4 shadow-card">
+            <div className="mb-3 flex items-center justify-between gap-2">
+              <span className="font-heading text-sm font-bold text-foreground">
+                Ruta
+              </span>
+              <span className="font-heading text-sm font-bold tabular-nums text-foreground">
+                100%
+              </span>
+            </div>
+            <div
+              className="mb-3 h-2 overflow-hidden rounded-full bg-muted"
+              role="progressbar"
+              aria-valuenow={100}
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-label="Progreso de la ruta"
+            >
+              <div className="h-full w-full rounded-full bg-primary" />
+            </div>
+            <div className={sceneClass}>
+              <DrivingScene progress={100} state="success" />
+            </div>
           </div>
 
-          <section className="flex flex-col gap-3 rounded-sm border-2 border-border bg-surface px-4 py-4 shadow-[3px_3px_0_0_var(--foreground)] sm:px-5">
-            <p className="text-sm font-medium leading-snug text-foreground sm:text-base">
+          <section className="flex flex-col gap-4 rounded-card border border-border bg-surface px-5 py-5 shadow-card sm:px-6">
+            <p className="text-sm font-medium leading-relaxed text-foreground sm:text-base">
               {passedRoute
                 ? "Buena ruta. Has llegado con menos de 3 fallos."
                 : "Has llegado, pero conviene repasar antes de hacer un simulacro."}
             </p>
-            <p className="font-heading text-lg font-semibold text-foreground">
+            <p className="font-heading text-lg font-extrabold text-foreground">
               {correctCount} correctas de {questionCount}
             </p>
             <p className="text-sm text-muted-foreground">
@@ -229,27 +262,17 @@ export function DrivingGameClient({ questions }: DrivingGameClientProps) {
               <button
                 type="button"
                 onClick={() => window.location.reload()}
-                className="inline-flex min-h-11 w-full cursor-pointer items-center justify-center rounded-sm border-2 border-foreground bg-primary px-4 text-sm font-semibold text-primary-foreground shadow-[3px_3px_0_0_var(--foreground)] hover:bg-primary-hover sm:w-auto"
+                className={`${primaryButtonBaseClass} w-full sm:w-auto`}
               >
                 Jugar otra vez
               </button>
-              <Link
-                href="/mistakes"
-                className="inline-flex min-h-11 w-full items-center justify-center rounded-sm border-2 border-border bg-surface px-4 text-sm font-semibold text-foreground shadow-[2px_2px_0_0_var(--foreground)] hover:bg-muted/50 sm:w-auto"
-              >
+              <Link href="/mistakes" className={secondaryLinkClass}>
                 Repasar fallos
               </Link>
-              <Link
-                href="/test"
-                className="inline-flex min-h-11 w-full items-center justify-center rounded-sm border-2 border-border bg-surface px-4 text-sm font-semibold text-foreground shadow-[2px_2px_0_0_var(--foreground)] hover:bg-muted/50 sm:w-auto"
-              >
+              <Link href="/test" className={secondaryLinkClass}>
                 Hacer simulacro
               </Link>
-              <CopyResultButton
-                text={shareText}
-                context="game"
-                variant="arcade"
-              />
+              <CopyResultButton text={shareText} context="game" />
             </div>
           </section>
         </div>
@@ -267,75 +290,97 @@ export function DrivingGameClient({ questions }: DrivingGameClientProps) {
   return (
     <main className="flex flex-1 flex-col">
       <div className={`${shellClass} pb-8`}>
-        <header className="space-y-0.5">
-          <h1 className="font-heading text-base font-semibold tracking-tight text-foreground sm:text-xl">
-            Ruta de autoescuela
-          </h1>
-          <p className="text-xs font-medium text-muted-foreground sm:hidden">
-            Pregunta {currentIndex + 1}/{questionCount} · Fallos {wrongCount}/3
-          </p>
-          <p className="hidden text-xs leading-snug text-muted-foreground sm:block sm:text-sm">
-            Responde preguntas del teórico para avanzar. Si fallas, el instructor
-            detiene el coche y te explica la respuesta correcta.
-          </p>
+        <header className="space-y-3">
+          <div className="space-y-1">
+            <h1 className="font-heading text-xl font-extrabold tracking-tight text-foreground sm:text-2xl">
+              Ruta de autoescuela
+            </h1>
+            <p className="text-sm leading-relaxed text-muted-foreground sm:max-w-xl">
+              Responde preguntas del teórico para avanzar. Si fallas, el
+              instructor te corrige antes de seguir.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            <StatChip>
+              Pregunta {currentIndex + 1}/{questionCount}
+            </StatChip>
+            <StatChip>Fallos {wrongCount}/3</StatChip>
+            <StatChip>Ruta {progress}%</StatChip>
+          </div>
         </header>
 
-        <div className={sceneClass}>
-          <DrivingScene
-            progress={progress}
-            state={sceneState}
-            wrongCount={wrongCount}
-            questionIndex={currentIndex + 1}
-            questionTotal={questionCount}
-            dialogue={dialogue}
-          />
+        <div className="rounded-card border border-border bg-surface p-3 shadow-card sm:p-4">
+          <div className="mb-2 flex items-center justify-between gap-2">
+            <span className="font-heading text-sm font-bold text-foreground">
+              Ruta
+            </span>
+            <span className="font-heading text-sm font-bold tabular-nums text-foreground">
+              {progress}%
+            </span>
+          </div>
+          <div
+            className="mb-3 h-2 overflow-hidden rounded-full bg-muted"
+            role="progressbar"
+            aria-valuenow={progress}
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-label="Progreso de la ruta"
+          >
+            <div
+              className="h-full rounded-full bg-primary transition-[width] duration-500 ease-out"
+              style={{ width: `${progress}%` }}
+            />
+          </div>
+          <div className={sceneClass}>
+            <DrivingScene
+              progress={progress}
+              state={sceneState}
+              dialogue={dialogue}
+            />
+          </div>
         </div>
 
         <section
-          className="flex flex-col gap-2 rounded-sm border-2 border-border bg-surface px-3 py-3 shadow-[3px_3px_0_0_var(--foreground)] sm:gap-3 sm:px-5 sm:py-4"
+          className="flex flex-col gap-4 rounded-card border border-border bg-surface p-4 shadow-card sm:gap-5 sm:p-6"
           aria-labelledby="question-heading"
         >
-          <p
-            id="question-heading"
-            className="text-xs text-muted-foreground sm:text-sm"
-          >
-            <span className="hidden font-semibold text-foreground sm:inline">
-              Pregunta {currentIndex + 1} de {questionCount} ·{" "}
+          <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-muted-foreground">
+            <span
+              id="question-heading"
+              className="font-heading font-bold text-foreground"
+            >
+              Pregunta {currentIndex + 1}
             </span>
-            {getTopicLabel(currentQuestion.topic)}
-          </p>
+            <span>{getTopicLabel(currentQuestion.topic)}</span>
+          </div>
 
-          <p className="text-sm font-medium leading-snug text-foreground sm:text-base">
+          <p className="text-lg font-medium leading-relaxed text-foreground sm:text-xl">
             {currentQuestion.question}
           </p>
 
-          <ul className="flex flex-col gap-2" role="list">
+          <ul className="flex flex-col gap-3" role="list">
             {currentQuestion.answers.map((answer) => {
               const isSelected = selectedAnswerId === answer.id;
               const isCorrectAnswer =
                 answer.id === currentQuestion.correctAnswerId;
               const hasAnswered = selectedAnswerId !== null;
 
-              let stateClass =
-                "cursor-pointer border-border bg-background hover:bg-muted/30";
-              let badgeClass = "bg-muted text-foreground";
+              let stateClass = answerOptionDefaultClass;
+              let badgeClass = answerOptionDefaultBadgeClass;
 
               if (hasAnswered) {
                 if (isSelected && lastAnswerCorrect) {
-                  stateClass =
-                    "cursor-default border-success bg-success-soft ring-1 ring-success/50";
-                  badgeClass = "bg-success text-white";
+                  stateClass = answerOptionCorrectClass;
+                  badgeClass = answerOptionCorrectBadgeClass;
                 } else if (isSelected && !lastAnswerCorrect) {
-                  stateClass =
-                    "cursor-default border-danger bg-danger-soft ring-1 ring-danger/50";
-                  badgeClass = "bg-danger text-white";
+                  stateClass = answerOptionWrongClass;
+                  badgeClass = answerOptionWrongBadgeClass;
                 } else if (isCorrectAnswer && !lastAnswerCorrect) {
-                  stateClass =
-                    "cursor-default border-success bg-success-soft";
-                  badgeClass = "bg-success text-white";
+                  stateClass = answerOptionCorrectRevealClass;
+                  badgeClass = answerOptionCorrectBadgeClass;
                 } else {
-                  stateClass =
-                    "cursor-default border-border bg-background opacity-55";
+                  stateClass = answerOptionDimmedClass;
+                  badgeClass = answerOptionDefaultBadgeClass;
                 }
               }
 
@@ -346,14 +391,10 @@ export function DrivingGameClient({ questions }: DrivingGameClientProps) {
                     onClick={() => selectAnswer(answer.id)}
                     disabled={!canAnswer}
                     aria-pressed={isSelected}
-                    className={`flex min-h-11 w-full items-start gap-3 rounded-sm border-2 px-3 py-3 text-left text-sm transition-colors disabled:cursor-default sm:px-3.5 ${stateClass}`}
+                    className={`flex min-h-11 w-full items-start gap-3 rounded-xl border px-4 py-3.5 text-left text-base transition-colors disabled:cursor-default sm:gap-4 sm:py-4 ${stateClass}`}
                   >
-                    <span
-                      className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-sm border border-foreground/20 text-xs font-bold ${badgeClass}`}
-                    >
-                      {answer.id}
-                    </span>
-                    <span className="min-w-0 flex-1 pt-0.5 leading-snug text-foreground">
+                    <span className={badgeClass}>{answer.id}</span>
+                    <span className="min-w-0 flex-1 pt-0.5 leading-relaxed text-foreground">
                       {answer.text}
                     </span>
                   </button>
@@ -367,7 +408,7 @@ export function DrivingGameClient({ questions }: DrivingGameClientProps) {
               ref={nextButtonRef}
               type="button"
               onClick={goNext}
-              className="mt-4 inline-flex min-h-11 w-full cursor-pointer items-center justify-center rounded-sm border-2 border-foreground bg-primary px-4 text-sm font-semibold text-primary-foreground shadow-[2px_2px_0_0_#061E33] hover:bg-primary-hover"
+              className={`${primaryButtonBaseClass} mt-2 w-full`}
             >
               {status === "feedback"
                 ? "Entendido, seguimos"

@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { GuideExamFacts } from "@/components/guide/GuideExamFacts";
 import { GuidePage } from "@/components/GuidePage";
+import { getRelatedGuides } from "@/lib/guides/catalog";
 
 export const metadata: Metadata = {
   title: "Cómo aprobar el teórico del permiso B",
@@ -16,10 +18,22 @@ export default function ComoAprobarTeoricoPage() {
     <GuidePage
       title="Cómo aprobar el teórico del permiso B"
       intro="No hace falta memorizar el manual entero. Lo que más rinde es practicar tests, repasar los fallos y reforzar los temas en los que sueles dudar."
+      metadata={
+        <>
+          <span className="inline-flex rounded-full bg-muted px-3 py-1 text-xs font-bold text-muted-foreground">
+            5 min
+          </span>
+          <span className="inline-flex rounded-full bg-muted px-3 py-1 text-xs font-bold text-muted-foreground">
+            Teórico
+          </span>
+        </>
+      }
+      beforeContent={<GuideExamFacts />}
       ctas={[
         { href: "/practice", label: "Practicar preguntas" },
         { href: "/test", label: "Hacer simulacro", variant: "secondary" },
       ]}
+      relatedGuides={getRelatedGuides("como-aprobar-teorico-permiso-b")}
     >
       <h2>La clave es practicar tests, no solo leer teoría</h2>
       <p>

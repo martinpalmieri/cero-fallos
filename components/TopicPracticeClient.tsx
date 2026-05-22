@@ -15,7 +15,7 @@ import {
   answerOptionWrongBadgeClass,
   answerOptionWrongClass,
 } from "@/lib/ui/answerOptionStyles";
-import { primaryButtonBaseClass } from "@/lib/ui/buttonClasses";
+import { primaryButtonBaseClass, secondaryLinkClass } from "@/lib/ui/buttonClasses";
 import {
   trackTopicPracticeAnswered,
   trackTopicPracticeCompleted,
@@ -210,26 +210,17 @@ export function TopicPracticeClient({
             <button
               type="button"
               onClick={() => window.location.reload()}
-              className="cursor-pointer rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground hover:bg-primary-hover"
+              className={`${primaryButtonBaseClass} w-full sm:w-auto`}
             >
               Practicar este tema otra vez
             </button>
-            <Link
-              href="/temas"
-              className="inline-flex items-center justify-center rounded-full border border-border bg-surface px-6 py-3 text-sm font-semibold text-foreground hover:bg-muted/50"
-            >
+            <Link href="/temas" className={secondaryLinkClass}>
               Elegir otro tema
             </Link>
-            <Link
-              href="/test"
-              className="inline-flex items-center justify-center rounded-full border border-border bg-surface px-6 py-3 text-sm font-semibold text-foreground hover:bg-muted/50"
-            >
+            <Link href="/test" className={secondaryLinkClass}>
               Hacer simulacro
             </Link>
-            <Link
-              href="/"
-              className="inline-flex items-center justify-center rounded-full border border-border bg-surface px-6 py-3 text-sm font-semibold text-foreground hover:bg-muted/50"
-            >
+            <Link href="/" className={secondaryLinkClass}>
               Ver mi preparación
             </Link>
             <CopyResultButton text={shareText} context="topic" />

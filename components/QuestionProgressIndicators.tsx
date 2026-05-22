@@ -22,7 +22,7 @@ export function QuestionProgressIndicators({
         const status = getStatus(index);
         const isCurrent = index === currentIndex;
 
-        let stateClass = "border-border bg-background text-muted-foreground";
+        let stateClass = "border-border bg-muted text-muted-foreground";
         let label = "Pendiente";
 
         if (status === "correct") {

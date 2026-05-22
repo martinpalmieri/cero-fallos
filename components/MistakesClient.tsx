@@ -20,7 +20,8 @@ import {
   answerOptionWrongBadgeClass,
   answerOptionWrongClass,
 } from "@/lib/ui/answerOptionStyles";
-import { primaryButtonBaseClass } from "@/lib/ui/buttonClasses";
+import { primaryButtonBaseClass, secondaryLinkClass } from "@/lib/ui/buttonClasses";
+import { IconRefresh } from "@/lib/ui/icons";
 import {
   trackMistakesAnswered,
   trackMistakesCompleted,
@@ -270,7 +271,13 @@ export function MistakesClient({ questions }: MistakesClientProps) {
           </header>
 
           <div className="flex flex-col gap-4 rounded-card border border-border bg-surface shadow-card p-6 sm:p-8">
-            <p className="font-heading text-2xl font-semibold text-foreground">
+            <span
+              className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-warning-soft text-foreground"
+              aria-hidden
+            >
+              <IconRefresh className="h-6 w-6" />
+            </span>
+            <p className="font-heading text-2xl font-extrabold text-foreground">
               Todavía no hay fallos para repasar.
             </p>
             <p className="text-sm leading-relaxed text-muted-foreground">
@@ -278,16 +285,10 @@ export function MistakesClient({ questions }: MistakesClientProps) {
               generar tu lista de repaso.
             </p>
             <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-              <Link
-                href="/practice"
-                className="inline-flex items-center justify-center rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground hover:bg-primary-hover"
-              >
+              <Link href="/practice" className={`${primaryButtonBaseClass} w-full sm:w-auto`}>
                 Practicar preguntas
               </Link>
-              <Link
-                href="/test"
-                className="inline-flex items-center justify-center rounded-full border border-border bg-surface px-6 py-3 text-sm font-semibold text-foreground hover:bg-muted/50"
-              >
+              <Link href="/test" className={secondaryLinkClass}>
                 Hacer simulacro
               </Link>
             </div>
@@ -336,26 +337,17 @@ export function MistakesClient({ questions }: MistakesClientProps) {
             <button
               type="button"
               onClick={() => window.location.reload()}
-              className="cursor-pointer rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground hover:bg-primary-hover"
+              className={`${primaryButtonBaseClass} w-full sm:w-auto`}
             >
               Repasar otra vez
             </button>
-            <Link
-              href="/practice"
-              className="inline-flex items-center justify-center rounded-full border border-border bg-surface px-6 py-3 text-sm font-semibold text-foreground hover:bg-muted/50"
-            >
+            <Link href="/practice" className={secondaryLinkClass}>
               Practicar preguntas
             </Link>
-            <Link
-              href="/test"
-              className="inline-flex items-center justify-center rounded-full border border-border bg-surface px-6 py-3 text-sm font-semibold text-foreground hover:bg-muted/50"
-            >
+            <Link href="/test" className={secondaryLinkClass}>
               Hacer simulacro
             </Link>
-            <Link
-              href="/"
-              className="inline-flex items-center justify-center rounded-full border border-border bg-surface px-6 py-3 text-sm font-semibold text-foreground hover:bg-muted/50"
-            >
+            <Link href="/" className={secondaryLinkClass}>
               Ver mi preparación
             </Link>
             <CopyResultButton text={shareText} context="mistakes" />

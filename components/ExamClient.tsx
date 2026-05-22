@@ -10,7 +10,11 @@ import {
   answerOptionSelectedBadgeClass,
   answerOptionSelectedClass,
 } from "@/lib/ui/answerOptionStyles";
-import { primaryButtonBaseClass } from "@/lib/ui/buttonClasses";
+import {
+  outlineButtonClass,
+  primaryButtonBaseClass,
+  secondaryLinkClass,
+} from "@/lib/ui/buttonClasses";
 import {
   trackExamAnswered,
   trackExamCompleted,
@@ -286,18 +290,15 @@ export function ExamClient({ questions }: ExamClientProps) {
             </p>
           </div>
 
-          <div className="flex flex-col gap-3 sm:flex-row">
+          <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <button
               type="button"
               onClick={() => window.location.reload()}
-              className="rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground hover:bg-primary-hover"
+              className={`${primaryButtonBaseClass} w-full sm:w-auto`}
             >
               Repetir simulacro
             </button>
-            <Link
-              href="/"
-              className="inline-flex items-center justify-center rounded-full border border-border bg-surface px-6 py-3 text-sm font-semibold text-foreground hover:bg-muted/50"
-            >
+            <Link href="/" className={secondaryLinkClass}>
               Ver mi preparación
             </Link>
             <CopyResultButton text={shareText} context="exam" />
@@ -384,7 +385,17 @@ export function ExamClient({ questions }: ExamClientProps) {
               Respondidas {answeredCount}/{questionCount}
             </span>
           </div>
-          <span className="rounded-lg bg-white/15 px-2.5 py-1 font-mono text-sm font-semibold tabular-nums sm:px-3">
+          <span
+            className={`rounded-lg px-2.5 py-1 font-mono text-sm font-semibold tabular-nums sm:px-3 ${
+              secondsLeft <= 60
+                ? "bg-danger/25 text-white"
+                : secondsLeft <= 300
+                  ? "bg-primary/30 text-white"
+                  : "bg-white/15 text-white"
+            }`}
+            aria-live="polite"
+            aria-atomic="true"
+          >
             {formatTime(secondsLeft)}
           </span>
         </div>
@@ -459,7 +470,7 @@ export function ExamClient({ questions }: ExamClientProps) {
               type="button"
               onClick={() => setCurrentIndex((i) => Math.max(0, i - 1))}
               disabled={currentIndex === 0 || isAnswering}
-              className="inline-flex min-h-11 w-full cursor-pointer items-center justify-center rounded-full border border-border bg-surface px-5 text-sm font-semibold text-foreground hover:bg-muted/50 disabled:cursor-not-allowed disabled:opacity-40 sm:w-auto"
+              className={outlineButtonClass}
             >
               Anterior
             </button>

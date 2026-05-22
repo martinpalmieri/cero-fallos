@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import { Inter, Sora } from "next/font/google";
 import { AppFooter } from "@/components/AppFooter";
@@ -22,7 +22,7 @@ const sora = Sora({
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: "Cero Fallos | Test teórico permiso B",
+    default: "Cero Fallos — Test teórico permiso B",
     template: "%s | Cero Fallos",
   },
   description: siteConfig.description,
@@ -38,13 +38,15 @@ export const metadata: Metadata = {
     locale: "es_ES",
     url: siteConfig.url,
     siteName: siteConfig.name,
-    title: "Cero Fallos | Test teórico permiso B",
-    description: siteConfig.description,
+    title: "Cero Fallos — Test teórico permiso B",
+    description:
+      "Practica hasta llegar a cero fallos con tests, simulacros y repaso de errores.",
   },
   twitter: {
-    card: "summary",
-    title: "Cero Fallos | Test teórico permiso B",
-    description: siteConfig.description,
+    card: "summary_large_image",
+    title: "Cero Fallos — Test teórico permiso B",
+    description:
+      "Practica hasta llegar a cero fallos con tests, simulacros y repaso de errores.",
   },
   icons: {
     icon: [
@@ -69,6 +71,10 @@ export const metadata: Metadata = {
       },
     ],
   },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#fffdf7",
 };
 
 export default function RootLayout({

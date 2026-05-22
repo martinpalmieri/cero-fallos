@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { getAllGuides } from "@/lib/guides/catalog";
 
 const containerClass = "mx-auto w-full max-w-6xl px-4 py-6 sm:px-6 lg:px-8";
 
@@ -12,34 +13,9 @@ export const metadata: Metadata = {
   },
 };
 
-type GuideLink = {
-  href: string;
-  title: string;
-  description: string;
-};
-
-const guides: GuideLink[] = [
-  {
-    href: "/guias/como-aprobar-teorico-permiso-b",
-    title: "Cómo aprobar el teórico del permiso B",
-    description:
-      "Un plan realista basado en practicar tests, repasar fallos y reforzar los temas que más cuestan.",
-  },
-  {
-    href: "/guias/cuantos-fallos-examen-teorico",
-    title: "Cuántos fallos puedes tener en el examen teórico",
-    description:
-      "Cuántas preguntas hay, cuántos fallos se permiten para aprobar y por qué conviene apuntar a menos.",
-  },
-  {
-    href: "/guias/cuanto-dura-examen-teorico",
-    title: "Cuánto dura el examen teórico de conducir",
-    description:
-      "Cuánto tiempo tienes, cómo gestionar el ritmo y por qué los simulacros ayudan a llegar tranquilo.",
-  },
-];
-
 export default function GuidesIndexPage() {
+  const guides = getAllGuides();
+
   return (
     <main className="flex flex-1 flex-col">
       <section className={`${containerClass} pb-8 pt-4 sm:pt-8`}>
@@ -69,25 +45,41 @@ export default function GuidesIndexPage() {
       </section>
 
       <section className={`${containerClass} pb-12`}>
-        <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {guides.map((guide) => (
-            <li key={guide.href}>
-              <Link
-                href={guide.href}
-                className="flex h-full flex-col gap-3 rounded-2xl border border-border bg-surface p-5 transition-colors hover:border-foreground/30"
-              >
-                <h2 className="font-heading text-lg font-semibold text-foreground">
-                  {guide.title}
-                </h2>
-                <p className="text-sm leading-relaxed text-muted-foreground">
-                  {guide.description}
-                </p>
-                <span className="mt-auto inline-flex w-fit items-center text-sm font-semibold text-primary">
-                  Leer guía →
-                </span>
-              </Link>
-            </li>
-          ))}
+        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {guides.map((guide) => {
+            const Icon = guide.Icon;
+            return (
+              <li key={guide.href}>
+                <Link
+                  href={guide.href}
+                  className="flex h-full flex-col gap-4 rounded-card border border-border bg-surface p-6 shadow-soft transition hover:-translate-y-0.5 hover:shadow-card focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
+                >
+                  <div className="flex items-start justify-between gap-3">
+                    <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-muted text-foreground">
+                      <Icon className="h-5 w-5" />
+                    </span>
+                    <span className="font-heading rounded-full bg-muted px-2.5 py-0.5 text-xs font-bold text-muted-foreground">
+                      {guide.badge}
+                    </span>
+                  </div>
+                  <div className="flex flex-col gap-2">
+                    <span className="text-xs font-bold uppercase tracking-wide text-muted-foreground">
+                      {guide.category}
+                    </span>
+                    <h2 className="font-heading text-lg font-semibold text-foreground">
+                      {guide.title}
+                    </h2>
+                    <p className="text-sm leading-relaxed text-muted-foreground">
+                      {guide.description}
+                    </p>
+                  </div>
+                  <span className="mt-auto inline-flex w-fit items-center text-sm font-semibold text-primary">
+                    Leer guía →
+                  </span>
+                </Link>
+              </li>
+            );
+          })}
         </ul>
       </section>
     </main>

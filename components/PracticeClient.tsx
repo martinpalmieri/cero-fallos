@@ -15,7 +15,7 @@ import {
   answerOptionWrongBadgeClass,
   answerOptionWrongClass,
 } from "@/lib/ui/answerOptionStyles";
-import { primaryButtonBaseClass } from "@/lib/ui/buttonClasses";
+import { primaryButtonBaseClass, secondaryLinkClass } from "@/lib/ui/buttonClasses";
 import {
   trackPracticeAnswered,
   trackPracticeCompleted,
@@ -218,20 +218,14 @@ export function PracticeClient({ questions }: PracticeClientProps) {
             <button
               type="button"
               onClick={() => window.location.reload()}
-              className="inline-flex min-h-11 w-full cursor-pointer items-center justify-center rounded-full bg-primary px-6 text-sm font-semibold text-primary-foreground hover:bg-primary-hover sm:w-auto"
+              className={`${primaryButtonBaseClass} w-full sm:w-auto`}
             >
               Practicar otra vez
             </button>
-            <Link
-              href="/test"
-              className="inline-flex min-h-11 w-full items-center justify-center rounded-full border border-border bg-surface px-6 text-sm font-semibold text-foreground hover:bg-muted/50 sm:w-auto"
-            >
+            <Link href="/test" className={secondaryLinkClass}>
               Hacer simulacro
             </Link>
-            <Link
-              href="/"
-              className="inline-flex min-h-11 w-full items-center justify-center rounded-full border border-border bg-surface px-6 text-sm font-semibold text-foreground hover:bg-muted/50 sm:w-auto"
-            >
+            <Link href="/" className={secondaryLinkClass}>
               Ver mi preparación
             </Link>
             <CopyResultButton text={shareText} context="practice" />

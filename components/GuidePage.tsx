@@ -1,7 +1,9 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { GuideRelatedGuides } from "@/components/guide/GuideRelatedGuides";
+import type { GuideMeta } from "@/lib/guides/catalog";
 
-const containerClass = "mx-auto w-full max-w-3xl px-4 sm:px-6 lg:px-8";
+const containerClass = "mx-auto max-w-3xl px-4 py-12 sm:px-6 lg:px-8";
 
 export type GuideCta = {
   href: string;
@@ -15,6 +17,9 @@ type GuidePageProps = {
   children: ReactNode;
   ctas?: GuideCta[];
   breadcrumb?: { href: string; label: string } | null;
+  metadata?: ReactNode;
+  beforeContent?: ReactNode;
+  relatedGuides?: GuideMeta[];
 };
 
 export function GuidePage({
@@ -23,21 +28,32 @@ export function GuidePage({
   children,
   ctas,
   breadcrumb = { href: "/guias", label: "Guías" },
+  metadata,
+  beforeContent,
+  relatedGuides,
 }: GuidePageProps) {
   return (
     <main className="flex flex-1 flex-col">
-      <article className={`${containerClass} py-8 sm:py-12`}>
+      <article className={containerClass}>
         <nav
-          className="mb-6 flex items-center gap-2 text-sm text-muted-foreground"
+          className="mb-6 flex flex-wrap items-center gap-2 text-sm text-muted-foreground"
           aria-label="Breadcrumb"
         >
-          <Link href="/" className="hover:text-foreground">
+          <Link
+            href="/"
+            className="rounded-sm font-medium transition-colors hover:text-foreground"
+          >
             Inicio
           </Link>
           {breadcrumb ? (
             <>
-              <span aria-hidden>/</span>
-              <Link href={breadcrumb.href} className="hover:text-foreground">
+              <span aria-hidden className="text-border-strong">
+                /
+              </span>
+              <Link
+                href={breadcrumb.href}
+                className="rounded-sm font-medium transition-colors hover:text-foreground"
+              >
                 {breadcrumb.label}
               </Link>
             </>
@@ -49,18 +65,25 @@ export function GuidePage({
             {title}
           </h1>
           {intro ? (
-            <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
+            <p className="mt-4 text-lg leading-8 text-muted-foreground">
               {intro}
             </p>
           ) : null}
+          {metadata ? (
+            <div className="mt-4 flex flex-wrap items-center gap-2">
+              {metadata}
+            </div>
+          ) : null}
         </header>
 
-        <div className="flex flex-col gap-5 text-base leading-relaxed text-foreground/90 [&_h2]:mt-4 [&_h2]:font-heading [&_h2]:text-xl [&_h2]:font-semibold [&_h2]:text-foreground sm:[&_h2]:text-2xl [&_p]:leading-relaxed [&_ul]:flex [&_ul]:list-disc [&_ul]:flex-col [&_ul]:gap-2 [&_ul]:pl-6 [&_a]:font-semibold [&_a]:text-primary hover:[&_a]:opacity-80">
+        {beforeContent ? <div className="mb-8">{beforeContent}</div> : null}
+
+        <div className="guide-prose flex flex-col gap-5 text-base leading-relaxed text-foreground">
           {children}
         </div>
 
         {ctas && ctas.length > 0 ? (
-          <div className="mt-10 rounded-card border border-border bg-surface p-6 shadow-card sm:p-8">
+          <div className="mt-10 rounded-card border border-border bg-accent-soft p-6 sm:p-8">
             <p className="font-heading text-xl font-bold tracking-tight text-foreground">
               Pasa de la teoría a la práctica
             </p>
@@ -83,6 +106,10 @@ export function GuidePage({
               ))}
             </div>
           </div>
+        ) : null}
+
+        {relatedGuides && relatedGuides.length > 0 ? (
+          <GuideRelatedGuides guides={relatedGuides} />
         ) : null}
       </article>
     </main>

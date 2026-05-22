@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { GuideExamFacts } from "@/components/guide/GuideExamFacts";
 import { GuidePage } from "@/components/GuidePage";
+import { getRelatedGuides } from "@/lib/guides/catalog";
 
 export const metadata: Metadata = {
   title: "Cuántos fallos puedes tener en el examen teórico",
@@ -16,7 +18,19 @@ export default function CuantosFallosPage() {
     <GuidePage
       title="Cuántos fallos puedes tener en el examen teórico"
       intro="El teórico del permiso B tiene 30 preguntas y se aprueba con un máximo de 3 fallos. Con 4 o más, suspendido."
+      metadata={
+        <>
+          <span className="inline-flex rounded-full bg-muted px-3 py-1 text-xs font-bold text-muted-foreground">
+            3 min
+          </span>
+          <span className="inline-flex rounded-full bg-muted px-3 py-1 text-xs font-bold text-muted-foreground">
+            Simulacro
+          </span>
+        </>
+      }
+      beforeContent={<GuideExamFacts />}
       ctas={[{ href: "/test", label: "Hacer simulacro de 30 preguntas" }]}
+      relatedGuides={getRelatedGuides("cuantos-fallos-examen-teorico")}
     >
       <h2>30 preguntas, máximo 3 fallos</h2>
       <p>

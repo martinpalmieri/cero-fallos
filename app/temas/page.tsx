@@ -76,7 +76,7 @@ export default function TopicsIndexPage() {
               <li key={row.id}>
                 <Link
                   href={`/temas/${row.id}`}
-                  className="flex min-h-[5.5rem] flex-col gap-3 rounded-card border border-border bg-surface p-4 shadow-soft transition-colors hover:border-border-strong hover:bg-muted/60 sm:p-5"
+                  className="flex min-h-[5.5rem] flex-col gap-3 rounded-card border border-border bg-surface p-4 shadow-soft transition-colors hover:border-border-strong hover:bg-muted/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground sm:p-5"
                 >
                   <div className="flex items-start justify-between gap-3">
                     <TopicIconChip topicId={row.id} />

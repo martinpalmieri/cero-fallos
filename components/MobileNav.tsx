@@ -46,13 +46,12 @@ export function MobileNav() {
     <div ref={rootRef} className="relative md:hidden">
       <button
         type="button"
-        className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-lg border border-border bg-surface text-foreground transition-colors hover:bg-muted/40"
+        className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-lg border border-border bg-surface text-foreground transition-colors hover:bg-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
         aria-expanded={open}
         aria-controls={menuId}
         aria-label={open ? "Cerrar menú" : "Abrir menú"}
         onClick={() => setOpen((value) => !value)}
       >
-        <span className="sr-only">{open ? "Cerrar menú" : "Abrir menú"}</span>
         <svg
           aria-hidden="true"
           viewBox="0 0 24 24"
@@ -88,7 +87,7 @@ export function MobileNav() {
               <Link
                 key={link.href}
                 href={link.href}
-                className={`block px-4 py-3 text-sm font-medium transition-colors hover:bg-muted/40 ${
+                className={`block px-4 py-3 text-sm font-medium transition-colors hover:bg-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-foreground ${
                   isActive
                     ? "bg-warning-soft font-bold text-foreground"
                     : "text-muted-foreground hover:text-foreground"

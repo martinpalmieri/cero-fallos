@@ -47,7 +47,7 @@ export default function Home() {
       <section className={`${containerClass} pb-6 pt-4 sm:pb-8 sm:pt-8`}>
         <div className="grid items-center gap-6 lg:grid-cols-2 lg:gap-12">
           <div className="flex flex-col gap-4 sm:gap-6">
-            <h1 className="font-heading text-4xl font-extrabold leading-tight tracking-[-0.045em] text-foreground sm:text-4xl lg:text-5xl">
+            <h1 className="font-heading text-3xl font-extrabold leading-tight tracking-[-0.045em] text-foreground sm:text-4xl lg:text-5xl">
               Aprueba el teórico practicando hasta llegar a cero fallos.
             </h1>
             <p className="max-w-lg text-base leading-relaxed text-muted-foreground sm:text-lg">
@@ -204,6 +204,7 @@ export default function Home() {
           {topicRows.map(([topicId, count]) => (
             <TopicChip
               key={topicId}
+              topicId={topicId}
               label={getTopicLabel(topicId)}
               count={count}
               href={`/temas/${topicId}`}

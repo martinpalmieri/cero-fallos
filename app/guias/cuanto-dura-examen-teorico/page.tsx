@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { GuideExamFacts } from "@/components/guide/GuideExamFacts";
 import { GuidePage } from "@/components/GuidePage";
+import { getRelatedGuides } from "@/lib/guides/catalog";
 
 export const metadata: Metadata = {
   title: "Cuánto dura el examen teórico de conducir",
@@ -16,7 +18,19 @@ export default function CuantoDuraPage() {
     <GuidePage
       title="Cuánto dura el examen teórico de conducir"
       intro="El examen teórico del permiso B dura 30 minutos y consta de 30 preguntas tipo test."
+      metadata={
+        <>
+          <span className="inline-flex rounded-full bg-muted px-3 py-1 text-xs font-bold text-muted-foreground">
+            3 min
+          </span>
+          <span className="inline-flex rounded-full bg-muted px-3 py-1 text-xs font-bold text-muted-foreground">
+            Simulacro
+          </span>
+        </>
+      }
+      beforeContent={<GuideExamFacts />}
       ctas={[{ href: "/test", label: "Hacer simulacro de 30 minutos" }]}
+      relatedGuides={getRelatedGuides("cuanto-dura-examen-teorico")}
     >
       <h2>30 minutos para 30 preguntas</h2>
       <p>

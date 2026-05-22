@@ -30,7 +30,7 @@ export function ModeCard({
   return (
     <Link
       href={href}
-      className={`flex flex-col gap-2 rounded-card border p-6 transition-colors ${variantClasses[variant]}`}
+      className={`flex flex-col gap-2 rounded-card border p-6 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground ${variantClasses[variant]}`}
     >
       {icon ? <ModeIconChip mode={icon} variant={variant} /> : null}
       <h3 className="font-heading text-lg font-bold tracking-tight text-inherit">
