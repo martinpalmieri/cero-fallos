@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { CopyResultButton } from "@/components/CopyResultButton";
+import { QuestionProgressIndicators } from "@/components/QuestionProgressIndicators";
 import { QuestionTrustPanel } from "@/components/QuestionTrustPanel";
 import {
   trackTopicPracticeAnswered,
@@ -307,20 +308,26 @@ export function TopicPracticeClient({
                 Pregunta {currentIndex + 1} de {questionCount}
               </span>
             </div>
-            <ProgressDots
-              questions={questions}
-              answers={answers}
+            <QuestionProgressIndicators
+              total={questionCount}
               currentIndex={currentIndex}
+              getStatus={(index) => {
+                const answer = answers.find(
+                  (a) => a.questionId === questions[index]?.id,
+                );
+                if (!answer) return "pending";
+                return answer.isCorrect ? "correct" : "wrong";
+              }}
             />
           </div>
           {showIntroCopy ? (
-            <p className="text-sm text-muted-foreground">
+            <p className="hidden text-sm text-muted-foreground sm:block">
               Preguntas centradas en este tema, con explicación inmediata.
             </p>
           ) : null}
         </div>
 
-        <article className="flex flex-col gap-5 rounded-2xl border border-border bg-surface p-6 sm:p-8">
+        <article className="flex flex-col gap-4 rounded-2xl border border-border bg-surface p-4 sm:gap-5 sm:p-6 lg:p-8">
           <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-muted-foreground">
             <span className="font-medium">Pregunta {currentIndex + 1}</span>
             <span>{topicLabel}</span>
@@ -366,7 +373,7 @@ export function TopicPracticeClient({
                     onClick={() => selectAnswer(answer.id)}
                     disabled={hasAnswered}
                     aria-pressed={isSelected}
-                    className={`flex w-full items-start gap-4 rounded-xl border px-4 py-4 text-left text-base transition-colors disabled:cursor-default ${stateClass}`}
+                    className={`flex min-h-11 w-full items-start gap-3 rounded-xl border px-4 py-3.5 text-left text-base transition-colors disabled:cursor-default sm:gap-4 sm:py-4 ${stateClass}`}
                   >
                     <span
                       className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-sm font-semibold ${badgeClass}`}
@@ -421,13 +428,13 @@ export function TopicPracticeClient({
             </div>
           ) : null}
 
-          <div className="flex justify-end">
+          <div className="mt-4 flex sm:justify-end">
             <button
               ref={nextButtonRef}
               type="button"
               onClick={goNext}
               disabled={!hasAnswered}
-              className="cursor-pointer rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
+              className="inline-flex min-h-11 w-full cursor-pointer items-center justify-center rounded-full bg-primary px-6 text-sm font-semibold text-primary-foreground hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40 sm:w-auto"
             >
               {isLastQuestion ? "Ver resultado" : "Siguiente pregunta"}
             </button>
@@ -438,57 +445,3 @@ export function TopicPracticeClient({
   );
 }
 
-type ProgressDotsProps = {
-  questions: readonly Question[];
-  answers: readonly TopicAnswer[];
-  currentIndex: number;
-};
-
-function ProgressDots({
-  questions,
-  answers,
-  currentIndex,
-}: ProgressDotsProps) {
-  const answerByQuestionId = new Map(
-    answers.map((a) => [a.questionId, a] as const),
-  );
-
-  return (
-    <ol
-      className="flex flex-wrap items-center gap-2"
-      aria-label="Progreso de la sesión"
-    >
-      {questions.map((question, index) => {
-        const answer = answerByQuestionId.get(question.id);
-        const isCurrent = index === currentIndex;
-
-        let stateClass = "border-border bg-background text-muted-foreground";
-        let label = "Pendiente";
-
-        if (answer?.isCorrect) {
-          stateClass = "border-success/40 bg-success/15 text-success";
-          label = "Correcta";
-        } else if (answer && !answer.isCorrect) {
-          stateClass = "border-danger/40 bg-danger/15 text-danger";
-          label = "Incorrecta";
-        }
-
-        if (isCurrent) {
-          stateClass = `${stateClass} ring-2 ring-foreground/40`;
-          label = `${label} · actual`;
-        }
-
-        return (
-          <li key={question.id}>
-            <span
-              aria-label={`Pregunta ${index + 1}: ${label}`}
-              className={`flex h-8 w-8 items-center justify-center rounded-full border text-xs font-semibold ${stateClass}`}
-            >
-              {index + 1}
-            </span>
-          </li>
-        );
-      })}
-    </ol>
-  );
-}

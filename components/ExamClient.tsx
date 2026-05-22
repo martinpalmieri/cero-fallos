@@ -93,6 +93,7 @@ export function ExamClient({ questions }: ExamClientProps) {
     : undefined;
   const answeredCount = Object.keys(answers).length;
   const unansweredCount = questionCount - answeredCount;
+  const allAnswered = unansweredCount === 0;
 
   const finishExam = useCallback(
     (force = false) => {
@@ -116,12 +117,6 @@ export function ExamClient({ questions }: ExamClientProps) {
     },
     [status, unansweredCount],
   );
-
-  const finishExamRef = useRef(finishExam);
-
-  useEffect(() => {
-    finishExamRef.current = finishExam;
-  }, [finishExam]);
 
   useEffect(() => {
     if (status !== "finished") return;
@@ -228,9 +223,7 @@ export function ExamClient({ questions }: ExamClientProps) {
       transitionTimeoutRef.current = null;
       setIsAnswering(false);
 
-      if (isLastQuestion) {
-        finishExamRef.current(true);
-      } else if (questionIndex !== -1) {
+      if (!isLastQuestion && questionIndex !== -1) {
         setCurrentIndex(questionIndex + 1);
       }
     }, ANSWER_TRANSITION_MS);
@@ -253,7 +246,7 @@ export function ExamClient({ questions }: ExamClientProps) {
       <main className="flex flex-1 flex-col">
         <div className={`${containerClass} flex flex-col gap-8 pb-12 pt-4`}>
           <header className="flex flex-col gap-1">
-            <h1 className="font-serif text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+            <h1 className="font-serif text-2xl font-semibold tracking-tight text-foreground sm:text-3xl lg:text-4xl">
               Resultado del simulacro
             </h1>
           </header>
@@ -365,26 +358,31 @@ export function ExamClient({ questions }: ExamClientProps) {
 
   return (
     <main className="flex flex-1 flex-col">
-      <div className={`${containerClass} flex flex-col gap-8 pb-12 pt-4`}>
-        <header className="flex flex-col gap-1">
-          <h1 className="font-serif text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+      <div className={`${containerClass} flex flex-col gap-4 pb-12 pt-4 sm:gap-6 lg:gap-8`}>
+        <header className="flex flex-col gap-0.5 sm:gap-1">
+          <h1 className="font-serif text-2xl font-semibold tracking-tight text-foreground sm:text-3xl lg:text-4xl">
             Simulacro DGT
           </h1>
-          <p className="text-sm text-muted-foreground">
+          <p className="hidden text-sm text-muted-foreground sm:block">
             {questionCount} preguntas · 30 minutos · máximo 3 fallos
           </p>
         </header>
 
-        <div className="flex items-center justify-between gap-4 rounded-2xl border border-border bg-surface-strong px-4 py-3 text-white sm:px-6">
-          <span className="text-sm font-semibold">
-            Pregunta {currentIndex + 1}/{questionCount}
-          </span>
-          <span className="rounded-lg bg-white/15 px-3 py-1 font-mono text-sm font-semibold tabular-nums">
+        <div className="flex items-center justify-between gap-3 rounded-xl border border-border bg-surface-strong px-3 py-2.5 text-white sm:rounded-2xl sm:px-6 sm:py-3">
+          <div className="flex flex-col gap-0.5 text-sm font-semibold sm:flex-row sm:items-center sm:gap-3">
+            <span>
+              Pregunta {currentIndex + 1}/{questionCount}
+            </span>
+            <span className="text-xs font-medium text-white/80 sm:text-sm sm:text-white">
+              Respondidas {answeredCount}/{questionCount}
+            </span>
+          </div>
+          <span className="rounded-lg bg-white/15 px-2.5 py-1 font-mono text-sm font-semibold tabular-nums sm:px-3">
             {formatTime(secondsLeft)}
           </span>
         </div>
 
-        <article className="flex flex-col gap-5 rounded-2xl border border-border bg-surface p-6 sm:p-8">
+        <article className="flex flex-col gap-4 rounded-2xl border border-border bg-surface p-4 sm:gap-5 sm:p-6 lg:p-8">
           <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-muted-foreground">
             <span className="font-medium">Pregunta {currentIndex + 1}</span>
             <span>{getTopicLabel(currentQuestion.topic)}</span>
@@ -412,7 +410,7 @@ export function ExamClient({ questions }: ExamClientProps) {
                     }
                     disabled={isAnswering}
                     aria-pressed={isSelected}
-                    className={`flex w-full items-start gap-4 rounded-xl border px-4 py-4 text-left text-base ease-out disabled:cursor-default ${
+                    className={`flex min-h-11 w-full items-start gap-3 rounded-xl border px-4 py-3.5 text-left text-base ease-out disabled:cursor-default sm:gap-4 sm:py-4 ${
                       isConfirming
                         ? "scale-[1.02] cursor-pointer border-primary bg-primary/15 ring-2 ring-primary/50 shadow-sm transition-all duration-500"
                         : isSelected
@@ -443,38 +441,35 @@ export function ExamClient({ questions }: ExamClientProps) {
           </ul>
         </article>
 
-        <p className="rounded-xl border border-border bg-muted/50 px-4 py-3 text-sm leading-relaxed text-muted-foreground">
+        <p className="hidden rounded-xl border border-border bg-muted/50 px-4 py-3 text-sm leading-relaxed text-muted-foreground sm:block">
           Durante el simulacro no verás si acertaste o fallaste. Al terminar
           podrás repasar tus errores.
         </p>
 
-        <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-          <button
-            type="button"
-            onClick={() => setCurrentIndex((i) => Math.max(0, i - 1))}
-            disabled={currentIndex === 0 || isAnswering}
-            className="cursor-pointer rounded-full border border-border bg-surface px-5 py-2.5 text-sm font-semibold text-foreground disabled:cursor-not-allowed disabled:opacity-40 hover:bg-muted/50"
-          >
-            Anterior
-          </button>
-          <button
-            type="button"
-            onClick={() =>
-              setCurrentIndex((i) => Math.min(questionCount - 1, i + 1))
-            }
-            disabled={currentIndex === questionCount - 1 || isAnswering}
-            className="cursor-pointer rounded-full border border-border bg-surface px-5 py-2.5 text-sm font-semibold text-foreground disabled:cursor-not-allowed disabled:opacity-40 hover:bg-muted/50"
-          >
-            Siguiente
-          </button>
-          <button
-            type="button"
-            onClick={() => finishExam()}
-            disabled={isAnswering}
-            className="cursor-pointer rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60 sm:ml-auto"
-          >
-            Terminar simulacro
-          </button>
+        <div className="mt-2 flex flex-col gap-3 sm:mt-0">
+          <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <button
+              type="button"
+              onClick={() => setCurrentIndex((i) => Math.max(0, i - 1))}
+              disabled={currentIndex === 0 || isAnswering}
+              className="inline-flex min-h-11 w-full cursor-pointer items-center justify-center rounded-full border border-border bg-surface px-5 text-sm font-semibold text-foreground hover:bg-muted/50 disabled:cursor-not-allowed disabled:opacity-40 sm:w-auto"
+            >
+              Anterior
+            </button>
+            <button
+              type="button"
+              onClick={() => finishExam()}
+              disabled={isAnswering || !allAnswered}
+              className="inline-flex min-h-11 w-full cursor-pointer items-center justify-center rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60 sm:ml-auto sm:w-auto"
+            >
+              Terminar simulacro
+            </button>
+          </div>
+          {!allAnswered ? (
+            <p className="text-sm leading-relaxed text-muted-foreground">
+              Responde las {questionCount} preguntas para terminar el simulacro.
+            </p>
+          ) : null}
         </div>
 
       </div>

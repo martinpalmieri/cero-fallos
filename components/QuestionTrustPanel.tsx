@@ -27,11 +27,14 @@ type ReportOption = {
 };
 
 const REPORT_OPTIONS: readonly ReportOption[] = [
-  { value: "wrong_answer", label: "La respuesta parece incorrecta" },
-  { value: "confusing", label: "La pregunta es confusa" },
-  { value: "typo", label: "Hay una errata" },
-  { value: "outdated", label: "Puede estar desactualizada" },
-  { value: "other", label: "Otra cosa" },
+  {
+    value: "wrong_answer",
+    label: "La respuesta correcta parece incorrecta",
+  },
+  { value: "confusing", label: "La explicación no queda clara" },
+  { value: "outdated", label: "La pregunta está mal redactada" },
+  { value: "typo", label: "Hay un error de ortografía" },
+  { value: "other", label: "Otro problema" },
 ] as const;
 
 const SOURCE_LABELS: Record<string, string> = {
@@ -109,9 +112,6 @@ export function QuestionTrustPanel({
 
     if (result.ok && result.remote) {
       trackQuestionReported({ questionId, topic, reason });
-      setSuccessMessage(
-        "Gracias. Hemos recibido el reporte para revisar esta pregunta.",
-      );
     } else {
       reportQuestion({
         questionId,
@@ -119,10 +119,9 @@ export function QuestionTrustPanel({
         note: trimmedNote,
       });
       trackQuestionReported({ questionId, topic, reason });
-      setSuccessMessage(
-        "Gracias. El reporte quedó guardado localmente para revisar.",
-      );
     }
+
+    setSuccessMessage("Gracias. Revisaremos la pregunta.");
 
     setIsFormOpen(false);
     setReason("wrong_answer");
@@ -133,7 +132,7 @@ export function QuestionTrustPanel({
 
   return (
     <section
-      aria-label="Fuente y reporte de la pregunta"
+      aria-label="Fuente y aviso de error en la pregunta"
       className="flex flex-col gap-2 rounded-xl border border-border bg-muted/40 px-4 py-3 text-xs text-muted-foreground"
     >
       <div className="flex flex-col gap-1">
@@ -174,8 +173,8 @@ export function QuestionTrustPanel({
       </div>
 
       <p className="leading-relaxed">
-        Esta explicación es orientativa. Si algo no te cuadra, márcalo para
-        revisarlo.
+        Esta explicación es orientativa. Usa esto si crees que la pregunta, la
+        respuesta correcta o la explicación tienen algún problema.
       </p>
 
       {submitted ? (
@@ -191,6 +190,9 @@ export function QuestionTrustPanel({
           onSubmit={handleSubmit}
           className="flex flex-col gap-3 rounded-lg border border-border bg-background px-3 py-3 text-sm text-foreground"
         >
+          <h3 className="font-serif text-base font-semibold text-foreground">
+            Avisar de un posible error
+          </h3>
           <label className="flex flex-col gap-1">
             <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
               Motivo
@@ -227,7 +229,7 @@ export function QuestionTrustPanel({
               disabled={isSubmitting}
               className="cursor-pointer rounded-full bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
             >
-              {isSubmitting ? "Enviando…" : "Enviar"}
+              {isSubmitting ? "Enviando…" : "Enviar aviso"}
             </button>
             <button
               type="button"
@@ -245,7 +247,7 @@ export function QuestionTrustPanel({
             onClick={handleOpenForm}
             className="cursor-pointer rounded-full border border-border bg-surface px-3 py-1.5 text-xs font-semibold text-foreground transition-colors hover:bg-muted/50"
           >
-            Marcar pregunta
+            Avisar de un error
           </button>
         </div>
       )}

@@ -370,7 +370,7 @@ export function MistakesClient({ questions }: MistakesClientProps) {
         className={`${containerClass} flex flex-col gap-4 pb-12 pt-4 sm:gap-6`}
       >
         <div className="flex flex-col gap-3">
-          <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between sm:gap-3">
             <div className="flex flex-col">
               <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
                 Repasar fallos
@@ -382,7 +382,7 @@ export function MistakesClient({ questions }: MistakesClientProps) {
             <button
               type="button"
               onClick={handleResetProgress}
-              className="cursor-pointer rounded-full border border-border bg-surface px-4 py-2 text-xs font-medium text-muted-foreground transition-colors hover:border-danger/40 hover:text-danger"
+              className="inline-flex min-h-11 w-fit cursor-pointer items-center self-start rounded-full border border-border bg-background px-4 text-xs font-medium text-muted-foreground transition-colors hover:border-danger/40 hover:text-danger"
             >
               Borrar progreso local
             </button>
@@ -395,7 +395,7 @@ export function MistakesClient({ questions }: MistakesClientProps) {
         </div>
 
         {stats ? (
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 rounded-xl border border-danger/30 bg-danger/5 px-4 py-3 text-sm text-foreground">
+          <div className="flex flex-col gap-1 rounded-xl border border-danger/30 bg-danger/5 px-4 py-3 text-sm text-foreground sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-6 sm:gap-y-2">
             <span>
               <span className="font-semibold text-danger">
                 Fallada {stats.timesWrong}
@@ -415,7 +415,7 @@ export function MistakesClient({ questions }: MistakesClientProps) {
           </div>
         ) : null}
 
-        <article className="flex flex-col gap-5 rounded-2xl border border-border bg-surface p-6 sm:p-8">
+        <article className="flex flex-col gap-4 rounded-2xl border border-border bg-surface p-4 sm:gap-5 sm:p-6 lg:p-8">
           <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-muted-foreground">
             <span className="font-medium">Pregunta {currentIndex + 1}</span>
             <span>{getTopicLabel(currentQuestion.topic)}</span>
@@ -461,7 +461,7 @@ export function MistakesClient({ questions }: MistakesClientProps) {
                     onClick={() => selectAnswer(answer.id)}
                     disabled={hasAnswered}
                     aria-pressed={isSelected}
-                    className={`flex w-full items-start gap-4 rounded-xl border px-4 py-4 text-left text-base transition-colors disabled:cursor-default ${stateClass}`}
+                    className={`flex min-h-11 w-full items-start gap-3 rounded-xl border px-4 py-3.5 text-left text-base transition-colors disabled:cursor-default sm:gap-4 sm:py-4 ${stateClass}`}
                   >
                     <span
                       className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-sm font-semibold ${badgeClass}`}
@@ -516,13 +516,13 @@ export function MistakesClient({ questions }: MistakesClientProps) {
             </div>
           ) : null}
 
-          <div className="flex justify-end">
+          <div className="mt-4 flex sm:justify-end">
             <button
               ref={nextButtonRef}
               type="button"
               onClick={goNext}
               disabled={!hasAnswered}
-              className="cursor-pointer rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
+              className="inline-flex min-h-11 w-full cursor-pointer items-center justify-center rounded-full bg-primary px-6 text-sm font-semibold text-primary-foreground hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40 sm:w-auto"
             >
               {isLastQuestion ? "Ver resultado" : "Siguiente pregunta"}
             </button>

@@ -22,12 +22,12 @@ export function AppFooter() {
           <p className="text-sm text-muted-foreground">
             © {year} {siteConfig.name}
           </p>
-          <nav className="flex flex-wrap gap-x-5 gap-y-2" aria-label="Pie">
+          <nav className="flex flex-wrap gap-x-4 gap-y-1" aria-label="Pie">
             {footerLinks.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
-                className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+                className="inline-flex min-h-11 items-center py-1 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
               >
                 {link.label}
               </Link>

@@ -26,7 +26,7 @@ export function GuidePage({
 }: GuidePageProps) {
   return (
     <main className="flex flex-1 flex-col">
-      <article className={`${containerClass} py-10 sm:py-12`}>
+      <article className={`${containerClass} py-8 sm:py-12`}>
         <nav
           className="mb-6 flex items-center gap-2 text-sm text-muted-foreground"
           aria-label="Breadcrumb"
@@ -45,7 +45,7 @@ export function GuidePage({
         </nav>
 
         <header className="mb-8">
-          <h1 className="font-serif text-3xl font-semibold leading-tight tracking-tight text-foreground sm:text-4xl">
+          <h1 className="font-serif text-2xl font-semibold leading-tight tracking-tight text-foreground sm:text-3xl lg:text-4xl">
             {title}
           </h1>
           {intro ? (
@@ -55,7 +55,7 @@ export function GuidePage({
           ) : null}
         </header>
 
-        <div className="flex flex-col gap-6 text-base leading-relaxed text-foreground/90 [&_h2]:font-serif [&_h2]:text-2xl [&_h2]:font-semibold [&_h2]:text-foreground [&_h2]:mt-4 [&_p]:leading-relaxed [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:flex [&_ul]:flex-col [&_ul]:gap-2 [&_a]:font-semibold [&_a]:text-primary hover:[&_a]:opacity-80">
+        <div className="flex flex-col gap-5 text-base leading-relaxed text-foreground/90 [&_h2]:mt-4 [&_h2]:font-serif [&_h2]:text-xl [&_h2]:font-semibold [&_h2]:text-foreground sm:[&_h2]:text-2xl [&_p]:leading-relaxed [&_ul]:flex [&_ul]:list-disc [&_ul]:flex-col [&_ul]:gap-2 [&_ul]:pl-6 [&_a]:font-semibold [&_a]:text-primary hover:[&_a]:opacity-80">
           {children}
         </div>
 

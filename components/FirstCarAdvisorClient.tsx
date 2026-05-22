@@ -96,7 +96,7 @@ export function FirstCarAdvisorClient() {
         <button
           type="button"
           onClick={startQuiz}
-          className="inline-flex h-12 w-fit cursor-pointer items-center justify-center rounded-full bg-primary px-6 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90"
+          className="inline-flex min-h-11 w-full cursor-pointer items-center justify-center rounded-full bg-primary px-6 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90 sm:w-fit"
         >
           Empezar recomendador
         </button>
@@ -140,7 +140,7 @@ export function FirstCarAdvisorClient() {
           <legend className="font-serif text-xl font-semibold text-foreground sm:text-2xl">
             {currentQuestion.question}
           </legend>
-          <div className="grid gap-2 sm:grid-cols-2">
+          <div className="flex flex-col gap-2 sm:grid sm:grid-cols-2">
             {currentQuestion.options.map((option) => {
               const isSelected = selected === option.value;
               return (
@@ -149,7 +149,7 @@ export function FirstCarAdvisorClient() {
                   type="button"
                   onClick={() => selectAnswer(option.value)}
                   aria-pressed={isSelected}
-                  className={`cursor-pointer rounded-xl border px-4 py-3 text-left text-sm font-medium transition-colors ${
+                  className={`inline-flex min-h-11 w-full cursor-pointer items-center rounded-xl border px-4 py-3 text-left text-sm font-medium transition-colors ${
                     isSelected
                       ? "border-primary bg-primary/10 text-foreground ring-2 ring-primary ring-offset-2"
                       : "border-border bg-surface text-foreground hover:border-foreground/30 hover:bg-muted/30"
@@ -238,14 +238,14 @@ export function FirstCarAdvisorClient() {
             onClick={() =>
               trackFirstCarCtaClicked({ source: "quiz_result" })
             }
-            className="inline-flex h-11 cursor-pointer items-center justify-center rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90"
+            className="inline-flex min-h-11 w-full cursor-pointer items-center justify-center rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90 sm:w-auto"
           >
-            Revisar un anuncio
+            Revisar un anuncio (próximamente)
           </a>
           <button
             type="button"
             onClick={restart}
-            className="inline-flex h-11 cursor-pointer items-center justify-center rounded-full border border-border bg-surface px-5 text-sm font-semibold text-foreground transition-colors hover:border-foreground/30 hover:bg-muted/30"
+            className="inline-flex min-h-11 w-full cursor-pointer items-center justify-center rounded-full border border-border bg-surface px-5 text-sm font-semibold text-foreground transition-colors hover:border-foreground/30 hover:bg-muted/30 sm:w-auto"
           >
             Repetir cuestionario
           </button>

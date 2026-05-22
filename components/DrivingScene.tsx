@@ -49,7 +49,7 @@ function InstructorBubble({ dialogue }: { dialogue: DrivingDialogue }) {
     <div
       role="status"
       aria-live="polite"
-      className="absolute bottom-[calc(100%+2px)] left-[76%] z-20 w-[min(16rem,calc(100vw-1.5rem))] -translate-x-[84%] sm:bottom-[calc(100%+4px)] sm:left-[78%] sm:w-[min(18rem,calc(100vw-2rem))] sm:-translate-x-[80%]"
+      className="absolute bottom-[calc(100%+2px)] left-1/2 z-20 w-[min(13rem,calc(100%-0.75rem))] -translate-x-1/2 sm:left-[78%] sm:w-[min(18rem,calc(100vw-2rem))] sm:-translate-x-[80%]"
     >
       <div
         className={`relative border-2 px-2 py-1.5 shadow-[2px_2px_0_0_#102819] sm:px-2.5 sm:py-2 ${styles.bg} ${styles.border}`}
@@ -60,7 +60,7 @@ function InstructorBubble({ dialogue }: { dialogue: DrivingDialogue }) {
           </p>
         ) : null}
         {hasStructuredFeedback ? (
-          <div className="max-h-[88px] space-y-0.5 overflow-y-auto sm:max-h-[110px] sm:space-y-1">
+          <div className="max-h-[72px] space-y-0.5 overflow-y-auto sm:max-h-[110px] sm:space-y-1">
             {dialogue.correctAnswer ? (
               <p className="text-[10px] font-semibold leading-snug text-foreground sm:text-[11px]">
                 {dialogue.correctAnswer}
@@ -107,12 +107,17 @@ export function DrivingScene({
   const routeLift = isFinish ? 10 : clampedProgress * 0.16;
 
   return (
-    <div className="relative h-full min-h-0 w-full shrink-0 overflow-hidden border-2 border-foreground/20 bg-[#5a6a72] shadow-[4px_4px_0_0_#102819]">
+    <div className="relative h-full min-h-0 w-full shrink-0 overflow-hidden border border-foreground/20 bg-[#5a6a72] shadow-[2px_2px_0_0_#102819] sm:border-2 sm:shadow-[4px_4px_0_0_#102819]">
       <div className="absolute inset-0 overflow-hidden">
         <img
           src="/game/coastal-road-bg.png"
           alt=""
           aria-hidden="true"
+          width={1280}
+          height={720}
+          decoding="async"
+          fetchPriority="high"
+          loading="eager"
           className="pixelated absolute inset-0 h-full w-full object-cover object-bottom transition-transform duration-[1400ms] ease-out"
           style={{
             transform: `scale(${routeScale}) translateY(-${routeLift}%)`,
@@ -126,7 +131,11 @@ export function DrivingScene({
           src="/game/finish-banner.png?v=2"
           alt=""
           aria-hidden="true"
-          className="pixelated absolute left-1/2 top-[9%] z-[5] w-[46%] max-w-[240px] -translate-x-1/2 sm:top-[11%] sm:max-w-[280px]"
+          width={560}
+          height={200}
+          decoding="async"
+          loading="lazy"
+          className="pixelated absolute left-1/2 top-[9%] z-[5] h-auto w-[46%] max-w-[240px] -translate-x-1/2 sm:top-[11%] sm:max-w-[280px]"
         />
       ) : null}
 
@@ -141,13 +150,17 @@ export function DrivingScene({
             src="/game/driving-school-car.png"
             alt=""
             aria-hidden="true"
+            width={400}
+            height={320}
+            decoding="async"
+            loading="eager"
             className="pixelated block h-auto w-full"
           />
         </div>
       </div>
 
-      <div className="absolute left-2 right-2 top-2 z-20 flex flex-col gap-1 sm:left-3 sm:right-3 sm:top-3">
-        <div className="flex flex-wrap items-center justify-between gap-0.5 border-2 border-foreground bg-surface-strong px-2 py-0.5 text-[10px] font-bold text-white shadow-[2px_2px_0_0_#102819] sm:text-xs">
+      <div className="absolute left-1.5 right-1.5 top-1.5 z-20 flex flex-col gap-0.5 sm:left-3 sm:right-3 sm:top-3 sm:gap-1">
+        <div className="flex items-center justify-between gap-1 border border-foreground bg-surface-strong px-1.5 py-0.5 text-[9px] font-bold text-white shadow-[1px_1px_0_0_#102819] sm:flex-wrap sm:gap-0.5 sm:border-2 sm:px-2 sm:text-xs sm:shadow-[2px_2px_0_0_#102819]">
           {isFinish ? (
             <>
               <span>Ruta completa</span>
@@ -156,24 +169,24 @@ export function DrivingScene({
           ) : (
             <>
               <span>
-                Pregunta {questionIndex}/{questionTotal}
+                {questionIndex}/{questionTotal}
               </span>
               <span>Fallos {wrongCount}/3</span>
-              <span className="w-full text-center sm:w-auto sm:text-right">
+              <span className="hidden sm:inline">
                 Ruta {clampedProgress}%
               </span>
             </>
           )}
         </div>
         {!isFinish ? (
-          <div className="h-2 overflow-hidden border-2 border-foreground bg-black/30 shadow-[2px_2px_0_0_#102819]">
+          <div className="h-1.5 overflow-hidden border border-foreground bg-black/30 shadow-[1px_1px_0_0_#102819] sm:h-2 sm:border-2 sm:shadow-[2px_2px_0_0_#102819]">
             <div
               className="h-full bg-accent transition-[width] duration-500 ease-out"
               style={{ width: `${clampedProgress}%` }}
             />
           </div>
         ) : (
-          <div className="h-2 overflow-hidden border-2 border-foreground bg-black/30 shadow-[2px_2px_0_0_#102819]">
+          <div className="h-1.5 overflow-hidden border border-foreground bg-black/30 shadow-[1px_1px_0_0_#102819] sm:h-2 sm:border-2 sm:shadow-[2px_2px_0_0_#102819]">
             <div className="h-full w-full bg-accent" />
           </div>
         )}

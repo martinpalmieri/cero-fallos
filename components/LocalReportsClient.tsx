@@ -29,11 +29,11 @@ type LocalReportsClientProps = {
 };
 
 const REASON_LABELS: Record<QuestionReportReason, string> = {
-  wrong_answer: "La respuesta parece incorrecta",
-  confusing: "La pregunta es confusa",
-  typo: "Hay una errata",
-  outdated: "Puede estar desactualizada",
-  other: "Otra cosa",
+  wrong_answer: "La respuesta correcta parece incorrecta",
+  confusing: "La explicación no queda clara",
+  typo: "Hay un error de ortografía",
+  outdated: "La pregunta está mal redactada",
+  other: "Otro problema",
 };
 
 const SOURCE_LABELS: Record<string, string> = {

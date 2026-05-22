@@ -24,7 +24,7 @@ export default function PrimerCochePage() {
     <main className="flex flex-1 flex-col">
       <section className={`${containerClass} pb-8 pt-4 sm:pt-8`}>
         <div className="flex flex-col gap-6">
-          <h1 className="font-serif text-4xl font-semibold leading-tight tracking-tight text-foreground sm:text-5xl">
+          <h1 className="font-serif text-3xl font-semibold leading-tight tracking-tight text-foreground sm:text-4xl lg:text-5xl">
             Tu primer coche sin jugártela
           </h1>
           <p className="max-w-2xl text-lg leading-relaxed text-muted-foreground">
@@ -35,13 +35,13 @@ export default function PrimerCochePage() {
             <FirstCarTrackedAnchor
               href="#recomendador"
               source="hero"
-              className="inline-flex h-12 cursor-pointer items-center justify-center rounded-full bg-primary px-6 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90"
+              className="inline-flex min-h-11 w-full cursor-pointer items-center justify-center rounded-full bg-primary px-6 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90 sm:w-auto"
             >
               Encontrar mi primer coche
             </FirstCarTrackedAnchor>
             <a
               href="#checklist"
-              className="inline-flex h-12 cursor-pointer items-center justify-center rounded-full border border-border bg-surface px-6 text-sm font-semibold text-foreground transition-colors hover:border-foreground/30 hover:bg-muted/30"
+              className="inline-flex min-h-11 w-full cursor-pointer items-center justify-center rounded-full border border-border bg-surface px-6 text-sm font-semibold text-foreground transition-colors hover:border-foreground/30 hover:bg-muted/30 sm:w-auto"
             >
               Ver checklist de compra
             </a>
@@ -128,17 +128,20 @@ export default function PrimerCochePage() {
         className={`${containerClass} py-8`}
       >
         <div className="rounded-2xl border border-border bg-surface-strong p-6 text-white sm:p-8">
-          <h2 className="font-serif text-2xl font-semibold">
+          <p className="inline-flex rounded-full bg-white/15 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-white/90">
+            Próximamente
+          </p>
+          <h2 className="mt-3 font-serif text-xl font-semibold sm:text-2xl">
             ¿Tienes un anuncio visto?
           </h2>
           <p className="mt-3 max-w-2xl text-sm leading-relaxed text-white/85">
-            Próximamente podrás pegar el enlace de un anuncio y recibir una
-            revisión rápida con señales de alerta, preguntas para el vendedor
-            y una estimación de si encaja como primer coche.
+            Estamos preparando la revisión rápida de anuncios. De momento, usa
+            el recomendador y la checklist de compra.
           </p>
           <fieldset
             disabled
-            className="mt-6 flex max-w-xl flex-col gap-4 border-0 p-0"
+            aria-disabled="true"
+            className="mt-6 flex max-w-xl flex-col gap-4 border-0 p-0 opacity-90"
           >
             <div>
               <label

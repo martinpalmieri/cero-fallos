@@ -75,7 +75,7 @@ export default function TopicsIndexPage() {
               <li key={row.id}>
                 <Link
                   href={`/temas/${row.id}`}
-                  className="flex h-full flex-col gap-3 rounded-2xl border border-border bg-surface p-5 transition-colors hover:border-foreground/30"
+                  className="flex min-h-[5.5rem] flex-col gap-3 rounded-2xl border border-border bg-surface p-4 transition-colors hover:border-foreground/30 sm:p-5"
                 >
                   <div className="flex items-start justify-between gap-3">
                     <h2 className="font-serif text-lg font-semibold text-foreground">

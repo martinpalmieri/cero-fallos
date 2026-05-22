@@ -44,26 +44,26 @@ export default function Home() {
 
   return (
     <main className="flex flex-1 flex-col">
-      <section className={`${containerClass} pb-8 pt-4 sm:pt-8`}>
-        <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-12">
-          <div className="flex flex-col gap-6">
-            <h1 className="font-serif text-4xl font-semibold leading-tight tracking-tight text-foreground sm:text-5xl">
+      <section className={`${containerClass} pb-6 pt-4 sm:pb-8 sm:pt-8`}>
+        <div className="grid items-center gap-6 lg:grid-cols-2 lg:gap-12">
+          <div className="flex flex-col gap-4 sm:gap-6">
+            <h1 className="font-serif text-3xl font-semibold leading-tight tracking-tight text-foreground sm:text-4xl lg:text-5xl">
               Aprueba el teórico practicando hasta llegar a cero fallos.
             </h1>
-            <p className="max-w-lg text-lg leading-relaxed text-muted-foreground">
+            <p className="max-w-lg text-base leading-relaxed text-muted-foreground sm:text-lg">
               Tests tipo DGT para el permiso B, repaso de errores y simulacros
               de 30 preguntas cronometrados.
             </p>
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
               <Link
                 href="/test"
-                className="inline-flex h-12 items-center justify-center rounded-full bg-primary px-6 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90"
+                className="inline-flex min-h-11 w-full items-center justify-center rounded-full bg-primary px-6 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90 sm:w-auto"
               >
                 Empezar simulacro
               </Link>
               <Link
                 href="/practice"
-                className="inline-flex h-12 items-center justify-center rounded-full border border-border bg-surface px-6 text-sm font-semibold text-foreground transition-colors hover:border-foreground/30"
+                className="inline-flex min-h-11 w-full items-center justify-center rounded-full border border-border bg-surface px-6 text-sm font-semibold text-foreground transition-colors hover:border-foreground/30 sm:w-auto"
               >
                 Practicar preguntas
               </Link>
@@ -71,7 +71,7 @@ export default function Home() {
           </div>
 
           <div className="flex flex-col gap-4">
-            <div className="rounded-2xl border border-border bg-surface p-6">
+            <div className="rounded-2xl border border-border bg-surface p-4 sm:p-6">
               <p className="mb-4 text-sm font-medium text-muted-foreground">
                 Simulacro tipo examen
               </p>
@@ -132,11 +132,14 @@ export default function Home() {
         </div>
       </section>
 
-      <section className={`${containerClass} py-8`}>
-        <div className="flex flex-col gap-4 rounded-2xl border border-border bg-surface p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+      <section className={`${containerClass} py-6 sm:py-8`}>
+        <div className="flex flex-col gap-4 rounded-2xl border border-dashed border-border/80 bg-muted/20 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-8">
           <div>
-            <h2 className="font-serif text-2xl font-semibold text-foreground">
-              Después del teórico: elegir tu primer coche
+            <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+              Después del teórico
+            </p>
+            <h2 className="mt-1 font-serif text-xl font-semibold text-foreground sm:text-2xl">
+              Elegir tu primer coche
             </h2>
             <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted-foreground">
               Cuando empiezas a conducir, elegir coche puede ser más difícil que
