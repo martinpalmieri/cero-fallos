@@ -3,9 +3,13 @@ import { getServerEnvStatus } from "@/lib/env";
 import { siteConfig } from "@/lib/site";
 
 export function GET() {
+  const envStatus = getServerEnvStatus();
+
   return NextResponse.json({
     ok: true,
     app: siteConfig.name,
-    env: getServerEnvStatus(),
+    supabaseConfigured: envStatus.hasSupabaseUrl,
+    reportsConfigured:
+      envStatus.hasSupabaseUrl && envStatus.hasSupabaseServiceRoleKey,
   });
 }

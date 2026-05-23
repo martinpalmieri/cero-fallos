@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { isQuestionReportRateLimited } from "@/lib/rateLimit/questionReportsRateLimit";
 import { getSupabaseAdmin } from "@/lib/supabase/admin";
 
 type QuestionReportReason =
@@ -17,6 +18,8 @@ type QuestionReportRequest = {
   pageUrl?: string;
 };
 
+const MAX_QUESTION_ID_LENGTH = 64;
+
 const ALLOWED_REASONS = new Set<QuestionReportReason>([
   "wrong_answer",
   "confusing",
@@ -24,6 +27,29 @@ const ALLOWED_REASONS = new Set<QuestionReportReason>([
   "outdated",
   "other",
 ]);
+
+function methodNotAllowed() {
+  return NextResponse.json(
+    { ok: false, error: "method_not_allowed" },
+    { status: 405 },
+  );
+}
+
+export function GET() {
+  return methodNotAllowed();
+}
+
+export function PUT() {
+  return methodNotAllowed();
+}
+
+export function PATCH() {
+  return methodNotAllowed();
+}
+
+export function DELETE() {
+  return methodNotAllowed();
+}
 
 function parseOptionalString(
   value: unknown,
@@ -48,6 +74,11 @@ function parseBody(body: unknown): QuestionReportRequest | null {
     return null;
   }
 
+  const questionId = record.questionId.trim();
+  if (questionId.length > MAX_QUESTION_ID_LENGTH) {
+    return null;
+  }
+
   if (
     typeof record.reason !== "string" ||
     !ALLOWED_REASONS.has(record.reason as QuestionReportReason)
@@ -68,7 +99,7 @@ function parseBody(body: unknown): QuestionReportRequest | null {
   if (pageUrl === null) return null;
 
   return {
-    questionId: record.questionId.trim(),
+    questionId,
     reason: record.reason as QuestionReportReason,
     ...(note !== undefined ? { note } : {}),
     ...(sourceType !== undefined ? { sourceType } : {}),
@@ -78,22 +109,35 @@ function parseBody(body: unknown): QuestionReportRequest | null {
 }
 
 export async function POST(request: Request) {
+  if (isQuestionReportRateLimited(request)) {
+    return NextResponse.json(
+      { ok: false, error: "rate_limited" },
+      { status: 429 },
+    );
+  }
+
   let body: unknown;
   try {
     body = await request.json();
   } catch {
-    return NextResponse.json({ error: "Invalid report" }, { status: 400 });
+    return NextResponse.json(
+      { ok: false, error: "invalid_report" },
+      { status: 400 },
+    );
   }
 
   const parsed = parseBody(body);
   if (!parsed) {
-    return NextResponse.json({ error: "Invalid report" }, { status: 400 });
+    return NextResponse.json(
+      { ok: false, error: "invalid_report" },
+      { status: 400 },
+    );
   }
 
   const supabase = getSupabaseAdmin();
   if (!supabase) {
     return NextResponse.json(
-      { error: "Reports backend not configured" },
+      { ok: false, error: "reports_not_configured" },
       { status: 503 },
     );
   }
@@ -111,8 +155,9 @@ export async function POST(request: Request) {
   });
 
   if (error) {
+    console.error("[question-reports] Supabase insert failed", error);
     return NextResponse.json(
-      { error: "Could not save report" },
+      { ok: false, error: "could_not_save_report" },
       { status: 500 },
     );
   }

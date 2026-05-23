@@ -5,6 +5,7 @@
 Cero Fallos is a live Spanish driving theory practice webapp for Permiso B.
 
 Stack:
+
 - Next.js App Router
 - React
 - TypeScript
@@ -14,6 +15,7 @@ Stack:
 - Vercel Web Analytics
 
 Primary product rule:
+
 - The app is live. Treat every change as production-impacting.
 - Do not optimize for cleverness. Optimize for correctness, readability, safety, and maintainability.
 
@@ -33,6 +35,7 @@ Primary product rule:
 ### Live-site safety
 
 Before changing code that affects production behavior, check:
+
 - Does this affect `/test`, scoring, question visibility, question reports, analytics, SEO, routing, or env handling?
 - Could this leak private env vars, service role keys, report contents, or unpublished/internal data?
 - Could this break mobile users?
@@ -110,6 +113,7 @@ If the task touches question selection, filtering, scoring, reports, or dataset 
 
 Tracked events should remain low-risk and non-personal.
 Do not send:
+
 - free-text report notes
 - names
 - emails
@@ -132,6 +136,102 @@ For every PR/task, check:
 - No analytics payload with personal/free-text data.
 - No new dependency unless necessary and justified.
 - No dependency added for trivial logic.
+
+## Production risk checklist
+
+For every task, explicitly think through the boring failure modes before writing code.
+
+Check for:
+
+- committed secrets or auth tokens in tracked files
+- `.env`, `.env.local`, `.env.*.local`, logs, screenshots, or docs containing real keys
+- service-role or admin credentials reachable from client code
+- Supabase RLS policies that are missing, too broad, or inconsistent with API usage
+- public API routes without input validation
+- public write endpoints without basic rate limiting
+- API handlers that leak stack traces, provider errors, or environment details
+- client components importing server-only modules or large datasets
+- repeated data loading, N+1-style loops, or unnecessary work inside render paths
+- analytics events sending free text, URLs, personal data, or report notes
+- admin-like behavior protected only by “is logged in” rather than ownership/role checks
+- mobile regressions, especially on 360px–430px screens
+
+If a task touches API routes, Supabase, env vars, analytics, question reports, or data loading, include this checklist in the implementation plan and final response.
+
+## API and rate-limit rules
+
+Public API routes must be defensive by default.
+
+For every API route:
+
+- accept only the required HTTP methods
+- validate the request body before using it
+- limit string lengths and enum values
+- reject invalid JSON safely
+- return generic errors to the client
+- log useful server-side errors without exposing secrets
+- avoid storing unnecessary personal data
+- avoid returning internal configuration
+- add rate limiting to public write endpoints when practical
+
+For `/api/question-reports` specifically:
+
+- validate `questionId`, `reason`, and optional note/context
+- keep note/free-text out of analytics
+- do not store IP addresses unless explicitly required
+- rate-limit repeated submissions
+- preserve safe fallback behavior when Supabase is unavailable
+
+## Server/client boundary rules
+
+Keep privileged code server-only.
+
+- Any module using `SUPABASE_SERVICE_ROLE_KEY` must be server-only.
+- Prefer adding `import "server-only";` to admin/server Supabase modules.
+- Client Components must never import admin clients, service-role helpers, or server-only env logic.
+- Browser code may only use `NEXT_PUBLIC_*` variables.
+- Do not pass secrets, raw env objects, or private database rows to Client Components.
+- If a server helper can accidentally be imported by the client, split it into explicit server/client files.
+
+## Data access and performance rules
+
+Before adding data access or heavy client logic, check where the work runs.
+
+- Load and validate the full question dataset server-side when possible.
+- Do not import large JSON datasets directly into Client Components unless there is a deliberate reason.
+- Pass only the data needed for the current route/session.
+- Avoid repeated filtering/mapping of large arrays inside render paths.
+- Memoize derived client data only when it prevents real repeated work.
+- Keep static/content pages as Server Components unless interactivity is required.
+- Inspect `next build` output when adding large client components or assets.
+
+## Security audit task trigger
+
+Create or update a security audit task when any of these change:
+
+- Supabase schema, policies, or service-role usage
+- API routes
+- env variable handling
+- analytics/event payloads
+- user-generated text or reports
+- file uploads
+- auth or admin functionality
+- payment, email, or third-party API integrations
+- large dataset loading or client bundle behavior
+
+The audit should produce or update:
+
+```txt
+docs/security-audit.md
+```
+
+and include:
+
+- checked areas
+- high/medium/low findings
+- what was fixed
+- what was deferred
+- manual actions required, such as rotating keys
 
 ## Decision-challenging rule
 

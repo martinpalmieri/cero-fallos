@@ -111,6 +111,18 @@ export function QuestionTrustPanel({
       pageUrl,
     });
 
+    if (!result.ok && result.code === "rate_limited") {
+      setSuccessMessage(
+        "Has enviado varios avisos en poco tiempo. Inténtalo más tarde.",
+      );
+      setIsFormOpen(false);
+      setReason("wrong_answer");
+      setNote("");
+      setSubmitted(true);
+      setIsSubmitting(false);
+      return;
+    }
+
     if (result.ok && result.remote) {
       trackQuestionReported({ questionId, topic, reason });
     } else {

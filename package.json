@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "audit:questions": "node scripts/audit-dgt-dataset.mjs"
+    "audit:questions": "node scripts/audit-dgt-dataset.mjs",
+    "security:audit": "node scripts/audit-security.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.105.4",
