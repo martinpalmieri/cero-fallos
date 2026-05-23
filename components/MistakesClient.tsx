@@ -28,6 +28,7 @@ import {
   trackMistakesStarted,
 } from "@/lib/analytics/events";
 import {
+  getFailedQuestionIds,
   getProgressServerSnapshot,
   getProgressSnapshot,
   recordAnswer,
@@ -55,9 +56,31 @@ type MistakeAnswer = {
 
 type MistakeStatus = "in_progress" | "finished";
 
-type MistakesClientProps = {
-  questions: readonly Question[];
-};
+async function fetchQuestionsByIds(ids: string[]): Promise<Question[]> {
+  const response = await fetch("/api/questions/by-ids", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ ids }),
+  });
+
+  if (!response.ok) {
+    throw new Error("fetch_failed");
+  }
+
+  const data: unknown = await response.json();
+  if (
+    !data ||
+    typeof data !== "object" ||
+    !("ok" in data) ||
+    (data as { ok: unknown }).ok !== true ||
+    !("questions" in data) ||
+    !Array.isArray((data as { questions: unknown }).questions)
+  ) {
+    throw new Error("invalid_response");
+  }
+
+  return (data as { questions: Question[] }).questions;
+}
 
 function getAnswerText(question: Question, answerId: AnswerId): string {
   const answer = question.answers.find((a) => a.id === answerId);
@@ -103,7 +126,7 @@ function buildMistakeList(
   return rows.map((row) => row.question);
 }
 
-export function MistakesClient({ questions }: MistakesClientProps) {
+export function MistakesClient() {
   const progress = useSyncExternalStore(
     subscribeProgress,
     getProgressSnapshot,
@@ -119,17 +142,74 @@ export function MistakesClient({ questions }: MistakesClientProps) {
     getFalse,
   );
 
-  const [sessionList, setSessionList] = useState<readonly Question[] | null>(
+  const initialSnapshot = useMemo(() => {
+    if (!hydrated) {
+      return null;
+    }
+
+    const progressSnapshot = getProgressSnapshot();
+    return {
+      progress: progressSnapshot,
+      failedIds: getFailedQuestionIds(progressSnapshot),
+    };
+  }, [hydrated]);
+
+  const [fetchedQuestions, setFetchedQuestions] = useState<Question[] | null>(
     null,
   );
-  // Take a one-time snapshot of the mistake list once we have access to
-  // localStorage. After that, answering a question must not reshuffle the
-  // session list mid-flight.
-  if (hydrated && sessionList === null) {
-    setSessionList(buildMistakeList(questions, progress));
-  }
+  const [loadError, setLoadError] = useState(false);
+  const [sessionOverride, setSessionOverride] = useState<
+    readonly Question[] | null
+  >(null);
+  const fetchStartedRef = useRef(false);
 
-  const mistakeQuestions = sessionList ?? [];
+  useEffect(() => {
+    if (
+      !initialSnapshot ||
+      initialSnapshot.failedIds.length === 0 ||
+      fetchStartedRef.current
+    ) {
+      return;
+    }
+
+    fetchStartedRef.current = true;
+
+    let cancelled = false;
+
+    fetchQuestionsByIds(initialSnapshot.failedIds)
+      .then((questions) => {
+        if (!cancelled) {
+          setFetchedQuestions(questions);
+        }
+      })
+      .catch(() => {
+        if (!cancelled) {
+          setLoadError(true);
+        }
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [initialSnapshot]);
+
+  const sessionList = useMemo(() => {
+    if (!initialSnapshot) {
+      return null;
+    }
+
+    if (initialSnapshot.failedIds.length === 0) {
+      return [];
+    }
+
+    if (fetchedQuestions === null) {
+      return null;
+    }
+
+    return buildMistakeList(fetchedQuestions, initialSnapshot.progress);
+  }, [initialSnapshot, fetchedQuestions]);
+
+  const mistakeQuestions = sessionOverride ?? sessionList ?? [];
   const questionCount = mistakeQuestions.length;
 
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -141,12 +221,12 @@ export function MistakesClient({ questions }: MistakesClientProps) {
   const completedTrackedRef = useRef(false);
 
   useEffect(() => {
-    if (!hydrated || sessionList === null || startedTrackedRef.current) return;
+    if (sessionList === null || startedTrackedRef.current) return;
     if (sessionList.length === 0) return;
 
     startedTrackedRef.current = true;
     trackMistakesStarted({ total: sessionList.length });
-  }, [hydrated, sessionList]);
+  }, [sessionList]);
 
   useEffect(() => {
     if (status !== "finished" || completedTrackedRef.current) return;
@@ -241,17 +321,38 @@ export function MistakesClient({ questions }: MistakesClientProps) {
     if (!confirmed) return;
 
     resetProgress();
-    setSessionList([]);
+    setSessionOverride([]);
     setAnswers([]);
     setCurrentIndex(0);
     setStatus("in_progress");
   }
 
-  if (!hydrated) {
+  if (!hydrated || (sessionList === null && !loadError)) {
     return (
       <main className="flex flex-1 flex-col">
         <div className={`${containerClass} flex flex-col gap-4 pb-12 pt-4`}>
-          <p className="text-sm text-muted-foreground">Cargando repaso…</p>
+          <p className="text-sm text-muted-foreground">
+            {hydrated ? "Cargando tus fallos..." : "Cargando repaso…"}
+          </p>
+        </div>
+      </main>
+    );
+  }
+
+  if (loadError) {
+    return (
+      <main className="flex flex-1 flex-col">
+        <div className={`${containerClass} flex flex-col gap-4 pb-12 pt-4`}>
+          <p className="text-sm text-muted-foreground">
+            No hemos podido cargar tus fallos. Inténtalo de nuevo.
+          </p>
+          <button
+            type="button"
+            onClick={() => window.location.reload()}
+            className={`${primaryButtonBaseClass} w-full sm:w-auto`}
+          >
+            Reintentar
+          </button>
         </div>
       </main>
     );

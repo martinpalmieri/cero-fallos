@@ -143,3 +143,17 @@ export function getProgressSnapshot(): QuestionProgressMap {
 export function getProgressServerSnapshot(): QuestionProgressMap {
   return EMPTY_PROGRESS;
 }
+
+export function getFailedQuestionIds(
+  progress: QuestionProgressMap = getProgressSnapshot(),
+): string[] {
+  const ids: string[] = [];
+
+  for (const entry of Object.values(progress)) {
+    if (entry.timesWrong > 0) {
+      ids.push(entry.questionId);
+    }
+  }
+
+  return ids;
+}
