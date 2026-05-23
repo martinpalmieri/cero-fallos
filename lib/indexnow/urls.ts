@@ -1,4 +1,5 @@
 import { getPublishedQuestions } from "@/lib/questions/loadQuestions";
+import { getAllSeoPageConfigs } from "@/lib/seo/permisoBPages";
 import { siteConfig } from "@/lib/site";
 
 export const GUIDE_SLUGS = [
@@ -21,6 +22,7 @@ export function getIndexableUrls(): string[] {
     `${base}/practice`,
     `${base}/jugar`,
     `${base}/test`,
+    ...getAllSeoPageConfigs().map((page) => `${base}/${page.slug}`),
     `${base}/temas`,
     ...getTopicIds().map((topic) => `${base}/temas/${topic}`),
     `${base}/primer-coche`,

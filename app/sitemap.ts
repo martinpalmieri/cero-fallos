@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { GUIDE_SLUGS, getTopicIds } from "@/lib/indexnow/urls";
+import { getAllSeoPageConfigs } from "@/lib/seo/permisoBPages";
 import { siteConfig } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -31,6 +32,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 0.9,
     },
+    ...getAllSeoPageConfigs().map((page) => ({
+      url: `${siteConfig.url}/${page.slug}`,
+      lastModified: now,
+      changeFrequency: "weekly" as const,
+      priority: page.sitemapPriority,
+    })),
     {
       url: `${siteConfig.url}/temas`,
       lastModified: now,

@@ -9,7 +9,8 @@ Last updated: 2026-05-23
 - Supabase service-role usage (server-only)
 - Client/server boundaries for admin Supabase clients
 - Question visibility (`getPublishedQuestions()` vs `getAllQuestions()`)
-- Analytics payloads (no free-text report notes)
+- Analytics payloads (no free-text report notes; new `seo_cta_clicked` with page slug, target path, position only)
+- Static SEO landing pages (no new API routes; no question data exposure)
 - Public write/read API input validation and rate limiting
 
 ## Fixed

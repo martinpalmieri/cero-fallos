@@ -14,6 +14,16 @@ const linkGroups = [
     ],
   },
   {
+    title: "Permiso B",
+    links: [
+      { href: "/test-dgt-permiso-b", label: "Test DGT permiso B" },
+      { href: "/test-permiso-b", label: "Test permiso B" },
+      { href: "/examen-teorico-permiso-b", label: "Examen teórico" },
+      { href: "/preguntas-examen-permiso-b", label: "Preguntas permiso B" },
+      { href: "/resumen-teorico-permiso-b", label: "Resumen teórico" },
+    ],
+  },
+  {
     title: "Guías",
     links: [
       { href: "/guias", label: "Guías" },
@@ -58,7 +68,7 @@ export function AppFooter() {
           </span>
         </div>
 
-        <div className="grid gap-8 sm:grid-cols-3">
+        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           {linkGroups.map((group) => (
             <nav key={group.title} aria-label={group.title}>
               <h2 className="font-heading text-xs font-bold uppercase tracking-[0.08em] text-foreground">

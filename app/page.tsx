@@ -152,6 +152,54 @@ export default function Home() {
       </section>
 
       <section className={`${containerClass} py-6 sm:py-8`}>
+        <h2 className="mb-4 font-heading text-lg font-extrabold tracking-tight text-foreground sm:text-xl">
+          Más formas de practicar el permiso B
+        </h2>
+        <ul className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:gap-x-6 sm:gap-y-2">
+          <li>
+            <Link
+              href="/test-dgt-permiso-b"
+              className="inline-flex min-h-11 items-center text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+            >
+              Test DGT permiso B
+            </Link>
+          </li>
+          <li>
+            <Link
+              href="/test-permiso-b"
+              className="inline-flex min-h-11 items-center text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+            >
+              Test permiso B
+            </Link>
+          </li>
+          <li>
+            <Link
+              href="/examen-teorico-permiso-b"
+              className="inline-flex min-h-11 items-center text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+            >
+              Examen teórico permiso B
+            </Link>
+          </li>
+          <li>
+            <Link
+              href="/preguntas-examen-permiso-b"
+              className="inline-flex min-h-11 items-center text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+            >
+              Preguntas examen permiso B
+            </Link>
+          </li>
+          <li>
+            <Link
+              href="/resumen-teorico-permiso-b"
+              className="inline-flex min-h-11 items-center text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+            >
+              Resumen teórico permiso B
+            </Link>
+          </li>
+        </ul>
+      </section>
+
+      <section className={`${containerClass} py-6 sm:py-8`}>
         <div className="flex flex-col gap-4 rounded-card border border-dashed border-border bg-muted/60 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-8">
           <div>
             <p className="font-heading text-xs font-bold uppercase tracking-[0.08em] text-muted-foreground">

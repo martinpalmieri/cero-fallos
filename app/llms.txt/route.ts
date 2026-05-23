@@ -1,4 +1,9 @@
 import { siteConfig } from "@/lib/site";
+import { SEO_PAGE_LABELS, SEO_PAGE_SLUGS } from "@/lib/seo/permisoBPages";
+
+const seoLines = SEO_PAGE_SLUGS.map(
+  (slug) => `- ${SEO_PAGE_LABELS[slug]}: ${siteConfig.url}/${slug}`,
+).join("\n");
 
 const content = `# Cero Fallos
 
@@ -23,6 +28,8 @@ Web: ${siteConfig.url}
 - Ruta de autoescuela: ${siteConfig.url}/jugar
 - Simulacro: ${siteConfig.url}/test
 - Temas: ${siteConfig.url}/temas
+- Páginas SEO permiso B:
+${seoLines}
 - Primer coche: ${siteConfig.url}/primer-coche
 - Guías: ${siteConfig.url}/guias
 - Cómo aprobar el teórico: ${siteConfig.url}/guias/como-aprobar-teorico-permiso-b

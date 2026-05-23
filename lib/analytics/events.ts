@@ -194,3 +194,13 @@ export function trackResultCopied(args: {
 }): void {
   trackEvent("result_copied", args);
 }
+
+export type SeoCtaPosition = "hero" | "body" | "footer";
+
+export function trackSeoCtaClicked(args: {
+  page: string;
+  target: "/test" | "/practice" | "/temas" | "/mistakes" | "/jugar";
+  position: SeoCtaPosition;
+}): void {
+  trackEvent("seo_cta_clicked", args);
+}

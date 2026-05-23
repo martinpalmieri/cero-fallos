@@ -1,5 +1,6 @@
 import { GUIDE_SLUGS, getTopicIds } from "@/lib/indexnow/urls";
 import { getTopicLabel } from "@/lib/questions/topics";
+import { SEO_PAGE_LABELS, SEO_PAGE_SLUGS } from "@/lib/seo/permisoBPages";
 import { siteConfig } from "@/lib/site";
 
 const GUIDE_TITLES: Record<(typeof GUIDE_SLUGS)[number], string> = {
@@ -19,6 +20,10 @@ function buildContent(): string {
 
   const guideLines = GUIDE_SLUGS.map(
     (slug) => `- ${GUIDE_TITLES[slug]}: ${base}/guias/${slug}`,
+  ).join("\n");
+
+  const seoLines = SEO_PAGE_SLUGS.map(
+    (slug) => `- ${SEO_PAGE_LABELS[slug]}: ${base}/${slug}`,
   ).join("\n");
 
   return `# Cero Fallos — descripción completa
@@ -66,6 +71,10 @@ Herramienta de estudio independiente para quien quiere practicar el teórico del
 - Sobre: ${base}/sobre
 - Fuentes: ${base}/fuentes
 - Resumen para LLMs: ${base}/llms.txt
+
+## Páginas SEO permiso B
+
+${seoLines}
 
 ## Temas disponibles
 
