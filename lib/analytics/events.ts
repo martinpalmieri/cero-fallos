@@ -195,12 +195,23 @@ export function trackResultCopied(args: {
   trackEvent("result_copied", args);
 }
 
-export type SeoCtaPosition = "hero" | "body" | "footer";
+export type SeoCtaPosition =
+  | "hero"
+  | "body"
+  | "footer"
+  | "related_links_bottom"
+  | "prep_before_test"
+  | "next_step_after_finish"
+  | "practice_bottom"
+  | "temas_resources"
+  | "mistakes_empty"
+  | "mistakes_bottom"
+  | "topic_bottom";
 
 export function trackSeoCtaClicked(args: {
   page: string;
-  target: "/test" | "/practice" | "/temas" | "/mistakes" | "/jugar";
-  position: SeoCtaPosition;
+  target: string;
+  position: SeoCtaPosition | string;
 }): void {
   trackEvent("seo_cta_clicked", args);
 }

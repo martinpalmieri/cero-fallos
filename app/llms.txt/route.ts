@@ -1,8 +1,10 @@
+import { SEO_PAGE_LLM_DESCRIPTIONS } from "@/lib/seo/internalLinks";
 import { siteConfig } from "@/lib/site";
 import { SEO_PAGE_LABELS, SEO_PAGE_SLUGS } from "@/lib/seo/permisoBPages";
 
 const seoLines = SEO_PAGE_SLUGS.map(
-  (slug) => `- ${SEO_PAGE_LABELS[slug]}: ${siteConfig.url}/${slug}`,
+  (slug) =>
+    `- ${SEO_PAGE_LABELS[slug]}: ${SEO_PAGE_LLM_DESCRIPTIONS[slug]}. ${siteConfig.url}/${slug}`,
 ).join("\n");
 
 const content = `# Cero Fallos

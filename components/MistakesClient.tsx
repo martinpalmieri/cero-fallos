@@ -9,6 +9,7 @@ import {
   useSyncExternalStore,
 } from "react";
 import { CopyResultButton } from "@/components/CopyResultButton";
+import { InternalLinksSection } from "@/components/InternalLinksSection";
 import { QuestionTrustPanel } from "@/components/QuestionTrustPanel";
 import {
   answerOptionCorrectBadgeClass,
@@ -40,6 +41,7 @@ import {
 import { recordPracticeDay } from "@/lib/progress/streak";
 import type { Question } from "@/lib/questions/schema";
 import { getTopicLabel } from "@/lib/questions/topics";
+import { MISTAKES_BOTTOM_LINKS } from "@/lib/seo/internalLinks";
 import { siteConfig } from "@/lib/site";
 
 const containerClass =
@@ -392,6 +394,9 @@ export function MistakesClient() {
               <Link href="/test" className={secondaryLinkClass}>
                 Hacer simulacro
               </Link>
+              <Link href="/preguntas-examen-permiso-b" className={secondaryLinkClass}>
+                Preguntas examen permiso B
+              </Link>
             </div>
           </div>
         </div>
@@ -453,6 +458,12 @@ export function MistakesClient() {
             </Link>
             <CopyResultButton text={shareText} context="mistakes" />
           </div>
+
+          <InternalLinksSection
+            {...MISTAKES_BOTTOM_LINKS}
+            sourcePage="/mistakes"
+            position="mistakes_bottom"
+          />
         </div>
       </main>
     );
@@ -628,6 +639,12 @@ export function MistakesClient() {
             </button>
           </div>
         </article>
+
+        <InternalLinksSection
+          {...MISTAKES_BOTTOM_LINKS}
+          sourcePage="/mistakes"
+          position="mistakes_bottom"
+        />
       </div>
     </main>
   );

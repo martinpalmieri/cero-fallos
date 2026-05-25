@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { InternalLinksSection } from "@/components/InternalLinksSection";
+import { TEMAS_RESOURCES_LINKS } from "@/lib/seo/internalLinks";
 import { TopicIconChip } from "@/lib/ui/icons";
 import { getPublishedQuestions } from "@/lib/questions/loadQuestions";
 import { getTopicLabel } from "@/lib/questions/topics";
@@ -98,6 +100,14 @@ export default function TopicsIndexPage() {
             ))}
           </ul>
         )}
+      </section>
+
+      <section className={`${containerClass} pb-12`}>
+        <InternalLinksSection
+          {...TEMAS_RESOURCES_LINKS}
+          sourcePage="/temas"
+          position="temas_resources"
+        />
       </section>
     </main>
   );

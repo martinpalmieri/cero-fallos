@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { CopyResultButton } from "@/components/CopyResultButton";
+import { InternalLinksSection } from "@/components/InternalLinksSection";
 import { QuestionProgressIndicators } from "@/components/QuestionProgressIndicators";
 import { QuestionTrustPanel } from "@/components/QuestionTrustPanel";
 import {
@@ -25,6 +26,7 @@ import { recordAnswer } from "@/lib/progress/localProgress";
 import { recordPracticeDay } from "@/lib/progress/streak";
 import type { Question } from "@/lib/questions/schema";
 import { getTopicLabel } from "@/lib/questions/topics";
+import { PRACTICE_BOTTOM_LINKS } from "@/lib/seo/internalLinks";
 import { siteConfig } from "@/lib/site";
 
 const containerClass =
@@ -284,6 +286,12 @@ export function PracticeClient({ questions }: PracticeClientProps) {
               </ul>
             )}
           </section>
+
+          <InternalLinksSection
+            {...PRACTICE_BOTTOM_LINKS}
+            sourcePage="/practice"
+            position="practice_bottom"
+          />
         </div>
       </main>
     );
@@ -441,6 +449,12 @@ export function PracticeClient({ questions }: PracticeClientProps) {
             </button>
           </div>
         </article>
+
+        <InternalLinksSection
+          {...PRACTICE_BOTTOM_LINKS}
+          sourcePage="/practice"
+          position="practice_bottom"
+        />
       </div>
     </main>
   );

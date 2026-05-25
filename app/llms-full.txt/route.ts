@@ -1,5 +1,6 @@
 import { GUIDE_SLUGS, getTopicIds } from "@/lib/indexnow/urls";
 import { getTopicLabel } from "@/lib/questions/topics";
+import { SEO_PAGE_LLM_DESCRIPTIONS } from "@/lib/seo/internalLinks";
 import { SEO_PAGE_LABELS, SEO_PAGE_SLUGS } from "@/lib/seo/permisoBPages";
 import { siteConfig } from "@/lib/site";
 
@@ -23,7 +24,8 @@ function buildContent(): string {
   ).join("\n");
 
   const seoLines = SEO_PAGE_SLUGS.map(
-    (slug) => `- ${SEO_PAGE_LABELS[slug]}: ${base}/${slug}`,
+    (slug) =>
+      `- ${SEO_PAGE_LABELS[slug]}: ${SEO_PAGE_LLM_DESCRIPTIONS[slug]}. ${base}/${slug}`,
   ).join("\n");
 
   return `# Cero Fallos — descripción completa

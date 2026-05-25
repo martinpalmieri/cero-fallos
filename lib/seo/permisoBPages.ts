@@ -113,7 +113,10 @@ const pages: SeoPageConfig[] = [
         ],
       },
     ],
-    relatedPages: [{ slug: "test-permiso-b", label: "Test permiso B online" }],
+    relatedPages: [
+      { slug: "test-permiso-b", label: "Test permiso B" },
+      { slug: "examen-teorico-permiso-b", label: "Examen teórico permiso B" },
+    ],
     faqs: [
       {
         question: "¿Cuántas preguntas tiene el examen teórico del permiso B?",
@@ -176,7 +179,8 @@ const pages: SeoPageConfig[] = [
       },
     ],
     relatedPages: [
-      { slug: "preguntas-examen-permiso-b", label: "Preguntas del examen permiso B" },
+      { slug: "test-dgt-permiso-b", label: "Test DGT permiso B" },
+      { slug: "preguntas-examen-permiso-b", label: "Preguntas examen permiso B" },
     ],
     faqs: [
       {
@@ -232,7 +236,7 @@ const pages: SeoPageConfig[] = [
       },
     ],
     relatedPages: [
-      { slug: "test-permiso-b", label: "Test permiso B online" },
+      { slug: "test-permiso-b", label: "Test permiso B" },
       { slug: "examen-teorico-permiso-b", label: "Examen teórico permiso B" },
     ],
     faqs: [
@@ -296,6 +300,7 @@ const pages: SeoPageConfig[] = [
     ],
     relatedPages: [
       { slug: "resumen-teorico-permiso-b", label: "Resumen teórico permiso B" },
+      { slug: "test-dgt-permiso-b", label: "Test DGT permiso B" },
     ],
     faqs: [
       {
@@ -342,7 +347,7 @@ const pages: SeoPageConfig[] = [
     ],
     bodySections: [],
     relatedPages: [
-      { slug: "test-permiso-b", label: "Test permiso B online" },
+      { slug: "test-permiso-b", label: "Test permiso B" },
       { slug: "resumen-teorico-permiso-b", label: "Resumen teórico permiso B" },
     ],
     topicHighlightIds: [
@@ -397,7 +402,7 @@ const pages: SeoPageConfig[] = [
     ],
     bodySections: [],
     relatedPages: [
-      { slug: "preguntas-examen-permiso-b", label: "Preguntas del examen permiso B" },
+      { slug: "preguntas-examen-permiso-b", label: "Preguntas examen permiso B" },
       { slug: "examen-teorico-permiso-b", label: "Examen teórico permiso B" },
     ],
     summarySections: [

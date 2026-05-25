@@ -1,6 +1,9 @@
 import Link from "next/link";
 import { GuideExamFacts } from "@/components/guide/GuideExamFacts";
+import { InternalLinksSection } from "@/components/InternalLinksSection";
+import { SeoBreadcrumbs } from "@/components/SeoBreadcrumbs";
 import { SeoTrackedLink } from "@/components/SeoTrackedLink";
+import { getSeoRelatedLinks } from "@/lib/seo/internalLinks";
 import type { SeoPageConfig } from "@/lib/seo/permisoBPages";
 import { getTopicLabel, getTopics } from "@/lib/questions/topics";
 import {
@@ -9,14 +12,6 @@ import {
 } from "@/lib/ui/buttonClasses";
 
 const containerClass = "mx-auto max-w-3xl px-4 py-12 sm:px-6 lg:px-8";
-
-const coreLinks = [
-  { href: "/practice", label: "Practicar preguntas" },
-  { href: "/test", label: "Simulacro" },
-  { href: "/temas", label: "Temas" },
-  { href: "/mistakes", label: "Repasar fallos" },
-  { href: "/jugar", label: "Ruta de autoescuela" },
-] as const;
 
 type SeoLandingPageProps = {
   config: SeoPageConfig;
@@ -45,6 +40,7 @@ export function SeoLandingPage({ config }: SeoLandingPageProps) {
       const topic = topicById.get(id);
       return topic ? [topic] : [];
     }) ?? [];
+  const relatedLinks = getSeoRelatedLinks(config.slug);
 
   return (
     <main className="flex flex-1 flex-col">
@@ -56,6 +52,8 @@ export function SeoLandingPage({ config }: SeoLandingPageProps) {
       />
 
       <article className={containerClass}>
+        <SeoBreadcrumbs slug={config.slug} label={config.h1} />
+
         <header className="mb-10">
           <h1 className="font-heading text-2xl font-extrabold leading-tight tracking-tight text-foreground sm:text-3xl lg:text-4xl">
             {config.h1}
@@ -170,29 +168,12 @@ export function SeoLandingPage({ config }: SeoLandingPageProps) {
             </section>
           ) : null}
 
-          {config.relatedPages.length > 0 ? (
-            <section>
-              <h2>Páginas relacionadas</h2>
-              <ul>
-                {config.relatedPages.map((related) => (
-                  <li key={related.slug}>
-                    <Link href={`/${related.slug}`}>{related.label}</Link>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          ) : null}
-
-          <section>
-            <h2>Empieza a practicar</h2>
-            <ul>
-              {coreLinks.map((link) => (
-                <li key={link.href}>
-                  <Link href={link.href}>{link.label}</Link>
-                </li>
-              ))}
-            </ul>
-          </section>
+          <InternalLinksSection
+            {...relatedLinks}
+            sourcePage={`/${config.slug}`}
+            position="related_links_bottom"
+            className="!mt-2"
+          />
 
           <section>
             <h2>Preguntas frecuentes</h2>

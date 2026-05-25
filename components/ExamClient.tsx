@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { CopyResultButton } from "@/components/CopyResultButton";
+import { InternalLinksSection } from "@/components/InternalLinksSection";
 import { QuestionTrustPanel } from "@/components/QuestionTrustPanel";
 import {
   answerOptionDefaultBadgeClass,
@@ -24,6 +25,7 @@ import { recordAnswer } from "@/lib/progress/localProgress";
 import { recordPracticeDay } from "@/lib/progress/streak";
 import type { Question } from "@/lib/questions/schema";
 import { getTopicLabel } from "@/lib/questions/topics";
+import { TEST_FINISH_LINKS, TEST_PREP_LINKS } from "@/lib/seo/internalLinks";
 import { siteConfig } from "@/lib/site";
 
 const EXAM_TIME_SECONDS = 30 * 60;
@@ -359,6 +361,12 @@ export function ExamClient({ questions }: ExamClientProps) {
               </ul>
             )}
           </section>
+
+          <InternalLinksSection
+            {...TEST_FINISH_LINKS}
+            sourcePage="/test"
+            position="next_step_after_finish"
+          />
         </div>
       </main>
     );
@@ -490,6 +498,11 @@ export function ExamClient({ questions }: ExamClientProps) {
           ) : null}
         </div>
 
+        <InternalLinksSection
+          {...TEST_PREP_LINKS}
+          sourcePage="/test"
+          position="prep_before_test"
+        />
       </div>
     </main>
   );
