@@ -4,6 +4,10 @@ import examConfig from "@/data/dgt/exam.config.json";
 const exam = examConfig.realExam;
 
 export const SEO_PAGE_SLUGS = [
+  "examen-dgt",
+  "test-dgt",
+  "permiso-b",
+  "que-se-puede-conducir-con-el-permiso-b",
   "test-dgt-permiso-b",
   "test-permiso-b",
   "test-carnet-de-conducir",
@@ -14,7 +18,13 @@ export const SEO_PAGE_SLUGS = [
 
 export type SeoPageSlug = (typeof SEO_PAGE_SLUGS)[number];
 
-export type SeoCtaTarget = "/test" | "/practice" | "/temas" | "/mistakes" | "/jugar";
+export type SeoCtaTarget =
+  | "/test"
+  | "/practice"
+  | "/temas"
+  | "/mistakes"
+  | "/jugar"
+  | `/${SeoPageSlug}`;
 
 export type SeoCta = {
   href: SeoCtaTarget;
@@ -71,6 +81,10 @@ const examMinutes = exam.timeLimitSeconds / 60;
 const examMaxErrors = exam.maxErrors;
 
 export const SEO_PAGE_LABELS: Record<SeoPageSlug, string> = {
+  "examen-dgt": "Examen DGT",
+  "test-dgt": "Test DGT",
+  "permiso-b": "Permiso B",
+  "que-se-puede-conducir-con-el-permiso-b": "Qué se puede conducir con el permiso B",
   "test-dgt-permiso-b": "Test DGT permiso B",
   "test-permiso-b": "Test permiso B",
   "test-carnet-de-conducir": "Test carnet de conducir",
@@ -79,7 +93,276 @@ export const SEO_PAGE_LABELS: Record<SeoPageSlug, string> = {
   "resumen-teorico-permiso-b": "Resumen teórico permiso B",
 };
 
+const adjacentPermitsSection: SeoBodySection = {
+  heading: "Otros permisos relacionados",
+  paragraphs: [
+    "El permiso B es el carnet de coche. Si estás buscando información sobre AM, A1, A2, B1 o permiso de circulación, revisa siempre la información oficial de la DGT. Cero Fallos se centra ahora en practicar el teórico del permiso B.",
+  ],
+};
+
 const pages: SeoPageConfig[] = [
+  {
+    slug: "examen-dgt",
+    title: "Examen DGT: practica el teórico del permiso B | Cero Fallos",
+    description:
+      "Prepara el examen teórico del permiso B con práctica rápida, simulacro tipo DGT y revisión de fallos.",
+    h1: "Examen DGT para el permiso B",
+    heroSubcopy:
+      "Practica el teórico del permiso B con preguntas tipo examen y simulacros antes de presentarte.",
+    primaryCta: { href: "/test", label: "Hacer simulacro" },
+    secondaryCta: { href: "/practice", label: "Practicar preguntas" },
+    explanation: {
+      heading: "Qué es el examen teórico del permiso B",
+      paragraphs: [
+        `El teórico del permiso B evalúa normas de circulación, señales, prioridad, velocidad y seguridad vial, entre otros bloques. En el examen real hay ${examQuestionCount} preguntas, ${examMinutes} minutos y un máximo de ${examMaxErrors} fallos para aprobar.`,
+        "Cero Fallos no es una web oficial de la DGT ni está afiliada a la DGT. Te ayudamos a practicar con preguntas tipo examen y simulacros del permiso B.",
+      ],
+    },
+    practiceHeading: "Cómo practicar antes del examen",
+    practiceBullets: [
+      "Práctica rápida con feedback inmediato para ir ganando confianza.",
+      "Simulacros de 30 preguntas con temporizador y corrección al final.",
+      "Repaso de fallos para no repetir las mismas dudas.",
+      "Práctica por temas cuando un bloque concreto te cuesta más.",
+    ],
+    bodySections: [
+      {
+        heading: "Simulacro tipo DGT",
+        paragraphs: [
+          "Un simulacro reproduce la lógica básica del examen: tiempo limitado, sin ver si aciertas hasta terminar y poco margen de error. Hacer varios simulacros seguidos con pocos fallos es mejor señal que un único buen resultado aislado.",
+        ],
+      },
+      {
+        heading: "Errores frecuentes al preparar el examen",
+        bullets: [
+          "Estudiar solo leyendo sin practicar preguntas tipo test.",
+          "Hacer un solo simulacro y darlo por suficiente.",
+          "No repasar los fallos que se repiten en distintas sesiones.",
+          "Dejar temas débiles (señales, prioridad, velocidad) para el final.",
+        ],
+      },
+    ],
+    relatedPages: [
+      { slug: "test-dgt", label: "Test DGT" },
+      { slug: "test-dgt-permiso-b", label: "Test DGT permiso B" },
+      { slug: "examen-teorico-permiso-b", label: "Examen teórico permiso B" },
+    ],
+    faqs: [
+      {
+        question: "¿El examen DGT del permiso B tiene 30 preguntas?",
+        answer: `Sí. El teórico del permiso B consta de ${examQuestionCount} preguntas tipo test con tres opciones.`,
+      },
+      {
+        question: "¿Cuántos fallos se permiten?",
+        answer: `Puedes fallar como máximo ${examMaxErrors} preguntas. Con ${examMaxErrors + 1} o más, suspendes.`,
+      },
+      {
+        question: "¿Cero Fallos es oficial de la DGT?",
+        answer: "No. Cero Fallos no es una web oficial de la DGT ni está afiliada a la DGT. Ofrecemos práctica y simulacros para el permiso B.",
+      },
+      {
+        question: "¿Puedo practicar gratis?",
+        answer: "Sí. Puedes practicar preguntas, hacer simulacros y repasar fallos sin registrarte.",
+      },
+    ],
+    disclaimer:
+      "Cero Fallos no es una web oficial de la DGT ni está afiliada a la DGT.",
+    sitemapPriority: 0.85,
+  },
+  {
+    slug: "test-dgt",
+    title: "Test DGT online para permiso B | Cero Fallos",
+    description:
+      "Haz un test tipo DGT para el permiso B: práctica rápida, simulacro de 30 preguntas y repaso de fallos.",
+    h1: "Test DGT online",
+    heroSubcopy:
+      "Empieza un test tipo DGT para el permiso B: práctica rápida, simulacro completo o repaso de fallos.",
+    primaryCta: { href: "/test", label: "Empezar test" },
+    secondaryCta: { href: "/practice", label: "Practicar antes" },
+    explanation: {
+      heading: "Test rápido o simulacro completo",
+      paragraphs: [
+        "Puedes hacer un test corto con feedback inmediato o un simulacro de 30 preguntas con temporizador, como en el examen real. Ambos modos ayudan a preparar el teórico del permiso B.",
+        "Cero Fallos no es una web oficial de la DGT ni está afiliada a la DGT.",
+      ],
+    },
+    practiceHeading: "Qué puedes hacer ahora",
+    practiceBullets: [
+      "Práctica rápida: ideal para estudiar a diario con corrección al momento.",
+      "Simulacro: 30 preguntas en 30 minutos, sin ayuda hasta el final.",
+      "Repaso de fallos: refuerza lo que ya has fallado en sesiones anteriores.",
+      "Temas: practica señales, prioridad, velocidad y el resto de bloques.",
+    ],
+    bodySections: [
+      {
+        heading: "Cuándo usar práctica rápida",
+        paragraphs: [
+          "La práctica rápida encaja cuando quieres avanzar pregunta a pregunta, entender cada error al instante y no necesitas medir el tiempo completo del examen.",
+        ],
+      },
+      {
+        heading: "Cuándo hacer un simulacro",
+        paragraphs: [
+          "El simulacro conviene cuando ya llevas unas semanas practicando y quieres comprobar si mantienes el margen de fallos permitido con tiempo limitado.",
+        ],
+      },
+      {
+        heading: "Cómo revisar los fallos",
+        paragraphs: [
+          "Al terminar un simulacro ves el resultado y puedes repasar las preguntas falladas. Volver sobre esos fallos antes del siguiente test reduce errores repetidos.",
+        ],
+      },
+    ],
+    relatedPages: [
+      { slug: "test-dgt-permiso-b", label: "Test DGT permiso B" },
+      { slug: "test-permiso-b", label: "Test permiso B" },
+      { slug: "examen-dgt", label: "Examen DGT" },
+    ],
+    faqs: [
+      {
+        question: "¿Este test DGT es oficial?",
+        answer: "No. Es una herramienta de práctica independiente. Cero Fallos no está afiliado a la DGT.",
+      },
+      {
+        question: "¿Cuántas preguntas tiene el simulacro?",
+        answer: `El simulacro tipo examen tiene ${examQuestionCount} preguntas y ${examMinutes} minutos.`,
+      },
+      {
+        question: "¿Puedo practicar gratis?",
+        answer: "Sí. Puedes hacer tests y simulacros sin crear cuenta.",
+      },
+    ],
+    disclaimer:
+      "Cero Fallos no es una web oficial de la DGT ni está afiliada a la DGT.",
+    sitemapPriority: 0.85,
+  },
+  {
+    slug: "permiso-b",
+    title: "Permiso B: practica el teórico del carnet de coche | Cero Fallos",
+    description:
+      "Prepara el permiso B con preguntas tipo examen, simulacro online y repaso por temas.",
+    h1: "Permiso B",
+    heroSubcopy:
+      "Practica el teórico del carnet de conducir B con preguntas tipo examen, simulacros y repaso por temas.",
+    primaryCta: { href: "/practice", label: "Practicar teórico" },
+    secondaryCta: { href: "/test", label: "Hacer simulacro" },
+    explanation: {
+      heading: "Qué es el permiso B",
+      paragraphs: [
+        "El permiso B es el carnet de conducir de turismo, el que permite conducir un coche de uso habitual una vez superas el teórico y las prácticas.",
+        "En Cero Fallos puedes preparar el examen teórico del permiso B con preguntas tipo test, simulacros y repaso de fallos. No cubrimos otros permisos por ahora.",
+      ],
+    },
+    practiceHeading: "Qué se practica en el examen teórico",
+    practiceBullets: [
+      "Señales, marcas viales y semáforos.",
+      "Prioridad, glorietas e intersecciones.",
+      "Velocidades, distancias y maniobras.",
+      "Documentación, luces, seguridad y estado del conductor.",
+    ],
+    bodySections: [
+      {
+        heading: "Temas habituales del permiso B",
+        paragraphs: [
+          "El teórico mezcla bloques que aparecen una y otra vez en los tests: señales, prioridad, velocidad, maniobras, luces, seguridad vial y documentación. Practicar por tema ayuda antes de un simulacro completo.",
+        ],
+      },
+      {
+        heading: "Cómo usar Cero Fallos para estudiar",
+        bullets: [
+          "Empieza con práctica rápida si estás comenzando.",
+          "Alterna simulacros cuando quieras medir tu nivel real.",
+          "Repasa fallos para cerrar lagunas concretas.",
+          "Usa la sección de temas para reforzar un bloque débil.",
+        ],
+      },
+      adjacentPermitsSection,
+    ],
+    relatedPages: [
+      { slug: "que-se-puede-conducir-con-el-permiso-b", label: "Qué se puede conducir con el permiso B" },
+      { slug: "resumen-teorico-permiso-b", label: "Resumen teórico permiso B" },
+      { slug: "preguntas-examen-permiso-b", label: "Preguntas examen permiso B" },
+    ],
+    faqs: [
+      {
+        question: "¿El permiso B es el carnet de coche?",
+        answer: "Sí. El permiso B es el carnet de conducir de turismo, el carnet de coche habitual.",
+      },
+      {
+        question: "¿Puedo practicar el teórico gratis?",
+        answer: "Sí. Puedes practicar preguntas y hacer simulacros sin registrarte.",
+      },
+      {
+        question: "¿Cero Fallos prepara otros permisos?",
+        answer: "No por ahora. Cero Fallos se centra en el teórico del permiso B.",
+      },
+    ],
+    disclaimer:
+      "Cero Fallos no es una web oficial de la DGT ni está afiliada a la DGT.",
+    sitemapPriority: 0.8,
+  },
+  {
+    slug: "que-se-puede-conducir-con-el-permiso-b",
+    title: "Qué se puede conducir con el permiso B | Cero Fallos",
+    description:
+      "Resumen claro sobre qué permite conducir el permiso B y cómo preparar el examen teórico.",
+    h1: "Qué se puede conducir con el permiso B",
+    heroSubcopy:
+      "Resumen orientativo sobre el carnet B y enlaces para practicar el teórico del permiso B.",
+    primaryCta: { href: "/practice", label: "Practicar preguntas del permiso B" },
+    secondaryCta: { href: "/resumen-teorico-permiso-b", label: "Ver resumen teórico" },
+    explanation: {
+      heading: "Qué cubre el permiso B",
+      paragraphs: [
+        "Como norma general, el permiso B permite conducir automóviles de hasta nueve plazas, incluida la del conductor. Es el carnet de coche habitual para turismos.",
+        "También puede autorizar, dentro de sus límites legales, otros vehículos como ciclomotores de dos ruedas hasta cierta potencia o remolques ligeros, según la normativa vigente. Los detalles exactos dependen de la normativa y de complementos como B96 o BE para remolques mayores.",
+      ],
+    },
+    practiceHeading: "Prepara el teórico del permiso B",
+    practiceBullets: [
+      "Preguntas tipo examen con feedback inmediato.",
+      "Simulacros de 30 preguntas con temporizador.",
+      "Repaso de fallos y práctica por temas.",
+      "Resumen teórico de los bloques más habituales.",
+    ],
+    bodySections: [
+      {
+        heading: "Qué no cubre el permiso B",
+        bullets: [
+          "No sustituye permisos de moto (AM, A1, A2) ni de vehículos pesados.",
+          "Autobuses, camiones y furgonetas pesadas requieren otros permisos.",
+          "Para remolques grandes o conjuntos pesados pueden hacer falta B96 o BE.",
+        ],
+      },
+      adjacentPermitsSection,
+    ],
+    relatedPages: [
+      { slug: "permiso-b", label: "Permiso B" },
+      { slug: "resumen-teorico-permiso-b", label: "Resumen teórico permiso B" },
+      { slug: "preguntas-examen-permiso-b", label: "Preguntas examen permiso B" },
+    ],
+    faqs: [
+      {
+        question: "¿El permiso B sirve para conducir coche?",
+        answer: "Sí. El permiso B es el carnet de turismo, el coche de uso habitual hasta nueve plazas incluida la del conductor.",
+      },
+      {
+        question: "¿Puedo conducir moto con el permiso B?",
+        answer: "No como norma general para motocicletas. El permiso B puede incluir ciclomotores de dos ruedas hasta cierta potencia; para motos necesitas permisos específicos (AM, A1, A2). Consulta la DGT para el detalle.",
+      },
+      {
+        question: "¿Puedo conducir una furgoneta con el permiso B?",
+        answer: "Muchas furgonetas ligeras entran en los límites del permiso B si su masa máxima autorizada no supera los límites del carnet B. Para vehículos más pesados hacen falta otros permisos. Revisa la ficha del vehículo y la normativa oficial.",
+      },
+      {
+        question: "¿Cero Fallos prepara otros permisos?",
+        answer: "No. Cero Fallos se centra en practicar el teórico del permiso B.",
+      },
+    ],
+    disclaimer:
+      "La normativa puede cambiar. Esta página es una ayuda de estudio y no sustituye la información oficial de la DGT. Cero Fallos no está afiliado a la DGT.",
+    sitemapPriority: 0.75,
+  },
   {
     slug: "test-dgt-permiso-b",
     title: "Test DGT permiso B: simulacro del teórico | Cero Fallos",

@@ -158,10 +158,34 @@ export default function Home() {
         <ul className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:gap-x-6 sm:gap-y-2">
           <li>
             <Link
-              href="/test-dgt-permiso-b"
+              href="/examen-dgt"
               className="inline-flex min-h-11 items-center text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
             >
-              Test DGT permiso B
+              Examen DGT
+            </Link>
+          </li>
+          <li>
+            <Link
+              href="/test-dgt"
+              className="inline-flex min-h-11 items-center text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+            >
+              Test DGT
+            </Link>
+          </li>
+          <li>
+            <Link
+              href="/permiso-b"
+              className="inline-flex min-h-11 items-center text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+            >
+              Permiso B
+            </Link>
+          </li>
+          <li>
+            <Link
+              href="/que-se-puede-conducir-con-el-permiso-b"
+              className="inline-flex min-h-11 items-center text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+            >
+              Qué se puede conducir con el permiso B
             </Link>
           </li>
           <li>
@@ -170,22 +194,6 @@ export default function Home() {
               className="inline-flex min-h-11 items-center text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
             >
               Test permiso B
-            </Link>
-          </li>
-          <li>
-            <Link
-              href="/examen-teorico-permiso-b"
-              className="inline-flex min-h-11 items-center text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
-            >
-              Examen teórico permiso B
-            </Link>
-          </li>
-          <li>
-            <Link
-              href="/preguntas-examen-permiso-b"
-              className="inline-flex min-h-11 items-center text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
-            >
-              Preguntas examen permiso B
             </Link>
           </li>
           <li>

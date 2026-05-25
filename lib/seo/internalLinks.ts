@@ -13,7 +13,8 @@ export type InternalLinksBlock = {
 export const PRACTICE_BOTTOM_LINKS: InternalLinksBlock = {
   heading: "También puedes preparar el permiso B así",
   links: [
-    { href: "/test-dgt-permiso-b", label: "Test DGT permiso B" },
+    { href: "/examen-dgt", label: "Examen DGT" },
+    { href: "/test-dgt", label: "Test DGT" },
     { href: "/preguntas-examen-permiso-b", label: "Preguntas examen permiso B" },
     { href: "/resumen-teorico-permiso-b", label: "Resumen teórico permiso B" },
     { href: "/test", label: "Hacer un simulacro" },
@@ -25,6 +26,7 @@ export const TEST_PREP_LINKS: InternalLinksBlock = {
   links: [
     { href: "/practice", label: "Practicar preguntas rápidas" },
     { href: "/temas", label: "Ver preguntas por temas" },
+    { href: "/examen-dgt", label: "Examen DGT" },
     { href: "/resumen-teorico-permiso-b", label: "Resumen teórico permiso B" },
   ],
 };
@@ -42,7 +44,8 @@ export const TEMAS_RESOURCES_LINKS: InternalLinksBlock = {
   heading: "Recursos para preparar el teórico",
   links: [
     { href: "/preguntas-examen-permiso-b", label: "Preguntas examen permiso B" },
-    { href: "/examen-teorico-permiso-b", label: "Examen teórico permiso B" },
+    { href: "/examen-dgt", label: "Examen DGT" },
+    { href: "/permiso-b", label: "Permiso B" },
     { href: "/test-permiso-b", label: "Test permiso B" },
   ],
 };
@@ -61,6 +64,7 @@ export const MISTAKES_BOTTOM_LINKS: InternalLinksBlock = {
   links: [
     { href: "/practice", label: "Practicar preguntas" },
     { href: "/test", label: "Hacer simulacro" },
+    { href: "/test-dgt", label: "Test DGT" },
     { href: "/preguntas-examen-permiso-b", label: "Preguntas examen permiso B" },
   ],
 };
@@ -76,9 +80,50 @@ export const TOPIC_PRACTICE_LINKS: InternalLinksBlock = {
 };
 
 export const SEO_PAGE_RELATED_LINKS: Record<SeoPageSlug, InternalLinksBlock> = {
+  "examen-dgt": {
+    heading: "Páginas relacionadas",
+    links: [
+      { href: "/test-dgt", label: "Test DGT" },
+      { href: "/test-dgt-permiso-b", label: "Test DGT permiso B" },
+      { href: "/examen-teorico-permiso-b", label: "Examen teórico permiso B" },
+      { href: "/test", label: "Hacer simulacro" },
+      { href: "/practice", label: "Practicar preguntas" },
+    ],
+  },
+  "test-dgt": {
+    heading: "Páginas relacionadas",
+    links: [
+      { href: "/test-dgt-permiso-b", label: "Test DGT permiso B" },
+      { href: "/test-permiso-b", label: "Test permiso B" },
+      { href: "/examen-dgt", label: "Examen DGT" },
+      { href: "/test", label: "Hacer simulacro" },
+      { href: "/practice", label: "Practicar preguntas" },
+    ],
+  },
+  "permiso-b": {
+    heading: "Páginas relacionadas",
+    links: [
+      { href: "/que-se-puede-conducir-con-el-permiso-b", label: "Qué se puede conducir con el permiso B" },
+      { href: "/resumen-teorico-permiso-b", label: "Resumen teórico permiso B" },
+      { href: "/preguntas-examen-permiso-b", label: "Preguntas examen permiso B" },
+      { href: "/practice", label: "Practicar teórico" },
+      { href: "/test", label: "Hacer simulacro" },
+    ],
+  },
+  "que-se-puede-conducir-con-el-permiso-b": {
+    heading: "Páginas relacionadas",
+    links: [
+      { href: "/permiso-b", label: "Permiso B" },
+      { href: "/resumen-teorico-permiso-b", label: "Resumen teórico permiso B" },
+      { href: "/practice", label: "Practicar preguntas" },
+      { href: "/test", label: "Hacer simulacro" },
+    ],
+  },
   "test-dgt-permiso-b": {
     heading: "Páginas relacionadas",
     links: [
+      { href: "/test-dgt", label: "Test DGT" },
+      { href: "/examen-dgt", label: "Examen DGT" },
       { href: "/test-permiso-b", label: "Test permiso B" },
       { href: "/examen-teorico-permiso-b", label: "Examen teórico permiso B" },
       { href: "/practice", label: "Practicar preguntas" },
@@ -87,6 +132,8 @@ export const SEO_PAGE_RELATED_LINKS: Record<SeoPageSlug, InternalLinksBlock> = {
   "test-permiso-b": {
     heading: "Páginas relacionadas",
     links: [
+      { href: "/test-dgt", label: "Test DGT" },
+      { href: "/permiso-b", label: "Permiso B" },
       { href: "/test-dgt-permiso-b", label: "Test DGT permiso B" },
       { href: "/preguntas-examen-permiso-b", label: "Preguntas examen permiso B" },
       { href: "/test", label: "Hacer simulacro" },
@@ -95,6 +142,7 @@ export const SEO_PAGE_RELATED_LINKS: Record<SeoPageSlug, InternalLinksBlock> = {
   "test-carnet-de-conducir": {
     heading: "Páginas relacionadas",
     links: [
+      { href: "/permiso-b", label: "Permiso B" },
       { href: "/test-permiso-b", label: "Test permiso B" },
       { href: "/examen-teorico-permiso-b", label: "Examen teórico permiso B" },
       { href: "/practice", label: "Practicar preguntas" },
@@ -103,6 +151,7 @@ export const SEO_PAGE_RELATED_LINKS: Record<SeoPageSlug, InternalLinksBlock> = {
   "examen-teorico-permiso-b": {
     heading: "Páginas relacionadas",
     links: [
+      { href: "/examen-dgt", label: "Examen DGT" },
       { href: "/resumen-teorico-permiso-b", label: "Resumen teórico permiso B" },
       { href: "/test-dgt-permiso-b", label: "Test DGT permiso B" },
       { href: "/test", label: "Hacer simulacro" },
@@ -111,6 +160,7 @@ export const SEO_PAGE_RELATED_LINKS: Record<SeoPageSlug, InternalLinksBlock> = {
   "preguntas-examen-permiso-b": {
     heading: "Páginas relacionadas",
     links: [
+      { href: "/test-dgt", label: "Test DGT" },
       { href: "/temas", label: "Ver temas" },
       { href: "/resumen-teorico-permiso-b", label: "Resumen teórico permiso B" },
       { href: "/practice", label: "Practicar preguntas" },
@@ -119,9 +169,10 @@ export const SEO_PAGE_RELATED_LINKS: Record<SeoPageSlug, InternalLinksBlock> = {
   "resumen-teorico-permiso-b": {
     heading: "Páginas relacionadas",
     links: [
+      { href: "/permiso-b", label: "Permiso B" },
       { href: "/preguntas-examen-permiso-b", label: "Preguntas examen permiso B" },
       { href: "/temas", label: "Ver temas" },
-      { href: "/temas", label: "Practicar por temas" },
+      { href: "/test", label: "Hacer simulacro" },
     ],
   },
 };
@@ -132,6 +183,10 @@ export function getSeoRelatedLinks(slug: SeoPageSlug): InternalLinksBlock {
 
 /** Short descriptions for llms.txt (no keyword stuffing). */
 export const SEO_PAGE_LLM_DESCRIPTIONS: Record<SeoPageSlug, string> = {
+  "examen-dgt": "practicar el examen teórico del permiso B con simulacros tipo DGT",
+  "test-dgt": "test online tipo DGT para el permiso B",
+  "permiso-b": "información y práctica del teórico del carnet B",
+  "que-se-puede-conducir-con-el-permiso-b": "qué vehículos permite el permiso B y cómo preparar el teórico",
   "test-dgt-permiso-b": "simulacro tipo DGT para el permiso B",
   "test-permiso-b": "práctica online para el teórico del carnet B",
   "test-carnet-de-conducir": "práctica para el teórico del carnet de conducir B",

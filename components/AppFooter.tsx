@@ -16,11 +16,11 @@ const linkGroups = [
   {
     title: "Permiso B",
     links: [
-      { href: "/test-dgt-permiso-b", label: "Test DGT permiso B" },
+      { href: "/examen-dgt", label: "Examen DGT" },
+      { href: "/test-dgt", label: "Test DGT" },
+      { href: "/permiso-b", label: "Permiso B" },
       { href: "/test-permiso-b", label: "Test permiso B" },
-      { href: "/examen-teorico-permiso-b", label: "Examen teórico" },
       { href: "/preguntas-examen-permiso-b", label: "Preguntas permiso B" },
-      { href: "/resumen-teorico-permiso-b", label: "Resumen teórico" },
     ],
   },
   {

@@ -25,7 +25,7 @@ function buildBreadcrumbJsonLd(slug: SeoPageSlug, pageLabel: string) {
         "@type": "ListItem",
         position: 2,
         name: "Permiso B",
-        item: `${base}/test-dgt-permiso-b`,
+        item: `${base}/permiso-b`,
       },
       {
         "@type": "ListItem",
@@ -62,7 +62,7 @@ export function SeoBreadcrumbs({ slug, label }: SeoBreadcrumbsProps) {
           /
         </span>
         <Link
-          href="/test-dgt-permiso-b"
+          href="/permiso-b"
           className="rounded-sm font-medium transition-colors hover:text-foreground"
         >
           Permiso B
