@@ -248,6 +248,25 @@ For any non-trivial change, first answer:
 
 Do not proceed with a broad refactor when a targeted fix is enough.
 
+## Agent skills
+
+This repo has local workflow skills in `skills/`.
+
+Before non-trivial work, pick the relevant skill:
+
+- `skills/grill-me.md` — clarify vague ideas before planning.
+- `skills/to-prd.md` — turn a clarified idea into requirements.
+- `skills/to-issues.md` — split requirements into small vertical tasks.
+- `skills/tdd.md` — implement risky logic behavior-first/test-first.
+- `skills/codebase-architecture-audit.md` — periodically inspect module boundaries and agent-friendliness.
+
+Use skills as process guidance, not runtime code.
+Do not copy external skill text verbatim.
+
+For tasks touching security, API routes, Supabase, env vars, analytics, question visibility, scoring, or dataset generation, explicitly mention which skill/checklist was applied.
+
+See `skills/README.md` for when to chain skills (e.g. grill → PRD → issues).
+
 ## File-specific guidance
 
 - `data/dgt/`: treat as product-critical content, not random fixtures.
