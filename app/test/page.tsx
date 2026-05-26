@@ -6,11 +6,23 @@ import { getPublishedQuestions } from "@/lib/questions/loadQuestions";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Simulacro DGT permiso B",
+  title: "Simulacro permiso B - Cero Fallos",
   description:
-    "Haz un simulacro del examen teórico del permiso B con 30 preguntas, 30 minutos y máximo 3 fallos.",
+    "Haz un simulacro tipo DGT de 30 preguntas y repasa tus fallos al terminar.",
   alternates: {
     canonical: "/test",
+  },
+  openGraph: {
+    title: "Simulacro permiso B - Cero Fallos",
+    description:
+      "Haz un simulacro tipo DGT de 30 preguntas y repasa tus fallos al terminar.",
+    url: "/test",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Simulacro permiso B - Cero Fallos",
+    description:
+      "Haz un simulacro tipo DGT de 30 preguntas y repasa tus fallos al terminar.",
   },
 };
 

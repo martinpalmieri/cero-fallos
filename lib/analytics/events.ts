@@ -195,6 +195,43 @@ export function trackResultCopied(args: {
   trackEvent("result_copied", args);
 }
 
+export type ShareSource =
+  | "practice"
+  | "exam"
+  | "game"
+  | "mistakes"
+  | "homepage";
+
+export type ShareTarget = ShareSource;
+
+export type ShareMethod = "native_share" | "copy";
+
+export type ShareAnalyticsContext = {
+  correct?: number;
+  total?: number;
+  wrong?: number;
+  passed?: boolean;
+};
+
+type ShareEventBase = ShareAnalyticsContext & {
+  source: ShareSource;
+  target: ShareTarget;
+};
+
+export function trackShareClicked(args: ShareEventBase): void {
+  trackEvent("share_clicked", args);
+}
+
+export function trackShareCompleted(
+  args: ShareEventBase & { method: ShareMethod },
+): void {
+  trackEvent("share_completed", args);
+}
+
+export function trackShareCopied(args: ShareEventBase): void {
+  trackEvent("share_copied", args);
+}
+
 export type SeoCtaPosition =
   | "hero"
   | "body"

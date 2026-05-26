@@ -2,5 +2,7 @@ export const siteConfig = {
   name: "Cero Fallos",
   url: "https://www.cerofallos.es",
   description:
-    "Practica el examen teórico del permiso B con tests tipo DGT, simulacros cronometrados y repaso de fallos.",
+    "Tests tipo DGT para el permiso B, simulacros de 30 preguntas, repaso de fallos y explicaciones claras.",
+  ogDescription:
+    "Practica el teórico del permiso B con tests rápidos, simulacros y repaso de fallos.",
 };

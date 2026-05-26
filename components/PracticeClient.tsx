@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { CopyResultButton } from "@/components/CopyResultButton";
+import { ShareResultCard } from "@/components/ShareResultCard";
 import { InternalLinksSection } from "@/components/InternalLinksSection";
 import { QuestionProgressIndicators } from "@/components/QuestionProgressIndicators";
 import { QuestionTrustPanel } from "@/components/QuestionTrustPanel";
@@ -27,7 +27,7 @@ import { recordPracticeDay } from "@/lib/progress/streak";
 import type { Question } from "@/lib/questions/schema";
 import { getTopicLabel } from "@/lib/questions/topics";
 import { PRACTICE_BOTTOM_LINKS } from "@/lib/seo/internalLinks";
-import { siteConfig } from "@/lib/site";
+import { shareUrls } from "@/lib/share/shareUrls";
 
 const containerClass =
   "mx-auto w-full max-w-6xl px-4 py-6 sm:px-6 lg:px-8";
@@ -178,7 +178,7 @@ export function PracticeClient({ questions }: PracticeClientProps) {
     const mistakes = answers.filter((a) => !a.isCorrect);
     const questionById = new Map(questions.map((q) => [q.id, q]));
     const passed = percentage >= 80;
-    const shareText = `He practicado el teórico en Cero Fallos: ${correctCount}/${questionCount} correctas.\n${siteConfig.url}`;
+    const shareText = `Estoy practicando el teórico del permiso B en Cero Fallos. Es rápido y te guarda los fallos.\n${shareUrls.practice}`;
 
     return (
       <main className="flex flex-1 flex-col">
@@ -187,34 +187,31 @@ export function PracticeClient({ questions }: PracticeClientProps) {
             <h1 className="font-heading text-2xl font-semibold tracking-tight text-foreground sm:text-3xl lg:text-4xl">
               Sesión terminada
             </h1>
-            <p className="text-sm text-muted-foreground">
-              Repasa los errores antes de la próxima sesión.
-            </p>
           </header>
 
-          <div
-            className={`rounded-2xl border px-6 py-8 text-center ${
+          <ShareResultCard
+            title="Sesión completada"
+            scoreLabel={`${correctCount}/${questionCount} correctas`}
+            description="Has practicado preguntas del permiso B con explicación inmediata."
+            hint={
               passed
-                ? "border-success bg-success-soft"
-                : "border-danger bg-danger-soft"
-            }`}
-          >
-            <p
-              className={`font-heading text-3xl font-semibold ${
-                passed ? "text-success" : "text-danger"
-              }`}
-            >
-              {correctCount}/{questionCount} correctas
-            </p>
-            <p className="mt-3 text-lg font-medium text-foreground">
-              {wrongCount} {wrongCount === 1 ? "error" : "errores"} · {percentage}%
-            </p>
-            <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-              {passed
                 ? "Buen ritmo. Ya puedes probar un simulacro completo."
-                : "Conviene seguir practicando antes de hacer un simulacro completo."}
-            </p>
-          </div>
+                : "Conviene seguir practicando antes de hacer un simulacro completo."
+            }
+            tone={passed ? "success" : "warning"}
+            shareText={shareText}
+            shareUrl={shareUrls.practice}
+            source="practice"
+            target="practice"
+            analytics={{
+              correct: correctCount,
+              total: questionCount,
+              wrong: wrongCount,
+              passed,
+            }}
+            primaryAction={{ label: "Hacer simulacro", href: "/test" }}
+            secondaryAction={{ label: "Repasar fallos", href: "/mistakes" }}
+          />
 
           <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <button
@@ -224,13 +221,9 @@ export function PracticeClient({ questions }: PracticeClientProps) {
             >
               Practicar otra vez
             </button>
-            <Link href="/test" className={secondaryLinkClass}>
-              Hacer simulacro
-            </Link>
             <Link href="/" className={secondaryLinkClass}>
               Ver mi preparación
             </Link>
-            <CopyResultButton text={shareText} context="practice" />
           </div>
 
           <section className="flex flex-col gap-4">

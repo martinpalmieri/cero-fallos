@@ -9,16 +9,26 @@ import { TopicChip } from "@/components/TopicChip";
 import { getPublishedQuestions } from "@/lib/questions/loadQuestions";
 import { getQuestionStats } from "@/lib/questions/stats";
 import { getTopicLabel, getTopics } from "@/lib/questions/topics";
+import { siteConfig } from "@/lib/site";
 
 const containerClass =
   "mx-auto w-full max-w-6xl px-4 py-6 sm:px-6 lg:px-8";
 
 export const metadata: Metadata = {
-  title: "Test teórico permiso B gratis",
-  description:
-    "Practica preguntas tipo DGT, haz simulacros de 30 preguntas y repasa tus fallos para preparar el examen teórico del permiso B.",
+  title: "Cero Fallos - Practica el teórico del permiso B",
+  description: siteConfig.description,
   alternates: {
     canonical: "/",
+  },
+  openGraph: {
+    title: siteConfig.name,
+    description: siteConfig.ogDescription,
+    url: "/",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: siteConfig.name,
+    description: siteConfig.ogDescription,
   },
 };
 
@@ -53,6 +63,10 @@ export default function Home() {
             <p className="max-w-lg text-base leading-relaxed text-muted-foreground sm:text-lg">
               Tests tipo DGT para el permiso B, repaso de errores y simulacros
               de 30 preguntas cronometrados.
+            </p>
+            <p className="max-w-lg text-sm text-muted-foreground">
+              Una forma rápida y limpia de practicar el teórico, sin
+              distracciones.
             </p>
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
               <Link

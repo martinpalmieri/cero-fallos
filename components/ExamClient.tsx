@@ -1,8 +1,7 @@
 "use client";
 
-import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { CopyResultButton } from "@/components/CopyResultButton";
+import { ShareResultCard } from "@/components/ShareResultCard";
 import { InternalLinksSection } from "@/components/InternalLinksSection";
 import { QuestionTrustPanel } from "@/components/QuestionTrustPanel";
 import {
@@ -14,7 +13,6 @@ import {
 import {
   outlineButtonClass,
   primaryButtonBaseClass,
-  secondaryLinkClass,
 } from "@/lib/ui/buttonClasses";
 import {
   trackExamAnswered,
@@ -26,7 +24,7 @@ import { recordPracticeDay } from "@/lib/progress/streak";
 import type { Question } from "@/lib/questions/schema";
 import { getTopicLabel } from "@/lib/questions/topics";
 import { TEST_FINISH_LINKS, TEST_PREP_LINKS } from "@/lib/seo/internalLinks";
-import { siteConfig } from "@/lib/site";
+import { shareUrls } from "@/lib/share/shareUrls";
 
 const EXAM_TIME_SECONDS = 30 * 60;
 const MAX_ERRORS = 3;
@@ -248,12 +246,8 @@ export function ExamClient({ questions }: ExamClientProps) {
 
   if (status === "finished" && secondsUsed !== null) {
     const shareText = passed
-      ? `He hecho un simulacro del teórico en Cero Fallos: ${wrongCount} ${
-          wrongCount === 1 ? "fallo" : "fallos"
-        } de ${questionCount}. Aprobado.\n${siteConfig.url}`
-      : `He hecho un simulacro del teórico en Cero Fallos: ${wrongCount} ${
-          wrongCount === 1 ? "fallo" : "fallos"
-        } de ${questionCount}. Toca repasar.\n${siteConfig.url}`;
+      ? `He hecho un simulacro del permiso B en Cero Fallos: ${correctCount}/${questionCount} correctas.\nPractica gratis en ${shareUrls.test}`
+      : `Estoy practicando el teórico del permiso B en Cero Fallos. Tiene simulacros, fallos y explicaciones.\n${shareUrls.test}`;
 
     return (
       <main className="flex flex-1 flex-col">
@@ -262,49 +256,50 @@ export function ExamClient({ questions }: ExamClientProps) {
             <h1 className="font-heading text-2xl font-semibold tracking-tight text-foreground sm:text-3xl lg:text-4xl">
               Resultado del simulacro
             </h1>
+            <p className="text-sm text-muted-foreground">
+              Tiempo usado: {formatTime(secondsUsed)}
+            </p>
           </header>
 
-          <div
-            className={`rounded-2xl border px-6 py-8 text-center ${
+          <ShareResultCard
+            title="Resultado del simulacro"
+            statusLabel={passed ? "Aprobado" : "Simulacro terminado"}
+            scoreLabel={`${correctCount}/${questionCount} correctas`}
+            description={
               passed
-                ? "border-success bg-success-soft"
-                : "border-danger bg-danger-soft"
-            }`}
-          >
-            <p
-              className={`font-heading text-3xl font-semibold ${
-                passed ? "text-success" : "text-danger"
-              }`}
-            >
-              {passed ? "Aprobado" : "Suspendido"}
-            </p>
-            <p className="mt-3 text-lg font-medium text-foreground">
-              {wrongCount} fallos de {questionCount}
-            </p>
-            <p className="mt-1 text-muted-foreground">
-              {correctCount} correctas · Tiempo usado:{" "}
-              {formatTime(secondsUsed)}
-            </p>
-            <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-              {passed
+                ? "Has terminado un simulacro tipo DGT del permiso B."
+                : "Te conviene repasar los fallos antes de volver a intentarlo."
+            }
+            hint={
+              passed
                 ? "Buen resultado. Para ir con margen, intenta aprobar varios simulacros seguidos con 0-2 fallos."
-                : "Todavía no estás del todo listo. Revisa los errores y repite otro simulacro."}
-            </p>
-          </div>
-
-          <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-            <button
-              type="button"
-              onClick={() => window.location.reload()}
-              className={`${primaryButtonBaseClass} w-full sm:w-auto`}
-            >
-              Repetir simulacro
-            </button>
-            <Link href="/" className={secondaryLinkClass}>
-              Ver mi preparación
-            </Link>
-            <CopyResultButton text={shareText} context="exam" />
-          </div>
+                : undefined
+            }
+            tone={passed ? "success" : "warning"}
+            shareText={shareText}
+            shareUrl={shareUrls.test}
+            source="exam"
+            target="exam"
+            analytics={{
+              correct: correctCount,
+              total: questionCount,
+              wrong: wrongCount,
+              passed,
+            }}
+            referralLine="Si te sirve, pásaselo a alguien que también esté con el permiso B."
+            primaryAction={
+              passed
+                ? { label: "Hacer otro simulacro", href: "/test" }
+                : { label: "Repasar fallos", href: "/mistakes" }
+            }
+            secondaryAction={
+              passed
+                ? errors.length > 0
+                  ? { label: "Repasar fallos", href: "/mistakes" }
+                  : { label: "Ver mi preparación", href: "/" }
+                : { label: "Hacer otro simulacro", href: "/test" }
+            }
+          />
 
           <section className="flex flex-col gap-4">
             <h2 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">

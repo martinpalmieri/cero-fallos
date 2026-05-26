@@ -11,11 +11,23 @@ import { BUYING_CHECKLIST, FAQ_ITEMS } from "@/lib/first-car/recommendations";
 const containerClass = "mx-auto w-full max-w-6xl px-4 py-6 sm:px-6 lg:px-8";
 
 export const metadata: Metadata = {
-  title: "Tu primer coche sin jugártela | Cero Fallos",
+  title: "Primer coche - Cero Fallos",
   description:
-    "Guía para elegir tu primer coche en España: modelos baratos y fiables, costes reales, checklist de segunda mano y recomendaciones para conductores noveles.",
+    "Orientación rápida para pensar tu primer coche después del teórico.",
   alternates: {
     canonical: "/primer-coche",
+  },
+  openGraph: {
+    title: "Primer coche - Cero Fallos",
+    description:
+      "Orientación rápida para pensar tu primer coche después del teórico.",
+    url: "/primer-coche",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Primer coche - Cero Fallos",
+    description:
+      "Orientación rápida para pensar tu primer coche después del teórico.",
   },
 };
 

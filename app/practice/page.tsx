@@ -6,11 +6,23 @@ import { getPublishedQuestions } from "@/lib/questions/loadQuestions";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Práctica rápida del teórico permiso B",
+  title: "Practicar preguntas permiso B - Cero Fallos",
   description:
-    "Responde preguntas del teórico del permiso B con feedback inmediato y explicación después de cada respuesta.",
+    "Practica preguntas del teórico con explicación inmediata y progreso local.",
   alternates: {
     canonical: "/practice",
+  },
+  openGraph: {
+    title: "Practicar preguntas permiso B - Cero Fallos",
+    description:
+      "Practica preguntas del teórico con explicación inmediata y progreso local.",
+    url: "/practice",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Practicar preguntas permiso B - Cero Fallos",
+    description:
+      "Practica preguntas del teórico con explicación inmediata y progreso local.",
   },
 };
 

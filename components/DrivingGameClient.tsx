@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { CopyResultButton } from "@/components/CopyResultButton";
+import { ShareResultCard } from "@/components/ShareResultCard";
 import { DrivingScene, type DrivingDialogue } from "@/components/DrivingScene";
 import {
   trackDrivingGameAnswered,
@@ -13,7 +13,7 @@ import { recordAnswer, type AnswerId } from "@/lib/progress/localProgress";
 import { recordPracticeDay } from "@/lib/progress/streak";
 import type { Question } from "@/lib/questions/schema";
 import { getTopicLabel } from "@/lib/questions/topics";
-import { siteConfig } from "@/lib/site";
+import { shareUrls } from "@/lib/share/shareUrls";
 import {
   answerOptionCorrectBadgeClass,
   answerOptionCorrectClass,
@@ -209,11 +209,11 @@ export function DrivingGameClient({ questions }: DrivingGameClientProps) {
 
   if (status === "finished") {
     const { correct: correctCount, wrong: wrongCountFinal } = scoreStats;
-    const shareText = `He completado una ruta de autoescuela en Cero Fallos: ${correctCount}/${questionCount} correctas.\nPractica el teórico en ${siteConfig.url}`;
+    const shareText = `Completé una ruta de autoescuela en Cero Fallos: ${correctCount}/${questionCount} correctas.\nPractica el teórico en ${shareUrls.game}`;
 
     return (
       <main className="flex flex-1 flex-col">
-        <div className={`${shellClass} pb-8`}>
+        <div className={`${shellClass} gap-4 pb-8`}>
           <header className="space-y-2">
             <h1 className="font-heading text-xl font-extrabold tracking-tight text-foreground sm:text-2xl">
               {passedRoute ? "Ruta completada" : "Ruta terminada"}
@@ -244,37 +244,46 @@ export function DrivingGameClient({ questions }: DrivingGameClientProps) {
             </div>
           </div>
 
-          <section className="flex flex-col gap-4 rounded-card border border-border bg-surface px-5 py-5 shadow-card sm:px-6">
-            <p className="text-sm font-medium leading-relaxed text-foreground sm:text-base">
-              {passedRoute
+          <ShareResultCard
+            title={passedRoute ? "Ruta completada" : "Ruta terminada"}
+            scoreLabel={`${correctCount}/${questionCount} correctas`}
+            description={
+              passedRoute
+                ? "Has completado una ruta de autoescuela en Cero Fallos."
+                : "Hay que repasar antes de salir a carretera."
+            }
+            hint={
+              passedRoute
                 ? "Buena ruta. Has llegado con menos de 3 fallos."
-                : "Has llegado, pero conviene repasar antes de hacer un simulacro."}
-            </p>
-            <p className="font-heading text-lg font-extrabold text-foreground">
-              {correctCount} correctas de {questionCount}
-            </p>
-            <p className="text-sm text-muted-foreground">
-              {wrongCountFinal}{" "}
-              {wrongCountFinal === 1 ? "fallo" : "fallos"}
-            </p>
+                : `Has llegado con ${wrongCountFinal} ${wrongCountFinal === 1 ? "fallo" : "fallos"}. Conviene repasar antes del simulacro.`
+            }
+            tone={passedRoute ? "success" : "warning"}
+            shareText={shareText}
+            shareUrl={shareUrls.game}
+            source="game"
+            target="game"
+            analytics={{
+              correct: correctCount,
+              total: questionCount,
+              wrong: wrongCountFinal,
+              passed: passedRoute,
+            }}
+            primaryAction={{ label: "Jugar otra vez", href: "/jugar" }}
+            secondaryAction={{ label: "Hacer simulacro", href: "/test" }}
+          />
 
-            <div className="flex flex-col gap-2 pt-1 sm:flex-row sm:flex-wrap">
-              <button
-                type="button"
-                onClick={() => window.location.reload()}
-                className={`${primaryButtonBaseClass} w-full sm:w-auto`}
-              >
-                Jugar otra vez
-              </button>
-              <Link href="/mistakes" className={secondaryLinkClass}>
-                Repasar fallos
-              </Link>
-              <Link href="/test" className={secondaryLinkClass}>
-                Hacer simulacro
-              </Link>
-              <CopyResultButton text={shareText} context="game" />
-            </div>
-          </section>
+          <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap">
+            <button
+              type="button"
+              onClick={() => window.location.reload()}
+              className={`${primaryButtonBaseClass} w-full sm:w-auto`}
+            >
+              Jugar otra vez
+            </button>
+            <Link href="/mistakes" className={secondaryLinkClass}>
+              Repasar fallos
+            </Link>
+          </div>
         </div>
       </main>
     );

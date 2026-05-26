@@ -1,74 +1,36 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { trackResultCopied } from "@/lib/analytics/events";
-import { secondaryControlClass } from "@/lib/ui/buttonClasses";
+import { ShareButton } from "@/components/ShareButton";
+import type { ShareSource, ShareTarget } from "@/lib/analytics/events";
+import { siteConfig } from "@/lib/site";
 
 type CopyResultButtonProps = {
   text: string;
   context?: "practice" | "exam" | "topic" | "mistakes" | "game";
 };
 
-type CopyState = "idle" | "copied" | "error";
+const contextToShare: Record<
+  NonNullable<CopyResultButtonProps["context"]>,
+  { source: ShareSource; target: ShareTarget }
+> = {
+  practice: { source: "practice", target: "practice" },
+  exam: { source: "exam", target: "exam" },
+  topic: { source: "practice", target: "practice" },
+  mistakes: { source: "mistakes", target: "practice" },
+  game: { source: "game", target: "game" },
+};
 
-const FEEDBACK_MS = 2000;
-
+/** @deprecated Prefer ShareButton or ShareResultCard */
 export function CopyResultButton({ text, context }: CopyResultButtonProps) {
-  const [state, setState] = useState<CopyState>("idle");
-  const resetTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-
-  useEffect(() => {
-    return () => {
-      if (resetTimeoutRef.current) {
-        clearTimeout(resetTimeoutRef.current);
-      }
-    };
-  }, []);
-
-  function scheduleReset() {
-    if (resetTimeoutRef.current) {
-      clearTimeout(resetTimeoutRef.current);
-    }
-    resetTimeoutRef.current = setTimeout(() => {
-      setState("idle");
-    }, FEEDBACK_MS);
-  }
-
-  async function handleCopy() {
-    try {
-      if (
-        typeof navigator === "undefined" ||
-        !navigator.clipboard ||
-        typeof navigator.clipboard.writeText !== "function"
-      ) {
-        setState("error");
-        scheduleReset();
-        return;
-      }
-      await navigator.clipboard.writeText(text);
-      setState("copied");
-      if (context) {
-        trackResultCopied({ context });
-      }
-      scheduleReset();
-    } catch {
-      setState("error");
-      scheduleReset();
-    }
-  }
-
-  let label = "Copiar resultado";
-  if (state === "copied") label = "Copiado";
-  if (state === "error") label = "No se pudo copiar";
+  const mapping = context ? contextToShare[context] : null;
 
   return (
-    <button
-      type="button"
-      onClick={handleCopy}
-      aria-live="polite"
-      className={`${secondaryControlClass} w-full cursor-pointer sm:w-auto`}
-    >
-      {label}
-    </button>
+    <ShareButton
+      shareText={text}
+      shareUrl={siteConfig.url}
+      source={mapping?.source ?? "homepage"}
+      target={mapping?.target ?? "homepage"}
+      variant="secondary"
+    />
   );
 }

@@ -6,11 +6,23 @@ import { getPublishedQuestions } from "@/lib/questions/loadQuestions";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Juego para practicar el teórico del permiso B | Cero Fallos",
+  title: "Ruta de autoescuela - Cero Fallos",
   description:
-    "Practica preguntas tipo DGT en una ruta de autoescuela: responde, avanza y repasa tus fallos con explicaciones.",
+    "Practica el permiso B como un juego: responde preguntas para avanzar.",
   alternates: {
     canonical: "/jugar",
+  },
+  openGraph: {
+    title: "Ruta de autoescuela - Cero Fallos",
+    description:
+      "Practica el permiso B como un juego: responde preguntas para avanzar.",
+    url: "/jugar",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Ruta de autoescuela - Cero Fallos",
+    description:
+      "Practica el permiso B como un juego: responde preguntas para avanzar.",
   },
 };
 

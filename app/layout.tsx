@@ -22,7 +22,7 @@ const sora = Sora({
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: "Cero Fallos — Test teórico permiso B",
+    default: "Cero Fallos - Practica el teórico del permiso B",
     template: "%s | Cero Fallos",
   },
   description: siteConfig.description,
@@ -38,15 +38,13 @@ export const metadata: Metadata = {
     locale: "es_ES",
     url: siteConfig.url,
     siteName: siteConfig.name,
-    title: "Cero Fallos — Test teórico permiso B",
-    description:
-      "Practica hasta llegar a cero fallos con tests, simulacros y repaso de errores.",
+    title: siteConfig.name,
+    description: siteConfig.ogDescription,
   },
   twitter: {
     card: "summary_large_image",
-    title: "Cero Fallos — Test teórico permiso B",
-    description:
-      "Practica hasta llegar a cero fallos con tests, simulacros y repaso de errores.",
+    title: siteConfig.name,
+    description: siteConfig.ogDescription,
   },
   icons: {
     icon: [
