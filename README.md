@@ -36,8 +36,8 @@ Ver [`docs/deploy.md`](docs/deploy.md) para Vercel, dominio `cerofallos.es`, mig
 
 ## AI discoverability e indexación
 
-- [`/llms.txt`](https://cerofallos.es/llms.txt) — resumen conciso para crawlers y asistentes IA.
-- [`/llms-full.txt`](https://cerofallos.es/llms-full.txt) — descripción ampliada con URLs de temas y guías.
+- [`/llms.txt`](https://www.cerofallos.es/llms.txt) — resumen conciso para crawlers y asistentes IA.
+- [`/llms-full.txt`](https://www.cerofallos.es/llms-full.txt) — descripción ampliada con URLs de temas y guías.
 - [`docs/indexing.md`](docs/indexing.md) — checklist para Search Console, Bing e IndexNow.
 
 ## Dataset
