@@ -2956,12 +2956,13 @@
           "text": "30 km/h."
         }
       ],
-      "correctAnswerId": "B",
-      "explanation": "En las zonas residenciales señalizadas con la señal S-28 la velocidad máxima es de 20 km/h y los peatones tienen prioridad.",
+      "correctAnswerId": "A",
+      "explanation": "La señal S-28 identifica una zona residencial / zona de estancia y juego. La velocidad máxima es 10 km/h, los peatones tienen prioridad y pueden usar la calzada. No debe confundirse con otras zonas de coexistencia o vías de plataforma única donde puede aplicar 20 km/h.",
       "difficulty": "medium",
       "tags": [
         "velocidad",
-        "residencial",
+        "zona-residencial",
+        "s-28",
         "peatones"
       ],
       "sourceType": "law",
@@ -5416,8 +5417,8 @@
           "text": "15 puntos."
         }
       ],
-      "correctAnswerId": "B",
-      "explanation": "El saldo máximo general del permiso por puntos es de 12 puntos para conductores con experiencia y buen historial.",
+      "correctAnswerId": "C",
+      "explanation": "El saldo ordinario inicial de muchos conductores es 12 puntos, pero el saldo máximo alcanzable es 15 puntos tras periodos sin infracciones que resten puntos. Por eso, si la pregunta dice “saldo máximo”, la respuesta correcta es 15.",
       "difficulty": "easy",
       "tags": [
         "puntos",
@@ -12545,7 +12546,7 @@
       "status": "draft",
       "topic": "puntos-sanciones",
       "subtopic": "saldo",
-      "question": "El permiso por puntos tiene un saldo inicial de...",
+      "question": "Como norma general, un conductor con experiencia y sin pérdida de puntos tiene un saldo ordinario de...",
       "answers": [
         {
           "id": "A",
@@ -12561,7 +12562,7 @@
         }
       ],
       "correctAnswerId": "B",
-      "explanation": "El saldo máximo habitual es 12 puntos (8 para noveles en su inicio). Perder puntos puede llevar a la pérdida de validez.",
+      "explanation": "El saldo ordinario de un conductor con experiencia es 12 puntos. Los conductores noveles empiezan con 8 puntos, y el máximo alcanzable puede llegar a 15 tras periodos sin infracciones que resten puntos.",
       "difficulty": "easy",
       "tags": [
         "puntos",

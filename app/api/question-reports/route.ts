@@ -19,6 +19,7 @@ type QuestionReportRequest = {
 };
 
 const MAX_QUESTION_ID_LENGTH = 64;
+const REQUIRED_NOTE_MIN_LENGTH = 8;
 
 const ALLOWED_REASONS = new Set<QuestionReportReason>([
   "wrong_answer",
@@ -26,6 +27,11 @@ const ALLOWED_REASONS = new Set<QuestionReportReason>([
   "typo",
   "outdated",
   "other",
+]);
+
+const REASONS_REQUIRING_NOTE = new Set<QuestionReportReason>([
+  "wrong_answer",
+  "outdated",
 ]);
 
 function methodNotAllowed() {
@@ -89,6 +95,13 @@ function parseBody(body: unknown): QuestionReportRequest | null {
   const note = parseOptionalString(record.note, 1000);
   if (note === null) return null;
 
+  const reason = record.reason as QuestionReportReason;
+  if (REASONS_REQUIRING_NOTE.has(reason)) {
+    if (!note || note.length < REQUIRED_NOTE_MIN_LENGTH) {
+      return null;
+    }
+  }
+
   const sourceType = parseOptionalString(record.sourceType, 100);
   if (sourceType === null) return null;
 
@@ -100,7 +113,7 @@ function parseBody(body: unknown): QuestionReportRequest | null {
 
   return {
     questionId,
-    reason: record.reason as QuestionReportReason,
+    reason,
     ...(note !== undefined ? { note } : {}),
     ...(sourceType !== undefined ? { sourceType } : {}),
     ...(sourceTitle !== undefined ? { sourceTitle } : {}),

@@ -1,0 +1,43 @@
+## Question reports review workflow (lightweight)
+
+This doc is a small, manual workflow to keep `question_reports` useful.
+
+### Statuses
+
+The database table `public.question_reports` includes a `status` column. Treat it as:
+
+- **new**: newly received, not reviewed yet
+- **reviewing**: in progress
+- **fixed**: question was corrected (and ideally deployed)
+- **dismissed**: report is invalid / not actionable / duplicate
+
+### Suggested daily flow
+
+- **Triage new reports**: group by `question_id` + `reason`.
+- **Fix the question** if the report is valid.
+- **Mark status** accordingly (`fixed` or `dismissed`).
+
+### Mark local/debug noise reports
+
+Some reports may come from local development or test runs and should not pollute the real queue.
+
+Example SQL (adjust conditions as needed):
+
+```sql
+update public.question_reports
+set
+  status = 'dismissed',
+  note = coalesce(note, '') || '\n[auto] Local/debug report. Ignored for production question review.',
+  created_at = created_at
+where
+  question_id = 'debug-test'
+  or lower(coalesce(page_url, '')) like '%localhost%'
+  or lower(coalesce(note, '')) like '%debug%'
+  or lower(coalesce(note, '')) like '%test%';
+```
+
+Notes:
+
+- We currently reuse `note` for the appended review context to avoid adding extra columns.
+- If you need a richer workflow later, add dedicated `review_note` / `reviewed_at` columns in a follow-up task and keep the public API insert locked down to `status = 'new'`.
+

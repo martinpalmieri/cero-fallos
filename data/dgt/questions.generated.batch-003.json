@@ -4443,7 +4443,7 @@
     "status": "draft",
     "topic": "puntos-sanciones",
     "subtopic": "saldo",
-    "question": "El permiso por puntos tiene un saldo inicial de...",
+    "question": "Como norma general, un conductor con experiencia y sin pérdida de puntos tiene un saldo ordinario de...",
     "answers": [
       {
         "id": "A",
@@ -4459,7 +4459,7 @@
       }
     ],
     "correctAnswerId": "B",
-    "explanation": "El saldo máximo habitual es 12 puntos (8 para noveles en su inicio). Perder puntos puede llevar a la pérdida de validez.",
+    "explanation": "El saldo ordinario de un conductor con experiencia es 12 puntos. Los conductores noveles empiezan con 8 puntos, y el máximo alcanzable puede llegar a 15 tras periodos sin infracciones que resten puntos.",
     "difficulty": "easy",
     "tags": [
       "puntos",

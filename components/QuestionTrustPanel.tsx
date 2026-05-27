@@ -30,10 +30,10 @@ type ReportOption = {
 const REPORT_OPTIONS: readonly ReportOption[] = [
   {
     value: "wrong_answer",
-    label: "La respuesta correcta parece incorrecta",
+    label: "Creo que la respuesta correcta es otra",
   },
   { value: "confusing", label: "La explicación no queda clara" },
-  { value: "outdated", label: "La pregunta está mal redactada" },
+  { value: "outdated", label: "Está desactualizada" },
   { value: "typo", label: "Hay un error de ortografía" },
   { value: "other", label: "Otro problema" },
 ] as const;
@@ -69,6 +69,7 @@ export function QuestionTrustPanel({
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [reason, setReason] = useState<QuestionReportReason>("wrong_answer");
   const [note, setNote] = useState("");
+  const [noteError, setNoteError] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
   const [successMessage, setSuccessMessage] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -80,25 +81,63 @@ export function QuestionTrustPanel({
   const sourceUrl = source?.url?.trim();
   const showSafeUrl = sourceUrl && isSafeExternalUrl(sourceUrl);
 
+  const noteRequirement =
+    reason === "wrong_answer" || reason === "outdated"
+      ? ("required" as const)
+      : ("optional" as const);
+
+  const noteLabel =
+    reason === "wrong_answer"
+      ? "¿Qué respuesta crees que es correcta y por qué?"
+      : reason === "outdated"
+        ? "¿Qué cambió o qué dato está desactualizado?"
+        : reason === "typo"
+          ? "¿Qué error viste?"
+          : "Nota (opcional)";
+
+  const notePlaceholder =
+    reason === "wrong_answer"
+      ? "Ej: Creo que la correcta es A porque la señal S-28 indica 10 km/h."
+      : reason === "outdated"
+        ? "Ej: Esta norma cambió en 2025. Creo que ahora el límite es..."
+        : reason === "typo"
+          ? "Ej: Hay una tilde mal puesta / falta una palabra / la frase no se entiende."
+          : "Añade una nota opcional";
+
   function handleOpenForm() {
     setIsFormOpen(true);
     setSubmitted(false);
     setSuccessMessage("");
+    setNoteError(null);
   }
 
   function handleCancel() {
     setIsFormOpen(false);
     setReason("wrong_answer");
     setNote("");
+    setNoteError(null);
   }
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (isSubmitting) return;
 
-    setIsSubmitting(true);
+    const trimmedValue = note.trim();
+    if (noteRequirement === "required") {
+      if (trimmedValue.length < 8) {
+        setNoteError(
+          reason === "wrong_answer"
+            ? "Escribe qué respuesta crees que es correcta para poder revisarlo."
+            : "Agrega una explicación breve para poder verificarlo.",
+        );
+        return;
+      }
+    }
 
-    const trimmedNote = note.trim() ? note.trim() : undefined;
+    setIsSubmitting(true);
+    setNoteError(null);
+
+    const trimmedNote = trimmedValue ? trimmedValue : undefined;
     const pageUrl =
       typeof window !== "undefined" ? window.location.href : undefined;
 
@@ -119,6 +158,14 @@ export function QuestionTrustPanel({
       setReason("wrong_answer");
       setNote("");
       setSubmitted(true);
+      setIsSubmitting(false);
+      return;
+    }
+
+    if (!result.ok && result.code === "invalid_report") {
+      setNoteError(
+        "Revisa el motivo y añade una nota un poco más específica para que podamos verificarlo.",
+      );
       setIsSubmitting(false);
       return;
     }
@@ -226,15 +273,26 @@ export function QuestionTrustPanel({
           </label>
           <label className="flex flex-col gap-1">
             <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-              Nota (opcional)
+              {noteLabel}
+              {noteRequirement === "required" ? (
+                <span className="ml-2 font-normal normal-case text-muted-foreground">
+                  (obligatoria)
+                </span>
+              ) : null}
             </span>
             <textarea
               value={note}
-              onChange={(event) => setNote(event.target.value)}
-              placeholder="Añade una nota opcional"
+              onChange={(event) => {
+                setNote(event.target.value);
+                if (noteError) setNoteError(null);
+              }}
+              placeholder={notePlaceholder}
               rows={3}
               className="rounded-lg border border-border bg-background px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-foreground/20"
             />
+            {noteError ? (
+              <p className="text-xs font-medium text-danger">{noteError}</p>
+            ) : null}
           </label>
           <div className="flex flex-wrap gap-2">
             <button
