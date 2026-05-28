@@ -1,0 +1,652 @@
+[
+  {
+    "id": "game-batch-001-senales-001",
+    "topicId": "senales",
+    "prompt": "La señal circular con borde rojo y fondo blanco indica...",
+    "options": [
+      { "id": "A", "text": "Prohibición", "isCorrect": true },
+      { "id": "B", "text": "Advertencia de peligro", "isCorrect": false }
+    ],
+    "explanation": "Las señales circulares con borde rojo y fondo blanco son de prohibición.",
+    "tags": ["senales", "prohibicion"],
+    "status": "draft",
+    "sourceType": "law"
+  },
+  {
+    "id": "game-batch-001-senales-002",
+    "topicId": "senales",
+    "prompt": "Un triángulo equilátero con borde rojo señala...",
+    "options": [
+      { "id": "A", "text": "Peligro", "isCorrect": true },
+      { "id": "B", "text": "Obligación", "isCorrect": false }
+    ],
+    "explanation": "Las señales triangulares con borde rojo advierten de un peligro.",
+    "tags": ["senales", "peligro"],
+    "status": "draft",
+    "sourceType": "law"
+  },
+  {
+    "id": "game-batch-001-senales-003",
+    "topicId": "senales",
+    "prompt": "La señal STOP obliga a...",
+    "options": [
+      { "id": "A", "text": "Detenerse por completo", "isCorrect": true },
+      { "id": "B", "text": "Reducir solo si hay tráfico", "isCorrect": false }
+    ],
+    "explanation": "STOP exige detenerse por completo antes de continuar.",
+    "tags": ["senales", "stop"],
+    "status": "draft",
+    "sourceType": "law"
+  },
+  {
+    "id": "game-batch-001-senales-004",
+    "topicId": "senales",
+    "prompt": "Una señal azul circular indica normalmente...",
+    "options": [
+      { "id": "A", "text": "Obligación", "isCorrect": true },
+      { "id": "B", "text": "Prohibición", "isCorrect": false }
+    ],
+    "explanation": "Las señales circulares azules indican obligación.",
+    "tags": ["senales", "obligacion"],
+    "status": "draft",
+    "sourceType": "law"
+  },
+  {
+    "id": "game-batch-001-senales-005",
+    "topicId": "senales",
+    "prompt": "La señal de ceda el paso obliga a...",
+    "options": [
+      { "id": "A", "text": "Ceder sin detenerse si no hay vehículos", "isCorrect": true },
+      { "id": "B", "text": "Detenerse siempre como en STOP", "isCorrect": false }
+    ],
+    "explanation": "Ceda el paso obliga a ceder la prioridad; solo se detiene si es necesario.",
+    "tags": ["senales", "ceda"],
+    "status": "draft",
+    "sourceType": "law"
+  },
+  {
+    "id": "game-batch-001-senales-006",
+    "topicId": "senales",
+    "prompt": "Una línea continua en el centro de la calzada...",
+    "options": [
+      { "id": "A", "text": "Prohíbe invadir el sentido contrario", "isCorrect": true },
+      { "id": "B", "text": "Permite adelantar si no hay tráfico", "isCorrect": false }
+    ],
+    "explanation": "La línea continua prohíbe invadir el carril contrario y adelantar.",
+    "tags": ["senales", "marcas"],
+    "status": "draft",
+    "sourceType": "law"
+  },
+  {
+    "id": "game-batch-001-senales-007",
+    "topicId": "senales",
+    "prompt": "La señal S-28 indica zona residencial con límite de...",
+    "options": [
+      { "id": "A", "text": "10 km/h", "isCorrect": true },
+      { "id": "B", "text": "20 km/h", "isCorrect": false }
+    ],
+    "explanation": "S-28 señala zona residencial o de estancia y juego con límite de 10 km/h.",
+    "tags": ["senales", "s-28"],
+    "status": "draft",
+    "sourceType": "law"
+  },
+  {
+    "id": "game-batch-001-senales-008",
+    "topicId": "senales",
+    "prompt": "Un semáforo en ámbar fijo significa...",
+    "options": [
+      { "id": "A", "text": "No pasar salvo imposibilidad de detenerse", "isCorrect": true },
+      { "id": "B", "text": "Acelerar para pasar antes del rojo", "isCorrect": false }
+    ],
+    "explanation": "El ámbar fijo prohíbe pasar salvo que no puedas detenerte con seguridad.",
+    "tags": ["senales", "semaforo"],
+    "status": "draft",
+    "sourceType": "law"
+  },
+  {
+    "id": "game-batch-001-senales-009",
+    "topicId": "senales",
+    "prompt": "La señal de fin de prohibición de adelantamiento...",
+    "options": [
+      { "id": "A", "text": "Permite adelantar si es seguro", "isCorrect": true },
+      { "id": "B", "text": "Sigue prohibiendo adelantar", "isCorrect": false }
+    ],
+    "explanation": "La señal de fin de prohibición de adelantamiento levanta esa restricción.",
+    "tags": ["senales", "adelantamiento"],
+    "status": "draft",
+    "sourceType": "law"
+  },
+  {
+    "id": "game-batch-001-senales-010",
+    "topicId": "senales",
+    "prompt": "Una señal cuadrada o rectangular informativa suele ser...",
+    "options": [
+      { "id": "A", "text": "Azul o verde", "isCorrect": true },
+      { "id": "B", "text": "Siempre roja", "isCorrect": false }
+    ],
+    "explanation": "Las señales informativas suelen ser azules o verdes.",
+    "tags": ["senales", "informativas"],
+    "status": "draft",
+    "sourceType": "law"
+  },
+  {
+    "id": "game-batch-001-velocidad-001",
+    "topicId": "velocidad",
+    "prompt": "En autopista, el límite genérico para turismos es...",
+    "options": [
+      { "id": "A", "text": "120 km/h", "isCorrect": true },
+      { "id": "B", "text": "100 km/h", "isCorrect": false }
+    ],
+    "explanation": "En autopista el límite genérico para turismos es 120 km/h salvo señalización distinta.",
+    "tags": ["velocidad", "autopista"],
+    "status": "draft",
+    "sourceType": "law"
+  },
+  {
+    "id": "game-batch-001-velocidad-002",
+    "topicId": "velocidad",
+    "prompt": "En vía urbana, el límite genérico es...",
+    "options": [
+      { "id": "A", "text": "50 km/h", "isCorrect": true },
+      { "id": "B", "text": "30 km/h", "isCorrect": false }
+    ],
+    "explanation": "En vía urbana el límite genérico es 50 km/h salvo señalización específica.",
+    "tags": ["velocidad", "urbana"],
+    "status": "draft",
+    "sourceType": "law"
+  },
+  {
+    "id": "game-batch-001-velocidad-003",
+    "topicId": "velocidad",
+    "prompt": "En carretera convencional, el límite genérico es...",
+    "options": [
+      { "id": "A", "text": "90 km/h", "isCorrect": true },
+      { "id": "B", "text": "80 km/h", "isCorrect": false }
+    ],
+    "explanation": "En carretera convencional el límite genérico para turismos es 90 km/h.",
+    "tags": ["velocidad", "carretera"],
+    "status": "draft",
+    "sourceType": "law"
+  },
+  {
+    "id": "game-batch-001-velocidad-004",
+    "topicId": "velocidad",
+    "prompt": "La distancia de seguridad debe permitir...",
+    "options": [
+      { "id": "A", "text": "Detenerse sin colisionar", "isCorrect": true },
+      { "id": "B", "text": "Circular pegado al de delante", "isCorrect": false }
+    ],
+    "explanation": "La distancia de seguridad debe permitir detenerse sin colisionar.",
+    "tags": ["velocidad", "distancia"],
+    "status": "draft",
+    "sourceType": "law"
+  },
+  {
+    "id": "game-batch-001-velocidad-005",
+    "topicId": "velocidad",
+    "prompt": "Con lluvia intensa, lo más seguro es...",
+    "options": [
+      { "id": "A", "text": "Reducir velocidad y aumentar distancia", "isCorrect": true },
+      { "id": "B", "text": "Mantener velocidad para no perder ritmo", "isCorrect": false }
+    ],
+    "explanation": "Con lluvia disminuye la adherencia y aumenta la distancia de frenado.",
+    "tags": ["velocidad", "lluvia"],
+    "status": "draft",
+    "sourceType": "manual"
+  },
+  {
+    "id": "game-batch-001-velocidad-006",
+    "topicId": "velocidad",
+    "prompt": "En un túnel sin señal específica, la velocidad máxima suele ser...",
+    "options": [
+      { "id": "A", "text": "80 km/h", "isCorrect": true },
+      { "id": "B", "text": "120 km/h", "isCorrect": false }
+    ],
+    "explanation": "En túneles el límite genérico es 80 km/h salvo señalización distinta.",
+    "tags": ["velocidad", "tunel"],
+    "status": "draft",
+    "sourceType": "law"
+  },
+  {
+    "id": "game-batch-001-velocidad-007",
+    "topicId": "velocidad",
+    "prompt": "La regla de los dos segundos sirve para calcular...",
+    "options": [
+      { "id": "A", "text": "Distancia de seguridad", "isCorrect": true },
+      { "id": "B", "text": "Tiempo de examen teórico", "isCorrect": false }
+    ],
+    "explanation": "La regla de los dos segundos ayuda a mantener distancia de seguridad.",
+    "tags": ["velocidad", "distancia"],
+    "status": "draft",
+    "sourceType": "manual"
+  },
+  {
+    "id": "game-batch-001-velocidad-008",
+    "topicId": "velocidad",
+    "prompt": "Circular muy por debajo del límite sin motivo...",
+    "options": [
+      { "id": "A", "text": "Puede entorpecer el tráfico", "isCorrect": true },
+      { "id": "B", "text": "Siempre es lo más seguro", "isCorrect": false }
+    ],
+    "explanation": "Circular demasiado lento sin motivo puede entorpecer el tráfico y ser peligroso.",
+    "tags": ["velocidad", "seguridad"],
+    "status": "draft",
+    "sourceType": "manual"
+  },
+  {
+    "id": "game-batch-001-prioridad-001",
+    "topicId": "prioridad",
+    "prompt": "En una intersección sin señales, rige normalmente...",
+    "options": [
+      { "id": "A", "text": "Prioridad de la derecha", "isCorrect": true },
+      { "id": "B", "text": "Prioridad del que va más rápido", "isCorrect": false }
+    ],
+    "explanation": "Sin señales ni semáforo, rige la prioridad de la derecha.",
+    "tags": ["prioridad", "interseccion"],
+    "status": "draft",
+    "sourceType": "law"
+  },
+  {
+    "id": "game-batch-001-prioridad-002",
+    "topicId": "prioridad",
+    "prompt": "Al incorporarse a una vía, debe ceder el paso a...",
+    "options": [
+      { "id": "A", "text": "Los vehículos que circulan", "isCorrect": true },
+      { "id": "B", "text": "Nadie si acelera a tiempo", "isCorrect": false }
+    ],
+    "explanation": "Al incorporarse debe ceder el paso a los vehículos que ya circulan.",
+    "tags": ["prioridad", "incorporacion"],
+    "status": "draft",
+    "sourceType": "law"
+  },
+  {
+    "id": "game-batch-001-prioridad-003",
+    "topicId": "prioridad",
+    "prompt": "En un paso de peatones señalizado, el peatón...",
+    "options": [
+      { "id": "A", "text": "Tiene prioridad", "isCorrect": true },
+      { "id": "B", "text": "Debe esperar siempre al vehículo", "isCorrect": false }
+    ],
+    "explanation": "En pasos de peatones señalizados el peatón tiene prioridad.",
+    "tags": ["prioridad", "peatones"],
+    "status": "draft",
+    "sourceType": "law"
+  },
+  {
+    "id": "game-batch-001-prioridad-004",
+    "topicId": "prioridad",
+    "prompt": "Un vehículo de emergencias con señales activas...",
+    "options": [
+      { "id": "A", "text": "Tiene prioridad de paso", "isCorrect": true },
+      { "id": "B", "text": "Debe respetar los mismos límites que todos", "isCorrect": false }
+    ],
+    "explanation": "Los vehículos de emergencias en servicio urgente tienen prioridad.",
+    "tags": ["prioridad", "emergencias"],
+    "status": "draft",
+    "sourceType": "law"
+  },
+  {
+    "id": "game-batch-001-prioridad-005",
+    "topicId": "prioridad",
+    "prompt": "En una glorieta, quien ya circula dentro...",
+    "options": [
+      { "id": "A", "text": "Tiene prioridad sobre quien entra", "isCorrect": true },
+      { "id": "B", "text": "Debe ceder siempre a quien entra", "isCorrect": false }
+    ],
+    "explanation": "En glorietas quien circula dentro tiene prioridad sobre quien se incorpora.",
+    "tags": ["prioridad", "glorieta"],
+    "status": "draft",
+    "sourceType": "law"
+  },
+  {
+    "id": "game-batch-001-prioridad-006",
+    "topicId": "prioridad",
+    "prompt": "Al girar a la izquierda en un cruce, debe ceder a...",
+    "options": [
+      { "id": "A", "text": "Vehículos de frente y peatones", "isCorrect": true },
+      { "id": "B", "text": "Solo a quien viene por la derecha", "isCorrect": false }
+    ],
+    "explanation": "Al girar a la izquierda debe ceder a vehículos de frente y a peatones.",
+    "tags": ["prioridad", "giro"],
+    "status": "draft",
+    "sourceType": "law"
+  },
+  {
+    "id": "game-batch-001-prioridad-007",
+    "topicId": "prioridad",
+    "prompt": "En un paso a nivel con barreras bajadas...",
+    "options": [
+      { "id": "A", "text": "Está prohibido cruzar", "isCorrect": true },
+      { "id": "B", "text": "Se puede cruzar con precaución", "isCorrect": false }
+    ],
+    "explanation": "Con barreras bajadas está prohibido cruzar el paso a nivel.",
+    "tags": ["prioridad", "tren"],
+    "status": "draft",
+    "sourceType": "law"
+  },
+  {
+    "id": "game-batch-001-prioridad-008",
+    "topicId": "prioridad",
+    "prompt": "Un autobús en parada señalizada al salir...",
+    "options": [
+      { "id": "A", "text": "Tiene prioridad para reincorporarse", "isCorrect": true },
+      { "id": "B", "text": "Debe esperar siempre a que pasen todos", "isCorrect": false }
+    ],
+    "explanation": "Los autobuses en parada señalizada tienen prioridad al reincorporarse.",
+    "tags": ["prioridad", "autobus"],
+    "status": "draft",
+    "sourceType": "law"
+  },
+  {
+    "id": "game-batch-001-seguridad-001",
+    "topicId": "seguridad-vial",
+    "prompt": "El cinturón de seguridad en asientos delanteros...",
+    "options": [
+      { "id": "A", "text": "Es obligatorio", "isCorrect": true },
+      { "id": "B", "text": "Es solo recomendable", "isCorrect": false }
+    ],
+    "explanation": "El cinturón es obligatorio en los asientos delanteros.",
+    "tags": ["seguridad", "cinturon"],
+    "status": "draft",
+    "sourceType": "law"
+  },
+  {
+    "id": "game-batch-001-seguridad-002",
+    "topicId": "seguridad-vial",
+    "prompt": "Con niebla densa, lo más seguro es usar...",
+    "options": [
+      { "id": "A", "text": "Luces de corto alcance o antiniebla", "isCorrect": true },
+      { "id": "B", "text": "Luces largas siempre", "isCorrect": false }
+    ],
+    "explanation": "Con niebla conviene luz corta o antiniebla; las largas deslumbran.",
+    "tags": ["seguridad", "niebla"],
+    "status": "draft",
+    "sourceType": "manual"
+  },
+  {
+    "id": "game-batch-001-seguridad-003",
+    "topicId": "seguridad-vial",
+    "prompt": "Un niño de menos de 135 cm en coche debe ir...",
+    "options": [
+      { "id": "A", "text": "En sistema de retención infantil adecuado", "isCorrect": true },
+      { "id": "B", "text": "Con cinturón normal en cualquier asiento", "isCorrect": false }
+    ],
+    "explanation": "Menores de 135 cm deben usar sistema de retención infantil homologado.",
+    "tags": ["seguridad", "ninos"],
+    "status": "draft",
+    "sourceType": "law"
+  },
+  {
+    "id": "game-batch-001-seguridad-004",
+    "topicId": "seguridad-vial",
+    "prompt": "El airbag frontal complementa, pero no sustituye...",
+    "options": [
+      { "id": "A", "text": "El cinturón de seguridad", "isCorrect": true },
+      { "id": "B", "text": "Las luces de emergencia", "isCorrect": false }
+    ],
+    "explanation": "El airbag complementa al cinturón; no lo sustituye.",
+    "tags": ["seguridad", "airbag"],
+    "status": "draft",
+    "sourceType": "manual"
+  },
+  {
+    "id": "game-batch-001-seguridad-005",
+    "topicId": "seguridad-vial",
+    "prompt": "En caso de aquaplaning, lo primero es...",
+    "options": [
+      { "id": "A", "text": "No frenar bruscamente y reducir gas", "isCorrect": true },
+      { "id": "B", "text": "Girar el volante con fuerza", "isCorrect": false }
+    ],
+    "explanation": "Con aquaplaning no se debe frenar bruscamente ni girar de forma brusca.",
+    "tags": ["seguridad", "lluvia"],
+    "status": "draft",
+    "sourceType": "manual"
+  },
+  {
+    "id": "game-batch-001-seguridad-006",
+    "topicId": "seguridad-vial",
+    "prompt": "Usar el móvil con las manos mientras conduces...",
+    "options": [
+      { "id": "A", "text": "Está prohibido", "isCorrect": true },
+      { "id": "B", "text": "Está permitido a baja velocidad", "isCorrect": false }
+    ],
+    "explanation": "Está prohibido usar el móvil con las manos mientras se conduce.",
+    "tags": ["seguridad", "movil"],
+    "status": "draft",
+    "sourceType": "law"
+  },
+  {
+    "id": "game-batch-001-alcohol-001",
+    "topicId": "alcohol-drogas",
+    "prompt": "Para conductores novel, la tasa máxima de alcohol es...",
+    "options": [
+      { "id": "A", "text": "0,0 g/l en sangre", "isCorrect": true },
+      { "id": "B", "text": "0,5 g/l en sangre", "isCorrect": false }
+    ],
+    "explanation": "Los conductores novel tienen tasa 0,0 g/l en sangre.",
+    "tags": ["alcohol", "novel"],
+    "status": "draft",
+    "sourceType": "law"
+  },
+  {
+    "id": "game-batch-001-alcohol-002",
+    "topicId": "alcohol-drogas",
+    "prompt": "Para conductores con experiencia, la tasa máxima es...",
+    "options": [
+      { "id": "A", "text": "0,5 g/l en sangre", "isCorrect": true },
+      { "id": "B", "text": "0,8 g/l en sangre", "isCorrect": false }
+    ],
+    "explanation": "La tasa máxima general es 0,5 g/l en sangre.",
+    "tags": ["alcohol", "limite"],
+    "status": "draft",
+    "sourceType": "law"
+  },
+  {
+    "id": "game-batch-001-alcohol-003",
+    "topicId": "alcohol-drogas",
+    "prompt": "Conducir bajo efectos de drogas...",
+    "options": [
+      { "id": "A", "text": "Está prohibido", "isCorrect": true },
+      { "id": "B", "text": "Es legal si la dosis es baja", "isCorrect": false }
+    ],
+    "explanation": "Conducir bajo efectos de drogas está prohibido.",
+    "tags": ["drogas", "prohibicion"],
+    "status": "draft",
+    "sourceType": "law"
+  },
+  {
+    "id": "game-batch-001-alcohol-004",
+    "topicId": "alcohol-drogas",
+    "prompt": "La fatiga al volante...",
+    "options": [
+      { "id": "A", "text": "Aumenta el riesgo de accidente", "isCorrect": true },
+      { "id": "B", "text": "No afecta si tienes experiencia", "isCorrect": false }
+    ],
+    "explanation": "La fatiga reduce la atención y aumenta el riesgo de accidente.",
+    "tags": ["fatiga", "seguridad"],
+    "status": "draft",
+    "sourceType": "manual"
+  },
+  {
+    "id": "game-batch-001-alcohol-005",
+    "topicId": "alcohol-drogas",
+    "prompt": "Negarse a la prueba de alcoholemia...",
+    "options": [
+      { "id": "A", "text": "Tiene consecuencias legales graves", "isCorrect": true },
+      { "id": "B", "text": "No tiene consecuencias si no has bebido", "isCorrect": false }
+    ],
+    "explanation": "Negarse a la prueba de alcoholemia tiene consecuencias legales graves.",
+    "tags": ["alcohol", "prueba"],
+    "status": "draft",
+    "sourceType": "law"
+  },
+  {
+    "id": "game-batch-001-puntos-001",
+    "topicId": "puntos-sanciones",
+    "prompt": "Un conductor novel empieza normalmente con...",
+    "options": [
+      { "id": "A", "text": "8 puntos", "isCorrect": true },
+      { "id": "B", "text": "12 puntos", "isCorrect": false }
+    ],
+    "explanation": "Los conductores noveles empiezan con 8 puntos.",
+    "tags": ["puntos", "novel"],
+    "status": "draft",
+    "sourceType": "law"
+  },
+  {
+    "id": "game-batch-001-puntos-002",
+    "topicId": "puntos-sanciones",
+    "prompt": "Muchos conductores con experiencia tienen un saldo de...",
+    "options": [
+      { "id": "A", "text": "12 puntos", "isCorrect": true },
+      { "id": "B", "text": "8 puntos", "isCorrect": false }
+    ],
+    "explanation": "El saldo ordinario de muchos conductores con experiencia es 12 puntos.",
+    "tags": ["puntos", "saldo"],
+    "status": "draft",
+    "sourceType": "law"
+  },
+  {
+    "id": "game-batch-001-puntos-003",
+    "topicId": "puntos-sanciones",
+    "prompt": "Perder todos los puntos implica...",
+    "options": [
+      { "id": "A", "text": "Perder la vigencia del permiso", "isCorrect": true },
+      { "id": "B", "text": "Solo pagar una multa", "isCorrect": false }
+    ],
+    "explanation": "Perder todos los puntos implica perder la vigencia del permiso.",
+    "tags": ["puntos", "permiso"],
+    "status": "draft",
+    "sourceType": "law"
+  },
+  {
+    "id": "game-batch-001-puntos-004",
+    "topicId": "puntos-sanciones",
+    "prompt": "Una infracción muy grave puede restar hasta...",
+    "options": [
+      { "id": "A", "text": "6 puntos", "isCorrect": true },
+      { "id": "B", "text": "2 puntos", "isCorrect": false }
+    ],
+    "explanation": "Las infracciones muy graves pueden restar hasta 6 puntos.",
+    "tags": ["puntos", "sanciones"],
+    "status": "draft",
+    "sourceType": "law"
+  },
+  {
+    "id": "game-batch-001-puntos-005",
+    "topicId": "puntos-sanciones",
+    "prompt": "Circular sin permiso de conducir en vigor...",
+    "options": [
+      { "id": "A", "text": "Es una infracción muy grave", "isCorrect": true },
+      { "id": "B", "text": "Es solo una recomendación", "isCorrect": false }
+    ],
+    "explanation": "Circular sin permiso en vigor es una infracción muy grave.",
+    "tags": ["puntos", "permiso"],
+    "status": "draft",
+    "sourceType": "law"
+  },
+  {
+    "id": "game-batch-001-medio-001",
+    "topicId": "medio-ambiente",
+    "prompt": "Una ZBE restringe normalmente la circulación por...",
+    "options": [
+      { "id": "A", "text": "Emisiones y etiqueta ambiental", "isCorrect": true },
+      { "id": "B", "text": "Color del vehículo", "isCorrect": false }
+    ],
+    "explanation": "Las ZBE restringen según emisiones y etiqueta ambiental DGT.",
+    "tags": ["zbe", "medio-ambiente"],
+    "status": "draft",
+    "sourceType": "law"
+  },
+  {
+    "id": "game-batch-001-medio-002",
+    "topicId": "medio-ambiente",
+    "prompt": "La etiqueta ambiental distintiva la expide...",
+    "options": [
+      { "id": "A", "text": "La DGT", "isCorrect": true },
+      { "id": "B", "text": "Cualquier taller", "isCorrect": false }
+    ],
+    "explanation": "La etiqueta ambiental distintiva la expide la DGT.",
+    "tags": ["etiqueta", "dgt"],
+    "status": "draft",
+    "sourceType": "official"
+  },
+  {
+    "id": "game-batch-001-medio-003",
+    "topicId": "medio-ambiente",
+    "prompt": "Una conducción eficiente ayuda a...",
+    "options": [
+      { "id": "A", "text": "Reducir consumo y emisiones", "isCorrect": true },
+      { "id": "B", "text": "Aumentar siempre la velocidad", "isCorrect": false }
+    ],
+    "explanation": "La conducción eficiente reduce consumo y emisiones.",
+    "tags": ["medio-ambiente", "eficiencia"],
+    "status": "draft",
+    "sourceType": "manual"
+  },
+  {
+    "id": "game-batch-001-medio-004",
+    "topicId": "medio-ambiente",
+    "prompt": "Dejar el motor al ralentí innecesariamente...",
+    "options": [
+      { "id": "A", "text": "Aumenta contaminación y consumo", "isCorrect": true },
+      { "id": "B", "text": "No tiene ningún efecto", "isCorrect": false }
+    ],
+    "explanation": "El ralentí innecesario aumenta consumo y emisiones.",
+    "tags": ["medio-ambiente", "ralenti"],
+    "status": "draft",
+    "sourceType": "manual"
+  },
+  {
+    "id": "game-batch-001-mecanica-001",
+    "topicId": "mecanica",
+    "prompt": "La profundidad mínima legal del dibujo de neumáticos es...",
+    "options": [
+      { "id": "A", "text": "1,6 mm", "isCorrect": true },
+      { "id": "B", "text": "3,0 mm", "isCorrect": false }
+    ],
+    "explanation": "El dibujo mínimo legal de neumáticos es 1,6 mm.",
+    "tags": ["mecanica", "neumaticos"],
+    "status": "draft",
+    "sourceType": "law"
+  },
+  {
+    "id": "game-batch-001-mecanica-002",
+    "topicId": "mecanica",
+    "prompt": "Un testigo rojo de frenos encendido indica...",
+    "options": [
+      { "id": "A", "text": "Posible fallo en el sistema de frenado", "isCorrect": true },
+      { "id": "B", "text": "Que el freno de mano está bien", "isCorrect": false }
+    ],
+    "explanation": "El testigo rojo de frenos señala posible fallo en el sistema de frenado.",
+    "tags": ["mecanica", "frenos"],
+    "status": "draft",
+    "sourceType": "manual"
+  },
+  {
+    "id": "game-batch-001-mecanica-003",
+    "topicId": "mecanica",
+    "prompt": "Revisar el nivel de aceite conviene hacerlo con el motor...",
+    "options": [
+      { "id": "A", "text": "Frío o apagado", "isCorrect": true },
+      { "id": "B", "text": "A máximas revoluciones", "isCorrect": false }
+    ],
+    "explanation": "El aceite se revisa con el motor frío o apagado, en superficie plana.",
+    "tags": ["mecanica", "aceite"],
+    "status": "draft",
+    "sourceType": "manual"
+  },
+  {
+    "id": "game-batch-001-mecanica-004",
+    "topicId": "mecanica",
+    "prompt": "Una presión de neumáticos incorrecta puede causar...",
+    "options": [
+      { "id": "A", "text": "Mayor desgaste y peor agarre", "isCorrect": true },
+      { "id": "B", "text": "Solo un problema estético", "isCorrect": false }
+    ],
+    "explanation": "Presión incorrecta aumenta desgaste y empeora el agarre.",
+    "tags": ["mecanica", "neumaticos"],
+    "status": "draft",
+    "sourceType": "manual"
+  }
+]

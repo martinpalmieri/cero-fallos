@@ -131,17 +131,21 @@ export function trackMistakesCompleted(args: {
 }
 
 export function trackDrivingGameStarted(args: {
+  version?: string;
   /** Legacy */
   total?: number;
   /** New foundation */
   totalQuestionsLoaded?: number;
+  questionCount?: number;
   correctToWin?: number;
   maxMistakes?: number;
+  timerSeconds?: number;
 }): void {
   trackEvent("driving_game_started", args);
 }
 
 export function trackDrivingGameAnswered(args: {
+  version?: string;
   /**
    * Keep legacy fields optional for backward compatibility.
    * New game foundation should prefer outcome/counters instead of question details.
@@ -152,6 +156,8 @@ export function trackDrivingGameAnswered(args: {
   index?: number;
   total?: number;
   questionIndex?: number;
+  selectedOptionId?: "A" | "B";
+  correctOptionId?: "A" | "B";
   outcome?: "correct" | "wrong" | "timeout";
   correctCount?: number;
   wrongCount?: number;
@@ -161,6 +167,7 @@ export function trackDrivingGameAnswered(args: {
 }
 
 export function trackDrivingGameCompleted(args: {
+  version?: string;
   /**
    * Keep legacy fields optional for backward compatibility.
    * New game foundation should prefer result/counters.
