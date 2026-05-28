@@ -74,7 +74,7 @@ export default function DrivingPhaserGame({ questions }: DrivingPhaserGameProps)
     );
   }, []);
 
-  const handleDomButtonClick = useCallback(
+  const invokeDomButton = useCallback(
     (token: number) => {
       const game = gameRef.current;
       if (!game) return;
@@ -85,6 +85,25 @@ export default function DrivingPhaserGame({ questions }: DrivingPhaserGameProps)
       relayoutDomButtons();
     },
     [relayoutDomButtons],
+  );
+
+  const handleDomButtonPointerDown = useCallback(
+    (event: React.PointerEvent<HTMLButtonElement>, token: number) => {
+      event.preventDefault();
+      event.stopPropagation();
+      invokeDomButton(token);
+    },
+    [invokeDomButton],
+  );
+
+  const handleDomButtonKeyDown = useCallback(
+    (event: React.KeyboardEvent<HTMLButtonElement>, token: number) => {
+      if (event.key !== "Enter" && event.key !== " ") return;
+      event.preventDefault();
+      event.stopPropagation();
+      invokeDomButton(token);
+    },
+    [invokeDomButton],
   );
 
   const buildAnalytics = useCallback((): GameAnalyticsCallbacks => {
@@ -292,7 +311,10 @@ export default function DrivingPhaserGame({ questions }: DrivingPhaserGameProps)
                   width: `${button.widthPx}px`,
                   height: `${button.heightPx}px`,
                 }}
-                onClick={() => handleDomButtonClick(button.token)}
+                onPointerDown={(event) =>
+                  handleDomButtonPointerDown(event, button.token)
+                }
+                onKeyDown={(event) => handleDomButtonKeyDown(event, button.token)}
               />
             ))}
           </div>
