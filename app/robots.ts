@@ -11,7 +11,9 @@ export default function robots(): MetadataRoute.Robots {
     "GPTBot",
     "PerplexityBot",
     "ClaudeBot",
+    "anthropic-ai",
     "Googlebot",
+    "Google-Extended",
     "Bingbot",
   ] as const;
 

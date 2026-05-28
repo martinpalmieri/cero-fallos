@@ -32,6 +32,9 @@ export const metadata: Metadata = {
   },
   alternates: {
     canonical: "/",
+    types: {
+      "text/plain": [{ url: `${siteConfig.url}/llms.txt` }],
+    },
   },
   openGraph: {
     type: "website",
