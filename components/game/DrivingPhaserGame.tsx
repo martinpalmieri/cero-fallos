@@ -18,7 +18,6 @@ import {
   type PositionedDomButton,
 } from "@/lib/game/domButton";
 import { layoutDomButtons } from "@/lib/game/domButtonLayout";
-import { isCoarsePointerDevice } from "@/lib/game/isCoarsePointerDevice";
 import {
   applyGameDisplayScale,
   createDrivingGame,
@@ -44,7 +43,7 @@ export default function DrivingPhaserGame({ questions }: DrivingPhaserGameProps)
   const frameRef = useRef<HTMLDivElement>(null);
   const gameRef = useRef<ReturnType<typeof createDrivingGame> | null>(null);
   const scaleSnapshotRef = useRef<DisplayScaleSnapshot | undefined>(undefined);
-  const domButtonOverlayRef = useRef(isCoarsePointerDevice());
+  const domButtonOverlayRef = useRef(true);
   const [loadError, setLoadError] = useState(false);
   const [positionedButtons, setPositionedButtons] = useState<PositionedDomButton[]>(
     [],
@@ -177,7 +176,7 @@ export default function DrivingPhaserGame({ questions }: DrivingPhaserGameProps)
         scaleSnapshotRef.current = undefined;
         setPositionedButtons([]);
 
-        const useDomOverlay = isCoarsePointerDevice();
+        const useDomOverlay = true;
         domButtonOverlayRef.current = useDomOverlay;
 
         const game = createDrivingGame({

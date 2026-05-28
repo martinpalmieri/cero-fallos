@@ -78,6 +78,7 @@ export class DriveScene extends Phaser.Scene {
   private overlayContainer!: Phaser.GameObjects.Container;
   private instructorContainer!: Phaser.GameObjects.Container;
   private timerEvent?: Phaser.Time.TimerEvent;
+  private quickFeedbackTimeout?: ReturnType<typeof setTimeout>;
 
   private currentLaneX = 0;
   private domButtonCallbacks = new Map<number, () => void>();
@@ -167,6 +168,7 @@ export class DriveScene extends Phaser.Scene {
   shutdown() {
     this.scale.off("resize", this.applyLayout, this);
     this.timerEvent?.remove(false);
+    this.clearQuickFeedbackTimeout();
     this.clearDomButtons();
   }
 
@@ -837,6 +839,12 @@ export class DriveScene extends Phaser.Scene {
     this.timerEvent?.remove(false);
   }
 
+  private clearQuickFeedbackTimeout() {
+    if (this.quickFeedbackTimeout === undefined) return;
+    clearTimeout(this.quickFeedbackTimeout);
+    this.quickFeedbackTimeout = undefined;
+  }
+
   private resolveGateCollision() {
     if (this.selectionLocked) return;
     this.selectionLocked = true;
@@ -1002,12 +1010,16 @@ export class DriveScene extends Phaser.Scene {
     toast.add([bg, label, text]);
     this.instructorContainer.add(toast);
 
-    this.time.delayedCall(900, () => {
+    this.clearQuickFeedbackTimeout();
+    this.quickFeedbackTimeout = setTimeout(() => {
+      this.quickFeedbackTimeout = undefined;
+      if (this.phase !== "feedback") return;
+
       this.instructorContainer.setVisible(false);
       this.instructorContainer.removeAll(true);
       this.phase = "playing";
       onDone();
-    });
+    }, 900);
   }
 
   private showInstructorFeedback(message: string, onContinue: () => void) {
@@ -1131,6 +1143,7 @@ export class DriveScene extends Phaser.Scene {
     this.phase =
       result === "won" ? "won" : result === "lost" ? "lost" : "won";
     this.pauseTimer();
+    this.clearQuickFeedbackTimeout();
     this.gatesActive = false;
     this.hideGates();
     this.instructorContainer.setVisible(false);
@@ -1327,7 +1340,7 @@ export class DriveScene extends Phaser.Scene {
         y,
         width,
         GAME_BUTTON_HEIGHT,
-        onClick,
+        activate,
       );
     }
 
@@ -1348,6 +1361,7 @@ export class DriveScene extends Phaser.Scene {
     this.correctCount = 0;
     this.wrongCount = 0;
     this.selectionLocked = false;
+    this.clearQuickFeedbackTimeout();
     this.instructorContainer.setVisible(false);
     this.instructorContainer.removeAll(true);
     this.car.setPosition(this.laneAX, this.carY);
