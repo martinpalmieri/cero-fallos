@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ShareResultCard } from "@/components/ShareResultCard";
 import { InternalLinksSection } from "@/components/InternalLinksSection";
@@ -300,6 +301,19 @@ export function ExamClient({ questions }: ExamClientProps) {
                 : { label: "Hacer otro simulacro", href: "/test" }
             }
           />
+
+          <div className="rounded-2xl border border-border bg-surface p-5 shadow-card sm:p-6">
+            <p className="text-sm leading-relaxed text-muted-foreground">
+              ¿Quieres practicar de otra forma? Prueba la{" "}
+              <Link
+                href="/jugar"
+                className="font-semibold text-foreground underline decoration-primary underline-offset-4"
+              >
+                ruta de autoescuela
+              </Link>
+              .
+            </p>
+          </div>
 
           <section className="flex flex-col gap-4">
             <h2 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">

@@ -1,11 +1,16 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useRef, useState } from "react";
-import { ShareResultCard } from "@/components/ShareResultCard";
-import { DrivingScene, type DrivingDialogue } from "@/components/DrivingScene";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { ShareButton } from "@/components/ShareButton";
+import {
+  DrivingScene,
+  type DriveStatus,
+  type InstructorTone,
+} from "@/components/DrivingScene";
 import {
   trackDrivingGameAnswered,
+  trackDrivingGameBestScoreUpdated,
   trackDrivingGameCompleted,
   trackDrivingGameStarted,
 } from "@/lib/analytics/events";
@@ -24,159 +29,376 @@ import {
   answerOptionWrongBadgeClass,
   answerOptionWrongClass,
 } from "@/lib/ui/answerOptionStyles";
-import { primaryButtonBaseClass, secondaryLinkClass } from "@/lib/ui/buttonClasses";
+import {
+  primaryButtonBaseClass,
+  secondaryControlClass,
+} from "@/lib/ui/buttonClasses";
 
-const shellClass =
-  "mx-auto flex w-full max-w-6xl flex-1 flex-col gap-3 px-4 py-4 sm:gap-5 sm:px-6 sm:py-6 lg:px-8";
+type GamePhase =
+  | "intro"
+  | "driving"
+  | "answer_feedback"
+  | "won"
+  | "lost"
+  | "finished";
 
-const sceneClass =
-  "aspect-[2/1] w-full max-h-[140px] min-h-0 sm:aspect-[5/3] sm:max-h-[min(36svh,260px)] sm:min-h-[180px]";
-
-type GameStatus = "playing" | "correct" | "feedback" | "finished";
+type AnswerOutcome = "correct" | "wrong" | "timeout" | null;
 
 type DrivingGameClientProps = {
   questions: readonly Question[];
 };
 
-function StatChip({ children }: { children: React.ReactNode }) {
-  return (
-    <span className="inline-flex items-center rounded-full border border-border bg-surface px-3 py-1.5 font-heading text-sm font-bold text-foreground">
-      {children}
-    </span>
-  );
-}
+const CORRECT_TO_WIN = 10;
+const MAX_MISTAKES = 3;
+const LOSE_ON_MISTAKE = MAX_MISTAKES + 1;
+const QUESTION_TIME_SECONDS = 45;
 
-function getAnswerText(question: Question, answerId: AnswerId): string {
-  const answer = question.answers.find((a) => a.id === answerId);
-  return answer ? `${answerId}. ${answer.text}` : answerId;
-}
-
-function getSceneState(status: GameStatus): "driving" | "stopped" | "success" {
-  if (status === "feedback") return "stopped";
-  if (status === "finished") return "success";
-  return "driving";
-}
+const GAME_STATS_STORAGE_KEY = "cero-fallos:driving-game-stats:v1";
 
 const CORRECT_PHRASES = [
   "Muy bien. Seguimos.",
-  "Bien hecho. Seguimos.",
+  "Correcto. Mantén la atención.",
+  "Bien. Seguimos en ruta.",
 ] as const;
 
-function getPlayingDialogue(
-  status: GameStatus,
-  question: Question,
+type TimeRemainingBucket = "0" | "1-10" | "11-30" | "31-45";
+
+function getTimeRemainingBucket(seconds: number): TimeRemainingBucket {
+  if (seconds <= 0) return "0";
+  if (seconds <= 10) return "1-10";
+  if (seconds <= 30) return "11-30";
+  return "31-45";
+}
+
+function getDriveStatus(
+  phase: GamePhase,
+  lastOutcome: AnswerOutcome,
+): DriveStatus {
+  if (
+    phase === "answer_feedback" &&
+    (lastOutcome === "wrong" || lastOutcome === "timeout")
+  ) {
+    return "stopped";
+  }
+  if (phase === "won") return "finished";
+  if (phase === "lost" || phase === "finished" || phase === "intro") {
+    return "stopped";
+  }
+  return "moving";
+}
+
+function getInstructorBubbleMessage(
+  phase: GamePhase,
+  question: Question | undefined,
   questionIndex: number,
-): DrivingDialogue | null {
-  if (status === "playing") return null;
+  lastOutcome: AnswerOutcome,
+): string | undefined {
+  if (phase !== "answer_feedback" || !question) return undefined;
 
-  if (status === "correct") {
-    return {
-      tone: "positive",
-      speaker: "instructor",
-      text: CORRECT_PHRASES[questionIndex % CORRECT_PHRASES.length],
-    };
+  if (lastOutcome === "correct") {
+    return CORRECT_PHRASES[questionIndex % CORRECT_PHRASES.length];
   }
-
-  if (status === "feedback") {
-    const correctAnswerText = getAnswerText(
-      question,
-      question.correctAnswerId,
-    );
-    return {
-      tone: "warning",
-      speaker: "instructor",
-      title: "Instructor",
-      correctAnswer: `La correcta es: ${correctAnswerText}`,
-      explanation: question.explanation,
-    };
+  if (lastOutcome === "wrong") {
+    return `Cuidado. La correcta era ${question.correctAnswerId}.`;
   }
+  if (lastOutcome === "timeout") {
+    return "Se acabó el tiempo.";
+  }
+  return undefined;
+}
 
-  return null;
+function getInstructorTone(lastOutcome: AnswerOutcome): InstructorTone {
+  if (lastOutcome === "correct") return "success";
+  if (lastOutcome === "wrong" || lastOutcome === "timeout") return "warning";
+  return "neutral";
+}
+
+// GameTopBar kept from earlier iterations but unused in the arcade UI shell.
+
+function ArcadeHudBar({
+  correctCount,
+  wrongCount,
+  progress,
+  timeLeft,
+  questionLabel,
+  questionCount,
+  show,
+}: {
+  correctCount: number;
+  wrongCount: number;
+  progress: number;
+  timeLeft?: number;
+  questionLabel?: number;
+  questionCount?: number;
+  show: boolean;
+}) {
+  if (!show) return null;
+  const timerUrgent = timeLeft !== undefined && timeLeft <= 10;
+  return (
+    <div className="arcade-hud" role="status" aria-live="off">
+      <div className="arcade-hud-inner">
+        <Link href="/" className="arcade-hud-exit" aria-label="Salir al inicio">
+          <span aria-hidden="true">←</span>
+          <span>Salir</span>
+        </Link>
+
+        <div className="arcade-hud-stats-inline" aria-label="Estado de la ruta">
+          <div className="arcade-chip arcade-chip--success">
+            <span className="arcade-chip-label">Correctas</span>
+            <span className="arcade-chip-value tabular-nums">
+              {correctCount}/{CORRECT_TO_WIN}
+            </span>
+          </div>
+          <div className="arcade-chip arcade-chip--danger">
+            <span className="arcade-chip-label">Fallos</span>
+            <span className="arcade-chip-value tabular-nums">
+              {wrongCount}/{MAX_MISTAKES}
+            </span>
+          </div>
+          <div className="arcade-chip arcade-chip--info">
+            <span className="arcade-chip-label">Ruta</span>
+            <span className="arcade-chip-value tabular-nums">{progress}%</span>
+          </div>
+          <div
+            className={`arcade-chip ${timerUrgent ? "arcade-chip--urgent" : "arcade-chip--time"}`}
+          >
+            <span className="arcade-chip-label">Tiempo</span>
+            <span className="arcade-chip-value tabular-nums">
+              {timeLeft !== undefined ? `${timeLeft}s` : "—"}
+            </span>
+          </div>
+        </div>
+
+        {questionLabel && questionCount ? (
+          <div className="arcade-hud-question tabular-nums">
+            <span className="arcade-hud-question-long">Pregunta </span>
+            {questionLabel}/{questionCount}
+          </div>
+        ) : (
+          <div className="arcade-hud-question" aria-hidden />
+        )}
+      </div>
+    </div>
+  );
 }
 
 export function DrivingGameClient({ questions }: DrivingGameClientProps) {
   const questionCount = questions.length;
 
+  // Important: initial state MUST match the server render to avoid
+  // hydration mismatches. We read localStorage only after mount.
+  const [localStats, setLocalStats] = useState<{
+    bestCorrect: number | null;
+    lastCorrect: number | null;
+  }>({ bestCorrect: null, lastCorrect: null });
+
+  useEffect(() => {
+    try {
+      const raw = window.localStorage.getItem(GAME_STATS_STORAGE_KEY);
+      if (!raw) return;
+      const parsed = JSON.parse(raw) as unknown;
+      if (!parsed || typeof parsed !== "object") return;
+      const best = (parsed as { bestCorrect?: unknown }).bestCorrect;
+      const last = (parsed as { lastCorrect?: unknown }).lastCorrect;
+      const next = {
+        bestCorrect: typeof best === "number" ? best : null,
+        lastCorrect: typeof last === "number" ? last : null,
+      };
+      if (next.bestCorrect !== null || next.lastCorrect !== null) {
+        // eslint-disable-next-line react-hooks/set-state-in-effect
+        setLocalStats(next);
+      }
+    } catch {
+      // ignore localStorage errors
+    }
+  }, []);
+
+  const [phase, setPhase] = useState<GamePhase>("intro");
   const [currentIndex, setCurrentIndex] = useState(0);
   const [selectedAnswerId, setSelectedAnswerId] = useState<AnswerId | null>(
     null,
   );
-  const [answers, setAnswers] = useState<Record<string, AnswerId>>({});
-  const [status, setStatus] = useState<GameStatus>("playing");
-  const [lastAnswerCorrect, setLastAnswerCorrect] = useState<boolean | null>(
-    null,
-  );
+  const [correctCount, setCorrectCount] = useState(0);
+  const [wrongCount, setWrongCount] = useState(0);
+  const [questionsAnswered, setQuestionsAnswered] = useState(0);
+  const [lastOutcome, setLastOutcome] = useState<AnswerOutcome>(null);
+  const [timeLeft, setTimeLeft] = useState(QUESTION_TIME_SECONDS);
 
   const nextButtonRef = useRef<HTMLButtonElement | null>(null);
   const startedTrackedRef = useRef(false);
   const completedTrackedRef = useRef(false);
+  const answerLockRef = useRef(false);
+
+  const phaseRef = useRef(phase);
+  const currentIndexRef = useRef(currentIndex);
+  const correctCountRef = useRef(correctCount);
+  const wrongCountRef = useRef(wrongCount);
+  const handleTimeoutRef = useRef<() => void>(() => {});
+
+  useEffect(() => {
+    phaseRef.current = phase;
+    currentIndexRef.current = currentIndex;
+    correctCountRef.current = correctCount;
+    wrongCountRef.current = wrongCount;
+  }, [phase, currentIndex, correctCount, wrongCount]);
 
   const currentQuestion = questions[currentIndex];
-  const isLastQuestion = currentIndex === questionCount - 1;
+  const progress = Math.min(
+    100,
+    Math.round((correctCount / CORRECT_TO_WIN) * 100),
+  );
 
-  const answeredCount = Object.keys(answers).length;
-  const progress =
-    questionCount === 0
-      ? 0
-      : Math.round((answeredCount / questionCount) * 100);
+  const canAnswer = phase === "driving" && selectedAnswerId === null;
+  const isNegativeOutcome =
+    lastOutcome === "wrong" || lastOutcome === "timeout";
 
-  const scoreStats = useMemo(() => {
-    let correct = 0;
-    for (const question of questions) {
-      const selected = answers[question.id];
-      if (selected && selected === question.correctAnswerId) {
-        correct += 1;
-      }
-    }
-    const wrong = answeredCount - correct;
-    const percentage =
-      questionCount === 0
-        ? 0
-        : Math.round((correct / questionCount) * 100);
-    return { correct, wrong, percentage };
-  }, [answers, questions, answeredCount, questionCount]);
-
-  const canAnswer = status === "playing" && selectedAnswerId === null;
-  const sceneState = getSceneState(status);
+  function resetGame() {
+    // Reset full client state so "play again" works without a remount.
+    setPhase("intro");
+    setCurrentIndex(0);
+    setSelectedAnswerId(null);
+    setCorrectCount(0);
+    setWrongCount(0);
+    setQuestionsAnswered(0);
+    setLastOutcome(null);
+    setTimeLeft(QUESTION_TIME_SECONDS);
+    startedTrackedRef.current = false;
+    completedTrackedRef.current = false;
+    answerLockRef.current = false;
+  }
 
   useEffect(() => {
-    if (startedTrackedRef.current) return;
-    startedTrackedRef.current = true;
-    trackDrivingGameStarted({ total: questionCount });
-  }, [questionCount]);
-
-  useEffect(() => {
-    if (status !== "finished" || completedTrackedRef.current) return;
-    completedTrackedRef.current = true;
-    trackDrivingGameCompleted({
-      total: questionCount,
-      correct: scoreStats.correct,
-      wrong: scoreStats.wrong,
-      percentage: scoreStats.percentage,
-      passedRoute: scoreStats.wrong < 3,
-    });
-  }, [status, questionCount, scoreStats]);
-
-  useEffect(() => {
-    if (status !== "correct" && status !== "feedback") return;
+    if (phase !== "answer_feedback") return;
     nextButtonRef.current?.focus({ preventScroll: true });
-  }, [status, currentIndex]);
+  }, [phase, currentIndex]);
 
-  function selectAnswer(answerId: AnswerId) {
-    if (!currentQuestion || !canAnswer) return;
+  const handleTimeout = useCallback(() => {
+    if (phaseRef.current !== "driving" || answerLockRef.current) return;
 
-    const isCorrect = answerId === currentQuestion.correctAnswerId;
+    const question = questions[currentIndexRef.current];
+    if (!question) return;
 
-    setAnswers((prev) => ({ ...prev, [currentQuestion.id]: answerId }));
-    setSelectedAnswerId(answerId);
-    setLastAnswerCorrect(isCorrect);
+    answerLockRef.current = true;
+    setLastOutcome("timeout");
+    setWrongCount((w) => w + 1);
+    setQuestionsAnswered((a) => a + 1);
 
     trackDrivingGameAnswered({
-      questionId: currentQuestion.id,
-      topic: currentQuestion.topic,
-      isCorrect,
-      index: currentIndex,
+      questionIndex: currentIndexRef.current,
+      outcome: "timeout",
+      correctCount: correctCountRef.current,
+      wrongCount: wrongCountRef.current + 1,
+      timeRemainingBucket: "0",
+    });
+    recordPracticeDay();
+    setPhase("answer_feedback");
+  }, [questions]);
+
+  useEffect(() => {
+    handleTimeoutRef.current = handleTimeout;
+  }, [handleTimeout]);
+
+  useEffect(() => {
+    if (phase !== "driving" || !currentQuestion) return;
+
+    answerLockRef.current = false;
+    let fired = false;
+
+    const id = window.setInterval(() => {
+      setTimeLeft((prev) => {
+        if (prev <= 1) {
+          window.clearInterval(id);
+          if (!fired) {
+            fired = true;
+            handleTimeoutRef.current();
+          }
+          return 0;
+        }
+        return prev - 1;
+      });
+    }, 1000);
+
+    return () => window.clearInterval(id);
+  }, [phase, currentQuestion?.id]);
+
+  function startGame() {
+    if (!startedTrackedRef.current) {
+      startedTrackedRef.current = true;
+      trackDrivingGameStarted({
+        totalQuestionsLoaded: questionCount,
+        correctToWin: CORRECT_TO_WIN,
+        maxMistakes: MAX_MISTAKES,
+        total: questionCount,
+      });
+    }
+    setTimeLeft(QUESTION_TIME_SECONDS);
+    setPhase("driving");
+  }
+
+  function completeGame(result: "won" | "lost" | "finished") {
+    if (completedTrackedRef.current) return;
+    completedTrackedRef.current = true;
+    trackDrivingGameCompleted({
+      result,
+      correct: correctCount,
+      wrong: wrongCount,
+      questionsAnswered,
       total: questionCount,
+      passedRoute: result === "won",
+      timed: true,
+    });
+
+    if (typeof window !== "undefined") {
+      try {
+        const raw = window.localStorage.getItem(GAME_STATS_STORAGE_KEY);
+        const prev = raw ? (JSON.parse(raw) as unknown) : null;
+        const prevBest =
+          prev && typeof prev === "object"
+            ? (prev as { bestCorrect?: unknown }).bestCorrect
+            : undefined;
+        const bestCorrect =
+          typeof prevBest === "number" ? prevBest : 0;
+        const nextBest = Math.max(bestCorrect, correctCount);
+
+        window.localStorage.setItem(
+          GAME_STATS_STORAGE_KEY,
+          JSON.stringify({
+            bestCorrect: nextBest,
+            lastCorrect: correctCount,
+          }),
+        );
+        setLocalStats({ bestCorrect: nextBest, lastCorrect: correctCount });
+
+        if (nextBest !== bestCorrect) {
+          trackDrivingGameBestScoreUpdated({
+            correct: correctCount,
+            wrong: wrongCount,
+            result,
+          });
+        }
+      } catch {
+        // ignore localStorage errors
+      }
+    }
+  }
+
+  function selectAnswer(answerId: AnswerId) {
+    if (!currentQuestion || !canAnswer || answerLockRef.current) return;
+
+    answerLockRef.current = true;
+    const isCorrect = answerId === currentQuestion.correctAnswerId;
+    const bucket = getTimeRemainingBucket(timeLeft);
+
+    setSelectedAnswerId(answerId);
+    setLastOutcome(isCorrect ? "correct" : "wrong");
+    setQuestionsAnswered((a) => a + 1);
+
+    trackDrivingGameAnswered({
+      questionIndex: currentIndex,
+      outcome: isCorrect ? "correct" : "wrong",
+      correctCount: isCorrect ? correctCount + 1 : correctCount,
+      wrongCount: isCorrect ? wrongCount : wrongCount + 1,
+      timeRemainingBucket: bucket,
     });
 
     recordAnswer({
@@ -186,248 +408,478 @@ export function DrivingGameClient({ questions }: DrivingGameClientProps) {
     });
     recordPracticeDay();
 
-    setStatus(isCorrect ? "correct" : "feedback");
+    if (isCorrect) {
+      setCorrectCount((c) => c + 1);
+    } else {
+      setWrongCount((w) => w + 1);
+    }
+
+    setPhase("answer_feedback");
   }
 
   function goNext() {
-    if (status !== "correct" && status !== "feedback") return;
+    if (phase !== "answer_feedback") return;
 
     setSelectedAnswerId(null);
-    setLastAnswerCorrect(null);
+    const outcome = lastOutcome;
+    setLastOutcome(null);
+    answerLockRef.current = false;
 
-    if (isLastQuestion) {
-      setStatus("finished");
+    if (outcome === "correct" && correctCount >= CORRECT_TO_WIN) {
+      completeGame("won");
+      setPhase("won");
       return;
     }
 
-    setStatus("playing");
-    setCurrentIndex((i) => i + 1);
+    if (
+      (outcome === "wrong" || outcome === "timeout") &&
+      wrongCount >= LOSE_ON_MISTAKE
+    ) {
+      completeGame("lost");
+      setPhase("lost");
+      return;
+    }
+
+    const nextIndex = currentIndex + 1;
+    if (nextIndex >= questionCount) {
+      completeGame("finished");
+      setPhase("finished");
+      setCurrentIndex(nextIndex);
+      return;
+    }
+
+    setPhase("driving");
+    setCurrentIndex(nextIndex);
+    setTimeLeft(QUESTION_TIME_SECONDS);
   }
 
-  const wrongCount = scoreStats.wrong;
-  const passedRoute = wrongCount < 3;
+  const winShareText = `Completé una ruta de autoescuela en Cero Fallos: ${correctCount}/10 correctas.\nPractica el teórico en ${shareUrls.game}`;
+  const lossAllowShare = correctCount >= 8;
+  const finishedShareText = `Terminé una ruta de autoescuela en Cero Fallos.\nPractica el teórico en ${shareUrls.game}`;
 
-  if (status === "finished") {
-    const { correct: correctCount, wrong: wrongCountFinal } = scoreStats;
-    const shareText = `Completé una ruta de autoescuela en Cero Fallos: ${correctCount}/${questionCount} correctas.\nPractica el teórico en ${shareUrls.game}`;
+  const questionLabel =
+    phase === "driving" || phase === "answer_feedback"
+      ? Math.min(currentIndex + 1, questionCount)
+      : undefined;
 
-    return (
-      <main className="flex flex-1 flex-col">
-        <div className={`${shellClass} gap-4 pb-8`}>
-          <header className="space-y-2">
-            <h1 className="font-heading text-xl font-extrabold tracking-tight text-foreground sm:text-2xl">
-              {passedRoute ? "Ruta completada" : "Ruta terminada"}
-            </h1>
-          </header>
+  const instructorMessage = getInstructorBubbleMessage(
+    phase,
+    currentQuestion,
+    currentIndex,
+    lastOutcome,
+  );
+  const instructorTone = getInstructorTone(lastOutcome);
+  const driveStatus = getDriveStatus(phase, lastOutcome);
 
-          <div className="rounded-card border border-border bg-surface p-4 shadow-card">
-            <div className="mb-3 flex items-center justify-between gap-2">
-              <span className="font-heading text-sm font-bold text-foreground">
-                Ruta
-              </span>
-              <span className="font-heading text-sm font-bold tabular-nums text-foreground">
-                100%
-              </span>
-            </div>
-            <div
-              className="mb-3 h-2 overflow-hidden rounded-full bg-muted"
-              role="progressbar"
-              aria-valuenow={100}
-              aria-valuemin={0}
-              aria-valuemax={100}
-              aria-label="Progreso de la ruta"
-            >
-              <div className="h-full w-full rounded-full bg-primary" />
-            </div>
-            <div className={sceneClass}>
-              <DrivingScene progress={100} state="success" />
-            </div>
-          </div>
-
-          <ShareResultCard
-            title={passedRoute ? "Ruta completada" : "Ruta terminada"}
-            scoreLabel={`${correctCount}/${questionCount} correctas`}
-            description={
-              passedRoute
-                ? "Has completado una ruta de autoescuela en Cero Fallos."
-                : "Hay que repasar antes de salir a carretera."
-            }
-            hint={
-              passedRoute
-                ? "Buena ruta. Has llegado con menos de 3 fallos."
-                : `Has llegado con ${wrongCountFinal} ${wrongCountFinal === 1 ? "fallo" : "fallos"}. Conviene repasar antes del simulacro.`
-            }
-            tone={passedRoute ? "success" : "warning"}
-            shareText={shareText}
-            shareUrl={shareUrls.game}
-            source="game"
-            target="game"
-            analytics={{
-              correct: correctCount,
-              total: questionCount,
-              wrong: wrongCountFinal,
-              passed: passedRoute,
-            }}
-            primaryAction={{ label: "Jugar otra vez", href: "/jugar" }}
-            secondaryAction={{ label: "Hacer simulacro", href: "/test" }}
-          />
-
-          <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap">
-            <button
-              type="button"
-              onClick={() => window.location.reload()}
-              className={`${primaryButtonBaseClass} w-full sm:w-auto`}
-            >
-              Jugar otra vez
-            </button>
-            <Link href="/mistakes" className={secondaryLinkClass}>
-              Repasar fallos
-            </Link>
-          </div>
-        </div>
-      </main>
-    );
-  }
-
-  if (!currentQuestion) {
-    return null;
-  }
-
-  const dialogue = getPlayingDialogue(status, currentQuestion, currentIndex);
-  const showNextButton = status === "correct" || status === "feedback";
+  const showCockpit = phase === "driving" || phase === "answer_feedback";
+  const showHud = showCockpit;
 
   return (
-    <main className="flex flex-1 flex-col">
-      <div className={`${shellClass} pb-8`}>
-        <header className="space-y-3">
-          <div className="space-y-1">
-            <h1 className="font-heading text-xl font-extrabold tracking-tight text-foreground sm:text-2xl">
-              Ruta de autoescuela
-            </h1>
-            <p className="text-sm leading-relaxed text-muted-foreground sm:max-w-xl">
-              Responde preguntas del teórico para avanzar. Si fallas, el
-              instructor te corrige antes de seguir.
-            </p>
-          </div>
-          <div className="flex flex-wrap gap-2">
-            <StatChip>
-              Pregunta {currentIndex + 1}/{questionCount}
-            </StatChip>
-            <StatChip>Fallos {wrongCount}/3</StatChip>
-            <StatChip>Ruta {progress}%</StatChip>
-          </div>
-        </header>
+    <main className="game-page">
+      <section className="game-stage" aria-label="Escena de la ruta">
+        <DrivingScene
+          progress={progress}
+          driveStatus={driveStatus}
+          phase={phase}
+          correctCount={correctCount}
+          correctToWin={CORRECT_TO_WIN}
+          instructorMessage={instructorMessage}
+          instructorTone={instructorTone}
+        />
 
-        <div className="rounded-card border border-border bg-surface p-3 shadow-card sm:p-4">
-          <div className="mb-2 flex items-center justify-between gap-2">
-            <span className="font-heading text-sm font-bold text-foreground">
-              Ruta
-            </span>
-            <span className="font-heading text-sm font-bold tabular-nums text-foreground">
-              {progress}%
-            </span>
+        <ArcadeHudBar
+          correctCount={correctCount}
+          wrongCount={wrongCount}
+          progress={progress}
+          timeLeft={phase === "driving" ? timeLeft : undefined}
+          questionLabel={questionLabel}
+          questionCount={questionCount}
+          show={showHud}
+        />
+      </section>
+
+      {showCockpit && currentQuestion ? (
+        <section className="arcade-qa" aria-labelledby="game-question-heading">
+          <div className="arcade-hud-frame" role="group" aria-label="Pregunta y respuestas">
+            <div className="arcade-question-panel">
+              <div className="arcade-question-title">
+                {getTopicLabel(currentQuestion.topic)}
+              </div>
+              <p className="arcade-question-text">{currentQuestion.question}</p>
+            </div>
+
+            <ul className="arcade-answers" role="list" aria-label="Respuestas">
+              {currentQuestion.answers.map((answer) => {
+                const isSelected = selectedAnswerId === answer.id;
+                const isCorrectAnswer =
+                  answer.id === currentQuestion.correctAnswerId;
+                const hasAnswered =
+                  selectedAnswerId !== null || isNegativeOutcome;
+
+                let stateClass = answerOptionDefaultClass;
+                let badgeClass = answerOptionDefaultBadgeClass;
+
+                if (hasAnswered) {
+                  if (isSelected && lastOutcome === "correct") {
+                    stateClass = answerOptionCorrectClass;
+                    badgeClass = answerOptionCorrectBadgeClass;
+                  } else if (isSelected && lastOutcome === "wrong") {
+                    stateClass = answerOptionWrongClass;
+                    badgeClass = answerOptionWrongBadgeClass;
+                  } else if (
+                    isCorrectAnswer &&
+                    (lastOutcome === "wrong" || lastOutcome === "timeout")
+                  ) {
+                    stateClass = answerOptionCorrectRevealClass;
+                    badgeClass = answerOptionCorrectBadgeClass;
+                  } else {
+                    stateClass = answerOptionDimmedClass;
+                    badgeClass = answerOptionDefaultBadgeClass;
+                  }
+                }
+
+                return (
+                  <li key={answer.id}>
+                    <button
+                      type="button"
+                      onClick={() => selectAnswer(answer.id)}
+                      disabled={!canAnswer}
+                      aria-pressed={isSelected}
+                      className={`arcade-answer ${stateClass}`}
+                    >
+                      <span className={`arcade-answer-badge ${badgeClass}`}>
+                        {answer.id}
+                      </span>
+                      <span className="arcade-answer-text">{answer.text}</span>
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
           </div>
-          <div
-            className="mb-3 h-2 overflow-hidden rounded-full bg-muted"
-            role="progressbar"
-            aria-valuenow={progress}
-            aria-valuemin={0}
-            aria-valuemax={100}
-            aria-label="Progreso de la ruta"
-          >
-            <div
-              className="h-full rounded-full bg-primary transition-[width] duration-500 ease-out"
-              style={{ width: `${progress}%` }}
-            />
+        </section>
+      ) : null}
+
+      {phase === "answer_feedback" && currentQuestion ? (
+        <section className="arcade-instructor" aria-label="Instructor">
+          <div className="arcade-instructor-inner">
+            <div className="arcade-instructor-header">
+              <span className="arcade-instructor-label">INSTRUCTOR</span>
+              <span className="arcade-instructor-badge" aria-hidden />
+            </div>
+
+            <div className="arcade-instructor-body">
+              <div className="arcade-instructor-text" role="status" aria-live="polite">
+                <p className="arcade-instructor-line">
+                  {lastOutcome === "correct"
+                    ? "¡Bien hecho! Esa es la correcta. Seguimos."
+                    : lastOutcome === "wrong"
+                      ? `No es correcto. La correcta era ${currentQuestion.correctAnswerId}.`
+                      : "Se acabó el tiempo. Vamos a repasarlo."}
+                </p>
+                <p className="arcade-instructor-expl">
+                  {lastOutcome === "timeout"
+                    ? `La correcta era ${currentQuestion.correctAnswerId}. `
+                    : null}
+                  {currentQuestion.explanation}
+                </p>
+              </div>
+
+              <div className="arcade-instructor-portrait" aria-hidden>
+                <span className="arcade-instructor-portrait-initials">CF</span>
+              </div>
+            </div>
+
+            <div className="arcade-instructor-cta">
+              <button
+                ref={nextButtonRef}
+                type="button"
+                onClick={goNext}
+                className="arcade-next-button"
+              >
+                Siguiente pregunta <span aria-hidden="true">→</span>
+              </button>
+            </div>
           </div>
-          <div className={sceneClass}>
-            <DrivingScene
-              progress={progress}
-              state={sceneState}
-              dialogue={dialogue}
-            />
-          </div>
+        </section>
+      ) : phase === "driving" ? (
+        <div className="arcade-prompt" aria-hidden>
+          Elige la opción que consideres correcta
+        </div>
+      ) : null}
+
+      {phase === "intro" ? (
+        <IntroOverlay
+          onStart={startGame}
+          localStats={localStats}
+        />
+      ) : null}
+
+      {phase === "won" ? (
+        <ResultOverlay
+          title="Ruta completada"
+          description={`Llegaste a la meta con ${correctCount} correctas y ${wrongCount} fallos.`}
+          summary={{ correctCount, wrongCount, questionsAnswered }}
+          tone="success"
+          actions={
+            <>
+              <button
+                type="button"
+                onClick={resetGame}
+                className={`${primaryButtonBaseClass} w-full sm:w-auto`}
+              >
+                Jugar otra vez
+              </button>
+              <Link
+                href="/test"
+                className={`${secondaryControlClass} w-full sm:w-auto`}
+              >
+                Hacer simulacro
+              </Link>
+              <ShareButton
+                shareText={winShareText}
+                shareUrl={shareUrls.game}
+                source="game"
+                target="game"
+                variant="secondary"
+                analytics={{
+                  correct: correctCount,
+                  wrong: wrongCount,
+                  total: questionsAnswered,
+                  passed: true,
+                }}
+              />
+            </>
+          }
+        />
+      ) : null}
+
+      {phase === "lost" ? (
+        <ResultOverlay
+          title="Ruta interrumpida"
+          description="Cometiste 4 fallos. Conviene repasar antes de volver a intentarlo."
+          summary={{ correctCount, wrongCount, questionsAnswered }}
+          tone="warning"
+          actions={
+            <>
+              <Link
+                href="/mistakes"
+                className={`${primaryButtonBaseClass} w-full sm:w-auto`}
+              >
+                Repasar fallos
+              </Link>
+              <button
+                type="button"
+                onClick={resetGame}
+                className={`${secondaryControlClass} w-full sm:w-auto`}
+              >
+                Intentar otra vez
+              </button>
+              <Link
+                href="/practice"
+                className={`${secondaryControlClass} w-full sm:w-auto`}
+              >
+                Practicar preguntas
+              </Link>
+              {lossAllowShare ? (
+                <ShareButton
+                  shareText={`Estoy practicando el teórico del permiso B en Cero Fallos.\nPrueba la ruta de autoescuela en ${shareUrls.game}`}
+                  shareUrl={shareUrls.game}
+                  source="game"
+                  target="game"
+                  variant="secondary"
+                  analytics={{
+                    correct: correctCount,
+                    wrong: wrongCount,
+                    total: questionsAnswered,
+                    passed: false,
+                  }}
+                />
+              ) : null}
+            </>
+          }
+        />
+      ) : null}
+
+      {phase === "finished" ? (
+        <ResultOverlay
+          title="Ruta terminada"
+          description={`Respondiste ${correctCount} correctas y ${wrongCount} fallos.`}
+          summary={{ correctCount, wrongCount, questionsAnswered }}
+          tone="neutral"
+          actions={
+            <>
+              <button
+                type="button"
+                onClick={resetGame}
+                className={`${primaryButtonBaseClass} w-full sm:w-auto`}
+              >
+                Jugar otra vez
+              </button>
+              <Link
+                href="/practice"
+                className={`${secondaryControlClass} w-full sm:w-auto`}
+              >
+                Practicar preguntas
+              </Link>
+              <ShareButton
+                shareText={finishedShareText}
+                shareUrl={shareUrls.game}
+                source="game"
+                target="game"
+                variant="secondary"
+                analytics={{
+                  correct: correctCount,
+                  wrong: wrongCount,
+                  total: questionsAnswered,
+                  passed: false,
+                }}
+              />
+            </>
+          }
+        />
+      ) : null}
+    </main>
+  );
+}
+
+function IntroOverlay({
+  onStart,
+  localStats,
+}: {
+  onStart: () => void;
+  localStats: { bestCorrect: number | null; lastCorrect: number | null };
+}) {
+  return (
+    <div className="game-overlay" role="dialog" aria-modal="true">
+      <div className="game-overlay-panel">
+        <h1 className="game-overlay-title">Ruta de autoescuela</h1>
+        <p className="text-sm leading-relaxed text-muted-foreground">
+          Llega a 10 correctas antes de cometer 4 fallos. Si fallas, el
+          instructor detiene el coche y te explica la respuesta.
+        </p>
+        <div className="flex flex-wrap gap-1.5">
+          <span className="game-overlay-rule-chip">10 correctas</span>
+          <span className="game-overlay-rule-chip">3 fallos permitidos</span>
+          <span className="game-overlay-rule-chip">45s por pregunta</span>
         </div>
 
-        <section
-          className="flex flex-col gap-4 rounded-card border border-border bg-surface p-4 shadow-card sm:gap-5 sm:p-6"
-          aria-labelledby="question-heading"
+        <div
+          className="flex min-h-[2.25rem] flex-col gap-0.5 text-sm text-muted-foreground"
+          suppressHydrationWarning
         >
-          <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-muted-foreground">
-            <span
-              id="question-heading"
-              className="font-heading font-bold text-foreground"
-            >
-              Pregunta {currentIndex + 1}
-            </span>
-            <span>{getTopicLabel(currentQuestion.topic)}</span>
-          </div>
-
-          <p className="text-lg font-medium leading-relaxed text-foreground sm:text-xl">
-            {currentQuestion.question}
-          </p>
-
-          <ul className="flex flex-col gap-3" role="list">
-            {currentQuestion.answers.map((answer) => {
-              const isSelected = selectedAnswerId === answer.id;
-              const isCorrectAnswer =
-                answer.id === currentQuestion.correctAnswerId;
-              const hasAnswered = selectedAnswerId !== null;
-
-              let stateClass = answerOptionDefaultClass;
-              let badgeClass = answerOptionDefaultBadgeClass;
-
-              if (hasAnswered) {
-                if (isSelected && lastAnswerCorrect) {
-                  stateClass = answerOptionCorrectClass;
-                  badgeClass = answerOptionCorrectBadgeClass;
-                } else if (isSelected && !lastAnswerCorrect) {
-                  stateClass = answerOptionWrongClass;
-                  badgeClass = answerOptionWrongBadgeClass;
-                } else if (isCorrectAnswer && !lastAnswerCorrect) {
-                  stateClass = answerOptionCorrectRevealClass;
-                  badgeClass = answerOptionCorrectBadgeClass;
-                } else {
-                  stateClass = answerOptionDimmedClass;
-                  badgeClass = answerOptionDefaultBadgeClass;
-                }
-              }
-
-              return (
-                <li key={answer.id}>
-                  <button
-                    type="button"
-                    onClick={() => selectAnswer(answer.id)}
-                    disabled={!canAnswer}
-                    aria-pressed={isSelected}
-                    className={`flex min-h-11 w-full items-start gap-3 rounded-xl border px-4 py-3.5 text-left text-base transition-colors disabled:cursor-default sm:gap-4 sm:py-4 ${stateClass}`}
-                  >
-                    <span className={badgeClass}>{answer.id}</span>
-                    <span className="min-w-0 flex-1 pt-0.5 leading-relaxed text-foreground">
-                      {answer.text}
-                    </span>
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
-
-          {showNextButton ? (
-            <button
-              ref={nextButtonRef}
-              type="button"
-              onClick={goNext}
-              className={`${primaryButtonBaseClass} mt-2 w-full`}
-            >
-              {status === "feedback"
-                ? "Entendido, seguimos"
-                : isLastQuestion
-                  ? "Ver resultado"
-                  : "Siguiente"}
-            </button>
+          {localStats.lastCorrect !== null ? (
+            <p>
+              Última ruta:{" "}
+              <span className="font-heading font-bold text-foreground">
+                {localStats.lastCorrect}/10
+              </span>
+            </p>
           ) : null}
-        </section>
+          {localStats.bestCorrect !== null ? (
+            <p>
+              Mejor ruta en este navegador:{" "}
+              <span className="font-heading font-bold text-foreground">
+                {Math.min(10, localStats.bestCorrect)}/10
+              </span>
+            </p>
+          ) : null}
+        </div>
+
+        <button
+          type="button"
+          onClick={onStart}
+          className={`${primaryButtonBaseClass} w-full`}
+          autoFocus
+        >
+          Empezar ruta
+        </button>
+
+        <div className="flex flex-col gap-2 sm:flex-row">
+          <Link
+            href="/practice"
+            className={`${secondaryControlClass} w-full sm:flex-1`}
+          >
+            Practicar normal
+          </Link>
+          <Link
+            href="/test"
+            className={`${secondaryControlClass} w-full sm:flex-1`}
+          >
+            Hacer simulacro
+          </Link>
+        </div>
+
+        <Link
+          href="/"
+          className="text-center text-xs font-semibold text-muted-foreground underline-offset-2 hover:underline"
+        >
+          Salir al inicio
+        </Link>
       </div>
-    </main>
+    </div>
+  );
+}
+
+function ResultOverlay({
+  title,
+  description,
+  summary,
+  tone,
+  actions,
+}: {
+  title: string;
+  description: string;
+  summary: {
+    correctCount: number;
+    wrongCount: number;
+    questionsAnswered: number;
+  };
+  tone: "success" | "warning" | "neutral";
+  actions: React.ReactNode;
+}) {
+  const toneStripClass =
+    tone === "success"
+      ? "bg-success"
+      : tone === "warning"
+        ? "bg-primary"
+        : "bg-border-strong";
+  return (
+    <div className="game-overlay" role="dialog" aria-modal="true">
+      <div className="game-overlay-panel">
+        <div className={`h-1 w-12 rounded-full ${toneStripClass}`} aria-hidden />
+        <h2 className="game-overlay-title">{title}</h2>
+        <p className="text-sm leading-relaxed text-muted-foreground">
+          {description}
+        </p>
+        <dl className="grid grid-cols-3 gap-2 rounded-xl border border-border bg-muted/40 px-3 py-2 text-sm">
+          <div className="flex flex-col items-start gap-0.5">
+            <dt className="text-xs text-muted-foreground">Correctas</dt>
+            <dd className="font-heading font-bold tabular-nums text-foreground">
+              {summary.correctCount}
+            </dd>
+          </div>
+          <div className="flex flex-col items-start gap-0.5">
+            <dt className="text-xs text-muted-foreground">Fallos</dt>
+            <dd className="font-heading font-bold tabular-nums text-foreground">
+              {summary.wrongCount}
+            </dd>
+          </div>
+          <div className="flex flex-col items-start gap-0.5">
+            <dt className="text-xs text-muted-foreground">Respondidas</dt>
+            <dd className="font-heading font-bold tabular-nums text-foreground">
+              {summary.questionsAnswered}
+            </dd>
+          </div>
+        </dl>
+        <div className="flex flex-col gap-2">{actions}</div>
+        <Link
+          href="/"
+          className="text-center text-xs font-semibold text-muted-foreground underline-offset-2 hover:underline"
+        >
+          Salir al inicio
+        </Link>
+      </div>
+    </div>
   );
 }

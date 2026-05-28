@@ -1,5 +1,8 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { siteConfig } from "@/lib/site";
 
 const linkGroups = [
@@ -41,6 +44,8 @@ const linkGroups = [
 ] as const;
 
 export function AppFooter() {
+  const pathname = usePathname();
+  if (pathname === "/jugar") return null;
   const year = new Date().getFullYear();
 
   return (

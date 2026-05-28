@@ -33,6 +33,8 @@ export type ShareResultCardProps = {
     label: string;
     href: string;
   };
+  /** Hide share CTA on low-priority result screens (e.g. game loss). */
+  showShare?: boolean;
 };
 
 const toneClasses = {
@@ -62,6 +64,7 @@ export function ShareResultCard({
   referralLine,
   primaryAction,
   secondaryAction,
+  showShare = true,
 }: ShareResultCardProps) {
   return (
     <section
@@ -95,13 +98,15 @@ export function ShareResultCard({
         ) : null}
       </div>
 
-      <ShareButton
-        shareText={shareText}
-        shareUrl={shareUrl}
-        source={source}
-        target={target}
-        analytics={analytics}
-      />
+      {showShare ? (
+        <ShareButton
+          shareText={shareText}
+          shareUrl={shareUrl}
+          source={source}
+          target={target}
+          analytics={analytics}
+        />
+      ) : null}
 
       {primaryAction || secondaryAction ? (
         <div className="flex flex-col gap-2">

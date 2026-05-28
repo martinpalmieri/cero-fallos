@@ -130,28 +130,59 @@ export function trackMistakesCompleted(args: {
   trackEvent("mistakes_completed", args);
 }
 
-export function trackDrivingGameStarted(args: { total: number }): void {
+export function trackDrivingGameStarted(args: {
+  /** Legacy */
+  total?: number;
+  /** New foundation */
+  totalQuestionsLoaded?: number;
+  correctToWin?: number;
+  maxMistakes?: number;
+}): void {
   trackEvent("driving_game_started", args);
 }
 
 export function trackDrivingGameAnswered(args: {
-  questionId: string;
-  topic: string;
-  isCorrect: boolean;
-  index: number;
-  total: number;
+  /**
+   * Keep legacy fields optional for backward compatibility.
+   * New game foundation should prefer outcome/counters instead of question details.
+   */
+  questionId?: string;
+  topic?: string;
+  isCorrect?: boolean;
+  index?: number;
+  total?: number;
+  questionIndex?: number;
+  outcome?: "correct" | "wrong" | "timeout";
+  correctCount?: number;
+  wrongCount?: number;
+  timeRemainingBucket?: "0" | "1-10" | "11-30" | "31-45";
 }): void {
   trackEvent("driving_game_answered", args);
 }
 
 export function trackDrivingGameCompleted(args: {
-  total: number;
+  /**
+   * Keep legacy fields optional for backward compatibility.
+   * New game foundation should prefer result/counters.
+   */
+  total?: number;
   correct: number;
   wrong: number;
-  percentage: number;
-  passedRoute: boolean;
+  percentage?: number;
+  passedRoute?: boolean;
+  result?: "won" | "lost" | "finished";
+  questionsAnswered?: number;
+  timed?: boolean;
 }): void {
   trackEvent("driving_game_completed", args);
+}
+
+export function trackDrivingGameBestScoreUpdated(args: {
+  correct: number;
+  wrong: number;
+  result: "won" | "lost" | "finished";
+}): void {
+  trackEvent("driving_game_best_score_updated", args);
 }
 
 export function trackFirstCarQuizStarted(): void {

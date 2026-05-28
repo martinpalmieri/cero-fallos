@@ -1,76 +1,78 @@
-export type DrivingSceneState = "driving" | "stopped" | "success";
+export type DriveStatus = "moving" | "stopped" | "finished";
 
-export type DrivingDialogue = {
-  tone: "positive" | "warning" | "success";
-  speaker: "instructor";
-  title?: string;
-  text?: string;
-  correctAnswer?: string;
-  explanation?: string;
-};
+export type InstructorTone = "neutral" | "success" | "warning" | "finish";
 
-type DrivingSceneProps = {
+export type GameScenePhase =
+  | "intro"
+  | "driving"
+  | "answer_feedback"
+  | "won"
+  | "lost"
+  | "finished";
+
+export type DrivingSceneProps = {
   progress: number;
-  state: DrivingSceneState;
-  dialogue?: DrivingDialogue | null;
+  driveStatus: DriveStatus;
+  phase: GameScenePhase;
+  correctCount: number;
+  correctToWin: number;
+  instructorMessage?: string;
+  instructorTone?: InstructorTone;
+  className?: string;
 };
 
-const bubbleToneStyles: Record<
-  DrivingDialogue["tone"],
-  { container: string; label: string }
+const bubbleToneClasses: Record<
+  InstructorTone,
+  { box: string; pointer: string }
 > = {
-  positive: {
-    container: "rounded-2xl border border-success/30 bg-success-soft p-3",
-    label: "text-success",
-  },
-  warning: {
-    container: "rounded-2xl border border-primary/40 bg-warning-soft p-3",
-    label: "text-foreground",
+  neutral: {
+    box: "border-border bg-surface text-foreground",
+    pointer: "border-t-surface",
   },
   success: {
-    container: "rounded-2xl border border-success/30 bg-success-soft p-3",
-    label: "text-success",
+    box: "border-success/40 bg-success-soft text-foreground",
+    pointer: "border-t-[var(--color-success-soft)]",
+  },
+  warning: {
+    box: "border-primary/50 bg-warning-soft text-foreground",
+    pointer: "border-t-[var(--color-warning-soft)]",
+  },
+  finish: {
+    box: "border-success/40 bg-success-soft text-foreground",
+    pointer: "border-t-[var(--color-success-soft)]",
   },
 };
 
-function InstructorBubble({ dialogue }: { dialogue: DrivingDialogue }) {
-  const styles = bubbleToneStyles[dialogue.tone];
-  const hasStructuredFeedback =
-    dialogue.correctAnswer !== undefined || dialogue.explanation !== undefined;
+function InstructorBubble({
+  message,
+  tone,
+}: {
+  message: string;
+  tone: InstructorTone;
+}) {
+  const styles = bubbleToneClasses[tone];
 
   return (
     <div
-      role="status"
-      aria-live="polite"
-      className="absolute bottom-[calc(100%+4px)] left-1/2 z-20 w-[min(14rem,calc(100%-0.75rem))] -translate-x-1/2 sm:left-[78%] sm:w-[min(18rem,calc(100vw-2rem))] sm:-translate-x-[80%]"
+      className="instructor-bubble absolute bottom-[calc(100%+8px)] left-1/2 z-30 w-[min(15rem,calc(100vw-2rem))] -translate-x-[18%] sm:left-auto sm:right-[-10%] sm:w-[min(20rem,360px)] sm:translate-x-0"
+      aria-hidden="true"
     >
-      <div className={styles.container}>
-        {dialogue.title ? (
-          <p
-            className={`mb-1 text-[10px] font-bold uppercase tracking-wide sm:text-xs ${styles.label}`}
-          >
-            {dialogue.title}
+      <div
+        className={`instructor-bubble-panel relative rounded-xl border px-3 py-2 shadow-soft sm:px-3.5 sm:py-2.5 ${styles.box}`}
+      >
+        <div className="flex items-start gap-2.5 sm:gap-3">
+          <div
+            className="instructor-bubble-avatar mt-0.5 h-9 w-9 shrink-0 rounded-md border border-border-strong bg-black sm:h-10 sm:w-10"
+            aria-hidden="true"
+          />
+          <p className="font-heading text-[12px] font-bold leading-snug sm:text-sm">
+            {message}
           </p>
-        ) : null}
-        {hasStructuredFeedback ? (
-          <div className="max-h-[72px] space-y-1 overflow-y-auto sm:max-h-[100px]">
-            {dialogue.correctAnswer ? (
-              <p className="text-[10px] font-semibold leading-snug text-foreground sm:text-xs">
-                <span className="text-danger">Incorrecta.</span>{" "}
-                {dialogue.correctAnswer}
-              </p>
-            ) : null}
-            {dialogue.explanation ? (
-              <p className="text-[10px] leading-snug text-muted-foreground sm:text-xs">
-                {dialogue.explanation}
-              </p>
-            ) : null}
-          </div>
-        ) : (
-          <p className="text-[10px] font-semibold leading-snug text-foreground sm:text-xs">
-            {dialogue.text}
-          </p>
-        )}
+        </div>
+        <span
+          className={`instructor-bubble-pointer absolute -bottom-1.5 right-[22%] h-0 w-0 border-x-[6px] border-t-[7px] border-x-transparent sm:right-[26%] ${styles.pointer}`}
+          aria-hidden="true"
+        />
       </div>
     </div>
   );
@@ -78,63 +80,77 @@ function InstructorBubble({ dialogue }: { dialogue: DrivingDialogue }) {
 
 export function DrivingScene({
   progress,
-  state,
-  dialogue = null,
+  driveStatus,
+  phase,
+  correctCount,
+  correctToWin,
+  instructorMessage,
+  instructorTone = "neutral",
+  className = "",
 }: DrivingSceneProps) {
   const clampedProgress = Math.min(100, Math.max(0, progress));
-  const isMoving = state === "driving";
-  const isFinish = state === "success";
-  const showDialogue = Boolean(dialogue && !isFinish);
+  const isMoving = driveStatus === "moving";
+  const isFinishedVisual = driveStatus === "finished";
+  const isFinalStretch = correctCount >= Math.max(0, correctToWin - 1);
+  const showFinishBanner = isFinishedVisual || phase === "won" || isFinalStretch;
+  const showInstructorBubble =
+    Boolean(instructorMessage) && phase === "answer_feedback";
 
-  const routeScale = isFinish ? 1.07 : 1.04 + clampedProgress * 0.00055;
-  const routeLift = isFinish ? 10 : clampedProgress * 0.16;
+  const routeScale = isFinishedVisual
+    ? 1.07
+    : 1.04 + clampedProgress * 0.00055;
+  const routeLift = isFinishedVisual ? 10 : clampedProgress * 0.16;
 
   return (
-    <div className="relative h-full min-h-0 w-full shrink-0 overflow-hidden rounded-xl bg-[#5a6a72]">
-      <div className="absolute inset-0 overflow-hidden">
+    <div
+      className={`game-scene-frame relative w-full overflow-hidden ${className}`}
+    >
+      <div
+        className="absolute inset-0 overflow-hidden bg-[#5a6a72]"
+        aria-hidden="true"
+      >
         <img
           src="/game/coastal-road-bg.png"
           alt=""
-          aria-hidden="true"
-          width={1280}
-          height={720}
+          width={960}
+          height={540}
           decoding="async"
           fetchPriority="high"
           loading="eager"
-          className="pixelated absolute inset-0 h-full w-full object-cover object-bottom transition-transform duration-[1400ms] ease-out"
+          className={`pixelated absolute inset-0 h-full w-full object-cover object-[center_90%] transition-transform duration-[1400ms] ease-out ${isMoving ? "road-moving" : ""}`}
           style={{
             transform: `scale(${routeScale}) translateY(-${routeLift}%)`,
-            transformOrigin: "center 88%",
+            transformOrigin: "center 90%",
           }}
         />
       </div>
 
-      {isFinish ? (
+      {showFinishBanner ? (
         <img
-          src="/game/finish-banner.png?v=2"
+          src="/game/finish-banner.png"
           alt=""
-          aria-hidden="true"
           width={560}
-          height={200}
+          height={178}
           decoding="async"
           loading="lazy"
-          className="pixelated absolute left-1/2 top-[9%] z-[5] h-auto w-[46%] max-w-[240px] -translate-x-1/2 sm:top-[11%] sm:max-w-[280px]"
+          className="pixelated absolute left-1/2 top-[12%] z-[5] h-auto w-[44%] max-w-[260px] -translate-x-1/2 sm:top-[14%] sm:max-w-[320px]"
         />
       ) : null}
 
       <div
-        className={`absolute bottom-0 left-1/2 w-[26%] min-w-[88px] max-w-[118px] sm:max-w-[136px] md:max-w-[150px] ${showDialogue ? "z-30" : "z-10"} ${isMoving ? "car-driving" : "-translate-x-1/2"} ${state === "stopped" ? "car-stopped" : ""}`}
+        className={`absolute left-1/2 z-10 w-[42%] min-w-[140px] max-w-[220px] sm:w-[30%] sm:max-w-[280px] ${isMoving ? "car-driving" : "-translate-x-1/2"} ${driveStatus === "stopped" ? "car-stopped" : ""}`}
+        style={{ bottom: "calc(env(safe-area-inset-bottom, 0px))" }}
+        aria-hidden="true"
       >
-        {showDialogue && dialogue ? (
-          <InstructorBubble dialogue={dialogue} />
+        {showInstructorBubble && instructorMessage ? (
+          <InstructorBubble message={instructorMessage} tone={instructorTone} />
         ) : null}
-        <div className="overflow-hidden [clip-path:inset(0_0_5px_0)]">
+        <div className="overflow-hidden">
           <img
             src="/game/driving-school-car.png"
             alt=""
-            aria-hidden="true"
             width={400}
-            height={320}
+            height={365}
             decoding="async"
             loading="eager"
             className="pixelated block h-auto w-full"

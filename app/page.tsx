@@ -158,7 +158,7 @@ export default function Home() {
           />
           <ModeCard
             title="Ruta de autoescuela"
-            description="Convierte el repaso en un trayecto: responde preguntas para avanzar y deja que el instructor te corrija cuando falles."
+            description="Responde preguntas para avanzar por una ruta. Si fallas, el instructor detiene el coche y te explica la respuesta."
             href="/jugar"
             icon="route"
           />

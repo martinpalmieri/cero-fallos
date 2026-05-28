@@ -15,11 +15,11 @@ const navLinks = [
 
 export function AppHeader() {
   const pathname = usePathname();
+  if (pathname === "/jugar") return null;
   const isExamPage =
     pathname === "/test" ||
     pathname === "/practice" ||
-    pathname === "/mistakes" ||
-    pathname === "/jugar";
+    pathname === "/mistakes";
 
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-background/85 backdrop-blur">
