@@ -1,12 +1,16 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import {
   trackDrivingGameAnswered,
   trackDrivingGameCompleted,
   trackDrivingGameStarted,
 } from "@/lib/analytics/events";
+import {
+  DOM_BUTTON_REGISTRY_KEY,
+  type DomButtonState,
+} from "@/lib/game/domButton";
 import {
   applyGameDisplayScale,
   createDrivingGame,
@@ -28,36 +32,41 @@ type DrivingPhaserGameProps = {
   questions: GameQuestion[];
 };
 
-function isCoarsePointerDevice(): boolean {
-  if (typeof window === "undefined") return false;
-  return window.matchMedia("(pointer: coarse)").matches;
-}
-
 export default function DrivingPhaserGame({ questions }: DrivingPhaserGameProps) {
   const frameRef = useRef<HTMLDivElement>(null);
   const gameRef = useRef<ReturnType<typeof createDrivingGame> | null>(null);
   const scaleSnapshotRef = useRef<DisplayScaleSnapshot | undefined>(undefined);
   const [loadError, setLoadError] = useState(false);
-  const [showTouchStart, setShowTouchStart] = useState(false);
+  const [domButtons, setDomButtons] = useState<DomButtonState[]>([]);
 
-  const hideTouchStart = useCallback(() => {
-    setShowTouchStart(false);
+  const syncDomButtons = useCallback(() => {
+    const game = gameRef.current;
+    if (!game) {
+      setDomButtons([]);
+      return;
+    }
+    const buttons =
+      (game.registry.get(DOM_BUTTON_REGISTRY_KEY) as DomButtonState[] | undefined) ??
+      [];
+    setDomButtons(buttons);
   }, []);
 
-  const handleTouchStart = useCallback(() => {
-    const game = gameRef.current;
-    if (!game) return;
-    const scene = game.scene.getScene("DriveScene");
-    if (scene instanceof DriveScene) {
-      scene.startGameFromDom();
-    }
-    hideTouchStart();
-  }, [hideTouchStart]);
+  const handleDomButtonClick = useCallback(
+    (token: number) => {
+      const game = gameRef.current;
+      if (!game) return;
+      const scene = game.scene.getScene("DriveScene");
+      if (scene instanceof DriveScene) {
+        scene.invokeDomButton(token);
+      }
+      syncDomButtons();
+    },
+    [syncDomButtons],
+  );
 
   const buildAnalytics = useCallback((): GameAnalyticsCallbacks => {
     return {
       onStarted: (args) => {
-        hideTouchStart();
         trackDrivingGameStarted({
           version: args.version,
           questionCount: args.questionCount,
@@ -88,7 +97,7 @@ export default function DrivingPhaserGame({ questions }: DrivingPhaserGameProps)
         });
       },
     };
-  }, [hideTouchStart]);
+  }, []);
 
   useEffect(() => {
     const frameEl = frameRef.current;
@@ -122,6 +131,7 @@ export default function DrivingPhaserGame({ questions }: DrivingPhaserGameProps)
         }
 
         scaleSnapshotRef.current = undefined;
+        setDomButtons([]);
 
         const game = createDrivingGame({
           parent: frameEl!,
@@ -136,14 +146,23 @@ export default function DrivingPhaserGame({ questions }: DrivingPhaserGameProps)
 
         gameRef.current = game;
         game.canvas.style.touchAction = "manipulation";
-        refreshScale();
 
-        if (isCoarsePointerDevice()) {
-          setShowTouchStart(true);
-        }
+        const onDomButtonsChange = () => {
+          if (!cancelled) syncDomButtons();
+        };
+        game.registry.events.on(`changedata-${DOM_BUTTON_REGISTRY_KEY}`, onDomButtonsChange);
+        game.registry.events.on(`setdata-${DOM_BUTTON_REGISTRY_KEY}`, onDomButtonsChange);
+
+        refreshScale();
+        syncDomButtons();
 
         window.addEventListener("resize", scheduleRefresh);
         window.visualViewport?.addEventListener("resize", scheduleRefresh);
+
+        return () => {
+          game.registry.events.off(`changedata-${DOM_BUTTON_REGISTRY_KEY}`, onDomButtonsChange);
+          game.registry.events.off(`setdata-${DOM_BUTTON_REGISTRY_KEY}`, onDomButtonsChange);
+        };
       } catch {
         if (!cancelled) {
           setLoadError(true);
@@ -151,10 +170,14 @@ export default function DrivingPhaserGame({ questions }: DrivingPhaserGameProps)
       }
     }
 
-    void initGame();
+    let removeRegistryListeners: (() => void) | undefined;
+    void initGame().then((cleanup) => {
+      removeRegistryListeners = cleanup;
+    });
 
     return () => {
       cancelled = true;
+      removeRegistryListeners?.();
       if (resizeTimer) clearTimeout(resizeTimer);
       window.removeEventListener("resize", scheduleRefresh);
       window.visualViewport?.removeEventListener("resize", scheduleRefresh);
@@ -163,9 +186,9 @@ export default function DrivingPhaserGame({ questions }: DrivingPhaserGameProps)
         gameRef.current = null;
       }
       scaleSnapshotRef.current = undefined;
-      setShowTouchStart(false);
+      setDomButtons([]);
     };
-  }, [questions, buildAnalytics]);
+  }, [questions, buildAnalytics, syncDomButtons]);
 
   if (loadError) {
     return (
@@ -198,14 +221,21 @@ export default function DrivingPhaserGame({ questions }: DrivingPhaserGameProps)
         aria-label="Ruta de autoescuela"
         role="application"
       >
-        {showTouchStart ? (
+        {domButtons.map((button) => (
           <button
+            key={button.token}
             type="button"
-            className="game-start-fallback"
-            aria-label="Empezar ruta"
-            onClick={handleTouchStart}
+            className="game-dom-button"
+            aria-label={button.label}
+            style={
+              {
+                "--btn-bottom": `${button.bottomPercent}`,
+                "--btn-width": `${button.widthPercent}`,
+              } as CSSProperties
+            }
+            onClick={() => handleDomButtonClick(button.token)}
           />
-        ) : null}
+        ))}
       </div>
       <p className="game-hint sr-only">
         Toca la mitad izquierda para el carril A o la derecha para el carril B.

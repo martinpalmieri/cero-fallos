@@ -23,8 +23,13 @@ import {
   getRouteTileDisplaySize,
   ROUTE_ASSET,
 } from "../routeLayout";
+import {
+  DOM_BUTTON_REGISTRY_KEY,
+  type DomButtonState,
+} from "../../domButton";
 
 const HUD_BOTTOM = 130;
+const GAME_BUTTON_HEIGHT = 50;
 
 type Phase = "start" | "playing" | "feedback" | "won" | "lost";
 
@@ -75,6 +80,8 @@ export class DriveScene extends Phaser.Scene {
   private timerEvent?: Phaser.Time.TimerEvent;
 
   private currentLaneX = 0;
+  private domButtonCallbacks = new Map<number, () => void>();
+  private domButtonToken = 0;
 
   constructor() {
     super({ key: "DriveScene" });
@@ -150,6 +157,7 @@ export class DriveScene extends Phaser.Scene {
     this.createHud();
     this.createOverlayLayer();
     this.setupInput();
+    this.game.registry.set(DOM_BUTTON_REGISTRY_KEY, []);
     this.applyLayout();
     this.scale.on("resize", this.applyLayout, this);
 
@@ -159,6 +167,51 @@ export class DriveScene extends Phaser.Scene {
   shutdown() {
     this.scale.off("resize", this.applyLayout, this);
     this.timerEvent?.remove(false);
+    this.clearDomButtons();
+  }
+
+  /** DOM overlay on touch devices — canvas buttons miss taps on mobile Safari. */
+  invokeDomButton(token: number) {
+    const fn = this.domButtonCallbacks.get(token);
+    if (!fn) return;
+    this.clearDomButtons();
+    this.time.delayedCall(1, fn);
+  }
+
+  private useDomButtons(): boolean {
+    return this.sys.game.device.input.touch;
+  }
+
+  private gameYBottomPercent(centerY: number, height: number): number {
+    const bottomGameY = centerY + height / 2;
+    return clamp(((this.h - bottomGameY) / this.h) * 100, 4, 96);
+  }
+
+  private registerDomButton(
+    label: string,
+    centerY: number,
+    width: number,
+    onClick: () => void,
+  ) {
+    const token = ++this.domButtonToken;
+    this.domButtonCallbacks.set(token, onClick);
+
+    const entry: DomButtonState = {
+      token,
+      label,
+      bottomPercent: this.gameYBottomPercent(centerY, GAME_BUTTON_HEIGHT),
+      widthPercent: clamp((width / this.w) * 100, 28, 92),
+    };
+
+    const current =
+      (this.game.registry.get(DOM_BUTTON_REGISTRY_KEY) as DomButtonState[] | undefined) ??
+      [];
+    this.game.registry.set(DOM_BUTTON_REGISTRY_KEY, [...current, entry]);
+  }
+
+  private clearDomButtons() {
+    this.domButtonCallbacks.clear();
+    this.game.registry.set(DOM_BUTTON_REGISTRY_KEY, []);
   }
 
   private applyLayout = () => {
@@ -615,6 +668,7 @@ export class DriveScene extends Phaser.Scene {
   private showStartScreen() {
     this.phase = "start";
     this.clearOverlay();
+    this.clearDomButtons();
     this.overlayContainer.setVisible(true);
 
     const bg = this.add.rectangle(this.w / 2, this.h / 2, this.w, this.h, UI.navy, 0.94);
@@ -665,12 +719,6 @@ export class DriveScene extends Phaser.Scene {
     );
 
     this.overlayContainer.add([bg, title, subtitle, hint, startBtn]);
-  }
-
-  /** Called from DOM fallback on mobile when canvas buttons miss taps. */
-  startGameFromDom() {
-    if (this.phase !== "start") return;
-    this.startGame();
   }
 
   private startGame() {
@@ -966,6 +1014,7 @@ export class DriveScene extends Phaser.Scene {
   private showInstructorFeedback(message: string, onContinue: () => void) {
     this.phase = "feedback";
     this.instructorContainer.removeAll(true);
+    this.clearDomButtons();
     this.instructorContainer.setVisible(true);
 
     const [headline, ...rest] = message.split("\n");
@@ -1102,6 +1151,7 @@ export class DriveScene extends Phaser.Scene {
 
   private showResultScreen(result: GameResult) {
     this.clearOverlay();
+    this.clearDomButtons();
     this.overlayContainer.setVisible(true);
 
     const isWin = result === "won";
@@ -1221,7 +1271,7 @@ export class DriveScene extends Phaser.Scene {
   ): Phaser.GameObjects.Container {
     const container = this.add.container(x, y);
     const bg = this.add
-      .rectangle(0, 0, width, 50, fill)
+      .rectangle(0, 0, width, GAME_BUTTON_HEIGHT, fill)
       .setStrokeStyle(3, stroke);
     const text = this.add
       .text(0, 0, label, {
@@ -1234,23 +1284,34 @@ export class DriveScene extends Phaser.Scene {
 
     container.add([bg, text]);
 
-    const hitArea = new Phaser.Geom.Rectangle(-width / 2, -25, width, 50);
-    container.setInteractive(hitArea, Phaser.Geom.Rectangle.Contains);
-
-    if (fill === UI.yellow) {
-      container.on("pointerover", () => bg.setFillStyle(UI.yellowHover));
-      container.on("pointerout", () => bg.setFillStyle(UI.yellow));
-    } else {
-      container.on("pointerover", () => bg.setFillStyle(UI.navy));
-      container.on("pointerout", () => bg.setFillStyle(fill));
+    if (!this.useDomButtons()) {
+      if (fill === UI.yellow) {
+        container.on("pointerover", () => bg.setFillStyle(UI.yellowHover));
+        container.on("pointerout", () => bg.setFillStyle(UI.yellow));
+      } else {
+        container.on("pointerover", () => bg.setFillStyle(UI.navy));
+        container.on("pointerout", () => bg.setFillStyle(fill));
+      }
     }
+
+    if (this.useDomButtons()) {
+      this.registerDomButton(label, y, width, onClick);
+      return container;
+    }
+
+    const hitArea = new Phaser.Geom.Rectangle(
+      -width / 2,
+      -GAME_BUTTON_HEIGHT / 2,
+      width,
+      GAME_BUTTON_HEIGHT,
+    );
+    container.setInteractive(hitArea, Phaser.Geom.Rectangle.Contains);
 
     let activated = false;
     const activate = () => {
       if (activated) return;
       activated = true;
       container.disableInteractive();
-      // Next tick: safe on mobile WebKit (avoid destroying during pointer stack).
       this.time.delayedCall(1, onClick);
     };
 
@@ -1297,6 +1358,7 @@ export class DriveScene extends Phaser.Scene {
     if (!this.overlayContainer) return;
     this.overlayContainer.removeAll(true);
     this.overlayContainer.setVisible(false);
+    this.clearDomButtons();
   }
 
   preload() {
