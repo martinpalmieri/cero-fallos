@@ -161,11 +161,6 @@ export class DriveScene extends Phaser.Scene {
     this.timerEvent?.remove(false);
   }
 
-  /** Avoid destroying overlay nodes during their own pointer event (Phaser freeze bug). */
-  private deferSceneAction(action: () => void) {
-    window.setTimeout(action, 0);
-  }
-
   private applyLayout = () => {
     if (!this.hudBg) return;
     if (this.w === this.lastLayoutW && this.h === this.lastLayoutH) return;
@@ -548,6 +543,7 @@ export class DriveScene extends Phaser.Scene {
   private createOverlayLayer() {
     this.overlayContainer = this.add.container(0, 0).setDepth(100);
     this.instructorContainer = this.add.container(0, 0).setDepth(50).setVisible(false);
+    this.input.setTopOnly(true);
   }
 
   private setupInput() {
@@ -660,7 +656,7 @@ export class DriveScene extends Phaser.Scene {
         },
       )
       .setOrigin(0.5);
-    const [btn, btnText] = this.createGameButton(
+    const startBtn = this.createGameButton(
       this.w / 2,
       this.h / 2 + 120,
       "Empezar ruta",
@@ -668,7 +664,13 @@ export class DriveScene extends Phaser.Scene {
       240,
     );
 
-    this.overlayContainer.add([bg, title, subtitle, hint, btn, btnText]);
+    this.overlayContainer.add([bg, title, subtitle, hint, startBtn]);
+  }
+
+  /** Called from DOM fallback on mobile when canvas buttons miss taps. */
+  startGameFromDom() {
+    if (this.phase !== "start") return;
+    this.startGame();
   }
 
   private startGame() {
@@ -1038,14 +1040,11 @@ export class DriveScene extends Phaser.Scene {
     );
 
     const btnY = panelY + panelHeight / 2 - panelPadding - 22;
-    const [btn, btnText] = this.createGameButton(
+    const btn = this.createGameButton(
       this.w / 2,
       btnY,
       "Entendido",
-      () => {
-        btn.disableInteractive();
-        onContinue();
-      },
+      onContinue,
       clamp(panelWidth * 0.55, 180, 240),
     );
 
@@ -1056,7 +1055,6 @@ export class DriveScene extends Phaser.Scene {
       headlineText,
       explanationText,
       btn,
-      btnText,
     ]);
   }
 
@@ -1200,10 +1198,10 @@ export class DriveScene extends Phaser.Scene {
       title,
       subtitle,
       stats,
-      ...restartBtn,
-      ...practiceBtn,
-      ...examBtn,
-      ...exitBtn,
+      restartBtn,
+      practiceBtn,
+      examBtn,
+      exitBtn,
     ]);
   }
 
@@ -1220,13 +1218,13 @@ export class DriveScene extends Phaser.Scene {
     fill: number = UI.yellow,
     textColor: string = UI.ink,
     stroke: number = UI.gateNeutralStroke,
-  ): [Phaser.GameObjects.Rectangle, Phaser.GameObjects.Text] {
-    const btn = this.add
-      .rectangle(x, y, width, 50, fill)
-      .setStrokeStyle(3, stroke)
-      .setInteractive({ useHandCursor: true });
+  ): Phaser.GameObjects.Container {
+    const container = this.add.container(x, y);
+    const bg = this.add
+      .rectangle(0, 0, width, 50, fill)
+      .setStrokeStyle(3, stroke);
     const text = this.add
-      .text(x, y, label, {
+      .text(0, 0, label, {
         fontFamily: UI.font,
         fontSize: "16px",
         fontStyle: "bold",
@@ -1234,15 +1232,42 @@ export class DriveScene extends Phaser.Scene {
       })
       .setOrigin(0.5);
 
+    container.add([bg, text]);
+
+    const hitArea = new Phaser.Geom.Rectangle(-width / 2, -25, width, 50);
+    container.setInteractive(hitArea, Phaser.Geom.Rectangle.Contains);
+
     if (fill === UI.yellow) {
-      btn.on("pointerover", () => btn.setFillStyle(UI.yellowHover));
-      btn.on("pointerout", () => btn.setFillStyle(UI.yellow));
+      container.on("pointerover", () => bg.setFillStyle(UI.yellowHover));
+      container.on("pointerout", () => bg.setFillStyle(UI.yellow));
     } else {
-      btn.on("pointerover", () => btn.setFillStyle(UI.navy));
-      btn.on("pointerout", () => btn.setFillStyle(fill));
+      container.on("pointerover", () => bg.setFillStyle(UI.navy));
+      container.on("pointerout", () => bg.setFillStyle(fill));
     }
-    btn.on("pointerdown", () => this.deferSceneAction(onClick));
-    return [btn, text];
+
+    let activated = false;
+    const activate = () => {
+      if (activated) return;
+      activated = true;
+      container.disableInteractive();
+      // Next tick: safe on mobile WebKit (avoid destroying during pointer stack).
+      this.time.delayedCall(1, onClick);
+    };
+
+    container.on("pointerup", activate);
+    container.on(
+      "pointerdown",
+      (
+        _pointer: Phaser.Input.Pointer,
+        _localX: number,
+        _localY: number,
+        event?: Event,
+      ) => {
+        event?.stopPropagation();
+      },
+    );
+
+    return container;
   }
 
   private resetRouteScroll() {

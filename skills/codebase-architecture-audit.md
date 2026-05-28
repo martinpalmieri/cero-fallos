@@ -31,7 +31,7 @@ lib/questions/*          — load, schema, createExam, filters
 data/dgt/*               — seed content, IDs, combined.seed.json
 components/PracticeClient.tsx
 components/ExamClient.tsx
-components/DrivingGameClient.tsx
+components/game/DrivingPhaserGame.tsx
 components/MistakesClient.tsx
 lib/analytics/events.ts
 app/api/question-reports/route.ts

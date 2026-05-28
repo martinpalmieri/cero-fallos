@@ -184,14 +184,6 @@ export function trackDrivingGameCompleted(args: {
   trackEvent("driving_game_completed", args);
 }
 
-export function trackDrivingGameBestScoreUpdated(args: {
-  correct: number;
-  wrong: number;
-  result: "won" | "lost" | "finished";
-}): void {
-  trackEvent("driving_game_best_score_updated", args);
-}
-
 export function trackFirstCarQuizStarted(): void {
   trackEvent("first_car_quiz_started");
 }
