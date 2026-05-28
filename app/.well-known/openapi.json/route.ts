@@ -1,4 +1,5 @@
 import { siteConfig } from "@/lib/site";
+import { JUGAR_PUBLIC_LINKS } from "@/lib/features/jugar";
 
 export function GET() {
   const base = siteConfig.url;
@@ -68,17 +69,21 @@ export function GET() {
           },
         },
       },
-      "/jugar": {
-        get: {
-          summary: "Ruta de autoescuela game mode",
-          responses: {
-            "200": {
-              description: "OK",
-              content: { "text/html": { schema: { type: "string" } } },
+      ...(JUGAR_PUBLIC_LINKS
+        ? {
+            "/jugar": {
+              get: {
+                summary: "Ruta de autoescuela game mode",
+                responses: {
+                  "200": {
+                    description: "OK",
+                    content: { "text/html": { schema: { type: "string" } } },
+                  },
+                },
+              },
             },
-          },
-        },
-      },
+          }
+        : {}),
       "/guias": {
         get: {
           summary: "Guides index",

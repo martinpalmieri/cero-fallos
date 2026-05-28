@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { GUIDE_SLUGS, getTopicIds } from "@/lib/indexnow/urls";
+import { JUGAR_PUBLIC_LINKS } from "@/lib/features/jugar";
 import { getAllSeoPageConfigs } from "@/lib/seo/permisoBPages";
 import { siteConfig } from "@/lib/site";
 
@@ -20,12 +21,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 0.9,
     },
-    {
-      url: `${siteConfig.url}/jugar`,
-      lastModified: now,
-      changeFrequency: "weekly",
-      priority: 0.9,
-    },
+    ...(JUGAR_PUBLIC_LINKS
+      ? [
+          {
+            url: `${siteConfig.url}/jugar`,
+            lastModified: now,
+            changeFrequency: "weekly" as const,
+            priority: 0.9,
+          },
+        ]
+      : []),
     {
       url: `${siteConfig.url}/test`,
       lastModified: now,

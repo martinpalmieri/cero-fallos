@@ -9,6 +9,7 @@ import { TopicChip } from "@/components/TopicChip";
 import { getPublishedQuestions } from "@/lib/questions/loadQuestions";
 import { getQuestionStats } from "@/lib/questions/stats";
 import { getTopicLabel, getTopics } from "@/lib/questions/topics";
+import { JUGAR_PUBLIC_LINKS } from "@/lib/features/jugar";
 import { siteConfig } from "@/lib/site";
 
 const containerClass =
@@ -135,7 +136,9 @@ export default function Home() {
         <h2 className="mb-6 font-heading text-2xl font-extrabold tracking-tight text-foreground">
           Modos de práctica
         </h2>
-        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+        <div
+          className={`grid gap-4 md:grid-cols-2 ${JUGAR_PUBLIC_LINKS ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}
+        >
           <ModeCard
             title="Práctica rápida"
             description="Pregunta por pregunta con feedback inmediato."
@@ -156,12 +159,14 @@ export default function Home() {
             variant="primary"
             icon="exam"
           />
-          <ModeCard
-            title="Ruta de autoescuela"
-            description="Responde preguntas para avanzar por una ruta. Si fallas, el instructor detiene el coche y te explica la respuesta."
-            href="/jugar"
-            icon="route"
-          />
+          {JUGAR_PUBLIC_LINKS ? (
+            <ModeCard
+              title="Ruta de autoescuela"
+              description="Responde preguntas para avanzar por una ruta. Si fallas, el instructor detiene el coche y te explica la respuesta."
+              href="/jugar"
+              icon="route"
+            />
+          ) : null}
         </div>
       </section>
 

@@ -1,4 +1,5 @@
 import { getPublishedQuestions } from "@/lib/questions/loadQuestions";
+import { JUGAR_PUBLIC_LINKS } from "@/lib/features/jugar";
 import { getAllSeoPageConfigs } from "@/lib/seo/permisoBPages";
 import { siteConfig } from "@/lib/site";
 
@@ -20,7 +21,7 @@ export function getIndexableUrls(): string[] {
   return [
     `${base}/`,
     `${base}/practice`,
-    `${base}/jugar`,
+    ...(JUGAR_PUBLIC_LINKS ? [`${base}/jugar`] : []),
     `${base}/test`,
     ...getAllSeoPageConfigs().map((page) => `${base}/${page.slug}`),
     `${base}/temas`,

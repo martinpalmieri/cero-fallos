@@ -3,15 +3,16 @@
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
+import { withoutJugarLink } from "@/lib/features/jugar";
 
-const menuLinks = [
+const menuLinks = withoutJugarLink([
   { href: "/practice", label: "Practicar" },
   { href: "/test", label: "Simulacro" },
   { href: "/mistakes", label: "Fallos" },
   { href: "/temas", label: "Temas" },
   { href: "/jugar", label: "Jugar" },
   { href: "/primer-coche", label: "Primer coche" },
-] as const;
+] as const);
 
 export function MobileNav() {
   const [open, setOpen] = useState(false);

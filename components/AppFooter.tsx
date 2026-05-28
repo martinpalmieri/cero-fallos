@@ -4,17 +4,18 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { siteConfig } from "@/lib/site";
+import { withoutJugarLink } from "@/lib/features/jugar";
 
 const linkGroups = [
   {
     title: "Practicar",
-    links: [
+    links: withoutJugarLink([
       { href: "/practice", label: "Practicar" },
       { href: "/test", label: "Simulacro" },
       { href: "/mistakes", label: "Fallos" },
       { href: "/temas", label: "Temas" },
       { href: "/jugar", label: "Jugar" },
-    ],
+    ]),
   },
   {
     title: "Permiso B",

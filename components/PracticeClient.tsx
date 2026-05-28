@@ -27,6 +27,7 @@ import { recordPracticeDay } from "@/lib/progress/streak";
 import type { Question } from "@/lib/questions/schema";
 import { getTopicLabel } from "@/lib/questions/topics";
 import { PRACTICE_BOTTOM_LINKS } from "@/lib/seo/internalLinks";
+import { JUGAR_PUBLIC_LINKS } from "@/lib/features/jugar";
 import { shareUrls } from "@/lib/share/shareUrls";
 
 const containerClass =
@@ -226,15 +227,20 @@ export function PracticeClient({ questions }: PracticeClientProps) {
             </Link>
           </div>
 
-          <div className="rounded-card border border-border bg-surface p-5 shadow-card sm:p-6">
-            <p className="text-sm leading-relaxed text-muted-foreground">
-              ¿Quieres practicar de otra forma? Prueba la{" "}
-              <Link href="/jugar" className="font-semibold text-foreground underline decoration-primary underline-offset-4">
-                ruta de autoescuela
-              </Link>
-              .
-            </p>
-          </div>
+          {JUGAR_PUBLIC_LINKS ? (
+            <div className="rounded-card border border-border bg-surface p-5 shadow-card sm:p-6">
+              <p className="text-sm leading-relaxed text-muted-foreground">
+                ¿Quieres practicar de otra forma? Prueba la{" "}
+                <Link
+                  href="/jugar"
+                  className="font-semibold text-foreground underline decoration-primary underline-offset-4"
+                >
+                  ruta de autoescuela
+                </Link>
+                .
+              </p>
+            </div>
+          ) : null}
 
           <section className="flex flex-col gap-4">
             <h2 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">

@@ -4,14 +4,15 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { MobileNav } from "@/components/MobileNav";
+import { withoutJugarLink } from "@/lib/features/jugar";
 
-const navLinks = [
+const navLinks = withoutJugarLink([
   { href: "/practice", label: "Practicar" },
   { href: "/test", label: "Simulacro" },
   { href: "/mistakes", label: "Fallos" },
   { href: "/temas", label: "Temas" },
   { href: "/jugar", label: "Jugar" },
-] as const;
+] as const);
 
 export function AppHeader() {
   const pathname = usePathname();

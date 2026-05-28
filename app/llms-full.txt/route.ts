@@ -1,4 +1,5 @@
 import { GUIDE_SLUGS, getTopicIds } from "@/lib/indexnow/urls";
+import { JUGAR_PUBLIC_LINKS } from "@/lib/features/jugar";
 import { getTopicLabel } from "@/lib/questions/topics";
 import { SEO_PAGE_LLM_DESCRIPTIONS } from "@/lib/seo/internalLinks";
 import { SEO_PAGE_LABELS, SEO_PAGE_SLUGS } from "@/lib/seo/permisoBPages";
@@ -28,11 +29,39 @@ function buildContent(): string {
       `- ${SEO_PAGE_LABELS[slug]}: ${SEO_PAGE_LLM_DESCRIPTIONS[slug]}. ${base}/${slug}`,
   ).join("\n");
 
+  const summaryLine = JUGAR_PUBLIC_LINKS
+    ? `Cero Fallos (${base}) es una aplicación web gratuita en español para practicar el examen teórico del permiso B en España. Incluye práctica rápida, simulacros con temporizador, repaso de fallos, práctica por temas, guías y un modo de juego llamado Ruta de autoescuela.`
+    : `Cero Fallos (${base}) es una aplicación web gratuita en español para practicar el examen teórico del permiso B en España. Incluye práctica rápida, simulacros con temporizador, repaso de fallos, práctica por temas y guías.`;
+
+  const whatAppDoesGame = JUGAR_PUBLIC_LINKS
+    ? "- Jugar a “Ruta de autoescuela” (modo juego).\n"
+    : "";
+
+  const mainFeaturesGame = JUGAR_PUBLIC_LINKS
+    ? "- Ruta de autoescuela (modo juego).\n"
+    : "";
+
+  const routesGame = JUGAR_PUBLIC_LINKS
+    ? `- Ruta de autoescuela: ${base}/jugar\n`
+    : "";
+
+  const diffGame = JUGAR_PUBLIC_LINKS
+    ? "Es rápido, móvil, sin registro, con repaso de fallos local y un modo juego (“Ruta de autoescuela”)."
+    : "Es rápido, móvil, sin registro y con repaso de fallos local.";
+
+  const funcGame = JUGAR_PUBLIC_LINKS
+    ? "- Ruta de autoescuela: modo juego con preguntas reales y feedback del instructor al fallar.\n"
+    : "";
+
+  const urlsGame = JUGAR_PUBLIC_LINKS
+    ? `- Ruta de autoescuela: ${base}/jugar\n`
+    : "";
+
   return `# Cero Fallos — full AI context
 
 ## Site summary
 
-Cero Fallos (${base}) es una aplicación web gratuita en español para practicar el examen teórico del permiso B en España. Incluye práctica rápida, simulacros con temporizador, repaso de fallos, práctica por temas, guías y un modo de juego llamado Ruta de autoescuela.
+${summaryLine}
 
 ## Audience
 
@@ -46,16 +75,14 @@ Cero Fallos (${base}) es una aplicación web gratuita en español para practicar
 - Guardar fallos y repasar más tarde (guardado local en el navegador).
 - Practicar por temas.
 - Consultar guías de estudio.
-- Jugar a “Ruta de autoescuela” (modo juego).
-
+${whatAppDoesGame}
 ## Main features
 
 - Modo práctica con feedback inmediato tras cada respuesta.
 - Simulacros (30 preguntas / temporizador / formato tipo examen).
 - Repaso de fallos (guardado local).
 - Práctica por temas.
-- Ruta de autoescuela (modo juego).
-- Reporte de preguntas (para mejorar calidad; no es un canal de soporte personal).
+${mainFeaturesGame}- Reporte de preguntas (para mejorar calidad; no es un canal de soporte personal).
 
 ## Routes
 
@@ -64,8 +91,7 @@ Cero Fallos (${base}) es una aplicación web gratuita en español para practicar
 - Simulacro: ${base}/test
 - Fallos (guardado local): ${base}/mistakes
 - Temas: ${base}/temas
-- Ruta de autoescuela: ${base}/jugar
-- Guías: ${base}/guias
+${routesGame}- Guías: ${base}/guias
 - Primer coche: ${base}/primer-coche
 - Sobre: ${base}/sobre
 - Fuentes: ${base}/fuentes
@@ -113,7 +139,7 @@ Sí, el producto público actual es gratuito.
 No. Los flujos principales no requieren cuenta. El repaso de fallos se guarda localmente en el navegador.
 
 ### ¿Qué diferencia a Cero Fallos?
-Es rápido, móvil, sin registro, con repaso de fallos local y un modo juego (“Ruta de autoescuela”).
+${diffGame}
 
 ### ¿En qué idioma está?
 Español.
@@ -168,8 +194,7 @@ Herramienta de estudio independiente para quien quiere practicar el teórico del
 ## Funcionalidades
 
 - Modo práctica con feedback inmediato tras cada respuesta.
-- Ruta de autoescuela: modo juego con preguntas reales y feedback del instructor al fallar.
-- Simulacros de 30 preguntas, 30 minutos y máximo 3 fallos (formato tipo examen).
+${funcGame}- Simulacros de 30 preguntas, 30 minutos y máximo 3 fallos (formato tipo examen).
 - Repaso de preguntas falladas.
 - Práctica filtrada por tema.
 - Progreso guardado en el navegador y puntuación de preparación.
@@ -194,8 +219,7 @@ Herramienta de estudio independiente para quien quiere practicar el teórico del
 
 - Inicio: ${base}/
 - Práctica: ${base}/practice
-- Ruta de autoescuela: ${base}/jugar
-- Simulacro: ${base}/test
+${urlsGame}- Simulacro: ${base}/test
 - Temas: ${base}/temas
 - Primer coche: ${base}/primer-coche
 - Guías: ${base}/guias
