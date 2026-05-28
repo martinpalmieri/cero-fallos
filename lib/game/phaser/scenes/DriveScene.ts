@@ -175,22 +175,19 @@ export class DriveScene extends Phaser.Scene {
     const fn = this.domButtonCallbacks.get(token);
     if (!fn) return;
     this.clearDomButtons();
-    this.time.delayedCall(1, fn);
+    fn();
   }
 
   private useDomButtons(): boolean {
-    return this.sys.game.device.input.touch;
-  }
-
-  private gameYBottomPercent(centerY: number, height: number): number {
-    const bottomGameY = centerY + height / 2;
-    return clamp(((this.h - bottomGameY) / this.h) * 100, 4, 96);
+    return this.game.registry.get("domButtonOverlay") === true;
   }
 
   private registerDomButton(
     label: string,
+    centerX: number,
     centerY: number,
     width: number,
+    height: number,
     onClick: () => void,
   ) {
     const token = ++this.domButtonToken;
@@ -199,8 +196,10 @@ export class DriveScene extends Phaser.Scene {
     const entry: DomButtonState = {
       token,
       label,
-      bottomPercent: this.gameYBottomPercent(centerY, GAME_BUTTON_HEIGHT),
-      widthPercent: clamp((width / this.w) * 100, 28, 92),
+      centerX,
+      centerY,
+      width,
+      height,
     };
 
     const current =
@@ -1284,21 +1283,6 @@ export class DriveScene extends Phaser.Scene {
 
     container.add([bg, text]);
 
-    if (!this.useDomButtons()) {
-      if (fill === UI.yellow) {
-        container.on("pointerover", () => bg.setFillStyle(UI.yellowHover));
-        container.on("pointerout", () => bg.setFillStyle(UI.yellow));
-      } else {
-        container.on("pointerover", () => bg.setFillStyle(UI.navy));
-        container.on("pointerout", () => bg.setFillStyle(fill));
-      }
-    }
-
-    if (this.useDomButtons()) {
-      this.registerDomButton(label, y, width, onClick);
-      return container;
-    }
-
     const hitArea = new Phaser.Geom.Rectangle(
       -width / 2,
       -GAME_BUTTON_HEIGHT / 2,
@@ -1312,7 +1296,7 @@ export class DriveScene extends Phaser.Scene {
       if (activated) return;
       activated = true;
       container.disableInteractive();
-      this.time.delayedCall(1, onClick);
+      onClick();
     };
 
     container.on("pointerup", activate);
@@ -1327,6 +1311,25 @@ export class DriveScene extends Phaser.Scene {
         event?.stopPropagation();
       },
     );
+
+    if (fill === UI.yellow) {
+      container.on("pointerover", () => bg.setFillStyle(UI.yellowHover));
+      container.on("pointerout", () => bg.setFillStyle(UI.yellow));
+    } else {
+      container.on("pointerover", () => bg.setFillStyle(UI.navy));
+      container.on("pointerout", () => bg.setFillStyle(fill));
+    }
+
+    if (this.useDomButtons()) {
+      this.registerDomButton(
+        label,
+        x,
+        y,
+        width,
+        GAME_BUTTON_HEIGHT,
+        onClick,
+      );
+    }
 
     return container;
   }

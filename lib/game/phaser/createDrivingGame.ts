@@ -7,6 +7,7 @@ export type CreateDrivingGameOptions = {
   parent: HTMLElement;
   questions: GameQuestion[];
   analytics: GameAnalyticsCallbacks;
+  domButtonOverlay?: boolean;
 };
 
 export type DisplayScaleSnapshot = {
@@ -60,6 +61,7 @@ export function createDrivingGame({
   parent,
   questions,
   analytics,
+  domButtonOverlay = false,
 }: CreateDrivingGameOptions): Phaser.Game {
   const { width, height } = getGameDimensions({
     width: parent.clientWidth,
@@ -87,6 +89,7 @@ export function createDrivingGame({
       preBoot: (game) => {
         game.registry.set("questions", questions);
         game.registry.set("analytics", analytics);
+        game.registry.set("domButtonOverlay", domButtonOverlay);
       },
     },
   });
