@@ -56,6 +56,32 @@ export function trackPracticeCompleted(args: {
   trackEvent("practice_completed", args);
 }
 
+export type PracticeSummaryCta =
+  | "review_mistakes"
+  | "new_practice"
+  | "exam"
+  | "topics"
+  | "share";
+
+export function trackPracticeSummaryViewed(args: {
+  correct: number;
+  wrong: number;
+  total: number;
+  weakTopicCount: number;
+  completed: true;
+}): void {
+  trackEvent("practice_summary_viewed", args);
+}
+
+export function trackPracticeSummaryCtaClicked(args: {
+  cta: PracticeSummaryCta;
+  correct: number;
+  wrong: number;
+  total: number;
+}): void {
+  trackEvent("practice_summary_cta_clicked", args);
+}
+
 export function trackExamStarted(args: { total: number }): void {
   trackEvent("exam_started", args);
 }

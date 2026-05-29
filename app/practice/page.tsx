@@ -31,7 +31,12 @@ const PRACTICE_QUESTION_COUNT = 10;
 const containerClass =
   "mx-auto w-full max-w-6xl px-4 py-6 sm:px-6 lg:px-8";
 
-export default function PracticePage() {
+type PracticePageProps = {
+  searchParams: Promise<{ session?: string }>;
+};
+
+export default async function PracticePage({ searchParams }: PracticePageProps) {
+  const { session } = await searchParams;
   const questions = createExamQuestions(getPublishedQuestions(), {
     count: PRACTICE_QUESTION_COUNT,
   });
@@ -46,5 +51,5 @@ export default function PracticePage() {
     );
   }
 
-  return <PracticeClient questions={questions} />;
+  return <PracticeClient key={session ?? "initial"} questions={questions} />;
 }

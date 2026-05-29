@@ -22,6 +22,8 @@ type ShareButtonProps = {
   analytics?: ShareAnalyticsContext;
   /** Use outline style when not the main CTA in a card */
   variant?: "primary" | "secondary";
+  /** Override default share/copy label */
+  label?: string;
 };
 
 type ShareState = "idle" | "success" | "error";
@@ -42,6 +44,7 @@ export function ShareButton({
   target,
   analytics,
   variant = "primary",
+  label: labelOverride,
 }: ShareButtonProps) {
   const [state, setState] = useState<ShareState>("idle");
   const resetTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -123,7 +126,8 @@ export function ShareButton({
     }
   }
 
-  let label = nativeShare ? "Compartir" : "Copiar resultado";
+  const defaultLabel = nativeShare ? "Compartir" : "Copiar resultado";
+  let label = labelOverride ?? defaultLabel;
   if (state === "success") label = "Resultado copiado";
   if (state === "error") label = "No se pudo copiar";
 

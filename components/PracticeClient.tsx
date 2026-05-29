@@ -1,9 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useRef, useState } from "react";
-import { ShareResultCard } from "@/components/ShareResultCard";
+import { useRouter } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
 import { InternalLinksSection } from "@/components/InternalLinksSection";
+import { PracticeSummary } from "@/components/PracticeSummary";
 import { QuestionProgressIndicators } from "@/components/QuestionProgressIndicators";
 import { QuestionTrustPanel } from "@/components/QuestionTrustPanel";
 import {
@@ -16,19 +17,22 @@ import {
   answerOptionWrongBadgeClass,
   answerOptionWrongClass,
 } from "@/lib/ui/answerOptionStyles";
-import { primaryButtonBaseClass, secondaryLinkClass } from "@/lib/ui/buttonClasses";
+import { primaryButtonBaseClass } from "@/lib/ui/buttonClasses";
 import {
   trackPracticeAnswered,
   trackPracticeCompleted,
   trackPracticeStarted,
+  trackPracticeSummaryCtaClicked,
+  trackPracticeSummaryViewed,
+  type PracticeSummaryCta,
 } from "@/lib/analytics/events";
+import { getWeakTopics } from "@/lib/practice/sessionSummary";
 import { recordAnswer } from "@/lib/progress/localProgress";
 import { recordPracticeDay } from "@/lib/progress/streak";
 import type { Question } from "@/lib/questions/schema";
 import { getTopicLabel } from "@/lib/questions/topics";
 import { PRACTICE_BOTTOM_LINKS } from "@/lib/seo/internalLinks";
 import { JUGAR_PUBLIC_LINKS } from "@/lib/features/jugar";
-import { shareUrls } from "@/lib/share/shareUrls";
 
 const containerClass =
   "mx-auto w-full max-w-6xl px-4 py-6 sm:px-6 lg:px-8";
@@ -37,6 +41,7 @@ type AnswerId = "A" | "B" | "C";
 
 type PracticeAnswer = {
   questionId: string;
+  topicId: string;
   selectedAnswerId: AnswerId;
   correctAnswerId: AnswerId;
   isCorrect: boolean;
@@ -54,6 +59,7 @@ function getAnswerText(question: Question, answerId: AnswerId): string {
 }
 
 export function PracticeClient({ questions }: PracticeClientProps) {
+  const router = useRouter();
   const questionCount = questions.length;
 
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -65,6 +71,7 @@ export function PracticeClient({ questions }: PracticeClientProps) {
   const previousIndexRef = useRef(currentIndex);
   const startedTrackedRef = useRef(false);
   const completedTrackedRef = useRef(false);
+  const summaryViewedRef = useRef(false);
 
   useEffect(() => {
     if (startedTrackedRef.current) return;
@@ -72,17 +79,9 @@ export function PracticeClient({ questions }: PracticeClientProps) {
     trackPracticeStarted({ total: questionCount });
   }, [questionCount]);
 
-  const answerByQuestionId = useMemo(() => {
-    const map = new Map<string, PracticeAnswer>();
-    for (const answer of answers) {
-      map.set(answer.questionId, answer);
-    }
-    return map;
-  }, [answers]);
-
   const currentQuestion = questions[currentIndex];
   const currentAnswer = currentQuestion
-    ? answerByQuestionId.get(currentQuestion.id)
+    ? answers.find((answer) => answer.questionId === currentQuestion.id)
     : undefined;
   const hasAnswered = Boolean(currentAnswer);
   const isLastQuestion = currentIndex === questionCount - 1;
@@ -127,6 +126,27 @@ export function PracticeClient({ questions }: PracticeClientProps) {
     });
   }, [status, answers, questionCount]);
 
+  useEffect(() => {
+    if (status !== "finished" || summaryViewedRef.current) return;
+
+    const correctCount = answers.filter((a) => a.isCorrect).length;
+    const wrongCount = questionCount - correctCount;
+    const sessionAnswers = answers.map((answer) => ({
+      questionId: answer.questionId,
+      topicId: answer.topicId,
+      wasCorrect: answer.isCorrect,
+    }));
+
+    summaryViewedRef.current = true;
+    trackPracticeSummaryViewed({
+      correct: correctCount,
+      wrong: wrongCount,
+      total: questionCount,
+      weakTopicCount: getWeakTopics(sessionAnswers).length,
+      completed: true,
+    });
+  }, [status, answers, questionCount]);
+
   function selectAnswer(answerId: AnswerId) {
     if (!currentQuestion || hasAnswered) return;
 
@@ -136,6 +156,7 @@ export function PracticeClient({ questions }: PracticeClientProps) {
       ...current,
       {
         questionId: currentQuestion.id,
+        topicId: currentQuestion.topic,
         selectedAnswerId: answerId,
         correctAnswerId: currentQuestion.correctAnswerId,
         isCorrect,
@@ -163,72 +184,52 @@ export function PracticeClient({ questions }: PracticeClientProps) {
 
     if (isLastQuestion) {
       setStatus("finished");
+      window.scrollTo({ top: 0, behavior: "smooth" });
       return;
     }
 
     setCurrentIndex((index) => index + 1);
   }
 
+  function handleSummaryCtaClick(cta: PracticeSummaryCta) {
+    const correctCount = answers.filter((a) => a.isCorrect).length;
+    const wrongCount = questionCount - correctCount;
+
+    trackPracticeSummaryCtaClicked({
+      cta,
+      correct: correctCount,
+      wrong: wrongCount,
+      total: questionCount,
+    });
+  }
+
+  function handleNewPractice() {
+    router.replace(`/practice?session=${Date.now()}`);
+  }
+
   if (status === "finished") {
     const correctCount = answers.filter((a) => a.isCorrect).length;
     const wrongCount = questionCount - correctCount;
-    const percentage =
-      questionCount === 0
-        ? 0
-        : Math.round((correctCount / questionCount) * 100);
-    const mistakes = answers.filter((a) => !a.isCorrect);
-    const questionById = new Map(questions.map((q) => [q.id, q]));
-    const passed = percentage >= 80;
-    const shareText = `Estoy practicando el teórico del permiso B en Cero Fallos. Es rápido y te guarda los fallos.\n${shareUrls.practice}`;
+    const sessionAnswers = answers.map((answer) => ({
+      questionId: answer.questionId,
+      topicId: answer.topicId,
+      wasCorrect: answer.isCorrect,
+    }));
 
     return (
       <main className="flex flex-1 flex-col">
         <div className={`${containerClass} flex flex-col gap-8 pb-12 pt-4`}>
-          <header className="flex flex-col gap-1">
-            <h1 className="font-heading text-2xl font-semibold tracking-tight text-foreground sm:text-3xl lg:text-4xl">
-              Sesión terminada
-            </h1>
-          </header>
-
-          <ShareResultCard
-            title="Sesión completada"
-            scoreLabel={`${correctCount}/${questionCount} correctas`}
-            description="Has practicado preguntas del permiso B con explicación inmediata."
-            hint={
-              passed
-                ? "Buen ritmo. Ya puedes probar un simulacro completo."
-                : "Conviene seguir practicando antes de hacer un simulacro completo."
-            }
-            tone={passed ? "success" : "warning"}
-            shareText={shareText}
-            shareUrl={shareUrls.practice}
-            source="practice"
-            target="practice"
-            analytics={{
-              correct: correctCount,
-              total: questionCount,
-              wrong: wrongCount,
-              passed,
-            }}
-            primaryAction={{ label: "Hacer simulacro", href: "/test" }}
-            secondaryAction={{ label: "Repasar fallos", href: "/mistakes" }}
+          <PracticeSummary
+            total={questionCount}
+            correct={correctCount}
+            wrong={wrongCount}
+            sessionAnswers={sessionAnswers}
+            onCtaClick={handleSummaryCtaClick}
+            onNewPractice={handleNewPractice}
           />
 
-          <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-            <button
-              type="button"
-              onClick={() => window.location.reload()}
-              className={`${primaryButtonBaseClass} w-full sm:w-auto`}
-            >
-              Practicar otra vez
-            </button>
-            <Link href="/" className={secondaryLinkClass}>
-              Ver mi preparación
-            </Link>
-          </div>
-
           {JUGAR_PUBLIC_LINKS ? (
-            <div className="rounded-card border border-border bg-surface p-5 shadow-card sm:p-6">
+            <div className="mx-auto w-full max-w-lg rounded-card border border-border bg-surface p-5 shadow-card sm:p-6">
               <p className="text-sm leading-relaxed text-muted-foreground">
                 ¿Quieres practicar de otra forma? Prueba la{" "}
                 <Link
@@ -241,60 +242,6 @@ export function PracticeClient({ questions }: PracticeClientProps) {
               </p>
             </div>
           ) : null}
-
-          <section className="flex flex-col gap-4">
-            <h2 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">
-              Errores para repasar
-            </h2>
-            {mistakes.length === 0 ? (
-              <p className="text-sm text-muted-foreground">
-                No has tenido errores en esta sesión.
-              </p>
-            ) : (
-              <ul className="flex flex-col gap-4">
-                {mistakes.map((mistake) => {
-                  const question = questionById.get(mistake.questionId);
-                  if (!question) return null;
-                  return (
-                    <li
-                      key={question.id}
-                      className="flex flex-col gap-4 rounded-card border border-border bg-surface shadow-card p-6"
-                    >
-                      <p className="text-xs text-muted-foreground">
-                        {getTopicLabel(question.topic)}
-                      </p>
-                      <p className="font-medium leading-relaxed text-foreground">
-                        {question.question}
-                      </p>
-                      <div className="flex flex-col gap-2 text-sm">
-                        <p className="rounded-xl border border-danger bg-danger-soft px-4 py-3">
-                          <span className="font-semibold text-danger">
-                            Tu respuesta:{" "}
-                          </span>
-                          {getAnswerText(question, mistake.selectedAnswerId)}
-                        </p>
-                        <p className="rounded-xl border border-success bg-success-soft px-4 py-3">
-                          <span className="font-semibold text-success">
-                            Respuesta correcta:{" "}
-                          </span>
-                          {getAnswerText(question, mistake.correctAnswerId)}
-                        </p>
-                      </div>
-                      <p className="text-sm leading-relaxed text-muted-foreground">
-                        {question.explanation}
-                      </p>
-                      <QuestionTrustPanel
-                        questionId={question.id}
-                        topic={question.topic}
-                        sourceType={question.sourceType}
-                        source={question.source}
-                      />
-                    </li>
-                  );
-                })}
-              </ul>
-            )}
-          </section>
 
           <InternalLinksSection
             {...PRACTICE_BOTTOM_LINKS}
@@ -395,9 +342,7 @@ export function PracticeClient({ questions }: PracticeClientProps) {
                     aria-pressed={isSelected}
                     className={`flex min-h-11 w-full items-start gap-3 rounded-xl border px-4 py-3.5 text-left text-base transition-colors disabled:cursor-default sm:gap-4 sm:py-4 ${stateClass}`}
                   >
-                    <span className={badgeClass}>
-                      {answer.id}
-                    </span>
+                    <span className={badgeClass}>{answer.id}</span>
                     <span className="pt-1 leading-relaxed text-foreground">
                       {answer.text}
                     </span>
@@ -468,4 +413,3 @@ export function PracticeClient({ questions }: PracticeClientProps) {
     </main>
   );
 }
-
