@@ -4,7 +4,7 @@ import { MistakesClient } from "@/components/MistakesClient";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Repasar fallos",
+  title: "Repaso de fallos",
   robots: {
     index: false,
     follow: false,

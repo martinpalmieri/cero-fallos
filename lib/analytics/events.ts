@@ -156,6 +156,60 @@ export function trackMistakesCompleted(args: {
   trackEvent("mistakes_completed", args);
 }
 
+export function trackMistakesOpened(args: {
+  pendingCount: number;
+  topicCount: number;
+  resolvedCount: number;
+}): void {
+  trackEvent("mistakes_opened", args);
+}
+
+export function trackMistakesReviewStarted(args: {
+  pendingCount: number;
+  topicCount: number;
+}): void {
+  trackEvent("mistakes_review_started", args);
+}
+
+export function trackMistakesReviewAnswered(args: {
+  questionId: string;
+  topicId: string;
+  wasCorrect: boolean;
+  pendingCountAfter: number;
+}): void {
+  trackEvent("mistakes_review_answered", args);
+}
+
+export function trackMistakesReviewCompleted(args: {
+  reviewed: number;
+  corrected: number;
+  stillPending: number;
+}): void {
+  trackEvent("mistakes_review_completed", args);
+}
+
+export type MistakesCta =
+  | "start_review"
+  | "retry_pending"
+  | "practice"
+  | "exam"
+  | "topics"
+  | "topic_practice";
+
+export function trackMistakesCtaClicked(args: {
+  cta: MistakesCta;
+  pendingCount: number;
+}): void {
+  trackEvent("mistakes_cta_clicked", args);
+}
+
+export function trackMistakesCleared(args: {
+  pendingCountBefore: number;
+  resolvedCountBefore: number;
+}): void {
+  trackEvent("mistakes_cleared", args);
+}
+
 export function trackDrivingGameStarted(args: {
   version?: string;
   /** Legacy */

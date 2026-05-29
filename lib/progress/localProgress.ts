@@ -7,6 +7,12 @@ export type QuestionProgress = {
   timesWrong: number;
   lastAnsweredAt: string;
   lastSelectedAnswerId?: AnswerId;
+  firstWrongAt?: string;
+  lastWrongAt?: string;
+  timesReviewed?: number;
+  timesCorrectInReview?: number;
+  lastReviewedAt?: string;
+  resolvedAt?: string;
 };
 
 export type QuestionProgressMap = Record<string, QuestionProgress>;
@@ -26,6 +32,93 @@ function isBrowser(): boolean {
   );
 }
 
+function normalizeProgressEntry(entry: unknown): QuestionProgress | null {
+  if (!entry || typeof entry !== "object" || Array.isArray(entry)) {
+    return null;
+  }
+
+  const record = entry as Record<string, unknown>;
+  if (typeof record.questionId !== "string" || record.questionId.length === 0) {
+    return null;
+  }
+
+  const timesSeen =
+    typeof record.timesSeen === "number" && record.timesSeen >= 0
+      ? record.timesSeen
+      : 0;
+  const timesCorrect =
+    typeof record.timesCorrect === "number" && record.timesCorrect >= 0
+      ? record.timesCorrect
+      : 0;
+  const timesWrong =
+    typeof record.timesWrong === "number" && record.timesWrong >= 0
+      ? record.timesWrong
+      : 0;
+  const lastAnsweredAt =
+    typeof record.lastAnsweredAt === "string"
+      ? record.lastAnsweredAt
+      : new Date().toISOString();
+
+  const normalized: QuestionProgress = {
+    questionId: record.questionId,
+    timesSeen,
+    timesCorrect,
+    timesWrong,
+    lastAnsweredAt,
+  };
+
+  if (
+    record.lastSelectedAnswerId === "A" ||
+    record.lastSelectedAnswerId === "B" ||
+    record.lastSelectedAnswerId === "C"
+  ) {
+    normalized.lastSelectedAnswerId = record.lastSelectedAnswerId;
+  }
+
+  if (typeof record.firstWrongAt === "string") {
+    normalized.firstWrongAt = record.firstWrongAt;
+  }
+  if (typeof record.lastWrongAt === "string") {
+    normalized.lastWrongAt = record.lastWrongAt;
+  }
+  if (typeof record.timesReviewed === "number" && record.timesReviewed >= 0) {
+    normalized.timesReviewed = record.timesReviewed;
+  }
+  if (
+    typeof record.timesCorrectInReview === "number" &&
+    record.timesCorrectInReview >= 0
+  ) {
+    normalized.timesCorrectInReview = record.timesCorrectInReview;
+  }
+  if (typeof record.lastReviewedAt === "string") {
+    normalized.lastReviewedAt = record.lastReviewedAt;
+  }
+  if (typeof record.resolvedAt === "string") {
+    normalized.resolvedAt = record.resolvedAt;
+  }
+
+  if (normalized.timesWrong > 0) {
+    normalized.firstWrongAt ??= normalized.lastWrongAt ?? normalized.lastAnsweredAt;
+    normalized.lastWrongAt ??= normalized.lastAnsweredAt;
+  }
+
+  return normalized;
+}
+
+function normalizeProgressMap(raw: unknown): QuestionProgressMap {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) {
+    return EMPTY_PROGRESS;
+  }
+
+  const next: QuestionProgressMap = {};
+  for (const [key, value] of Object.entries(raw)) {
+    const normalized = normalizeProgressEntry(value);
+    if (!normalized) continue;
+    next[key] = normalized;
+  }
+  return next;
+}
+
 function readFromStorage(): QuestionProgressMap {
   if (!isBrowser()) return EMPTY_PROGRESS;
 
@@ -33,10 +126,7 @@ function readFromStorage(): QuestionProgressMap {
     const raw = window.localStorage.getItem(STORAGE_KEY);
     if (!raw) return EMPTY_PROGRESS;
     const parsed = JSON.parse(raw);
-    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
-      return EMPTY_PROGRESS;
-    }
-    return parsed as QuestionProgressMap;
+    return normalizeProgressMap(parsed);
   } catch {
     return EMPTY_PROGRESS;
   }
@@ -70,6 +160,7 @@ export function recordAnswer(args: {
 }): QuestionProgressMap {
   const { questionId, selectedAnswerId, correctAnswerId } = args;
   const isCorrect = selectedAnswerId === correctAnswerId;
+  const now = new Date().toISOString();
 
   const progress = getProgress();
   const existing = progress[questionId];
@@ -79,7 +170,7 @@ export function recordAnswer(args: {
     timesSeen: 0,
     timesCorrect: 0,
     timesWrong: 0,
-    lastAnsweredAt: new Date().toISOString(),
+    lastAnsweredAt: now,
   };
 
   const updated: QuestionProgress = {
@@ -88,13 +179,114 @@ export function recordAnswer(args: {
     timesSeen: base.timesSeen + 1,
     timesCorrect: base.timesCorrect + (isCorrect ? 1 : 0),
     timesWrong: base.timesWrong + (isCorrect ? 0 : 1),
-    lastAnsweredAt: new Date().toISOString(),
+    lastAnsweredAt: now,
     lastSelectedAnswerId: selectedAnswerId,
   };
+
+  if (!isCorrect) {
+    updated.firstWrongAt = base.firstWrongAt ?? now;
+    updated.lastWrongAt = now;
+    delete updated.resolvedAt;
+  }
 
   const next: QuestionProgressMap = { ...progress, [questionId]: updated };
   saveProgress(next);
   return next;
+}
+
+export function recordMistakeReviewAnswer(args: {
+  questionId: string;
+  selectedAnswerId: AnswerId;
+  correctAnswerId: AnswerId;
+}): QuestionProgressMap {
+  const next = recordAnswer(args);
+  const isCorrect = args.selectedAnswerId === args.correctAnswerId;
+  const now = new Date().toISOString();
+  const entry = next[args.questionId];
+
+  if (!entry) {
+    return next;
+  }
+
+  const updated: QuestionProgress = {
+    ...entry,
+    timesReviewed: (entry.timesReviewed ?? 0) + 1,
+    lastReviewedAt: now,
+  };
+
+  if (isCorrect) {
+    updated.timesCorrectInReview = (entry.timesCorrectInReview ?? 0) + 1;
+    updated.resolvedAt = now;
+  } else {
+    delete updated.resolvedAt;
+  }
+
+  const progress: QuestionProgressMap = {
+    ...next,
+    [args.questionId]: updated,
+  };
+  saveProgress(progress);
+  return progress;
+}
+
+export function hasAnyMistake(entry: QuestionProgress): boolean {
+  return entry.timesWrong > 0;
+}
+
+export function isPendingMistake(entry: QuestionProgress): boolean {
+  return entry.timesWrong > 0 && !entry.resolvedAt;
+}
+
+export function isResolvedMistake(entry: QuestionProgress): boolean {
+  return entry.timesWrong > 0 && Boolean(entry.resolvedAt);
+}
+
+export function getPendingQuestionIds(
+  progress: QuestionProgressMap = getProgressSnapshot(),
+): string[] {
+  const ids: string[] = [];
+
+  for (const entry of Object.values(progress)) {
+    if (isPendingMistake(entry)) {
+      ids.push(entry.questionId);
+    }
+  }
+
+  return ids;
+}
+
+export function getAllMistakeQuestionIds(
+  progress: QuestionProgressMap = getProgressSnapshot(),
+): string[] {
+  const ids: string[] = [];
+
+  for (const entry of Object.values(progress)) {
+    if (hasAnyMistake(entry)) {
+      ids.push(entry.questionId);
+    }
+  }
+
+  return ids;
+}
+
+export function countPendingMistakes(
+  progress: QuestionProgressMap = getProgressSnapshot(),
+): number {
+  return Object.values(progress).filter(isPendingMistake).length;
+}
+
+export function countResolvedMistakes(
+  progress: QuestionProgressMap = getProgressSnapshot(),
+): number {
+  return Object.values(progress).filter(isResolvedMistake).length;
+}
+
+export function countRepeatedMistakes(
+  progress: QuestionProgressMap = getProgressSnapshot(),
+): number {
+  return Object.values(progress).filter(
+    (entry) => isPendingMistake(entry) && entry.timesWrong >= 2,
+  ).length;
 }
 
 export function resetProgress(): void {
@@ -147,13 +339,5 @@ export function getProgressServerSnapshot(): QuestionProgressMap {
 export function getFailedQuestionIds(
   progress: QuestionProgressMap = getProgressSnapshot(),
 ): string[] {
-  const ids: string[] = [];
-
-  for (const entry of Object.values(progress)) {
-    if (entry.timesWrong > 0) {
-      ids.push(entry.questionId);
-    }
-  }
-
-  return ids;
+  return getPendingQuestionIds(progress);
 }
