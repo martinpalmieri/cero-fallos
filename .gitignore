@@ -42,3 +42,6 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 .env.local
+
+# private source PDFs (DGT manuals, directives) — not for version control
+docs/sources/private/

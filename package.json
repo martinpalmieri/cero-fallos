@@ -8,6 +8,8 @@
     "start": "next start",
     "lint": "eslint",
     "audit:questions": "node scripts/audit-dgt-dataset.mjs",
+    "questions:audit": "node scripts/audit-question-coverage.mjs",
+    "questions:validate": "node scripts/validate-questions.mjs",
     "security:audit": "node scripts/audit-security.mjs"
   },
   "dependencies": {

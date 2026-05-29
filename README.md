@@ -49,11 +49,22 @@ Todos los JSON viven en [`data/dgt/`](data/dgt/):
 - `questions.reference.seed.json` — preguntas marcadas como `reference_only` (no se sirven en tests).
 - `questions.generated.batch-001.json` — primer lote de preguntas propias en estado `draft`.
 - `questions.generated.batch-002.json` — segundo lote de preguntas propias en estado `draft` (≥120 nuevas, cubriendo señales, velocidad, prioridad, maniobras, etc.).
-- `combined.seed.json` — unión de los anteriores más `topics` y `examConfig`. **Es el seed que consume la app.** El array `generatedQuestions` concatena los batches en orden y debe mantenerse sin IDs repetidos.
+- `questions.generated.batch-003.json` — tercer lote de preguntas propias en estado `draft` (120–180 nuevas, reforzando temas débiles).
+- `questions.generated.batch-004.json` — cuarto lote generado a partir de fuentes DGT/manual aprobadas, centrado en rellenar cobertura de temas por debajo del objetivo (≥25 preguntas usables por tema).
+- `questions.generated.batch-005.json` — quinto lote generado para cerrar los huecos de cobertura restantes tras batch 004 (45 preguntas focalizadas).
+- `combined.seed.json` — unión de los anteriores más `topics` y `examConfig`. **Es el seed que consume la app.** El array `generatedQuestions` concatena los batches en orden (`batch-001` → `batch-005`) y debe mantenerse sin IDs repetidos.
 - `exam.config.json` — configuración del simulacro real (30 preguntas, 30 minutos, 3 fallos máx.).
 - `source.policy.json` — política de fuentes admitidas.
 
-Las preguntas generadas se redactan con texto propio a partir del Manual del Permiso B en Lectura Fácil (DGT/ETRASA), el Reglamento General de Circulación y la Ley sobre Tráfico, Circulación de Vehículos a Motor y Seguridad Vial. No se copian preguntas de bancos privados (Practicatest, TodoTest, AEOL, PONS GO, etc.) ni se incluyen imágenes de terceros.
+Las preguntas generadas se redactan con texto propio a partir del Manual del Permiso B en Lectura Fácil (DGT/ETRASA), el Reglamento General de Circulación y la Ley sobre Tráfico, Circulación de Vehículos a Motor y Seguridad Vial. No se copian preguntas de bancos privados (Practicatest, TodoTest, AEOL, PONS GO, etc.), ni se copia texto literal del manual, ni se incluyen imágenes de terceros.
+
+Scripts de dataset:
+
+- `pnpm questions:audit` — cobertura por tema, dificultad, duplicados.
+- `pnpm questions:validate` — validación estructural del seed y batches.
+- `pnpm audit:questions` — auditoría completa del dataset DGT.
+
+Registro de fuentes aprobadas: [`docs/question-source-registry.md`](docs/question-source-registry.md).
 
 El loader vive en [`lib/questions/loadQuestions.ts`](lib/questions/loadQuestions.ts), el schema en [`lib/questions/schema.ts`](lib/questions/schema.ts) y las stats en [`lib/questions/stats.ts`](lib/questions/stats.ts).
 

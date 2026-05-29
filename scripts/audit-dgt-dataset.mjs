@@ -135,6 +135,18 @@ try {
 } catch {
   batch003 = [];
 }
+let batch004 = [];
+try {
+  batch004 = readJson("questions.generated.batch-004.json");
+} catch {
+  batch004 = [];
+}
+let batch005 = [];
+try {
+  batch005 = readJson("questions.generated.batch-005.json");
+} catch {
+  batch005 = [];
+}
 const combined = readJson("combined.seed.json");
 
 const referenceIds = new Set(reference.map((q) => q.id));
@@ -142,9 +154,11 @@ const generatedBatches = [
   { name: "batch-001", questions: batch001 },
   { name: "batch-002", questions: batch002 },
   { name: "batch-003", questions: batch003 },
+  { name: "batch-004", questions: batch004 },
+  { name: "batch-005", questions: batch005 },
 ];
 
-const allGenerated = [...batch001, ...batch002, ...batch003];
+const allGenerated = [...batch001, ...batch002, ...batch003, ...batch004, ...batch005];
 const generatedIdSet = new Set();
 
 for (const { name, questions } of generatedBatches) {
@@ -206,10 +220,11 @@ for (const raw of reference) {
 }
 
 const combinedGenerated = combined.generatedQuestions ?? [];
-const expectedCount = batch001.length + batch002.length + batch003.length;
+const expectedCount =
+  batch001.length + batch002.length + batch003.length + batch004.length + batch005.length;
 if (combinedGenerated.length !== expectedCount) {
   err(
-    `combined.seed.json generatedQuestions count ${combinedGenerated.length} !== batch sum ${expectedCount} (${batch001.length}+${batch002.length}+${batch003.length})`,
+    `combined.seed.json generatedQuestions count ${combinedGenerated.length} !== batch sum ${expectedCount} (${batch001.length}+${batch002.length}+${batch003.length}+${batch004.length}+${batch005.length})`,
   );
 }
 
@@ -276,6 +291,8 @@ console.log(`Reference questions: ${reference.length}`);
 console.log(`Generated batch-001: ${batch001.length}`);
 console.log(`Generated batch-002: ${batch002.length}`);
 console.log(`Generated batch-003: ${batch003.length}`);
+console.log(`Generated batch-004: ${batch004.length}`);
+console.log(`Generated batch-005: ${batch005.length}`);
 console.log(`Combined generatedQuestions: ${combinedGenerated.length}`);
 console.log("");
 console.log("Status counts:");
@@ -290,6 +307,12 @@ for (const [k, v] of Object.entries(topicDist).sort((a, b) => b[1] - a[1])) {
 
 if (batch003.length > 0 && (batch003.length < 120 || batch003.length > 180)) {
   warn(`batch-003 size ${batch003.length} outside recommended 120–180 range`);
+}
+if (batch004.length > 0 && (batch004.length < 120 || batch004.length > 180)) {
+  warn(`batch-004 size ${batch004.length} outside recommended 120–180 range`);
+}
+if (batch005.length > 0 && (batch005.length < 28 || batch005.length > 60)) {
+  warn(`batch-005 size ${batch005.length} outside recommended 28–60 range`);
 }
 
 console.log("");

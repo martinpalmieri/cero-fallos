@@ -1,0 +1,1667 @@
+[
+  {
+    "id": "own-batch-005-obligaciones-001",
+    "license": "B",
+    "status": "draft",
+    "topic": "obligaciones",
+    "subtopic": "titular-vehiculo",
+    "question": "El titular de un vehículo tiene la obligación de...",
+    "answers": [
+      {
+        "id": "A",
+        "text": "mantenerlo en condiciones de circular y con la documentación en regla."
+      },
+      {
+        "id": "B",
+        "text": "conducirlo personalmente en todo trayecto."
+      },
+      {
+        "id": "C",
+        "text": "prestar el permiso a cualquier persona sin comprobar su identidad."
+      }
+    ],
+    "correctAnswerId": "A",
+    "explanation": "El titular responde de que el vehículo cumpla ITV, seguro y demás requisitos aunque no conduzca. No es lo mismo titular que conductor habitual.",
+    "difficulty": "easy",
+    "tags": [
+      "titular",
+      "responsabilidad",
+      "obligaciones"
+    ],
+    "sourceType": "manual",
+    "source": {
+      "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
+      "note": "Usado como fuente pedagógica. Pregunta redactada con texto propio; no copia literal del manual."
+    },
+    "createdAt": "2026-05-29T12:00:00.000Z",
+    "updatedAt": "2026-05-29T12:00:00.000Z"
+  },
+  {
+    "id": "own-batch-005-obligaciones-002",
+    "license": "B",
+    "status": "draft",
+    "topic": "obligaciones",
+    "subtopic": "peaton-acera",
+    "question": "Como peatón, ¿por dónde debe circular cuando exista acera?",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Por la acera, sin invadir la calzada salvo necesidad justificada."
+      },
+      {
+        "id": "B",
+        "text": "Por el arcén de la autopista."
+      },
+      {
+        "id": "C",
+        "text": "Siempre por el centro de la calzada."
+      }
+    ],
+    "correctAnswerId": "A",
+    "explanation": "La acera es el espacio principal del peatón. Salir a la calzada solo cuando no haya acera o esté bloqueada, con precaución.",
+    "difficulty": "easy",
+    "tags": [
+      "peaton",
+      "acera",
+      "obligaciones"
+    ],
+    "sourceType": "manual",
+    "source": {
+      "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
+      "note": "Usado como fuente pedagógica. Pregunta redactada con texto propio; no copia literal del manual."
+    },
+    "createdAt": "2026-05-29T12:00:00.000Z",
+    "updatedAt": "2026-05-29T12:00:00.000Z"
+  },
+  {
+    "id": "own-batch-005-obligaciones-003",
+    "license": "B",
+    "status": "draft",
+    "topic": "obligaciones",
+    "subtopic": "asistencia-accidente",
+    "question": "Si presencia un accidente con heridos, está obligado a...",
+    "answers": [
+      {
+        "id": "A",
+        "text": "prestar la ayuda posible y avisar a emergencias."
+      },
+      {
+        "id": "B",
+        "text": "marcharse de inmediato para no retrasar su viaje."
+      },
+      {
+        "id": "C",
+        "text": "mover a los heridos antes de llamar al 112."
+      }
+    ],
+    "correctAnswerId": "A",
+    "explanation": "La obligación de socorro exige ayudar en la medida de lo posible y avisar. Mover heridos sin conocimiento puede empeorar lesiones.",
+    "difficulty": "medium",
+    "tags": [
+      "socorro",
+      "accidente",
+      "obligaciones"
+    ],
+    "sourceType": "manual",
+    "source": {
+      "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
+      "note": "Usado como fuente pedagógica. Pregunta redactada con texto propio; no copia literal del manual."
+    },
+    "createdAt": "2026-05-29T12:00:00.000Z",
+    "updatedAt": "2026-05-29T12:00:00.000Z"
+  },
+  {
+    "id": "own-batch-005-obligaciones-004",
+    "license": "B",
+    "status": "draft",
+    "topic": "obligaciones",
+    "subtopic": "telefono-conduccion",
+    "question": "Mientras conduce, ¿puede sostener el teléfono móvil en la mano?",
+    "answers": [
+      {
+        "id": "A",
+        "text": "No, salvo uso permitido con dispositivo manos libres homologado."
+      },
+      {
+        "id": "B",
+        "text": "Sí, si el trayecto es corto."
+      },
+      {
+        "id": "C",
+        "text": "Sí, solo en semáforos en rojo."
+      }
+    ],
+    "correctAnswerId": "A",
+    "explanation": "Sujetar el móvil distrae y está prohibido. Manos libres permitidos no significan mirar la pantalla mientras se conduce.",
+    "difficulty": "easy",
+    "tags": [
+      "movil",
+      "distraccion",
+      "obligaciones"
+    ],
+    "sourceType": "manual",
+    "source": {
+      "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
+      "note": "Usado como fuente pedagógica. Pregunta redactada con texto propio; no copia literal del manual."
+    },
+    "createdAt": "2026-05-29T12:00:00.000Z",
+    "updatedAt": "2026-05-29T12:00:00.000Z"
+  },
+  {
+    "id": "own-batch-005-obligaciones-005",
+    "license": "B",
+    "status": "draft",
+    "topic": "obligaciones",
+    "subtopic": "paso-cebra",
+    "question": "Al acercarse a un paso de peatones señalizado, el conductor debe...",
+    "answers": [
+      {
+        "id": "A",
+        "text": "moderar velocidad y estar preparado para detenerse si hay peatones."
+      },
+      {
+        "id": "B",
+        "text": "acelerar para pasar antes de que crucen."
+      },
+      {
+        "id": "C",
+        "text": "tocar el claxon para que esperen."
+      }
+    ],
+    "correctAnswerId": "A",
+    "explanation": "El paso señalizado exige máxima atención. Reducir velocidad permite ceder el paso a tiempo y evitar atropellos.",
+    "difficulty": "easy",
+    "tags": [
+      "peaton",
+      "paso-cebra",
+      "obligaciones"
+    ],
+    "sourceType": "manual",
+    "source": {
+      "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
+      "note": "Usado como fuente pedagógica. Pregunta redactada con texto propio; no copia literal del manual."
+    },
+    "createdAt": "2026-05-29T12:00:00.000Z",
+    "updatedAt": "2026-05-29T12:00:00.000Z"
+  },
+  {
+    "id": "own-batch-005-obligaciones-006",
+    "license": "B",
+    "status": "draft",
+    "topic": "obligaciones",
+    "subtopic": "documentacion-agente",
+    "question": "Si un agente de tráfico le solicita la documentación del vehículo y del conductor, debe...",
+    "answers": [
+      {
+        "id": "A",
+        "text": "mostrarla y facilitar su comprobación."
+      },
+      {
+        "id": "B",
+        "text": "negarse si va con prisa."
+      },
+      {
+        "id": "C",
+        "text": "entregar solo el permiso y ocultar el seguro."
+      }
+    ],
+    "correctAnswerId": "A",
+    "explanation": "Permiso, permiso de circulación y seguro en vigor deben estar disponibles. Negarse o ocultar documentos puede ser infracción.",
+    "difficulty": "medium",
+    "tags": [
+      "documentacion",
+      "agente",
+      "obligaciones"
+    ],
+    "sourceType": "manual",
+    "source": {
+      "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
+      "note": "Usado como fuente pedagógica. Pregunta redactada con texto propio; no copia literal del manual."
+    },
+    "createdAt": "2026-05-29T12:00:00.000Z",
+    "updatedAt": "2026-05-29T12:00:00.000Z"
+  },
+  {
+    "id": "own-batch-005-mecanica-001",
+    "license": "B",
+    "status": "draft",
+    "topic": "mecanica",
+    "subtopic": "nivel-aceite",
+    "question": "Revisar el nivel de aceite del motor con el vehículo en superficie plana sirve para...",
+    "answers": [
+      {
+        "id": "A",
+        "text": "comprobar que hay lubricación suficiente y evitar averías graves."
+      },
+      {
+        "id": "B",
+        "text": "sustituir la ITV."
+      },
+      {
+        "id": "C",
+        "text": "aumentar la potencia del motor."
+      }
+    ],
+    "correctAnswerId": "A",
+    "explanation": "Aceite insuficiente puede dañar el motor. Revisión periódica con varilla o sistema de a bordo detecta fugas o consumo anormal.",
+    "difficulty": "easy",
+    "tags": [
+      "aceite",
+      "mantenimiento",
+      "mecanica"
+    ],
+    "sourceType": "manual",
+    "source": {
+      "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
+      "note": "Usado como fuente pedagógica. Pregunta redactada con texto propio; no copia literal del manual."
+    },
+    "createdAt": "2026-05-29T12:00:00.000Z",
+    "updatedAt": "2026-05-29T12:00:00.000Z"
+  },
+  {
+    "id": "own-batch-005-mecanica-002",
+    "license": "B",
+    "status": "draft",
+    "topic": "mecanica",
+    "subtopic": "liquido-frenos",
+    "question": "El líquido de frenos en mal estado o con nivel bajo puede provocar...",
+    "answers": [
+      {
+        "id": "A",
+        "text": "pérdida de eficacia en el frenado."
+      },
+      {
+        "id": "B",
+        "text": "mejor respuesta al pedal siempre."
+      },
+      {
+        "id": "C",
+        "text": "solo un aviso en la radio."
+      }
+    ],
+    "correctAnswerId": "A",
+    "explanation": "El circuito hidráulico transmite la fuerza del pedal. Líquido degradado o fugas reducen presión y alargan la distancia de frenado.",
+    "difficulty": "medium",
+    "tags": [
+      "frenos",
+      "mantenimiento",
+      "mecanica"
+    ],
+    "sourceType": "manual",
+    "source": {
+      "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
+      "note": "Usado como fuente pedagógica. Pregunta redactada con texto propio; no copia literal del manual."
+    },
+    "createdAt": "2026-05-29T12:00:00.000Z",
+    "updatedAt": "2026-05-29T12:00:00.000Z"
+  },
+  {
+    "id": "own-batch-005-mecanica-003",
+    "license": "B",
+    "status": "draft",
+    "topic": "mecanica",
+    "subtopic": "pastillas-freno",
+    "question": "Un chirrido metálico al frenar puede indicar...",
+    "answers": [
+      {
+        "id": "A",
+        "text": "pastillas de freno muy desgastadas que conviene revisar."
+      },
+      {
+        "id": "B",
+        "text": "neumáticos nuevos."
+      },
+      {
+        "id": "C",
+        "text": "aceite de motor en exceso."
+      }
+    ],
+    "correctAnswerId": "A",
+    "explanation": "Pastillas gastadas pierden material de fricción y pueden dañar discos. Revisar frenos es seguridad básica, no solo confort.",
+    "difficulty": "easy",
+    "tags": [
+      "frenos",
+      "desgaste",
+      "mecanica"
+    ],
+    "sourceType": "manual",
+    "source": {
+      "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
+      "note": "Usado como fuente pedagógica. Pregunta redactada con texto propio; no copia literal del manual."
+    },
+    "createdAt": "2026-05-29T12:00:00.000Z",
+    "updatedAt": "2026-05-29T12:00:00.000Z"
+  },
+  {
+    "id": "own-batch-005-mecanica-004",
+    "license": "B",
+    "status": "draft",
+    "topic": "mecanica",
+    "subtopic": "bateria",
+    "question": "Una batería débil suele manifestarse en...",
+    "answers": [
+      {
+        "id": "A",
+        "text": "arranque lento o fallos al encender luces y electrónica."
+      },
+      {
+        "id": "B",
+        "text": "mayor velocidad en autopista."
+      },
+      {
+        "id": "C",
+        "text": "consumo de combustible nulo."
+      }
+    ],
+    "correctAnswerId": "A",
+    "explanation": "La batería alimenta arranque y sistemas eléctricos. Carga baja impide arrancar y puede dejarle tirado; conviene revisarla antes de viajes largos.",
+    "difficulty": "easy",
+    "tags": [
+      "bateria",
+      "arranque",
+      "mecanica"
+    ],
+    "sourceType": "manual",
+    "source": {
+      "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
+      "note": "Usado como fuente pedagógica. Pregunta redactada con texto propio; no copia literal del manual."
+    },
+    "createdAt": "2026-05-29T12:00:00.000Z",
+    "updatedAt": "2026-05-29T12:00:00.000Z"
+  },
+  {
+    "id": "own-batch-005-mecanica-005",
+    "license": "B",
+    "status": "draft",
+    "topic": "mecanica",
+    "subtopic": "presion-neumaticos",
+    "question": "Circular con neumáticos muy desinflados aumenta el riesgo de...",
+    "answers": [
+      {
+        "id": "A",
+        "text": "reventón, mayor consumo y peor agarre."
+      },
+      {
+        "id": "B",
+        "text": "mejor frenada en seco siempre."
+      },
+      {
+        "id": "C",
+        "text": "no tener ningún efecto en seguridad."
+      }
+    ],
+    "correctAnswerId": "A",
+    "explanation": "Presión baja calienta el neumático, desgasta los bordes y alarga la frenada. Comprobar presión en frío es hábito de mantenimiento seguro.",
+    "difficulty": "easy",
+    "tags": [
+      "neumaticos",
+      "presion",
+      "mecanica"
+    ],
+    "sourceType": "manual",
+    "source": {
+      "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
+      "note": "Usado como fuente pedagógica. Pregunta redactada con texto propio; no copia literal del manual."
+    },
+    "createdAt": "2026-05-29T12:00:00.000Z",
+    "updatedAt": "2026-05-29T12:00:00.000Z"
+  },
+  {
+    "id": "own-batch-005-mecanica-006",
+    "license": "B",
+    "status": "draft",
+    "topic": "mecanica",
+    "subtopic": "limpiaparabrisas",
+    "question": "Escobillas de limpiaparabrisas gastadas deben cambiarse porque...",
+    "answers": [
+      {
+        "id": "A",
+        "text": "dejan bandas que reducen visibilidad con lluvia."
+      },
+      {
+        "id": "B",
+        "text": "consumen más combustible que el motor."
+      },
+      {
+        "id": "C",
+        "text": "impiden usar el aire acondicionado."
+      }
+    ],
+    "correctAnswerId": "A",
+    "explanation": "Sin limpiar bien el parabrisas no se ven peatones ni señales. Cambiar escobillas es barato frente al riesgo de un siniestro por lluvia.",
+    "difficulty": "medium",
+    "tags": [
+      "limpiaparabrisas",
+      "visibilidad",
+      "mecanica"
+    ],
+    "sourceType": "manual",
+    "source": {
+      "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
+      "note": "Usado como fuente pedagógica. Pregunta redactada con texto propio; no copia literal del manual."
+    },
+    "createdAt": "2026-05-29T12:00:00.000Z",
+    "updatedAt": "2026-05-29T12:00:00.000Z"
+  },
+  {
+    "id": "own-batch-005-conduccion-preventiva-001",
+    "license": "B",
+    "status": "draft",
+    "topic": "conduccion-preventiva",
+    "subtopic": "revision-previa",
+    "question": "Antes de un viaje largo, una revisión preventiva básica incluye...",
+    "answers": [
+      {
+        "id": "A",
+        "text": "comprobar neumáticos, luces, niveles y documentación."
+      },
+      {
+        "id": "B",
+        "text": "solo llenar el depósito al máximo."
+      },
+      {
+        "id": "C",
+        "text": "quitar el cinturón para mayor comodidad."
+      }
+    ],
+    "correctAnswerId": "A",
+    "explanation": "Neumáticos, luces y fluidos evitan averías en ruta. Documentación al día evita sanciones y retrasos innecesarios.",
+    "difficulty": "easy",
+    "tags": [
+      "revision",
+      "prevencion",
+      "conduccion-preventiva"
+    ],
+    "sourceType": "manual",
+    "source": {
+      "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
+      "note": "Usado como fuente pedagógica. Pregunta redactada con texto propio; no copia literal del manual."
+    },
+    "createdAt": "2026-05-29T12:00:00.000Z",
+    "updatedAt": "2026-05-29T12:00:00.000Z"
+  },
+  {
+    "id": "own-batch-005-conduccion-preventiva-002",
+    "license": "B",
+    "status": "draft",
+    "topic": "conduccion-preventiva",
+    "subtopic": "mirada-lejos",
+    "question": "En conducción preventiva, mirar lejos permite...",
+    "answers": [
+      {
+        "id": "A",
+        "text": "anticipar frenadas, retenciones y peligros con más margen."
+      },
+      {
+        "id": "B",
+        "text": "no usar retrovisores."
+      },
+      {
+        "id": "C",
+        "text": "circular más pegado al vehículo precedente."
+      }
+    ],
+    "correctAnswerId": "A",
+    "explanation": "Fijarse solo en el parachoques delantero reduce tiempo de reacción. Visión lejana da segundos extra para actuar con calma.",
+    "difficulty": "easy",
+    "tags": [
+      "mirada",
+      "anticipacion",
+      "conduccion-preventiva"
+    ],
+    "sourceType": "manual",
+    "source": {
+      "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
+      "note": "Usado como fuente pedagógica. Pregunta redactada con texto propio; no copia literal del manual."
+    },
+    "createdAt": "2026-05-29T12:00:00.000Z",
+    "updatedAt": "2026-05-29T12:00:00.000Z"
+  },
+  {
+    "id": "own-batch-005-conduccion-preventiva-003",
+    "license": "B",
+    "status": "draft",
+    "topic": "conduccion-preventiva",
+    "subtopic": "semaforo-anticipado",
+    "question": "Al ver un semáforo en rojo a distancia, soltar el acelerador con antelación...",
+    "answers": [
+      {
+        "id": "A",
+        "text": "reduce consumo y evita frenada brusca al llegar."
+      },
+      {
+        "id": "B",
+        "text": "obliga a acelerar al final."
+      },
+      {
+        "id": "C",
+        "text": "está prohibido en vía urbana."
+      }
+    ],
+    "correctAnswerId": "A",
+    "explanation": "Anticipar el rojo permite llegar suavemente o cuando cambie a verde. Ahorra combustible y desgaste de frenos frente a acelerar y frenar a fondo.",
+    "difficulty": "easy",
+    "tags": [
+      "semaforo",
+      "consumo",
+      "conduccion-preventiva"
+    ],
+    "sourceType": "manual",
+    "source": {
+      "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
+      "note": "Usado como fuente pedagógica. Pregunta redactada con texto propio; no copia literal del manual."
+    },
+    "createdAt": "2026-05-29T12:00:00.000Z",
+    "updatedAt": "2026-05-29T12:00:00.000Z"
+  },
+  {
+    "id": "own-batch-005-conduccion-preventiva-004",
+    "license": "B",
+    "status": "draft",
+    "topic": "conduccion-preventiva",
+    "subtopic": "marcha-adecuada",
+    "question": "Circular en marcha corta a velocidad alta innecesariamente...",
+    "answers": [
+      {
+        "id": "A",
+        "text": "aumenta consumo y desgaste del motor."
+      },
+      {
+        "id": "B",
+        "text": "siempre mejora la eficiencia."
+      },
+      {
+        "id": "C",
+        "text": "solo afecta a vehículos eléctricos."
+      }
+    ],
+    "correctAnswerId": "A",
+    "explanation": "Motor forzado en régimen alto quema más carburante. Cambiar a marcha superior cuando el motor lo permita mantiene conducción eficiente.",
+    "difficulty": "medium",
+    "tags": [
+      "marchas",
+      "motor",
+      "conduccion-preventiva"
+    ],
+    "sourceType": "manual",
+    "source": {
+      "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
+      "note": "Usado como fuente pedagógica. Pregunta redactada con texto propio; no copia literal del manual."
+    },
+    "createdAt": "2026-05-29T12:00:00.000Z",
+    "updatedAt": "2026-05-29T12:00:00.000Z"
+  },
+  {
+    "id": "own-batch-005-conduccion-preventiva-005",
+    "license": "B",
+    "status": "draft",
+    "topic": "conduccion-preventiva",
+    "subtopic": "espacio-parado",
+    "question": "Dejar hueco con el vehículo de delante en un semáforo permite...",
+    "answers": [
+      {
+        "id": "A",
+        "text": "ver el cruce y reaccionar si retrocede o se avería."
+      },
+      {
+        "id": "B",
+        "text": "usar el móvil con comodidad."
+      },
+      {
+        "id": "C",
+        "text": "evitar usar el freno de pie."
+      }
+    ],
+    "correctAnswerId": "A",
+    "explanation": "Espacio en parado evita alcances leves y mejora visión de peatones y señales. También facilita maniobras de emergencia.",
+    "difficulty": "easy",
+    "tags": [
+      "distancia",
+      "filas",
+      "conduccion-preventiva"
+    ],
+    "sourceType": "manual",
+    "source": {
+      "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
+      "note": "Usado como fuente pedagógica. Pregunta redactada con texto propio; no copia literal del manual."
+    },
+    "createdAt": "2026-05-29T12:00:00.000Z",
+    "updatedAt": "2026-05-29T12:00:00.000Z"
+  },
+  {
+    "id": "own-batch-005-conduccion-preventiva-006",
+    "license": "B",
+    "status": "draft",
+    "topic": "conduccion-preventiva",
+    "subtopic": "evitar-zigzag",
+    "question": "Cambiar de carril repetidamente sin necesidad en autopista...",
+    "answers": [
+      {
+        "id": "A",
+        "text": "aumenta riesgo de colisión y consumo innecesario."
+      },
+      {
+        "id": "B",
+        "text": "siempre reduce el tiempo de viaje."
+      },
+      {
+        "id": "C",
+        "text": "es obligatorio cada cinco minutos."
+      }
+    ],
+    "correctAnswerId": "A",
+    "explanation": "Zigzaguear entre carriles sorprende a otros conductores y no suele ahorrar tiempo real. Mantener carril estable es más seguro y eficiente.",
+    "difficulty": "medium",
+    "tags": [
+      "estabilidad",
+      "consumo",
+      "conduccion-preventiva"
+    ],
+    "sourceType": "manual",
+    "source": {
+      "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
+      "note": "Usado como fuente pedagógica. Pregunta redactada con texto propio; no copia literal del manual."
+    },
+    "createdAt": "2026-05-29T12:00:00.000Z",
+    "updatedAt": "2026-05-29T12:00:00.000Z"
+  },
+  {
+    "id": "own-batch-005-movilidad-personal-001",
+    "license": "B",
+    "status": "draft",
+    "topic": "movilidad-personal",
+    "subtopic": "bici-paso-peatones",
+    "question": "En general, el ciclista debe bajarse de la bicicleta para cruzar un paso de peatones cuando...",
+    "answers": [
+      {
+        "id": "A",
+        "text": "la normativa local o las condiciones lo exijan para no poner en riesgo a peatones."
+      },
+      {
+        "id": "B",
+        "text": "nunca: siempre puede cruzar montado a toda velocidad."
+      },
+      {
+        "id": "C",
+        "text": "solo si lleva casco."
+      }
+    ],
+    "correctAnswerId": "A",
+    "explanation": "Cruzar montado puede asustar o golpear peatones. Muchas normas exigen bajar o reducir mucho la velocidad en pasos señalizados.",
+    "difficulty": "easy",
+    "tags": [
+      "bicicleta",
+      "paso-cebra",
+      "movilidad-personal"
+    ],
+    "sourceType": "manual",
+    "source": {
+      "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
+      "note": "Usado como fuente pedagógica. Pregunta redactada con texto propio; no copia literal del manual."
+    },
+    "createdAt": "2026-05-29T12:00:00.000Z",
+    "updatedAt": "2026-05-29T12:00:00.000Z"
+  },
+  {
+    "id": "own-batch-005-movilidad-personal-002",
+    "license": "B",
+    "status": "draft",
+    "topic": "movilidad-personal",
+    "subtopic": "ciclomotor-equipo",
+    "question": "Además del casco, el conductor de ciclomotor debe llevar...",
+    "answers": [
+      {
+        "id": "A",
+        "text": "chaqueta o chaleco reflectante homologado según normativa."
+      },
+      {
+        "id": "B",
+        "text": "solo gafas de sol."
+      },
+      {
+        "id": "C",
+        "text": "cinturón de tres puntos obligatorio."
+      }
+    ],
+    "correctAnswerId": "A",
+    "explanation": "Ciclomotor exige casco y prenda reflectante para ser visible. No lleva cinturón como un turismo porque no tiene carrocería cerrada.",
+    "difficulty": "easy",
+    "tags": [
+      "ciclomotor",
+      "equipo",
+      "movilidad-personal"
+    ],
+    "sourceType": "manual",
+    "source": {
+      "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
+      "note": "Usado como fuente pedagógica. Pregunta redactada con texto propio; no copia literal del manual."
+    },
+    "createdAt": "2026-05-29T12:00:00.000Z",
+    "updatedAt": "2026-05-29T12:00:00.000Z"
+  },
+  {
+    "id": "own-batch-005-movilidad-personal-003",
+    "license": "B",
+    "status": "draft",
+    "topic": "movilidad-personal",
+    "subtopic": "vmp-peatones",
+    "question": "Circular con VMP por acera debe hacerse...",
+    "answers": [
+      {
+        "id": "A",
+        "text": "a velocidad muy reducida y sin poner en peligro a peatones."
+      },
+      {
+        "id": "B",
+        "text": "a la misma velocidad que los coches."
+      },
+      {
+        "id": "C",
+        "text": "solo en sentido contrario al tráfico."
+      }
+    ],
+    "correctAnswerId": "A",
+    "explanation": "Acera es espacio peatonal. VMP solo donde se permita y siempre cediendo prioridad y reduciendo velocidad al máximo.",
+    "difficulty": "easy",
+    "tags": [
+      "vmp",
+      "convivencia",
+      "movilidad-personal"
+    ],
+    "sourceType": "manual",
+    "source": {
+      "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
+      "note": "Usado como fuente pedagógica. Pregunta redactada con texto propio; no copia literal del manual."
+    },
+    "createdAt": "2026-05-29T12:00:00.000Z",
+    "updatedAt": "2026-05-29T12:00:00.000Z"
+  },
+  {
+    "id": "own-batch-005-movilidad-personal-004",
+    "license": "B",
+    "status": "draft",
+    "topic": "movilidad-personal",
+    "subtopic": "bici-sentido",
+    "question": "En calzada, el ciclista debe circular...",
+    "answers": [
+      {
+        "id": "A",
+        "text": "por el lado derecho, en el sentido de la marcha."
+      },
+      {
+        "id": "B",
+        "text": "siempre en sentido contrario para ver los coches."
+      },
+      {
+        "id": "C",
+        "text": "por el centro obligatoriamente."
+      }
+    ],
+    "correctAnswerId": "A",
+    "explanation": "Bici en calzada sigue el sentido del tráfico, generalmente por la derecha. Ir en contra aumenta mucho el riesgo de colisión frontal.",
+    "difficulty": "medium",
+    "tags": [
+      "bicicleta",
+      "sentido",
+      "movilidad-personal"
+    ],
+    "sourceType": "manual",
+    "source": {
+      "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
+      "note": "Usado como fuente pedagógica. Pregunta redactada con texto propio; no copia literal del manual."
+    },
+    "createdAt": "2026-05-29T12:00:00.000Z",
+    "updatedAt": "2026-05-29T12:00:00.000Z"
+  },
+  {
+    "id": "own-batch-005-movilidad-personal-005",
+    "license": "B",
+    "status": "draft",
+    "topic": "movilidad-personal",
+    "subtopic": "patinete-luces",
+    "question": "De noche, un VMP debe llevar elementos que lo hagan visible, como...",
+    "answers": [
+      {
+        "id": "A",
+        "text": "luces delantera y trasera o reflectantes reglamentarios."
+      },
+      {
+        "id": "B",
+        "text": "solo ropa de color oscuro."
+      },
+      {
+        "id": "C",
+        "text": "luces de carretera de camión."
+      }
+    ],
+    "correctAnswerId": "A",
+    "explanation": "VMP pequeño y silencioso es difícil de ver sin luces. Reflectantes y luces delanteras/rojas traseras reducen atropellos nocturnos.",
+    "difficulty": "easy",
+    "tags": [
+      "vmp",
+      "luces",
+      "movilidad-personal"
+    ],
+    "sourceType": "manual",
+    "source": {
+      "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
+      "note": "Usado como fuente pedagógica. Pregunta redactada con texto propio; no copia literal del manual."
+    },
+    "createdAt": "2026-05-29T12:00:00.000Z",
+    "updatedAt": "2026-05-29T12:00:00.000Z"
+  },
+  {
+    "id": "own-batch-005-vehiculo-001",
+    "license": "B",
+    "status": "draft",
+    "topic": "vehiculo",
+    "subtopic": "intermitentes",
+    "question": "Los intermitentes sirven para...",
+    "answers": [
+      {
+        "id": "A",
+        "text": "indicar al resto de usuarios una maniobra o cambio de dirección."
+      },
+      {
+        "id": "B",
+        "text": "adelantar siempre con prioridad."
+      },
+      {
+        "id": "C",
+        "text": "sustituir al freno de emergencia."
+      }
+    ],
+    "correctAnswerId": "A",
+    "explanation": "Señalizar con intermitentes avisa con antelación. Cambiar de carril o girar sin señalizar sorprende a otros y provoca colisiones.",
+    "difficulty": "easy",
+    "tags": [
+      "intermitentes",
+      "senalizacion",
+      "vehiculo"
+    ],
+    "sourceType": "manual",
+    "source": {
+      "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
+      "note": "Usado como fuente pedagógica. Pregunta redactada con texto propio; no copia literal del manual."
+    },
+    "createdAt": "2026-05-29T12:00:00.000Z",
+    "updatedAt": "2026-05-29T12:00:00.000Z"
+  },
+  {
+    "id": "own-batch-005-vehiculo-002",
+    "license": "B",
+    "status": "draft",
+    "topic": "vehiculo",
+    "subtopic": "espejo-interior",
+    "question": "El espejo retrovisor interior debe mostrar...",
+    "answers": [
+      {
+        "id": "A",
+        "text": "el tráfico detrás por el centro del parabrisas trasero."
+      },
+      {
+        "id": "B",
+        "text": "solo el asiento del copiloto."
+      },
+      {
+        "id": "C",
+        "text": "únicamente el techo del vehículo."
+      }
+    ],
+    "correctAnswerId": "A",
+    "explanation": "Retrovisor central complementa los laterales. Ajustado bien reduce ángulo muerto trasero, aunque siempre conviene un vistazo lateral antes de maniobrar.",
+    "difficulty": "easy",
+    "tags": [
+      "retrovisor",
+      "ajuste",
+      "vehiculo"
+    ],
+    "sourceType": "manual",
+    "source": {
+      "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
+      "note": "Usado como fuente pedagógica. Pregunta redactada con texto propio; no copia literal del manual."
+    },
+    "createdAt": "2026-05-29T12:00:00.000Z",
+    "updatedAt": "2026-05-29T12:00:00.000Z"
+  },
+  {
+    "id": "own-batch-005-vehiculo-003",
+    "license": "B",
+    "status": "draft",
+    "topic": "vehiculo",
+    "subtopic": "pedal-freno",
+    "question": "El pedal de freno acciona principalmente sobre...",
+    "answers": [
+      {
+        "id": "A",
+        "text": "el sistema de frenado del vehículo."
+      },
+      {
+        "id": "B",
+        "text": "el acelerador electrónico."
+      },
+      {
+        "id": "C",
+        "text": "el limpiaparabrisas trasero."
+      }
+    ],
+    "correctAnswerId": "A",
+    "explanation": "Frenar es reducir velocidad o detenerse. Pedal blando o que baja mucho indica posible fallo que debe revisarse de inmediato.",
+    "difficulty": "easy",
+    "tags": [
+      "freno",
+      "mandos",
+      "vehiculo"
+    ],
+    "sourceType": "manual",
+    "source": {
+      "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
+      "note": "Usado como fuente pedagógica. Pregunta redactada con texto propio; no copia literal del manual."
+    },
+    "createdAt": "2026-05-29T12:00:00.000Z",
+    "updatedAt": "2026-05-29T12:00:00.000Z"
+  },
+  {
+    "id": "own-batch-005-vehiculo-004",
+    "license": "B",
+    "status": "draft",
+    "topic": "vehiculo",
+    "subtopic": "nivel-refrigerante",
+    "question": "El líquido refrigerante del motor evita...",
+    "answers": [
+      {
+        "id": "A",
+        "text": "sobrecalentamiento que puede dañar gravemente el motor."
+      },
+      {
+        "id": "B",
+        "text": "que el volante gire."
+      },
+      {
+        "id": "C",
+        "text": "el desgaste de neumáticos."
+      }
+    ],
+    "correctAnswerId": "A",
+    "explanation": "Motor sin refrigeración adecuada se calienta en exceso. Revisar nivel en frío y fugas previene averías costosas en verano o en retenciones.",
+    "difficulty": "medium",
+    "tags": [
+      "refrigerante",
+      "motor",
+      "vehiculo"
+    ],
+    "sourceType": "manual",
+    "source": {
+      "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
+      "note": "Usado como fuente pedagógica. Pregunta redactada con texto propio; no copia literal del manual."
+    },
+    "createdAt": "2026-05-29T12:00:00.000Z",
+    "updatedAt": "2026-05-29T12:00:00.000Z"
+  },
+  {
+    "id": "own-batch-005-vehiculo-005",
+    "license": "B",
+    "status": "draft",
+    "topic": "vehiculo",
+    "subtopic": "indicadores-panel",
+    "question": "Un testigo rojo encendido en el cuadro de instrumentos suele indicar...",
+    "answers": [
+      {
+        "id": "A",
+        "text": "avería o situación que requiere atención inmediata."
+      },
+      {
+        "id": "B",
+        "text": "que el depósito está lleno."
+      },
+      {
+        "id": "C",
+        "text": "que puede ignorarse hasta la próxima ITV."
+      }
+    ],
+    "correctAnswerId": "A",
+    "explanation": "Testigos rojos alertan de presión de aceite, frenos, temperatura u otras fallas graves. Detenerse con seguridad y revisar evita daños mayores.",
+    "difficulty": "medium",
+    "tags": [
+      "testigos",
+      "panel",
+      "vehiculo"
+    ],
+    "sourceType": "manual",
+    "source": {
+      "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
+      "note": "Usado como fuente pedagógica. Pregunta redactada con texto propio; no copia literal del manual."
+    },
+    "createdAt": "2026-05-29T12:00:00.000Z",
+    "updatedAt": "2026-05-29T12:00:00.000Z"
+  },
+  {
+    "id": "own-batch-005-personas-cargas-001",
+    "license": "B",
+    "status": "draft",
+    "topic": "personas-cargas",
+    "subtopic": "menor-altura",
+    "question": "Un niño de baja estatura debe ir en asiento infantil homologado hasta que...",
+    "answers": [
+      {
+        "id": "A",
+        "text": "el cinturón de tres puntos le sujete correctamente sin el elevador."
+      },
+      {
+        "id": "B",
+        "text": "cumpla dieciocho años siempre."
+      },
+      {
+        "id": "C",
+        "text": "viaje solo en el asiento delantero."
+      }
+    ],
+    "correctAnswerId": "A",
+    "explanation": "Cinturón mal posicionado en el cuello no protege. Sistema de retención infantil hasta altura adecuada evita lesiones graves en choque.",
+    "difficulty": "easy",
+    "tags": [
+      "menores",
+      "sri",
+      "personas-cargas"
+    ],
+    "sourceType": "manual",
+    "source": {
+      "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
+      "note": "Usado como fuente pedagógica. Pregunta redactada con texto propio; no copia literal del manual."
+    },
+    "createdAt": "2026-05-29T12:00:00.000Z",
+    "updatedAt": "2026-05-29T12:00:00.000Z"
+  },
+  {
+    "id": "own-batch-005-personas-cargas-002",
+    "license": "B",
+    "status": "draft",
+    "topic": "personas-cargas",
+    "subtopic": "carga-proyeccion",
+    "question": "Si la carga sobresale por detrás del vehículo, debe...",
+    "answers": [
+      {
+        "id": "A",
+        "text": "señalizarse según reglamento para que otros usuarios la vean."
+      },
+      {
+        "id": "B",
+        "text": "ocultarse con una manta oscura sin señal."
+      },
+      {
+        "id": "C",
+        "text": "no señalizarse si el trayecto es corto."
+      }
+    ],
+    "correctAnswerId": "A",
+    "explanation": "Carga que sobresale reduce visibilidad para otros. Señalización reglamentaria y velocidad moderada evitan alcances y colisiones.",
+    "difficulty": "easy",
+    "tags": [
+      "carga",
+      "seguridad",
+      "personas-cargas"
+    ],
+    "sourceType": "manual",
+    "source": {
+      "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
+      "note": "Usado como fuente pedagógica. Pregunta redactada con texto propio; no copia literal del manual."
+    },
+    "createdAt": "2026-05-29T12:00:00.000Z",
+    "updatedAt": "2026-05-29T12:00:00.000Z"
+  },
+  {
+    "id": "own-batch-005-personas-cargas-003",
+    "license": "B",
+    "status": "draft",
+    "topic": "personas-cargas",
+    "subtopic": "animales-vehiculo",
+    "question": "Transportar animales sueltos dentro del turismo...",
+    "answers": [
+      {
+        "id": "A",
+        "text": "puede distraer al conductor y moverse en un choque; deben ir sujetos o en transportín."
+      },
+      {
+        "id": "B",
+        "text": "es la forma más segura siempre."
+      },
+      {
+        "id": "C",
+        "text": "está recomendado en el asiento delantero sin sujeción."
+      }
+    ],
+    "correctAnswerId": "A",
+    "explanation": "Animal suelto puede interferir con pedales o volante. Transportín o sujeción protege al animal y evita distracciones peligrosas.",
+    "difficulty": "medium",
+    "tags": [
+      "animales",
+      "transporte",
+      "personas-cargas"
+    ],
+    "sourceType": "manual",
+    "source": {
+      "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
+      "note": "Usado como fuente pedagógica. Pregunta redactada con texto propio; no copia literal del manual."
+    },
+    "createdAt": "2026-05-29T12:00:00.000Z",
+    "updatedAt": "2026-05-29T12:00:00.000Z"
+  },
+  {
+    "id": "own-batch-005-personas-cargas-004",
+    "license": "B",
+    "status": "draft",
+    "topic": "personas-cargas",
+    "subtopic": "pasajeros-cinturon",
+    "question": "Los pasajeros de asientos traseros deben llevar...",
+    "answers": [
+      {
+        "id": "A",
+        "text": "cinturón de seguridad abrochado igual que en los delanteros."
+      },
+      {
+        "id": "B",
+        "text": "cinturón solo en autopista."
+      },
+      {
+        "id": "C",
+        "text": "casco obligatorio."
+      }
+    ],
+    "correctAnswerId": "A",
+    "explanation": "Cinturón en todas las plazas es obligatorio. En choque, ocupantes traseros sin cinturón pueden golpear a quienes van delante.",
+    "difficulty": "easy",
+    "tags": [
+      "cinturon",
+      "pasajeros",
+      "personas-cargas"
+    ],
+    "sourceType": "manual",
+    "source": {
+      "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
+      "note": "Usado como fuente pedagógica. Pregunta redactada con texto propio; no copia literal del manual."
+    },
+    "createdAt": "2026-05-29T12:00:00.000Z",
+    "updatedAt": "2026-05-29T12:00:00.000Z"
+  },
+  {
+    "id": "own-batch-005-personas-cargas-005",
+    "license": "B",
+    "status": "draft",
+    "topic": "personas-cargas",
+    "subtopic": "remolque-carga",
+    "question": "Antes de circular con remolque cargado, ¿qué debe comprobar?",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Que la carga va sujeta, equilibrada y no supera la masa autorizada del conjunto."
+      },
+      {
+        "id": "B",
+        "text": "Solo el color de la lona."
+      },
+      {
+        "id": "C",
+        "text": "Que el remolque no lleve luces."
+      }
+    ],
+    "correctAnswerId": "A",
+    "explanation": "Carga suelta o desequilibrada puede desplazarse en curva y volcar el remolque. Respetar MMA del conjunto evita infracciones y pérdida de control.",
+    "difficulty": "medium",
+    "tags": [
+      "remolque",
+      "peso",
+      "personas-cargas"
+    ],
+    "sourceType": "manual",
+    "source": {
+      "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
+      "note": "Usado como fuente pedagógica. Pregunta redactada con texto propio; no copia literal del manual."
+    },
+    "createdAt": "2026-05-29T12:00:00.000Z",
+    "updatedAt": "2026-05-29T12:00:00.000Z"
+  },
+  {
+    "id": "own-batch-005-conduccion-segura-001",
+    "license": "B",
+    "status": "draft",
+    "topic": "conduccion-segura",
+    "subtopic": "lluvia-velocidad",
+    "question": "Con lluvia intensa, además de encender luces, conviene...",
+    "answers": [
+      {
+        "id": "A",
+        "text": "reducir velocidad y aumentar distancia de seguridad."
+      },
+      {
+        "id": "B",
+        "text": "mantener la velocidad máxima permitida siempre."
+      },
+      {
+        "id": "C",
+        "text": "apagar luces para no reflejar en el asfalto."
+      }
+    ],
+    "correctAnswerId": "A",
+    "explanation": "Lluvia reduce adherencia y visibilidad. Moderar velocidad y dejar más espacio compensa mayor distancia de frenado.",
+    "difficulty": "easy",
+    "tags": [
+      "lluvia",
+      "velocidad",
+      "conduccion-segura"
+    ],
+    "sourceType": "manual",
+    "source": {
+      "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
+      "note": "Usado como fuente pedagógica. Pregunta redactada con texto propio; no copia literal del manual."
+    },
+    "createdAt": "2026-05-29T12:00:00.000Z",
+    "updatedAt": "2026-05-29T12:00:00.000Z"
+  },
+  {
+    "id": "own-batch-005-conduccion-segura-002",
+    "license": "B",
+    "status": "draft",
+    "topic": "conduccion-segura",
+    "subtopic": "hielo-calzada",
+    "question": "Si detecta placas de hielo en la calzada, lo más seguro es...",
+    "answers": [
+      {
+        "id": "A",
+        "text": "reducir mucho la velocidad, evitar frenadas bruscas y maniobras bruscas."
+      },
+      {
+        "id": "B",
+        "text": "acelerar para salir rápido del tramo."
+      },
+      {
+        "id": "C",
+        "text": "frenar a fondo de inmediato."
+      }
+    ],
+    "correctAnswerId": "A",
+    "explanation": "Hielo anula agarre. Frenar o girar bruscamente provoca derrape. Velocidad muy baja y suavidad en mandos mantienen control.",
+    "difficulty": "hard",
+    "tags": [
+      "hielo",
+      "adherencia",
+      "conduccion-segura"
+    ],
+    "sourceType": "manual",
+    "source": {
+      "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
+      "note": "Usado como fuente pedagógica. Pregunta redactada con texto propio; no copia literal del manual."
+    },
+    "createdAt": "2026-05-29T12:00:00.000Z",
+    "updatedAt": "2026-05-29T12:00:00.000Z"
+  },
+  {
+    "id": "own-batch-005-conduccion-segura-003",
+    "license": "B",
+    "status": "draft",
+    "topic": "conduccion-segura",
+    "subtopic": "zona-residencial",
+    "question": "En calles residenciales con niños jugando cerca, debe...",
+    "answers": [
+      {
+        "id": "A",
+        "text": "circular muy despacio y estar preparado para detenerse."
+      },
+      {
+        "id": "B",
+        "text": "tocar el claxon de forma continua."
+      },
+      {
+        "id": "C",
+        "text": "adelantar a quien vaya lento sin mirar."
+      }
+    ],
+    "correctAnswerId": "A",
+    "explanation": "Niños pueden aparecer entre coches aparcados sin avisar. Velocidad mínima y máxima atención previenen atropellos.",
+    "difficulty": "easy",
+    "tags": [
+      "zona-residencial",
+      "velocidad",
+      "conduccion-segura"
+    ],
+    "sourceType": "manual",
+    "source": {
+      "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
+      "note": "Usado como fuente pedagógica. Pregunta redactada con texto propio; no copia literal del manual."
+    },
+    "createdAt": "2026-05-29T12:00:00.000Z",
+    "updatedAt": "2026-05-29T12:00:00.000Z"
+  },
+  {
+    "id": "own-batch-005-conduccion-segura-004",
+    "license": "B",
+    "status": "draft",
+    "topic": "conduccion-segura",
+    "subtopic": "adelanto-ciclista-urbano",
+    "question": "Al adelantar a un ciclista en calle estrecha de ciudad, debe...",
+    "answers": [
+      {
+        "id": "A",
+        "text": "esperar hueco suficiente y dejar separación lateral amplia."
+      },
+      {
+        "id": "B",
+        "text": "rozarlo para que se aparte al arcén."
+      },
+      {
+        "id": "C",
+        "text": "tocar la bocina sin reducir velocidad."
+      }
+    ],
+    "correctAnswerId": "A",
+    "explanation": "Ciclista necesita espacio lateral. Adelantar sin margen en calle estrecha puede provocar caída o colisión con espejos.",
+    "difficulty": "medium",
+    "tags": [
+      "ciclista",
+      "adelantamiento",
+      "conduccion-segura"
+    ],
+    "sourceType": "manual",
+    "source": {
+      "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
+      "note": "Usado como fuente pedagógica. Pregunta redactada con texto propio; no copia literal del manual."
+    },
+    "createdAt": "2026-05-29T12:00:00.000Z",
+    "updatedAt": "2026-05-29T12:00:00.000Z"
+  },
+  {
+    "id": "own-batch-005-definiciones-001",
+    "license": "B",
+    "status": "draft",
+    "topic": "definiciones",
+    "subtopic": "vehiculo-prioritario",
+    "question": "Son vehículos prioritarios en servicio de urgencia, entre otros...",
+    "answers": [
+      {
+        "id": "A",
+        "text": "ambulancias, bomberos y policía cuando circulan con señales especiales activas."
+      },
+      {
+        "id": "B",
+        "text": "cualquier turismo con prisa."
+      },
+      {
+        "id": "C",
+        "text": "vehículos de reparto comercial."
+      }
+    ],
+    "correctAnswerId": "A",
+    "explanation": "Prioritarios en misión urgente con señales acústicas y luminosas activas tienen preferencia. El resto debe facilitarles el paso con seguridad.",
+    "difficulty": "easy",
+    "tags": [
+      "prioritario",
+      "emergencia",
+      "definiciones"
+    ],
+    "sourceType": "manual",
+    "source": {
+      "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
+      "note": "Usado como fuente pedagógica. Pregunta redactada con texto propio; no copia literal del manual."
+    },
+    "createdAt": "2026-05-29T12:00:00.000Z",
+    "updatedAt": "2026-05-29T12:00:00.000Z"
+  },
+  {
+    "id": "own-batch-005-definiciones-002",
+    "license": "B",
+    "status": "draft",
+    "topic": "definiciones",
+    "subtopic": "tramo-recto",
+    "question": "Un tramo recto de vía es aquel en el que...",
+    "answers": [
+      {
+        "id": "A",
+        "text": "no hay curvas pronunciadas en un intervalo apreciable."
+      },
+      {
+        "id": "B",
+        "text": "solo circulan autobuses."
+      },
+      {
+        "id": "C",
+        "text": "está prohibido adelantar siempre."
+      }
+    ],
+    "correctAnswerId": "A",
+    "explanation": "Tramo recto ofrece mejor visibilidad para adelantar con seguridad, pero sigue habiendo límites y señales que pueden prohibirlo.",
+    "difficulty": "easy",
+    "tags": [
+      "tramo",
+      "via",
+      "definiciones"
+    ],
+    "sourceType": "manual",
+    "source": {
+      "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
+      "note": "Usado como fuente pedagógica. Pregunta redactada con texto propio; no copia literal del manual."
+    },
+    "createdAt": "2026-05-29T12:00:00.000Z",
+    "updatedAt": "2026-05-29T12:00:00.000Z"
+  },
+  {
+    "id": "own-batch-005-via-001",
+    "license": "B",
+    "status": "draft",
+    "topic": "via",
+    "subtopic": "travesia",
+    "question": "Una travesía es...",
+    "answers": [
+      {
+        "id": "A",
+        "text": "tramo de carretera que atraviesa un núcleo urbano."
+      },
+      {
+        "id": "B",
+        "text": "solo una autopista de peaje."
+      },
+      {
+        "id": "C",
+        "text": "el arcén de una autovía."
+      }
+    ],
+    "correctAnswerId": "A",
+    "explanation": "En travesía rigen normas urbanas aunque la vía sea interurbana. Límites reducidos y más peatones exigen precaución extra.",
+    "difficulty": "easy",
+    "tags": [
+      "travesia",
+      "poblado",
+      "via"
+    ],
+    "sourceType": "manual",
+    "source": {
+      "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
+      "note": "Usado como fuente pedagógica. Pregunta redactada con texto propio; no copia literal del manual."
+    },
+    "createdAt": "2026-05-29T12:00:00.000Z",
+    "updatedAt": "2026-05-29T12:00:00.000Z"
+  },
+  {
+    "id": "own-batch-005-via-002",
+    "license": "B",
+    "status": "draft",
+    "topic": "via",
+    "subtopic": "via-estrecha",
+    "question": "En un tramo estrecho sin señal de prioridad, si dos vehículos no caben a la vez...",
+    "answers": [
+      {
+        "id": "A",
+        "text": "debe ceder quien tenga mayor dificultad o según la señalización de obstáculo."
+      },
+      {
+        "id": "B",
+        "text": "avanza siempre el más grande."
+      },
+      {
+        "id": "C",
+        "text": "ambos deben acelerar."
+      }
+    ],
+    "correctAnswerId": "A",
+    "explanation": "Sin señal, rigen reglas de encuentro o la marca de obstáculo en el lado. Forzar el paso aumenta riesgo de roce.",
+    "difficulty": "medium",
+    "tags": [
+      "via-estrecha",
+      "encuentro",
+      "via"
+    ],
+    "sourceType": "manual",
+    "source": {
+      "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
+      "note": "Usado como fuente pedagógica. Pregunta redactada con texto propio; no copia literal del manual."
+    },
+    "createdAt": "2026-05-29T12:00:00.000Z",
+    "updatedAt": "2026-05-29T12:00:00.000Z"
+  },
+  {
+    "id": "own-batch-005-via-003",
+    "license": "B",
+    "status": "draft",
+    "topic": "via",
+    "subtopic": "plataforma-peatonal",
+    "question": "La zona peatonal está destinada principalmente al tránsito de...",
+    "answers": [
+      {
+        "id": "A",
+        "text": "peatones, con acceso restringido o prohibido a vehículos salvo excepciones."
+      },
+      {
+        "id": "B",
+        "text": "turismos en aparcamiento libre."
+      },
+      {
+        "id": "C",
+        "text": "ciclomotores a alta velocidad."
+      }
+    ],
+    "correctAnswerId": "A",
+    "explanation": "Zona peatonal prioriza caminar. Vehículos solo si la señalización lo autoriza y a velocidad mínima.",
+    "difficulty": "easy",
+    "tags": [
+      "acera",
+      "peaton",
+      "via"
+    ],
+    "sourceType": "manual",
+    "source": {
+      "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
+      "note": "Usado como fuente pedagógica. Pregunta redactada con texto propio; no copia literal del manual."
+    },
+    "createdAt": "2026-05-29T12:00:00.000Z",
+    "updatedAt": "2026-05-29T12:00:00.000Z"
+  },
+  {
+    "id": "own-batch-005-accidentes-001",
+    "license": "B",
+    "status": "draft",
+    "topic": "accidentes",
+    "subtopic": "triangulos-distancia",
+    "question": "En autopista, al señalizar un vehículo averiado con triángulos, ¿dónde conviene colocarlos?",
+    "answers": [
+      {
+        "id": "A",
+        "text": "A suficiente distancia por detrás para que quien se acerque tenga tiempo de frenar."
+      },
+      {
+        "id": "B",
+        "text": "Pegados al parachoques delantero."
+      },
+      {
+        "id": "C",
+        "text": "Solo dentro del habitáculo."
+      }
+    ],
+    "correctAnswerId": "A",
+    "explanation": "En vías rápidas la distancia de aviso debe ser mayor que en ciudad. Triángulos mal colocados no dan tiempo de reacción y aumentan riesgo de alcance.",
+    "difficulty": "easy",
+    "tags": [
+      "triangulos",
+      "senalizacion",
+      "accidentes"
+    ],
+    "sourceType": "manual",
+    "source": {
+      "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
+      "note": "Usado como fuente pedagógica. Pregunta redactada con texto propio; no copia literal del manual."
+    },
+    "createdAt": "2026-05-29T12:00:00.000Z",
+    "updatedAt": "2026-05-29T12:00:00.000Z"
+  },
+  {
+    "id": "own-batch-005-accidentes-002",
+    "license": "B",
+    "status": "draft",
+    "topic": "accidentes",
+    "subtopic": "chaleco-reflectante",
+    "question": "Salir del vehículo averiado en calzada con poca visibilidad exige...",
+    "answers": [
+      {
+        "id": "A",
+        "text": "ponerse chaleco reflectante antes de circular fuera del coche."
+      },
+      {
+        "id": "B",
+        "text": "correr sin avisar por la calzada."
+      },
+      {
+        "id": "C",
+        "text": "apagar todas las luces del vehículo."
+      }
+    ],
+    "correctAnswerId": "A",
+    "explanation": "Peatón en calzada es vulnerable. Chaleco reflectante y señalización del vehículo reducen riesgo de ser atropellado.",
+    "difficulty": "easy",
+    "tags": [
+      "chaleco",
+      "visibilidad",
+      "accidentes"
+    ],
+    "sourceType": "manual",
+    "source": {
+      "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
+      "note": "Usado como fuente pedagógica. Pregunta redactada con texto propio; no copia literal del manual."
+    },
+    "createdAt": "2026-05-29T12:00:00.000Z",
+    "updatedAt": "2026-05-29T12:00:00.000Z"
+  },
+  {
+    "id": "own-batch-005-accidentes-003",
+    "license": "B",
+    "status": "draft",
+    "topic": "accidentes",
+    "subtopic": "pas-proteger",
+    "question": "En un accidente con heridos, la primera prioridad en la escena es...",
+    "answers": [
+      {
+        "id": "A",
+        "text": "proteger la zona para evitar nuevos siniestros."
+      },
+      {
+        "id": "B",
+        "text": "mover a todos los heridos al arcén de inmediato."
+      },
+      {
+        "id": "C",
+        "text": "hacer fotos antes de ayudar."
+      }
+    ],
+    "correctAnswerId": "A",
+    "explanation": "Proteger (P de PAS) evita un segundo impacto. Señalizar, encender luces de emergencia y apartarse con seguridad precede a socorrer.",
+    "difficulty": "medium",
+    "tags": [
+      "pas",
+      "seguridad",
+      "accidentes"
+    ],
+    "sourceType": "manual",
+    "source": {
+      "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
+      "note": "Usado como fuente pedagógica. Pregunta redactada con texto propio; no copia literal del manual."
+    },
+    "createdAt": "2026-05-29T12:00:00.000Z",
+    "updatedAt": "2026-05-29T12:00:00.000Z"
+  }
+]
