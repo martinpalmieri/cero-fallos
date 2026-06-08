@@ -1,0 +1,59 @@
+"use client";
+
+import { useEffect } from "react";
+import {
+  trackPwaLaunched,
+  trackServiceWorkerRegistered,
+  trackServiceWorkerRegistrationFailed,
+} from "@/lib/analytics/events";
+import { ensureDeferredInstallPromptListener } from "@/lib/pwa/deferredPrompt";
+import { getPwaDisplayMode } from "@/lib/pwa/platform";
+
+const PWA_LAUNCHED_KEY = "cero-fallos:pwa-launched-tracked";
+
+export function PwaRegister() {
+  useEffect(() => {
+    ensureDeferredInstallPromptListener();
+
+    if (isStandaloneSession()) {
+      trackPwaLaunchedOnce();
+    }
+
+    if (
+      typeof navigator === "undefined" ||
+      !("serviceWorker" in navigator) ||
+      process.env.NODE_ENV !== "production"
+    ) {
+      return;
+    }
+
+    navigator.serviceWorker
+      .register("/sw.js")
+      .then(() => {
+        trackServiceWorkerRegistered();
+      })
+      .catch(() => {
+        trackServiceWorkerRegistrationFailed();
+      });
+  }, []);
+
+  return null;
+}
+
+function isStandaloneSession(): boolean {
+  if (typeof window === "undefined") return false;
+
+  return (
+    window.matchMedia("(display-mode: standalone)").matches ||
+    (window.navigator as Navigator & { standalone?: boolean }).standalone ===
+      true
+  );
+}
+
+function trackPwaLaunchedOnce(): void {
+  if (typeof sessionStorage === "undefined") return;
+  if (sessionStorage.getItem(PWA_LAUNCHED_KEY)) return;
+
+  sessionStorage.setItem(PWA_LAUNCHED_KEY, "1");
+  trackPwaLaunched({ displayMode: getPwaDisplayMode() });
+}

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { PwaInstallPrompt } from "@/components/PwaInstallPrompt";
 import { ShareButton } from "@/components/ShareButton";
 import type { PracticeSummaryCta } from "@/lib/analytics/events";
 import {
@@ -203,6 +204,8 @@ export function PracticeSummary({
           />
         </div>
       </div>
+
+      <PwaInstallPrompt source="practice_summary" />
     </section>
   );
 }

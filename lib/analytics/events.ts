@@ -362,3 +362,54 @@ export function trackSeoCtaClicked(args: {
 }): void {
   trackEvent("seo_cta_clicked", args);
 }
+
+export type PwaPlatform = "android" | "ios" | "desktop" | "unknown";
+
+export type PwaDisplayMode = "standalone" | "browser" | "unknown";
+
+export type PwaInstallMode = "native_prompt" | "ios_hint";
+
+export type PwaInstallPromptSource =
+  | "practice_summary"
+  | "mistakes_summary"
+  | "manual";
+
+export function trackPwaInstallPromptShown(args: {
+  source: PwaInstallPromptSource;
+  platform: PwaPlatform;
+  mode: PwaInstallMode;
+}): void {
+  trackEvent("pwa_install_prompt_shown", args);
+}
+
+export function trackPwaInstallPromptClicked(args: {
+  source: PwaInstallPromptSource | string;
+  platform: PwaPlatform | string;
+  mode: PwaInstallMode | string;
+}): void {
+  trackEvent("pwa_install_prompt_clicked", args);
+}
+
+export function trackPwaInstallPromptDismissed(args: {
+  source: PwaInstallPromptSource | string;
+  platform: PwaPlatform | string;
+  mode: PwaInstallMode | string;
+}): void {
+  trackEvent("pwa_install_prompt_dismissed", args);
+}
+
+export function trackPwaInstalled(args: { platform: PwaPlatform | string }): void {
+  trackEvent("pwa_installed", args);
+}
+
+export function trackPwaLaunched(args: { displayMode: PwaDisplayMode }): void {
+  trackEvent("pwa_launched", args);
+}
+
+export function trackServiceWorkerRegistered(): void {
+  trackEvent("service_worker_registered");
+}
+
+export function trackServiceWorkerRegistrationFailed(): void {
+  trackEvent("service_worker_registration_failed");
+}

@@ -4,6 +4,7 @@ import { Inter, Sora } from "next/font/google";
 import { AppFooter } from "@/components/AppFooter";
 import { AppHeader } from "@/components/AppHeader";
 import { PostHogProvider } from "@/components/PostHogProvider";
+import { PwaRegister } from "@/components/PwaRegister";
 import { siteConfig } from "@/lib/site";
 import "./globals.css";
 
@@ -49,6 +50,14 @@ export const metadata: Metadata = {
     title: siteConfig.name,
     description: siteConfig.ogDescription,
   },
+  appleWebApp: {
+    capable: true,
+    title: siteConfig.name,
+    statusBarStyle: "default",
+  },
+  formatDetection: {
+    telephone: false,
+  },
   icons: {
     icon: [
       { url: "/favicon.ico" },
@@ -56,7 +65,7 @@ export const metadata: Metadata = {
       { url: "/favicon-32.png", sizes: "32x32", type: "image/png" },
       { url: "/favicon-48.png", sizes: "48x48", type: "image/png" },
     ],
-    apple: "/favicon-180.png",
+    apple: "/apple-touch-icon.png",
     other: [
       {
         rel: "icon",
@@ -75,7 +84,10 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#fffdf7",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#061e33" },
+    { media: "(prefers-color-scheme: dark)", color: "#061e33" },
+  ],
 };
 
 export default function RootLayout({
@@ -90,6 +102,7 @@ export default function RootLayout({
     >
       <body className="flex min-h-full flex-col font-sans text-foreground">
         <PostHogProvider>
+          <PwaRegister />
           <AppHeader />
           {children}
           <AppFooter />
