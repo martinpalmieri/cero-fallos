@@ -18,7 +18,7 @@ import {
   dismissInstallPrompt,
   getPwaPlatform,
   isInstallPromptDismissed,
-  isIosSafari,
+  isIosMobile,
   isStandaloneMode,
   type PwaInstallMode,
 } from "@/lib/pwa/platform";
@@ -44,7 +44,7 @@ function resolveInitialPromptState(): PromptState {
     return { visible: true, mode: "native_prompt" };
   }
 
-  if (isIosSafari() && getPwaPlatform() === "ios") {
+  if (isIosMobile()) {
     return { visible: true, mode: "ios_hint" };
   }
 
@@ -127,7 +127,7 @@ export function PwaInstallPrompt({ source }: PwaInstallPromptProps) {
           </p>
           <p className="text-sm leading-relaxed text-muted-foreground">
             {isIosHint
-              ? "En iPhone, puedes añadir Cero Fallos a tu pantalla de inicio desde el botón compartir."
+              ? "En iPhone o iPad, abre el menú compartir del navegador y elige «Añadir a pantalla de inicio»."
               : "Accede más rápido desde la pantalla de inicio y continúa practicando cuando quieras."}
           </p>
         </div>

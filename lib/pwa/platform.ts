@@ -35,13 +35,10 @@ export function getPwaPlatform(): PwaPlatform {
   return "desktop";
 }
 
-export function isIosSafari(): boolean {
+/** True for any iPhone/iPad browser (Safari, Chrome, Firefox, etc.). */
+export function isIosMobile(): boolean {
   if (typeof navigator === "undefined") return false;
-
-  const ua = navigator.userAgent;
-  const isIos = /iPad|iPhone|iPod/.test(ua);
-  const isSafari = /Safari/.test(ua) && !/CriOS|FxiOS|EdgiOS|OPiOS/.test(ua);
-  return isIos && isSafari;
+  return /iPad|iPhone|iPod/.test(navigator.userAgent);
 }
 
 export function isInstallPromptDismissed(): boolean {
