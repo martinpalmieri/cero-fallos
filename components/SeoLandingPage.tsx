@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { GuideExamFacts } from "@/components/guide/GuideExamFacts";
 import { InternalLinksSection } from "@/components/InternalLinksSection";
 import { SeoBreadcrumbs } from "@/components/SeoBreadcrumbs";
@@ -41,6 +40,7 @@ export function SeoLandingPage({ config }: SeoLandingPageProps) {
       return topic ? [topic] : [];
     }) ?? [];
   const relatedLinks = getSeoRelatedLinks(config.slug);
+  const showExamFacts = config.showExamFacts !== false;
 
   return (
     <main className="flex flex-1 flex-col">
@@ -81,7 +81,7 @@ export function SeoLandingPage({ config }: SeoLandingPageProps) {
           </div>
         </header>
 
-        <GuideExamFacts />
+        {showExamFacts ? <GuideExamFacts /> : null}
 
         <div className="guide-prose mt-10 flex flex-col gap-8 text-base leading-relaxed text-foreground">
           <section>
@@ -116,26 +116,54 @@ export function SeoLandingPage({ config }: SeoLandingPageProps) {
             </section>
           ))}
 
+          {config.inContextCta ? (
+            <section>
+              <h2>Practicar este bloque</h2>
+              {config.inContextCtaNote ? (
+                <p>{config.inContextCtaNote}</p>
+              ) : null}
+              <p>
+                <SeoTrackedLink
+                  href={config.inContextCta.href}
+                  page={config.slug}
+                  position="body"
+                >
+                  {config.inContextCta.label}
+                </SeoTrackedLink>
+              </p>
+            </section>
+          ) : null}
+
           {highlightTopics.length > 0 ? (
             <section>
               <h2>Temas para practicar</h2>
               <p>
-                Refuerza los bloques que más salen en el teórico con preguntas
-                filtradas por tema:
+                Cada enlace abre 10 preguntas de ese bloque, con corrección al
+                momento:
               </p>
               <ul className="!list-none !pl-0">
                 {highlightTopics.map((topic) => (
                   <li key={topic.id}>
-                    <Link href={`/temas/${topic.id}`}>
+                    <SeoTrackedLink
+                      href={`/temas/${topic.id}`}
+                      page={config.slug}
+                      position="body"
+                    >
                       {topic.label}
-                    </Link>
+                    </SeoTrackedLink>
                     {" — "}
                     {topic.description}
                   </li>
                 ))}
               </ul>
               <p>
-                <Link href="/temas">Ver todos los temas</Link>
+                <SeoTrackedLink
+                  href="/temas"
+                  page={config.slug}
+                  position="body"
+                >
+                  Ver todos los temas
+                </SeoTrackedLink>
               </p>
             </section>
           ) : null}
@@ -157,14 +185,51 @@ export function SeoLandingPage({ config }: SeoLandingPageProps) {
                         <li key={bullet.slice(0, 40)}>{bullet}</li>
                       ))}
                     </ul>
+                    {section.trap ? (
+                      <p className="mt-3 rounded-xl border border-border bg-accent-soft px-3 py-2 text-sm">
+                        <span className="font-semibold text-foreground">
+                          Distinción habitual:{" "}
+                        </span>
+                        {section.trap}
+                      </p>
+                    ) : null}
                     <p className="mt-3">
-                      <Link href={`/temas/${section.topicId}`}>
-                        Practicar {getTopicLabel(section.topicId).toLowerCase()}
-                      </Link>
+                      <SeoTrackedLink
+                        href={`/temas/${section.topicId}`}
+                        page={config.slug}
+                        position="body"
+                      >
+                        Practicar{" "}
+                        {getTopicLabel(section.topicId).toLowerCase()} (10
+                        preguntas)
+                      </SeoTrackedLink>
                     </p>
                   </div>
                 ))}
               </div>
+            </section>
+          ) : null}
+
+          {config.officialSources && config.officialSources.length > 0 ? (
+            <section>
+              <h2>Fuentes oficiales</h2>
+              <p>
+                Comprueba siempre el texto vigente. Estos enlaces son las
+                referencias usadas en esta página:
+              </p>
+              <ul>
+                {config.officialSources.map((source) => (
+                  <li key={source.href}>
+                    <a
+                      href={source.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {source.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
             </section>
           ) : null}
 
@@ -196,10 +261,11 @@ export function SeoLandingPage({ config }: SeoLandingPageProps) {
 
         <div className="mt-10 rounded-card border border-border bg-accent-soft p-6 sm:p-8">
           <p className="font-heading text-xl font-bold tracking-tight text-foreground">
-            ¿Listo para practicar?
+            {config.footerHeading ?? "¿Listo para practicar?"}
           </p>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-            Elige el modo que mejor encaje con tu objetivo de hoy.
+            {config.footerSubcopy ??
+              "Elige el modo que mejor encaje con tu objetivo de hoy."}
           </p>
           <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center">
             <SeoTrackedLink

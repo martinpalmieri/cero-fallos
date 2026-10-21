@@ -84,27 +84,38 @@ produzca un simulacro distinto.
 
 ## Question reports
 
-Los reportes se envían a `/api/question-reports`. Requieren las variables de entorno anteriores; si faltan, la API devuelve 503 y el cliente usa `localStorage`.
+Los reportes se envían a `/api/question-reports`. Requieren las variables de entorno anteriores; si faltan o Supabase no responde, la API falla y el cliente guarda una copia en `localStorage` de ese navegador. Esa copia **no se reenvía sola** cuando Supabase vuelve: sirve para `/dev/reports` en el mismo dispositivo. El usuario debe intentar el aviso otra vez.
 
 Comprueba la configuración en producción con `/api/health`.
 
 ## Analytics
 
-The app uses Vercel Web Analytics.
+Vercel Web Analytics records page views. Product events go to PostHog via
+`lib/analytics/events.ts` when a PostHog key is set. PostHog also receives
+`$pageview` on App Router navigations (pathname only) so SEO-to-study
+conversion can be measured on the same anonymous `distinct_id`.
 
-Tracked custom events:
-- practice_started
-- practice_completed
-- exam_started
-- exam_completed
-- mistakes_opened
-- mistakes_completed
-- topic_practice_started
-- topic_practice_completed
-- question_reported
+Identity stays anonymous: `persistence: "localStorage+cookie"`, no
+`identify()`. The same browser keeps the same person across landing,
+CTA, start, and complete.
+
+Study and content events include:
+- $pageview (pathname; used for SEO landing step)
+- practice_started / practice_completed (10-question `/practice` session)
+- exam_started / exam_completed (`/test` simulacro)
+- topic_practice_started / topic_practice_completed (`/temas/[topic]`)
+- seo_cta_clicked (content page CTA or topic link; page, target, position)
+- question_reported (reason only; no free-text notes)
 - result_copied
 
-No personal data or free-text report notes are sent as analytics properties.
+The PostHog funnel **SEO → estudio** measures, per anonymous person,
+with a 7-day ordered window: SEO landing `$pageview` → `seo_cta_clicked`
+→ practice/exam/topic start → matching complete. Do not treat separate
+event counts as conversion.
+
+`practice_*` and `topic_practice_*` remain separate product events. Do
+not sum them as unique sessions. No personal data or free-text report
+notes are sent.
 
 ## Próximos pasos
 

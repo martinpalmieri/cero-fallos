@@ -186,7 +186,8 @@ export const SEO_PAGE_LLM_DESCRIPTIONS: Record<SeoPageSlug, string> = {
   "examen-dgt": "practicar el examen teórico del permiso B con simulacros tipo DGT",
   "test-dgt": "test online tipo DGT para el permiso B",
   "permiso-b": "información y práctica del teórico del carnet B",
-  "que-se-puede-conducir-con-el-permiso-b": "qué vehículos permite el permiso B y cómo preparar el teórico",
+  "que-se-puede-conducir-con-el-permiso-b":
+    "qué vehículos autoriza el permiso B además de un turismo: MMA, plazas, ciclomotores, 125 cc y remolques",
   "test-dgt-permiso-b": "simulacro tipo DGT para el permiso B",
   "test-permiso-b": "práctica online para el teórico del carnet B",
   "test-carnet-de-conducir": "práctica para el teórico del carnet de conducir B",

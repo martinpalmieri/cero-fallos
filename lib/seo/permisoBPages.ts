@@ -24,11 +24,17 @@ export type SeoCtaTarget =
   | "/temas"
   | "/mistakes"
   | "/jugar"
-  | `/${SeoPageSlug}`;
+  | `/${SeoPageSlug}`
+  | `/temas/${string}`;
 
 export type SeoCta = {
   href: SeoCtaTarget;
   label: string;
+};
+
+export type SeoOfficialSource = {
+  label: string;
+  href: string;
 };
 
 export type SeoFaq = {
@@ -46,6 +52,7 @@ export type SeoSummarySection = {
   title: string;
   topicId: string;
   bullets: string[];
+  trap?: string;
 };
 
 export type SeoRelatedPage = {
@@ -73,6 +80,12 @@ export type SeoPageConfig = {
   disclaimer?: string;
   topicHighlightIds?: string[];
   summarySections?: SeoSummarySection[];
+  officialSources?: SeoOfficialSource[];
+  inContextCta?: SeoCta;
+  inContextCtaNote?: string;
+  footerHeading?: string;
+  footerSubcopy?: string;
+  showExamFacts?: boolean;
   sitemapPriority: number;
 };
 
@@ -303,35 +316,82 @@ const pages: SeoPageConfig[] = [
   },
   {
     slug: "que-se-puede-conducir-con-el-permiso-b",
-    title: "Qué se puede conducir con el permiso B | Cero Fallos",
+    title:
+      "Qué se puede conducir con el permiso B, además de un turismo | Cero Fallos",
     description:
-      "Resumen claro sobre qué permite conducir el permiso B y cómo preparar el examen teórico.",
+      "El permiso B cubre turismos y furgonetas de hasta 3.500 kg y 8 pasajeros más el conductor. También ciclomotores, remolques con límites y, en España, motos de 125 cc con más de 3 años de carnet.",
     h1: "Qué se puede conducir con el permiso B",
     heroSubcopy:
-      "Resumen orientativo sobre el carnet B y enlaces para practicar el teórico del permiso B.",
+      "Además de un turismo, el permiso B autoriza furgonetas ligeras de hasta 3.500 kg de masa máxima autorizada (MMA) y 8 pasajeros más el conductor. También cubre ciclomotores, triciclos y cuatriciclos, remolques dentro de unos límites, y en España motocicletas tipo A1 de hasta 125 cc si tu B tiene más de tres años.",
     primaryCta: { href: "/practice", label: "Practicar preguntas del permiso B" },
-    secondaryCta: { href: "/resumen-teorico-permiso-b", label: "Ver resumen teórico" },
+    secondaryCta: {
+      href: "/resumen-teorico-permiso-b",
+      label: "Ver resumen teórico",
+    },
+    showExamFacts: false,
     explanation: {
-      heading: "Qué cubre el permiso B",
+      heading: "La respuesta corta",
       paragraphs: [
-        "Como norma general, el permiso B permite conducir automóviles de hasta nueve plazas, incluida la del conductor. Es el carnet de coche habitual para turismos.",
-        "También puede autorizar, dentro de sus límites legales, otros vehículos como ciclomotores de dos ruedas hasta cierta potencia o remolques ligeros, según la normativa vigente. Los detalles exactos dependen de la normativa y de complementos como B96 o BE para remolques mayores.",
+        "Como norma general, el permiso B sirve para automóviles de hasta 3.500 kg de MMA diseñados para no más de 8 pasajeros además del conductor. Eso incluye el turismo habitual y muchas furgonetas ligeras; no cualquier furgón.",
+        "No es un permiso de moto ni de camión. Los ciclomotores sí entran. Las motocicletas de hasta 125 cc solo en España y solo si el B lleva más de tres años. Los remolques no se resuelven con «hasta 4.250 kg»: hay que mirar la MMA del remolque, la del conjunto y si hace falta una autorización extra o el B+E.",
       ],
     },
-    practiceHeading: "Prepara el teórico del permiso B",
+    practiceHeading: "Cómo comprobarlo en el teórico",
     practiceBullets: [
-      "Preguntas tipo examen con feedback inmediato.",
-      "Simulacros de 30 preguntas con temporizador.",
-      "Repaso de fallos y práctica por temas.",
-      "Resumen teórico de los bloques más habituales.",
+      "En el examen salen MMA, número de plazas, ciclomotor frente a moto de 125 cc y remolques.",
+      "Practica primero el tema de definiciones y tipos de vehículo; luego un simulacro completo.",
+      "Esta página resume la norma vigente; las preguntas tipo examen te obligan a aplicar el matiz.",
     ],
     bodySections: [
       {
+        heading: "Turismos, furgonetas y pasajeros",
+        paragraphs: [
+          "El Reglamento General de Conductores autoriza con el permiso B automóviles cuya MMA no exceda de 3.500 kg y que estén diseñados y construidos para el transporte de no más de 8 pasajeros además del conductor. Son 9 plazas en total, conductor incluido.",
+          "Una furgoneta entra si cumple esos dos límites. Si la MMA supera 3.500 kg o está diseñada para más de 8 pasajeros además del conductor, el B no basta: hacen falta permisos como C1, C, D1 o D, según el caso. Mira siempre la ficha técnica, no el tamaño aparente.",
+        ],
+      },
+      {
+        heading: "Ciclomotores y motos de 125 cc",
+        paragraphs: [
+          "No son lo mismo. Un ciclomotor (categoría AM) es, en esencia, un vehículo de hasta 50 cc de dos o tres ruedas, o un cuatriciclo ligero. El permiso B autoriza a conducir ciclomotores.",
+          "Una motocicleta de la clase A1 es otra categoría: hasta 125 cm³, potencia máxima de 11 kW y relación potencia/peso máxima de 0,1 kW/kg. El B no es un permiso de moto. En España, si tu B está en vigor y tiene más de tres años de antigüedad, puedes conducir esas motocicletas A1 solo dentro del territorio nacional. Si el B tiene adaptaciones o restricciones, Tráfico debe anotarlas antes en el permiso.",
+          "Esa equivalencia no te convierte en titular del A1 ni vale, por sí sola, para circular fuera de España. Motos más potentes siguen exigiendo A2 o A.",
+        ],
+      },
+      {
+        heading: "Triciclos, cuatriciclos y edad",
+        paragraphs: [
+          "El permiso B también autoriza triciclos y cuatriciclos de motor, además de vehículos para personas de movilidad reducida.",
+          "Hasta los 21 años cumplidos, el B no autoriza a conducir triciclos de motor cuya potencia máxima exceda de 15 kW. A partir de esa edad, esa limitación de potencia deja de aplicar para el B.",
+        ],
+      },
+      {
+        heading: "Remolques: B, código 96 y B+E",
+        paragraphs: [
+          "Con el B puedes llevar enganchado un remolque cuya MMA no exceda de 750 kg.",
+          "Si el remolque supera 750 kg, el conjunto (vehículo + remolque) puede seguir estando cubierto por el B mientras la MMA del conjunto no exceda de 4.250 kg. Eso no significa que cualquier conjunto de 4.250 kg se conduzca igual: cuando el remolque supera 750 kg y el conjunto pasa de 3.500 kg, el reglamento exige una prueba de aptitudes y comportamientos o una formación específica. En el permiso suele figurar el código armonizado 96 (a menudo llamado B96).",
+          "El permiso B+E es otra autorización: conjuntos formados por un vehículo del B y un remolque o semirremolque cuya MMA no exceda de 3.500 kg. Un remolque de 3.500 kg no entra en el B ni en el código 96. El permiso autoriza a conducir; no sustituye las normas de homologación del conjunto ni los límites de las fichas técnicas del vehículo y del remolque.",
+        ],
+      },
+      {
+        heading: "Furgonetas de combustibles alternativos",
+        paragraphs: [
+          "Hay una excepción nacional, no un atajo general. Con un B de más de dos años puedes conducir en España, sin remolque, automóviles de mercancías impulsados por combustibles alternativos con MMA superior a 3.500 kg y hasta 4.250 kg, solo si se cumplen todas estas condiciones a la vez:",
+        ],
+        bullets: [
+          "El exceso sobre 3.500 kg proviene exclusivamente de la mayor masa del sistema de propulsión respecto a un vehículo equivalente con motor convencional.",
+          "No aumenta la capacidad de carga respecto a ese mismo vehículo equivalente.",
+          "Los combustibles alternativos son los definidos en el anexo IX del Reglamento General de Vehículos.",
+          "La autorización vale dentro del territorio nacional, no es un permiso C1.",
+        ],
+      },
+      {
         heading: "Qué no cubre el permiso B",
         bullets: [
-          "No sustituye permisos de moto (AM, A1, A2) ni de vehículos pesados.",
-          "Autobuses, camiones y furgonetas pesadas requieren otros permisos.",
-          "Para remolques grandes o conjuntos pesados pueden hacer falta B96 o BE.",
+          "Motocicletas A2 o A, ni motos A1 fuera de España o con un B de tres años o menos.",
+          "Camiones y furgones por encima de 3.500 kg de MMA, salvo la excepción de combustibles alternativos.",
+          "Autobuses y vehículos diseñados para más de 8 pasajeros además del conductor.",
+          "Remolques o semirremolques de hasta 3.500 kg de MMA cuando el conjunto no cabe en el B ni en el código 96: para eso está el B+E.",
         ],
       },
       adjacentPermitsSection,
@@ -341,18 +401,46 @@ const pages: SeoPageConfig[] = [
       { slug: "resumen-teorico-permiso-b", label: "Resumen teórico permiso B" },
       { slug: "preguntas-examen-permiso-b", label: "Preguntas examen permiso B" },
     ],
+    officialSources: [
+      {
+        label: "DGT: clases de permisos de conducir",
+        href: "https://www.dgt.es/nuestros-servicios/permisos-de-conducir/clases-de-permisos-de-conducir/index.html",
+      },
+      {
+        label: "DGT: información para circular en moto",
+        href: "https://www.dgt.es/muevete-con-seguridad/viaja-seguro/en-moto/index.html",
+      },
+      {
+        label: "BOE: Reglamento General de Conductores (texto consolidado)",
+        href: "https://www.boe.es/buscar/act.php?id=BOE-A-2009-9481",
+      },
+    ],
+    inContextCta: {
+      href: "/temas/definiciones",
+      label: "Practicar preguntas sobre tipos de vehículos",
+    },
+    inContextCtaNote:
+      "Abre una sesión de 10 preguntas del tema Definiciones: tipos de vehículo, plazas y conceptos que suelen salir en el teórico.",
     faqs: [
       {
-        question: "¿El permiso B sirve para conducir coche?",
-        answer: "Sí. El permiso B es el carnet de turismo, el coche de uso habitual hasta nueve plazas incluida la del conductor.",
+        question: "¿Qué vehículos puedo conducir con el permiso B, además de turismos?",
+        answer:
+          "Furgonetas ligeras de hasta 3.500 kg de MMA y 8 pasajeros más el conductor, ciclomotores, triciclos y cuatriciclos de motor, remolques dentro de los límites del B o del B+E, y en España motocicletas A1 de hasta 125 cc si el B tiene más de tres años.",
       },
       {
         question: "¿Puedo conducir moto con el permiso B?",
-        answer: "No como norma general para motocicletas. El permiso B puede incluir ciclomotores de dos ruedas hasta cierta potencia; para motos necesitas permisos específicos (AM, A1, A2). Consulta la DGT para el detalle.",
+        answer:
+          "Ciclomotores, sí. Motocicletas A1 de hasta 125 cc, 11 kW y 0,1 kW/kg, solo en España y solo si tu B está en vigor y tiene más de tres años. Motos más potentes requieren A2 o A.",
       },
       {
         question: "¿Puedo conducir una furgoneta con el permiso B?",
-        answer: "Muchas furgonetas ligeras entran en los límites del permiso B si su masa máxima autorizada no supera los límites del carnet B. Para vehículos más pesados hacen falta otros permisos. Revisa la ficha del vehículo y la normativa oficial.",
+        answer:
+          "Sí, si su MMA no supera 3.500 kg y está diseñada para no más de 8 pasajeros además del conductor. Por encima de esa MMA hace falta otro permiso, salvo la excepción nacional de mercancías con combustibles alternativos hasta 4.250 kg.",
+      },
+      {
+        question: "¿El permiso B llega hasta 4.250 kg con remolque?",
+        answer:
+          "El B cubre un remolque de hasta 750 kg y, si el remolque supera 750 kg, conjuntos de hasta 4.250 kg. Si además el conjunto pasa de 3.500 kg, hace falta el código 96. El B+E cubre un remolque o semirremolque de hasta 3.500 kg de MMA; no sustituye a la ficha técnica ni a la homologación del conjunto.",
       },
       {
         question: "¿Cero Fallos prepara otros permisos?",
@@ -360,7 +448,7 @@ const pages: SeoPageConfig[] = [
       },
     ],
     disclaimer:
-      "La normativa puede cambiar. Esta página es una ayuda de estudio y no sustituye la información oficial de la DGT. Cero Fallos no está afiliado a la DGT.",
+      "La normativa puede cambiar. Esta página es una ayuda de estudio y no sustituye el texto oficial de la DGT o del BOE. Cero Fallos no está afiliado a la DGT.",
     sitemapPriority: 0.75,
   },
   {
@@ -612,13 +700,13 @@ const pages: SeoPageConfig[] = [
       "Practica preguntas tipo examen del permiso B por temas: señales, prioridad, velocidad, maniobras, luces y más.",
     h1: "Preguntas del examen permiso B",
     heroSubcopy:
-      "Practica preguntas tipo examen organizadas por temas del teórico del permiso B.",
-    primaryCta: { href: "/practice", label: "Practicar preguntas" },
-    secondaryCta: { href: "/temas", label: "Ver temas" },
+      "Elige un tema y abre una sesión de 10 preguntas filtradas de ese bloque, o practica 10 preguntas mezcladas ahora.",
+    primaryCta: { href: "/practice", label: "Practicar 10 preguntas ahora" },
+    secondaryCta: { href: "/temas", label: "Elegir un tema" },
     explanation: {
       heading: "Preguntas por bloques del teórico",
       paragraphs: [
-        "El examen mezcla temas: señales, prioridad, velocidades, maniobras, luces, seguridad vial y documentación, entre otros. Practicar por bloques te permite reforzar lo que más te cuesta antes de hacer un simulacro completo.",
+        "El examen mezcla temas: señales, prioridad, velocidades, maniobras, luces, seguridad vial y documentación, entre otros. Cada enlace de tema abre una práctica de 10 preguntas de ese bloque, con corrección al momento. Cuando un bloque te salga más flojo, vuelve a él antes del simulacro completo.",
       ],
     },
     practiceHeading: "Qué puedes practicar aquí",
@@ -667,13 +755,17 @@ const pages: SeoPageConfig[] = [
       "Repasa los temas clave del teórico del permiso B y practica con preguntas tipo examen.",
     h1: "Resumen teórico permiso B",
     heroSubcopy:
-      "Un repaso compacto de los bloques que más salen en el teórico, con enlaces para practicar cada tema.",
+      "Un repaso de los bloques que más salen en el teórico, con distinciones que suelen pillar en el examen y un enlace para practicar cada tema.",
     primaryCta: { href: "/temas", label: "Practicar por temas" },
-    secondaryCta: { href: "/test", label: "Hacer simulacro" },
+    secondaryCta: { href: "/test", label: "Hacer un simulacro de 30 preguntas" },
+    footerHeading: "¿Listo para comprobar lo que recuerdas?",
+    footerSubcopy:
+      "Empieza por el tema que más te cueste o haz un simulacro de 30 preguntas, 30 minutos y máximo 3 fallos.",
     explanation: {
       heading: "Para repasar antes del examen",
       paragraphs: [
-        "Este resumen no sustituye practicar con preguntas, pero te ayuda a ubicar los bloques clave del teórico. Después de leer cada apartado, practica con tests del tema para fijar lo aprendido.",
+        "Este resumen no sustituye practicar con preguntas. Sirve para ubicar cada bloque y recordar la distinción que suele decidir si aciertas o fallas. Después de cada apartado, el enlace abre una práctica de 10 preguntas de ese tema.",
+        "Si solo tienes unos minutos, elige un tema. Si quieres medir el nivel real, el simulacro no enseña la respuesta hasta terminar.",
       ],
     },
     practiceHeading: "Qué puedes practicar aquí",
@@ -683,7 +775,16 @@ const pages: SeoPageConfig[] = [
       "Simulacros completos para comprobar tu nivel global.",
       "Repaso de fallos cuando detectes lagunas concretas.",
     ],
-    bodySections: [],
+    bodySections: [
+      {
+        heading: "Tres distinciones que conviene clavar",
+        bullets: [
+          "Señal temporal de obras frente a señal permanente: si hay conflicto, manda la que ordena la situación actual de la vía, no la que «siempre estuvo ahí».",
+          "Prioridad a la derecha solo rige cuando no hay señal, semáforo ni agente. En una glorieta, quien ya circula dentro tiene preferencia aunque te llegue por la derecha.",
+          "El permiso de conducir es de la persona. El permiso de circulación, la ITV y el seguro obligatorio son del vehículo. Mezclarlos es un fallo típico.",
+        ],
+      },
+    ],
     relatedPages: [
       { slug: "preguntas-examen-permiso-b", label: "Preguntas examen permiso B" },
       { slug: "examen-teorico-permiso-b", label: "Examen teórico permiso B" },
@@ -697,6 +798,7 @@ const pages: SeoPageConfig[] = [
           "Presta atención a semáforos, marcas viales y señales temporales.",
           "En duda, piensa qué conducta exige la señal, no solo su forma.",
         ],
+        trap: "Un semáforo apagado o en ámbar intermitente no «anula la vía»: pasan a mandar las señales verticales y las normas generales de prioridad.",
       },
       {
         title: "Prioridad",
@@ -706,6 +808,7 @@ const pages: SeoPageConfig[] = [
           "En glorietas, quien circula dentro tiene preferencia salvo señal en contra.",
           "Peatones, ciclistas y vehículos prioritarios tienen normas específicas.",
         ],
+        trap: "Si hay stop, ceda el paso, semáforo o agente, la prioridad a la derecha no se aplica. La señal escrita gana a la costumbre.",
       },
       {
         title: "Velocidad y distancias",
@@ -715,6 +818,7 @@ const pages: SeoPageConfig[] = [
           "Adapta la velocidad a visibilidad, tráfico y estado de la vía.",
           "Mantén distancia de seguridad suficiente para frenar a tiempo.",
         ],
+        trap: "El límite genérico de la vía no vale si hay una señal más restrictiva. La distancia de seguridad no es una cifra fija: depende de la velocidad y de las condiciones.",
       },
       {
         title: "Maniobras",
@@ -724,6 +828,7 @@ const pages: SeoPageConfig[] = [
           "Adelanta solo cuando sea seguro y esté permitido.",
           "La marcha atrás y el cambio de sentido tienen restricciones concretas.",
         ],
+        trap: "Poder adelantar no es lo mismo que estar permitido: línea continua, visibilidad insuficiente o señal de prohibición lo impiden aunque «quepa».",
       },
       {
         title: "Luces",
@@ -733,6 +838,7 @@ const pages: SeoPageConfig[] = [
           "Con lluvia, niebla o poca visibilidad activa el alumbrado obligatorio.",
           "Las luces de emergencia solo en situaciones permitidas.",
         ],
+        trap: "La luz de carretera (largas) no se usa si puedes deslumbrar. Antiniebla delantera y trasera no son intercambiables ni se encienden «por si acaso».",
       },
       {
         title: "Conductor",
@@ -742,6 +848,7 @@ const pages: SeoPageConfig[] = [
           "Fatiga y distracciones aumentan el riesgo de error.",
           "Conducir implica estar en condiciones físicas y mentales adecuadas.",
         ],
+        trap: "La tasa máxima de alcohol no es la misma para todos: conductores noveles y profesionales tienen un umbral más bajo que el resto.",
       },
       {
         title: "Seguridad",
@@ -751,6 +858,7 @@ const pages: SeoPageConfig[] = [
           "Revisa neumáticos, frenos y elementos básicos del vehículo.",
           "Anticipa riesgos: observa espejos, puntos ciegos y entorno.",
         ],
+        trap: "El cinturón también es obligatorio en los asientos traseros. En moto o ciclomotor el casco no se sustituye por el cinturón.",
       },
       {
         title: "Documentación",
@@ -760,6 +868,7 @@ const pages: SeoPageConfig[] = [
           "El seguro obligatorio debe estar vigente.",
           "Conoce las obligaciones del titular y del conductor habitual.",
         ],
+        trap: "El permiso de circulación identifica el vehículo, no a quien conduce. El permiso de conducir identifica a la persona.",
       },
     ],
     faqs: [

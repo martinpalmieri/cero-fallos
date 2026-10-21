@@ -17,6 +17,9 @@ export type QuestionReportMap = Record<string, QuestionReport[]>;
 
 const REPORTS_KEY = "cero-fallos:question-reports:v1";
 
+// Local reports are a same-browser scratchpad for /dev/reports.
+// They are not queued, retried, or synced when Supabase returns.
+
 const EMPTY_REPORTS: QuestionReportMap = Object.freeze(
   {},
 ) as QuestionReportMap;

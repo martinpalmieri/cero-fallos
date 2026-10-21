@@ -1,3 +1,13 @@
+## Local fallback: no retry
+
+If `/api/question-reports` is unavailable, the client writes the report to
+`localStorage` on that browser only (`cero-fallos:question-reports:v1`).
+
+Those entries are **not** retried, queued, or synced when Supabase returns.
+They stay on the device until someone opens `/dev/reports` in the same
+browser or clears them. The user-facing copy should not imply that Cero
+Fallos will review a local-only report.
+
 ## Question reports review workflow (lightweight)
 
 This doc is a small, manual workflow to keep `question_reports` useful.

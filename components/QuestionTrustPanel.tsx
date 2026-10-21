@@ -171,17 +171,29 @@ export function QuestionTrustPanel({
     }
 
     if (result.ok && result.remote) {
-      trackQuestionReported({ questionId, topic, reason });
+      trackQuestionReported({
+        questionId,
+        topic,
+        reason,
+        saved: "remote",
+      });
+      setSuccessMessage("Gracias. Revisaremos la pregunta.");
     } else {
       reportQuestion({
         questionId,
         reason,
         note: trimmedNote,
       });
-      trackQuestionReported({ questionId, topic, reason });
+      trackQuestionReported({
+        questionId,
+        topic,
+        reason,
+        saved: "local",
+      });
+      setSuccessMessage(
+        "No hemos podido enviar el aviso. No se reenvía automáticamente. Inténtalo de nuevo más tarde; puedes seguir practicando.",
+      );
     }
-
-    setSuccessMessage("Gracias. Revisaremos la pregunta.");
 
     setIsFormOpen(false);
     setReason("wrong_answer");

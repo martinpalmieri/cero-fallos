@@ -33,6 +33,38 @@ export function trackEvent(name: string, properties?: AnalyticsProperties) {
   posthog.capture(name, cleaned);
 }
 
+export function trackPageView(args: { pathname: string }): void {
+  const pathname = args.pathname.trim();
+  if (!pathname) return;
+
+  const send = () => {
+    trackEvent("$pageview", { $pathname: pathname });
+  };
+
+  if (!isBrowser || !posthogKey) {
+    send();
+    return;
+  }
+
+  if (posthog.__loaded) {
+    send();
+    return;
+  }
+
+  let attempts = 0;
+  const intervalId = window.setInterval(() => {
+    attempts += 1;
+    if (posthog.__loaded) {
+      window.clearInterval(intervalId);
+      send();
+      return;
+    }
+    if (attempts >= 20) {
+      window.clearInterval(intervalId);
+    }
+  }, 100);
+}
+
 export function trackPracticeStarted(args: { total: number }): void {
   trackEvent("practice_started", args);
 }
@@ -295,6 +327,7 @@ export function trackQuestionReported(args: {
   questionId: string;
   topic: string;
   reason: string;
+  saved: "remote" | "local";
 }): void {
   trackEvent("question_reported", args);
 }
