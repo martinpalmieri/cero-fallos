@@ -3557,23 +3557,23 @@
     "status": "draft",
     "topic": "obligaciones",
     "subtopic": "datos-accidente",
-    "question": "En accidente con daños materiales y sin heridos, si no hay acuerdo...",
+    "question": "En un accidente con solo daños materiales y sin heridos, si los conductores no se ponen de acuerdo sobre lo ocurrido, ¿cómo deben actuar?",
     "answers": [
       {
         "id": "A",
-        "text": "puede ser necesario rellenar parte amistoso o avisar a autoridades."
+        "text": "Intercambiar sus datos y documentación y, al no haber acuerdo, no firmar un parte amistoso conjunto; conviene avisar a la policía para que deje constancia de los hechos."
       },
       {
         "id": "B",
-        "text": "cada uno debe irse sin intercambiar datos."
+        "text": "Firmar igualmente el parte amistoso aunque no estén de acuerdo con la versión del otro."
       },
       {
         "id": "C",
-        "text": "solo cuenta la versión del más alto."
+        "text": "Marcharse del lugar sin intercambiar datos, porque no hay heridos."
       }
     ],
     "correctAnswerId": "A",
-    "explanation": "Intercambiar datos y documentar hechos facilita seguros. Parte amistoso agiliza reclamaciones cuando hay consenso.",
+    "explanation": "Aunque solo haya daños materiales, los conductores están obligados a facilitar su identidad y a intercambiar los datos personales y del seguro. La declaración amistosa de accidente (parte amistoso) solo debe firmarse cuando ambos están de acuerdo con cómo ocurrió; si hay discrepancia, no conviene firmarla, y es recomendable avisar a la policía para que recoja los hechos. Nunca debe abandonarse el lugar sin facilitar los datos necesarios.",
     "difficulty": "medium",
     "tags": [
       "accidente",
@@ -3582,11 +3582,12 @@
     ],
     "sourceType": "manual",
     "source": {
-      "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
-      "note": "Usado como fuente pedagógica. Pregunta redactada con texto propio; no copia literal del manual."
+      "title": "DGT - Cómo rellenar un parte de accidente",
+      "url": "https://revista.dgt.es/es/sabia-que/dudas/2014/Como-rellenar-un-parte-de-accidente.shtml",
+      "note": "Usado como fuente pedagógica. Pregunta redactada con texto propio; no copia literal."
     },
     "createdAt": "2026-05-29T00:00:00.000Z",
-    "updatedAt": "2026-05-29T00:00:00.000Z"
+    "updatedAt": "2026-11-07T00:00:00.000Z"
   },
   {
     "id": "own-batch-004-obligaciones-016",

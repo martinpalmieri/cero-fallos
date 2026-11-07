@@ -668,8 +668,8 @@
     "license": "B",
     "status": "draft",
     "topic": "velocidad-distancias",
-    "subtopic": "residencial",
-    "question": "En una calle señalizada como zona residencial (S-28), la velocidad máxima es de...",
+    "subtopic": "zona-estancia-juego",
+    "question": "En una calle señalizada con la señal S-28 (zona de estancia y juego), la velocidad máxima es de...",
     "answers": [
       {
         "id": "A",
@@ -685,21 +685,23 @@
       }
     ],
     "correctAnswerId": "A",
-    "explanation": "La señal S-28 identifica una zona residencial / zona de estancia y juego. La velocidad máxima es 10 km/h, los peatones tienen prioridad y pueden usar la calzada. No debe confundirse con otras zonas de coexistencia o vías de plataforma única donde puede aplicar 20 km/h.",
+    "explanation": "La señal S-28 identifica una zona de estancia y juego (denominación del catálogo vigente, Real Decreto 465/2025, Anexo I del Reglamento General de Circulación). La velocidad máxima es de 10 km/h y la señal va siempre acompañada de una R-301 de 10 km/h; los peatones tienen prioridad y pueden usar toda la zona de circulación. No debe confundirse con la S-47 (zona de coexistencia), cuyo límite es de 20 km/h.",
     "difficulty": "medium",
     "tags": [
       "velocidad",
-      "zona-residencial",
+      "zona-estancia-juego",
       "s-28",
       "peatones"
     ],
     "sourceType": "law",
     "source": {
-      "title": "Reglamento General de Circulación",
+      "title": "Reglamento General de Circulación (catálogo de señales, RD 465/2025)",
+      "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-12199",
+      "article": "Señal S-28, Anexo I RGC",
       "note": "Pregunta redactada con texto propio a partir de la normativa."
     },
     "createdAt": "2026-05-19T00:00:00.000Z",
-    "updatedAt": "2026-05-19T00:00:00.000Z"
+    "updatedAt": "2026-11-07T00:00:00.000Z"
   },
   {
     "id": "own-batch-002-velocidad-distancias-004",
@@ -3129,8 +3131,8 @@
     "license": "B",
     "status": "draft",
     "topic": "puntos-sanciones",
-    "subtopic": "saldo-inicial",
-    "question": "Un conductor experimentado y sin sanciones recientes tiene un saldo máximo de...",
+    "subtopic": "saldo-maximo",
+    "question": "¿Cuál es el saldo máximo de puntos que puede llegar a tener un conductor en el permiso por puntos?",
     "answers": [
       {
         "id": "A",
@@ -3146,7 +3148,7 @@
       }
     ],
     "correctAnswerId": "C",
-    "explanation": "El saldo ordinario inicial de muchos conductores es 12 puntos, pero el saldo máximo alcanzable es 15 puntos tras periodos sin infracciones que resten puntos. Por eso, si la pregunta dice “saldo máximo”, la respuesta correcta es 15.",
+    "explanation": "El saldo ordinario inicial es de 12 puntos (8 para conductores noveles o para quien recupera el permiso tras perderlo). Transcurridos tres años sin perder puntos, el saldo sube a 14, y tras otros tres años más alcanza el máximo de 15 puntos. Por tanto, el saldo máximo posible es 15.",
     "difficulty": "easy",
     "tags": [
       "puntos",
@@ -3155,10 +3157,11 @@
     "sourceType": "law",
     "source": {
       "title": "Ley sobre Tráfico, Circulación de Vehículos a Motor y Seguridad Vial",
+      "url": "https://www.dgt.es/nuestros-servicios/permisos-de-conducir/tus-puntos-y-tus-permisos/como-funciona-el-permiso-por-puntos/",
       "note": "Pregunta redactada con texto propio a partir de la normativa."
     },
     "createdAt": "2026-05-19T00:00:00.000Z",
-    "updatedAt": "2026-05-19T00:00:00.000Z"
+    "updatedAt": "2026-11-07T00:00:00.000Z"
   },
   {
     "id": "own-batch-002-puntos-sanciones-003",

@@ -2940,8 +2940,8 @@
       "license": "B",
       "status": "draft",
       "topic": "velocidad-distancias",
-      "subtopic": "residencial",
-      "question": "En una calle señalizada como zona residencial (S-28), la velocidad máxima es de...",
+      "subtopic": "zona-estancia-juego",
+      "question": "En una calle señalizada con la señal S-28 (zona de estancia y juego), la velocidad máxima es de...",
       "answers": [
         {
           "id": "A",
@@ -2957,21 +2957,23 @@
         }
       ],
       "correctAnswerId": "A",
-      "explanation": "La señal S-28 identifica una zona residencial / zona de estancia y juego. La velocidad máxima es 10 km/h, los peatones tienen prioridad y pueden usar la calzada. No debe confundirse con otras zonas de coexistencia o vías de plataforma única donde puede aplicar 20 km/h.",
+      "explanation": "La señal S-28 identifica una zona de estancia y juego (denominación del catálogo vigente, Real Decreto 465/2025, Anexo I del Reglamento General de Circulación). La velocidad máxima es de 10 km/h y la señal va siempre acompañada de una R-301 de 10 km/h; los peatones tienen prioridad y pueden usar toda la zona de circulación. No debe confundirse con la S-47 (zona de coexistencia), cuyo límite es de 20 km/h.",
       "difficulty": "medium",
       "tags": [
         "velocidad",
-        "zona-residencial",
+        "zona-estancia-juego",
         "s-28",
         "peatones"
       ],
       "sourceType": "law",
       "source": {
-        "title": "Reglamento General de Circulación",
+        "title": "Reglamento General de Circulación (catálogo de señales, RD 465/2025)",
+        "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-12199",
+        "article": "Señal S-28, Anexo I RGC",
         "note": "Pregunta redactada con texto propio a partir de la normativa."
       },
       "createdAt": "2026-05-19T00:00:00.000Z",
-      "updatedAt": "2026-05-19T00:00:00.000Z"
+      "updatedAt": "2026-11-07T00:00:00.000Z"
     },
     {
       "id": "own-batch-002-velocidad-distancias-004",
@@ -5401,8 +5403,8 @@
       "license": "B",
       "status": "draft",
       "topic": "puntos-sanciones",
-      "subtopic": "saldo-inicial",
-      "question": "Un conductor experimentado y sin sanciones recientes tiene un saldo máximo de...",
+      "subtopic": "saldo-maximo",
+      "question": "¿Cuál es el saldo máximo de puntos que puede llegar a tener un conductor en el permiso por puntos?",
       "answers": [
         {
           "id": "A",
@@ -5418,7 +5420,7 @@
         }
       ],
       "correctAnswerId": "C",
-      "explanation": "El saldo ordinario inicial de muchos conductores es 12 puntos, pero el saldo máximo alcanzable es 15 puntos tras periodos sin infracciones que resten puntos. Por eso, si la pregunta dice “saldo máximo”, la respuesta correcta es 15.",
+      "explanation": "El saldo ordinario inicial es de 12 puntos (8 para conductores noveles o para quien recupera el permiso tras perderlo). Transcurridos tres años sin perder puntos, el saldo sube a 14, y tras otros tres años más alcanza el máximo de 15 puntos. Por tanto, el saldo máximo posible es 15.",
       "difficulty": "easy",
       "tags": [
         "puntos",
@@ -5427,10 +5429,11 @@
       "sourceType": "law",
       "source": {
         "title": "Ley sobre Tráfico, Circulación de Vehículos a Motor y Seguridad Vial",
+        "url": "https://www.dgt.es/nuestros-servicios/permisos-de-conducir/tus-puntos-y-tus-permisos/como-funciona-el-permiso-por-puntos/",
         "note": "Pregunta redactada con texto propio a partir de la normativa."
       },
       "createdAt": "2026-05-19T00:00:00.000Z",
-      "updatedAt": "2026-05-19T00:00:00.000Z"
+      "updatedAt": "2026-11-07T00:00:00.000Z"
     },
     {
       "id": "own-batch-002-puntos-sanciones-003",
@@ -9316,23 +9319,23 @@
       "status": "draft",
       "topic": "prioridad",
       "subtopic": "tramo-estrecho",
-      "question": "En un estrechamiento sin señalizar de prioridad, si dos vehículos se encuentran...",
+      "question": "En un estrechamiento sin señales, donde dos vehículos que circulan en sentidos contrarios no pueden pasar a la vez, ¿cuál tiene preferencia?",
       "answers": [
         {
           "id": "A",
-          "text": "cede el paso quien tenga el obstáculo a su lado derecho."
+          "text": "El vehículo que haya entrado primero en el estrechamiento."
         },
         {
           "id": "B",
-          "text": "cede el paso quien tenga el obstáculo a su lado izquierdo, salvo señal que indique lo contrario."
+          "text": "El vehículo que circule más rápido."
         },
         {
           "id": "C",
-          "text": "siempre cede el turismo al camión."
+          "text": "Siempre el vehículo más grande."
         }
       ],
-      "correctAnswerId": "B",
-      "explanation": "La regla del obstáculo a la izquierda determina quién debe esperar. Las señales de prioridad en estrechamientos modifican esta regla.",
+      "correctAnswerId": "A",
+      "explanation": "En un tramo estrecho sin señalización de prioridad donde es imposible o muy difícil el paso simultáneo de dos vehículos que circulan en sentido contrario, tiene preferencia el que haya entrado primero (art. 60.1 del Reglamento General de Circulación y art. 24.1 de la Ley sobre Tráfico). Si no puede determinarse quién entró primero, la preferencia corresponde al vehículo con mayores dificultades de maniobra. Aquí no se aplica la regla del obstáculo a la derecha o a la izquierda, propia de los supuestos en que el obstáculo está en el propio carril.",
       "difficulty": "hard",
       "tags": [
         "estrechamiento",
@@ -9341,10 +9344,12 @@
       "sourceType": "law",
       "source": {
         "title": "Reglamento General de Circulación",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+        "article": "Art. 60.1 RGC; Art. 24.1 Ley sobre Tráfico",
         "note": "Pregunta redactada con texto propio a partir de la normativa."
       },
       "createdAt": "2026-05-22T00:00:00.000Z",
-      "updatedAt": "2026-05-22T00:00:00.000Z"
+      "updatedAt": "2026-11-07T00:00:00.000Z"
     },
     {
       "id": "own-batch-003-prioridad-010",
@@ -13003,7 +13008,7 @@
         }
       ],
       "correctAnswerId": "B",
-      "explanation": "El SOA cubre daños a terceros. Daños propios requieren coberturas adicionales si se contratan.",
+      "explanation": "El Seguro Obligatorio de Automóviles (SOA) cubre la responsabilidad civil frente a terceros por los daños causados a personas y bienes. Los daños propios requieren coberturas adicionales si se contratan, y las multas de tráfico nunca están cubiertas por el seguro.",
       "difficulty": "medium",
       "tags": [
         "seguro",
@@ -13016,7 +13021,7 @@
         "note": "Pregunta redactada con texto propio a partir de la normativa."
       },
       "createdAt": "2026-05-22T00:00:00.000Z",
-      "updatedAt": "2026-05-22T00:00:00.000Z"
+      "updatedAt": "2026-11-07T00:00:00.000Z"
     },
     {
       "id": "own-batch-003-documentacion-004",
@@ -13445,7 +13450,7 @@
         }
       ],
       "correctAnswerId": "B",
-      "explanation": "Las ZBE limitan acceso por emisiones. Debe consultar la señalización y el distintivo de su vehículo.",
+      "explanation": "Las Zonas de Bajas Emisiones (ZBE) restringen el acceso de los vehículos más contaminantes. No todos los vehículos tienen distintivo ambiental (los más antiguos y contaminantes carecen de él), por lo que una cosa es la clasificación ambiental del vehículo y otra exhibir físicamente la pegatina. La prohibición de acceder o la sanción dependen de la ordenanza municipal de cada ZBE, no de una norma única para toda España; por eso debe consultar la señalización y la clasificación ambiental de su vehículo.",
       "difficulty": "medium",
       "tags": [
         "distintivo",
@@ -13455,10 +13460,11 @@
       "sourceType": "law",
       "source": {
         "title": "Ley sobre Tráfico, Circulación de Vehículos a Motor y Seguridad Vial",
+        "url": "https://www.dgt.es/nuestros-servicios/tu-vehiculo/tus-vehiculos/distintivo-ambiental/index.html",
         "note": "Pregunta redactada con texto propio a partir de la normativa."
       },
       "createdAt": "2026-05-22T00:00:00.000Z",
-      "updatedAt": "2026-05-22T00:00:00.000Z"
+      "updatedAt": "2026-11-07T00:00:00.000Z"
     },
     {
       "id": "own-batch-003-medio-ambiente-002",
@@ -17166,23 +17172,23 @@
       "status": "draft",
       "topic": "obligaciones",
       "subtopic": "datos-accidente",
-      "question": "En accidente con daños materiales y sin heridos, si no hay acuerdo...",
+      "question": "En un accidente con solo daños materiales y sin heridos, si los conductores no se ponen de acuerdo sobre lo ocurrido, ¿cómo deben actuar?",
       "answers": [
         {
           "id": "A",
-          "text": "puede ser necesario rellenar parte amistoso o avisar a autoridades."
+          "text": "Intercambiar sus datos y documentación y, al no haber acuerdo, no firmar un parte amistoso conjunto; conviene avisar a la policía para que deje constancia de los hechos."
         },
         {
           "id": "B",
-          "text": "cada uno debe irse sin intercambiar datos."
+          "text": "Firmar igualmente el parte amistoso aunque no estén de acuerdo con la versión del otro."
         },
         {
           "id": "C",
-          "text": "solo cuenta la versión del más alto."
+          "text": "Marcharse del lugar sin intercambiar datos, porque no hay heridos."
         }
       ],
       "correctAnswerId": "A",
-      "explanation": "Intercambiar datos y documentar hechos facilita seguros. Parte amistoso agiliza reclamaciones cuando hay consenso.",
+      "explanation": "Aunque solo haya daños materiales, los conductores están obligados a facilitar su identidad y a intercambiar los datos personales y del seguro. La declaración amistosa de accidente (parte amistoso) solo debe firmarse cuando ambos están de acuerdo con cómo ocurrió; si hay discrepancia, no conviene firmarla, y es recomendable avisar a la policía para que recoja los hechos. Nunca debe abandonarse el lugar sin facilitar los datos necesarios.",
       "difficulty": "medium",
       "tags": [
         "accidente",
@@ -17191,11 +17197,12 @@
       ],
       "sourceType": "manual",
       "source": {
-        "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
-        "note": "Usado como fuente pedagógica. Pregunta redactada con texto propio; no copia literal del manual."
+        "title": "DGT - Cómo rellenar un parte de accidente",
+        "url": "https://revista.dgt.es/es/sabia-que/dudas/2014/Como-rellenar-un-parte-de-accidente.shtml",
+        "note": "Usado como fuente pedagógica. Pregunta redactada con texto propio; no copia literal."
       },
       "createdAt": "2026-05-29T00:00:00.000Z",
-      "updatedAt": "2026-05-29T00:00:00.000Z"
+      "updatedAt": "2026-11-07T00:00:00.000Z"
     },
     {
       "id": "own-batch-004-obligaciones-016",

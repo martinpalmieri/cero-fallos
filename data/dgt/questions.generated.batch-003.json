@@ -1213,23 +1213,23 @@
     "status": "draft",
     "topic": "prioridad",
     "subtopic": "tramo-estrecho",
-    "question": "En un estrechamiento sin señalizar de prioridad, si dos vehículos se encuentran...",
+    "question": "En un estrechamiento sin señales, donde dos vehículos que circulan en sentidos contrarios no pueden pasar a la vez, ¿cuál tiene preferencia?",
     "answers": [
       {
         "id": "A",
-        "text": "cede el paso quien tenga el obstáculo a su lado derecho."
+        "text": "El vehículo que haya entrado primero en el estrechamiento."
       },
       {
         "id": "B",
-        "text": "cede el paso quien tenga el obstáculo a su lado izquierdo, salvo señal que indique lo contrario."
+        "text": "El vehículo que circule más rápido."
       },
       {
         "id": "C",
-        "text": "siempre cede el turismo al camión."
+        "text": "Siempre el vehículo más grande."
       }
     ],
-    "correctAnswerId": "B",
-    "explanation": "La regla del obstáculo a la izquierda determina quién debe esperar. Las señales de prioridad en estrechamientos modifican esta regla.",
+    "correctAnswerId": "A",
+    "explanation": "En un tramo estrecho sin señalización de prioridad donde es imposible o muy difícil el paso simultáneo de dos vehículos que circulan en sentido contrario, tiene preferencia el que haya entrado primero (art. 60.1 del Reglamento General de Circulación y art. 24.1 de la Ley sobre Tráfico). Si no puede determinarse quién entró primero, la preferencia corresponde al vehículo con mayores dificultades de maniobra. Aquí no se aplica la regla del obstáculo a la derecha o a la izquierda, propia de los supuestos en que el obstáculo está en el propio carril.",
     "difficulty": "hard",
     "tags": [
       "estrechamiento",
@@ -1238,10 +1238,12 @@
     "sourceType": "law",
     "source": {
       "title": "Reglamento General de Circulación",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+      "article": "Art. 60.1 RGC; Art. 24.1 Ley sobre Tráfico",
       "note": "Pregunta redactada con texto propio a partir de la normativa."
     },
     "createdAt": "2026-05-22T00:00:00.000Z",
-    "updatedAt": "2026-05-22T00:00:00.000Z"
+    "updatedAt": "2026-11-07T00:00:00.000Z"
   },
   {
     "id": "own-batch-003-prioridad-010",
@@ -4900,7 +4902,7 @@
       }
     ],
     "correctAnswerId": "B",
-    "explanation": "El SOA cubre daños a terceros. Daños propios requieren coberturas adicionales si se contratan.",
+    "explanation": "El Seguro Obligatorio de Automóviles (SOA) cubre la responsabilidad civil frente a terceros por los daños causados a personas y bienes. Los daños propios requieren coberturas adicionales si se contratan, y las multas de tráfico nunca están cubiertas por el seguro.",
     "difficulty": "medium",
     "tags": [
       "seguro",
@@ -4913,7 +4915,7 @@
       "note": "Pregunta redactada con texto propio a partir de la normativa."
     },
     "createdAt": "2026-05-22T00:00:00.000Z",
-    "updatedAt": "2026-05-22T00:00:00.000Z"
+    "updatedAt": "2026-11-07T00:00:00.000Z"
   },
   {
     "id": "own-batch-003-documentacion-004",
@@ -5342,7 +5344,7 @@
       }
     ],
     "correctAnswerId": "B",
-    "explanation": "Las ZBE limitan acceso por emisiones. Debe consultar la señalización y el distintivo de su vehículo.",
+    "explanation": "Las Zonas de Bajas Emisiones (ZBE) restringen el acceso de los vehículos más contaminantes. No todos los vehículos tienen distintivo ambiental (los más antiguos y contaminantes carecen de él), por lo que una cosa es la clasificación ambiental del vehículo y otra exhibir físicamente la pegatina. La prohibición de acceder o la sanción dependen de la ordenanza municipal de cada ZBE, no de una norma única para toda España; por eso debe consultar la señalización y la clasificación ambiental de su vehículo.",
     "difficulty": "medium",
     "tags": [
       "distintivo",
@@ -5352,10 +5354,11 @@
     "sourceType": "law",
     "source": {
       "title": "Ley sobre Tráfico, Circulación de Vehículos a Motor y Seguridad Vial",
+      "url": "https://www.dgt.es/nuestros-servicios/tu-vehiculo/tus-vehiculos/distintivo-ambiental/index.html",
       "note": "Pregunta redactada con texto propio a partir de la normativa."
     },
     "createdAt": "2026-05-22T00:00:00.000Z",
-    "updatedAt": "2026-05-22T00:00:00.000Z"
+    "updatedAt": "2026-11-07T00:00:00.000Z"
   },
   {
     "id": "own-batch-003-medio-ambiente-002",
