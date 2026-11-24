@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { GuideMeta } from "@/lib/guides/catalog";
+import { cardClass, interactiveCardClass } from "@/lib/ui/layout";
 
 type GuideRelatedGuidesProps = {
   guides: GuideMeta[];
@@ -21,7 +22,7 @@ export function GuideRelatedGuides({ guides }: GuideRelatedGuidesProps) {
           <li key={guide.href}>
             <Link
               href={guide.href}
-              className="flex h-full flex-col gap-2 rounded-card border border-border bg-surface p-5 shadow-soft transition hover:-translate-y-0.5 hover:shadow-card focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
+              className={`flex h-full flex-col gap-2 p-5 ${cardClass} ${interactiveCardClass}`}
             >
               <span className="inline-flex w-fit items-center rounded-full bg-muted px-2.5 py-0.5 text-xs font-bold text-muted-foreground">
                 {guide.badge}
@@ -29,7 +30,7 @@ export function GuideRelatedGuides({ guides }: GuideRelatedGuidesProps) {
               <h3 className="font-heading text-base font-semibold text-foreground">
                 {guide.title}
               </h3>
-              <span className="mt-auto text-sm font-semibold text-primary">
+              <span className="mt-auto text-sm font-semibold text-foreground underline decoration-primary decoration-2 underline-offset-4">
                 Leer guía →
               </span>
             </Link>

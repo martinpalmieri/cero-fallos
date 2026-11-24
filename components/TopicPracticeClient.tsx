@@ -4,19 +4,17 @@ import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { CopyResultButton } from "@/components/CopyResultButton";
 import { InternalLinksSection } from "@/components/InternalLinksSection";
-import { QuestionProgressIndicators } from "@/components/QuestionProgressIndicators";
-import { QuestionTrustPanel } from "@/components/QuestionTrustPanel";
+import { AnswerList, AnswerOption } from "@/components/quiz/AnswerOption";
+import { FeedbackPanel } from "@/components/quiz/FeedbackPanel";
+import { ResultSign } from "@/components/quiz/ResultSign";
 import {
-  answerOptionCorrectBadgeClass,
-  answerOptionCorrectClass,
-  answerOptionCorrectRevealClass,
-  answerOptionDefaultBadgeClass,
-  answerOptionDefaultClass,
-  answerOptionDimmedClass,
-  answerOptionWrongBadgeClass,
-  answerOptionWrongClass,
-} from "@/lib/ui/answerOptionStyles";
+  QuizPage,
+  SessionChrome,
+  SessionProgressBar,
+} from "@/components/quiz/SessionChrome";
+import { QuestionTrustPanel } from "@/components/QuestionTrustPanel";
 import { primaryButtonBaseClass, secondaryLinkClass } from "@/lib/ui/buttonClasses";
+import { cardClass } from "@/lib/ui/layout";
 import {
   trackTopicPracticeAnswered,
   trackTopicPracticeCompleted,
@@ -27,9 +25,6 @@ import { recordPracticeDay } from "@/lib/progress/streak";
 import type { Question } from "@/lib/questions/schema";
 import { TOPIC_PRACTICE_LINKS } from "@/lib/seo/internalLinks";
 import { siteConfig } from "@/lib/site";
-
-const containerClass =
-  "mx-auto w-full max-w-6xl px-4 py-6 sm:px-6 lg:px-8";
 
 type AnswerId = "A" | "B" | "C";
 
@@ -65,6 +60,8 @@ export function TopicPracticeClient({
   const [status, setStatus] = useState<TopicStatus>("in_progress");
 
   const nextButtonRef = useRef<HTMLButtonElement | null>(null);
+  const questionTopRef = useRef<HTMLDivElement | null>(null);
+  const previousIndexRef = useRef(currentIndex);
   const startedTrackedRef = useRef(false);
   const completedTrackedRef = useRef(false);
 
@@ -97,6 +94,18 @@ export function TopicPracticeClient({
     });
     nextButtonRef.current.focus({ preventScroll: true });
   }, [hasAnswered, currentIndex]);
+
+  useEffect(() => {
+    const previousIndex = previousIndexRef.current;
+    previousIndexRef.current = currentIndex;
+
+    if (currentIndex <= previousIndex || hasAnswered) return;
+
+    questionTopRef.current?.scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
+  }, [currentIndex, hasAnswered]);
 
   useEffect(() => {
     if (status !== "finished" || completedTrackedRef.current) return;
@@ -173,41 +182,50 @@ export function TopicPracticeClient({
     const shareText = `He practicado ${topicLabel} para el teórico en Cero Fallos: ${correctCount}/${questionCount} correctas.\n${siteConfig.url}`;
 
     return (
-      <main className="flex flex-1 flex-col">
-        <div className={`${containerClass} flex flex-col gap-8 pb-12 pt-4`}>
-          <header className="flex flex-col gap-1">
-            <h1 className="font-heading text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
-              Tema repasado
-            </h1>
-            <p className="text-sm text-muted-foreground">
-              {topicLabel} · revisa los errores y vuelve a practicar.
-            </p>
-          </header>
+      <QuizPage>
+        <header className="flex flex-col gap-1">
+          <h1 className="font-heading text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+            Tema repasado
+          </h1>
+          <p className="text-sm text-muted-foreground">
+            {topicLabel} · revisa los errores y vuelve a practicar.
+          </p>
+        </header>
 
-          <div
-            className={`rounded-2xl border px-6 py-8 text-center ${
+        <header
+          className={`flex flex-col gap-5 p-5 sm:p-7 ${cardClass}`}
+          aria-labelledby="topic-practice-result-heading"
+        >
+          <h2 id="topic-practice-result-heading" className="sr-only">
+            Resultado de la práctica por tema
+          </h2>
+          <ResultSign
+            fallos={wrongCount}
+            status={
               passed
-                ? "border-success bg-success-soft"
-                : "border-danger bg-danger-soft"
-            }`}
+                ? "Buen dominio del tema"
+                : wrongCount === 0
+                  ? "Sin fallos"
+                  : "Sigue practicando"
+            }
+            tone={passed ? "pass" : wrongCount === 0 ? "pass" : "fail"}
           >
-            <p
-              className={`font-heading text-3xl font-semibold ${
-                passed ? "text-success" : "text-danger"
-              }`}
-            >
-              {correctCount}/{questionCount} correctas
+            <p className="text-base leading-relaxed text-muted-foreground">
+              {correctCount}/{questionCount} correctas · {percentage}% de
+              aciertos
             </p>
-            <p className="mt-3 text-lg font-medium text-foreground">
-              {wrongCount} {wrongCount === 1 ? "error" : "errores"} · {percentage}%
-            </p>
-            <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
+            <p className="text-sm leading-relaxed text-muted-foreground">
               {passed
                 ? "Buen dominio del tema. Prueba con otro o pasa al simulacro."
                 : "Conviene seguir repasando este tema antes del simulacro."}
             </p>
-          </div>
+          </ResultSign>
+        </header>
 
+        <div className={`flex flex-col gap-3 p-5 sm:p-6 ${cardClass}`}>
+          <h2 className="text-xs font-bold uppercase tracking-[0.12em] text-muted-foreground">
+            Siguiente paso
+          </h2>
           <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <button
               type="button"
@@ -227,68 +245,68 @@ export function TopicPracticeClient({
             </Link>
             <CopyResultButton text={shareText} context="topic" />
           </div>
-
-          <section className="flex flex-col gap-4">
-            <h2 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">
-              Errores para repasar
-            </h2>
-            {mistakes.length === 0 ? (
-              <p className="text-sm text-muted-foreground">
-                No has tenido errores en esta sesión.
-              </p>
-            ) : (
-              <ul className="flex flex-col gap-4">
-                {mistakes.map((mistake) => {
-                  const question = questionById.get(mistake.questionId);
-                  if (!question) return null;
-                  return (
-                    <li
-                      key={question.id}
-                      className="flex flex-col gap-4 rounded-card border border-border bg-surface shadow-card p-6"
-                    >
-                      <p className="text-xs text-muted-foreground">
-                        {topicLabel}
-                      </p>
-                      <p className="font-medium leading-relaxed text-foreground">
-                        {question.question}
-                      </p>
-                      <div className="flex flex-col gap-2 text-sm">
-                        <p className="rounded-xl border border-danger bg-danger-soft px-4 py-3">
-                          <span className="font-semibold text-danger">
-                            Tu respuesta:{" "}
-                          </span>
-                          {getAnswerText(question, mistake.selectedAnswerId)}
-                        </p>
-                        <p className="rounded-xl border border-success bg-success-soft px-4 py-3">
-                          <span className="font-semibold text-success">
-                            Respuesta correcta:{" "}
-                          </span>
-                          {getAnswerText(question, mistake.correctAnswerId)}
-                        </p>
-                      </div>
-                      <p className="text-sm leading-relaxed text-muted-foreground">
-                        {question.explanation}
-                      </p>
-                      <QuestionTrustPanel
-                        questionId={question.id}
-                        topic={question.topic}
-                        sourceType={question.sourceType}
-                        source={question.source}
-                      />
-                    </li>
-                  );
-                })}
-              </ul>
-            )}
-          </section>
-
-          <InternalLinksSection
-            {...TOPIC_PRACTICE_LINKS}
-            sourcePage={`/temas/${topic}`}
-            position="topic_bottom"
-          />
         </div>
-      </main>
+
+        <section className="flex flex-col gap-4">
+          <h2 className="text-xs font-bold uppercase tracking-[0.12em] text-muted-foreground">
+            Errores para repasar
+          </h2>
+          {mistakes.length === 0 ? (
+            <p className={`p-5 text-sm text-muted-foreground sm:p-6 ${cardClass}`}>
+              No has tenido errores en esta sesión.
+            </p>
+          ) : (
+            <ul className="flex flex-col gap-4" role="list">
+              {mistakes.map((mistake) => {
+                const question = questionById.get(mistake.questionId);
+                if (!question) return null;
+                return (
+                  <li
+                    key={question.id}
+                    className={`flex flex-col gap-4 p-6 shadow-card ${cardClass}`}
+                  >
+                    <p className="text-sm font-medium text-muted-foreground">
+                      {topicLabel}
+                    </p>
+                    <p className="font-medium leading-relaxed text-foreground">
+                      {question.question}
+                    </p>
+                    <div className="flex flex-col gap-2 text-sm">
+                      <p className="rounded-xl border border-danger bg-danger-soft px-4 py-3">
+                        <span className="font-semibold text-danger">
+                          Tu respuesta:{" "}
+                        </span>
+                        {getAnswerText(question, mistake.selectedAnswerId)}
+                      </p>
+                      <p className="rounded-xl border border-success bg-success-soft px-4 py-3">
+                        <span className="font-semibold text-success">
+                          Respuesta correcta:{" "}
+                        </span>
+                        {getAnswerText(question, mistake.correctAnswerId)}
+                      </p>
+                    </div>
+                    <p className="text-sm leading-relaxed text-muted-foreground">
+                      {question.explanation}
+                    </p>
+                    <QuestionTrustPanel
+                      questionId={question.id}
+                      topic={question.topic}
+                      sourceType={question.sourceType}
+                      source={question.source}
+                    />
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+        </section>
+
+        <InternalLinksSection
+          {...TOPIC_PRACTICE_LINKS}
+          sourcePage={`/temas/${topic}`}
+          position="topic_bottom"
+        />
+      </QuizPage>
     );
   }
 
@@ -301,159 +319,119 @@ export function TopicPracticeClient({
     currentQuestion.correctAnswerId,
   );
 
-  const showIntroCopy = currentIndex === 0 && !hasAnswered;
-
   return (
-    <main className="flex flex-1 flex-col">
-      <div
-        className={`${containerClass} flex flex-col gap-4 pb-12 pt-4 sm:gap-6`}
-      >
-        <div className="flex flex-col gap-3">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex flex-col">
-              <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-                Practicar: {topicLabel}
-              </span>
-              <span className="text-base font-semibold text-foreground">
-                Pregunta {currentIndex + 1} de {questionCount}
-              </span>
-            </div>
-            <QuestionProgressIndicators
-              total={questionCount}
-              currentIndex={currentIndex}
-              getStatus={(index) => {
-                const answer = answers.find(
-                  (a) => a.questionId === questions[index]?.id,
-                );
-                if (!answer) return "pending";
-                return answer.isCorrect ? "correct" : "wrong";
-              }}
+    <QuizPage>
+      <div ref={questionTopRef} className="scroll-mt-20">
+        <SessionChrome
+          modeLabel="Práctica por tema"
+          title={`Pregunta ${currentIndex + 1} / ${questionCount}`}
+          meta={topicLabel}
+          progress={
+            <SessionProgressBar
+              value={answers.length}
+              max={questionCount}
+              label={`Respondidas ${answers.length} de ${questionCount}`}
             />
-          </div>
-          {showIntroCopy ? (
-            <p className="hidden text-sm text-muted-foreground sm:block">
-              Preguntas centradas en este tema, con explicación inmediata.
-            </p>
-          ) : null}
-        </div>
+          }
+        />
+      </div>
 
-        <article className="flex flex-col gap-4 rounded-card border border-border bg-surface shadow-card p-4 sm:gap-5 sm:p-6 lg:p-8">
-          <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-muted-foreground">
-            <span className="font-medium">Pregunta {currentIndex + 1}</span>
-            <span>{topicLabel}</span>
-          </div>
+      <article className={`flex flex-col gap-5 p-4 sm:gap-6 sm:p-7 ${cardClass}`}>
+        <p className="text-sm font-medium text-muted-foreground">
+          Pregunta {currentIndex + 1} · {topicLabel}
+        </p>
 
-          <p className="text-lg font-medium leading-relaxed text-foreground sm:text-xl">
-            {currentQuestion.question}
-          </p>
+        <h1 className="font-heading text-xl font-extrabold leading-snug tracking-tight text-foreground sm:text-2xl">
+          {currentQuestion.question}
+        </h1>
 
-          <ul className="flex flex-col gap-3" role="list">
-            {currentQuestion.answers.map((answer) => {
-              const isSelected = currentAnswer?.selectedAnswerId === answer.id;
-              const isCorrectAnswer =
-                answer.id === currentQuestion.correctAnswerId;
+        <AnswerList>
+          {currentQuestion.answers.map((answer) => {
+            const isSelected = currentAnswer?.selectedAnswerId === answer.id;
+            const isCorrectAnswer =
+              answer.id === currentQuestion.correctAnswerId;
 
-              let stateClass = answerOptionDefaultClass;
-              let badgeClass = answerOptionDefaultBadgeClass;
+            let state:
+              | "default"
+              | "correct"
+              | "wrong"
+              | "correct_reveal"
+              | "dimmed" = "default";
+            let statusLabel: string | undefined;
 
-              if (hasAnswered) {
-                if (isSelected && currentAnswer?.isCorrect) {
-                  stateClass = answerOptionCorrectClass;
-                  badgeClass = answerOptionCorrectBadgeClass;
-                } else if (isSelected && !currentAnswer?.isCorrect) {
-                  stateClass = answerOptionWrongClass;
-                  badgeClass = answerOptionWrongBadgeClass;
-                } else if (isCorrectAnswer) {
-                  stateClass = answerOptionCorrectRevealClass;
-                  badgeClass = answerOptionCorrectBadgeClass;
-                } else {
-                  stateClass = answerOptionDimmedClass;
-                  badgeClass = answerOptionDefaultBadgeClass;
-                }
+            if (hasAnswered) {
+              if (isSelected && currentAnswer?.isCorrect) {
+                state = "correct";
+                statusLabel = "Correcta";
+              } else if (isSelected && !currentAnswer?.isCorrect) {
+                state = "wrong";
+                statusLabel = "Tu respuesta";
+              } else if (isCorrectAnswer) {
+                state = "correct_reveal";
+                statusLabel = "Respuesta correcta";
+              } else {
+                state = "dimmed";
               }
+            }
 
-              return (
-                <li key={answer.id}>
-                  <button
-                    type="button"
-                    onClick={() => selectAnswer(answer.id)}
-                    disabled={hasAnswered}
-                    aria-pressed={isSelected}
-                    className={`flex min-h-11 w-full items-start gap-3 rounded-xl border px-4 py-3.5 text-left text-base transition-colors disabled:cursor-default sm:gap-4 sm:py-4 ${stateClass}`}
-                  >
-                    <span
-                      className={badgeClass}
-                    >
-                      {answer.id}
-                    </span>
-                    <span className="pt-1 leading-relaxed text-foreground">
-                      {answer.text}
-                    </span>
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
+            return (
+              <li key={answer.id}>
+                <AnswerOption
+                  id={`topic-practice-answer-${answer.id}`}
+                  label={answer.id}
+                  text={answer.text}
+                  state={state}
+                  disabled={hasAnswered}
+                  statusLabel={statusLabel}
+                  onClick={() => selectAnswer(answer.id)}
+                />
+              </li>
+            );
+          })}
+        </AnswerList>
 
-          {hasAnswered && currentAnswer ? (
-            <div
-              aria-live="polite"
-              className={`flex flex-col gap-3 rounded-xl p-4 ${
-                currentAnswer.isCorrect ? "bg-success-soft" : "bg-danger-soft"
-              }`}
-            >
-              <p
-                className={`font-heading text-lg font-semibold ${
-                  currentAnswer.isCorrect ? "text-success" : "text-danger"
-                }`}
-              >
-                {currentAnswer.isCorrect ? "Correcto." : "Incorrecto."}
-              </p>
-              {!currentAnswer.isCorrect ? (
-                <p className="text-sm leading-relaxed text-foreground">
-                  <span className="font-semibold">
-                    La respuesta correcta es:{" "}
-                  </span>
-                  {correctAnswerText}
-                </p>
-              ) : null}
-              <div className="flex flex-col gap-1">
-                <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-                  Explicación
-                </p>
-                <p className="text-sm leading-relaxed text-foreground">
-                  {currentQuestion.explanation}
-                </p>
-              </div>
+        {hasAnswered && currentAnswer ? (
+          <FeedbackPanel
+            isCorrect={currentAnswer.isCorrect}
+            correctAnswerText={
+              currentAnswer.isCorrect ? undefined : correctAnswerText
+            }
+            explanation={currentQuestion.explanation}
+            trust={
               <QuestionTrustPanel
                 questionId={currentQuestion.id}
                 topic={currentQuestion.topic}
                 sourceType={currentQuestion.sourceType}
                 source={currentQuestion.source}
               />
-            </div>
-          ) : null}
+            }
+          />
+        ) : null}
 
-          <div className="mt-4 flex sm:justify-end">
-            <button
-              ref={nextButtonRef}
-              type="button"
-              onClick={goNext}
-              disabled={!hasAnswered}
-              className={`${primaryButtonBaseClass} w-full cursor-pointer sm:w-auto`}
-            >
-              {isLastQuestion ? "Ver resultado" : "Siguiente pregunta"}
-            </button>
-          </div>
-        </article>
+        <div className="flex border-t border-border pt-4 sm:justify-end">
+          <button
+            ref={nextButtonRef}
+            type="button"
+            onClick={goNext}
+            disabled={!hasAnswered}
+            className={`${primaryButtonBaseClass} w-full cursor-pointer sm:w-auto`}
+          >
+            {isLastQuestion ? "Ver resultado" : "Siguiente pregunta"}
+          </button>
+        </div>
+      </article>
 
-        <InternalLinksSection
-          {...TOPIC_PRACTICE_LINKS}
-          sourcePage={`/temas/${topic}`}
-          position="topic_bottom"
-        />
-      </div>
-    </main>
+      {!hasAnswered && currentIndex === 0 ? (
+        <p className="text-sm leading-relaxed text-muted-foreground">
+          Preguntas centradas en este tema, con explicación inmediata.
+        </p>
+      ) : null}
+
+      <InternalLinksSection
+        {...TOPIC_PRACTICE_LINKS}
+        sourcePage={`/temas/${topic}`}
+        position="topic_bottom"
+      />
+    </QuizPage>
   );
 }
-

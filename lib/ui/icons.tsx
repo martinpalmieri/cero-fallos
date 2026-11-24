@@ -52,10 +52,9 @@ export function IconTimer(props: IconProps) {
 export function IconRoute(props: IconProps) {
   return (
     <IconBase {...props}>
-      <path d="M4 17c2-4 4-6 8-6s6 2 8 6" />
-      <circle cx="7" cy="17" r="2" fill="currentColor" stroke="none" />
-      <circle cx="17" cy="17" r="2" fill="currentColor" stroke="none" />
-      <path d="M12 5v4" />
+      <circle cx="5.5" cy="18" r="2" />
+      <circle cx="18.5" cy="6" r="2" />
+      <path d="M7.5 18c2.5 0 3.5-2 5-4.5S15.5 8 18.5 8" />
     </IconBase>
   );
 }
@@ -186,12 +185,156 @@ function IconLeaf(props: IconProps) {
   );
 }
 
+export function IconChecklist(props: IconProps) {
+  return (
+    <IconBase {...props}>
+      <rect x="4" y="3" width="16" height="18" rx="2.5" />
+      <path d="M7.5 8.5l1.5 1.5 3-3" />
+      <path d="M7.5 15l1.5 1.5 3-3" />
+      <path d="M14.5 9h2.5M14.5 15.5h2.5" />
+    </IconBase>
+  );
+}
+
+export function IconClock(props: IconProps) {
+  return (
+    <IconBase {...props}>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 7v5l3.5 2" />
+    </IconBase>
+  );
+}
+
+export function IconPlay(props: IconProps) {
+  return (
+    <IconBase {...props}>
+      <path d="M8 5.5v13l10-6.5-10-6.5z" fill="currentColor" />
+    </IconBase>
+  );
+}
+
+export function IconList(props: IconProps) {
+  return (
+    <IconBase {...props}>
+      <path d="M9.5 7H20M9.5 12H20M9.5 17H20" />
+      <circle cx="5" cy="7" r="1" fill="currentColor" stroke="none" />
+      <circle cx="5" cy="12" r="1" fill="currentColor" stroke="none" />
+      <circle cx="5" cy="17" r="1" fill="currentColor" stroke="none" />
+    </IconBase>
+  );
+}
+
+export function IconBolt(props: IconProps) {
+  return (
+    <IconBase {...props}>
+      <path d="M13 3L5 13.5h6L10 21l8.5-10.5h-6L13 3z" />
+    </IconBase>
+  );
+}
+
+export function IconArrowRight(props: IconProps) {
+  return (
+    <IconBase {...props}>
+      <path d="M5 12h14" />
+      <path d="M13 6l6 6-6 6" />
+    </IconBase>
+  );
+}
+
+export function IconChevronRight(props: IconProps) {
+  return (
+    <IconBase {...props}>
+      <path d="M9 6l6 6-6 6" />
+    </IconBase>
+  );
+}
+
+function IconYield(props: IconProps) {
+  return (
+    <IconBase {...props}>
+      <path d="M3.5 5h17L12 20.5 3.5 5z" />
+    </IconBase>
+  );
+}
+
+function IconFirstAid(props: IconProps) {
+  return (
+    <IconBase {...props}>
+      <rect x="3" y="7" width="18" height="13" rx="2.5" />
+      <path d="M9 7V5h6v2" />
+      <path d="M12 10.5v6M9 13.5h6" />
+    </IconBase>
+  );
+}
+
+function IconUsers(props: IconProps) {
+  return (
+    <IconBase {...props}>
+      <circle cx="9" cy="8" r="3" />
+      <path d="M3.5 19c.6-3 2.8-5 5.5-5s4.9 2 5.5 5" />
+      <circle cx="16.5" cy="9" r="2.5" />
+      <path d="M16.5 14c2.2.2 3.6 1.9 4 4.5" />
+    </IconBase>
+  );
+}
+
+function IconEye(props: IconProps) {
+  return (
+    <IconBase {...props}>
+      <path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" />
+      <circle cx="12" cy="12" r="3" />
+    </IconBase>
+  );
+}
+
+function IconBike(props: IconProps) {
+  return (
+    <IconBase {...props}>
+      <circle cx="5.5" cy="16" r="3.5" />
+      <circle cx="18.5" cy="16" r="3.5" />
+      <path d="M5.5 16L9 9.5h6l3.5 6.5" />
+      <path d="M9 9.5l3.5 6.5" />
+      <path d="M13.5 6.5H16l-1 3" />
+    </IconBase>
+  );
+}
+
+function IconHeadlight(props: IconProps) {
+  return (
+    <IconBase {...props}>
+      <path d="M13 6.5c4 0 7 2.5 7 5.5s-3 5.5-7 5.5V6.5z" />
+      <path d="M3.5 8.5H10M3.5 12H10M3.5 15.5H10" />
+    </IconBase>
+  );
+}
+
+function IconWheel(props: IconProps) {
+  return (
+    <IconBase {...props}>
+      <circle cx="12" cy="12" r="8.5" />
+      <circle cx="12" cy="12" r="3" />
+      <path d="M12 3.5V9M12 15v5.5M3.5 12H9M15 12h5.5" />
+    </IconBase>
+  );
+}
+
+function IconSteeringWheel(props: IconProps) {
+  return (
+    <IconBase {...props}>
+      <circle cx="12" cy="12" r="8.5" />
+      <circle cx="12" cy="12" r="2" />
+      <path d="M3.8 10.5h6.2l2 1.5 2-1.5h6.2" />
+      <path d="M12 14v6.5" />
+    </IconBase>
+  );
+}
+
 export type ModeIconKey = "practice" | "mistakes" | "exam" | "route";
 
 const MODE_ICONS: Record<ModeIconKey, (props: IconProps) => ReactNode> = {
-  practice: IconCheckCircle,
+  practice: IconBolt,
   mistakes: IconRefresh,
-  exam: IconTimer,
+  exam: IconClock,
   route: IconRoute,
 };
 
@@ -207,25 +350,25 @@ export function ModeIcon({
 }
 
 const TOPIC_ICONS: Record<string, (props: IconProps) => ReactNode> = {
-  prioridad: IconAlertTriangle,
-  senales: IconSignpost,
+  prioridad: IconYield,
+  senales: IconAlertTriangle,
   documentacion: IconDocument,
-  maniobras: IconSteering,
+  maniobras: IconSteeringWheel,
   "velocidad-distancias": IconGauge,
   "estado-conductor": IconUser,
-  accidentes: IconAlertTriangle,
+  accidentes: IconFirstAid,
   seguridad: IconShield,
   "puntos-sanciones": IconScale,
   vehiculo: IconCar,
   definiciones: IconBook,
-  obligaciones: IconDocument,
-  luces: IconLight,
+  obligaciones: IconChecklist,
+  luces: IconHeadlight,
   via: IconRoad,
-  "personas-cargas": IconUser,
-  "conduccion-segura": IconShield,
-  "conduccion-preventiva": IconGauge,
-  mecanica: IconCar,
-  "movilidad-personal": IconRoute,
+  "personas-cargas": IconUsers,
+  "conduccion-segura": IconEye,
+  "conduccion-preventiva": IconRoute,
+  mecanica: IconWheel,
+  "movilidad-personal": IconBike,
   "medio-ambiente": IconLeaf,
 };
 
@@ -251,31 +394,10 @@ export function TopicIconChip({
     <span
       className={
         className ??
-        "inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-muted text-foreground"
+        "inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-border bg-muted text-foreground"
       }
     >
       <TopicIcon topicId={topicId} />
-    </span>
-  );
-}
-
-export function ModeIconChip({
-  mode,
-  variant = "default",
-}: {
-  mode: ModeIconKey;
-  variant?: "default" | "strong" | "primary";
-}) {
-  const chipClass =
-    variant === "primary"
-      ? "mb-3 inline-flex h-10 w-10 items-center justify-center rounded-full bg-primary-foreground/15 text-primary-foreground"
-      : variant === "strong"
-        ? "mb-3 inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/15 text-white"
-        : "mb-3 inline-flex h-10 w-10 items-center justify-center rounded-full bg-muted text-foreground";
-
-  return (
-    <span className={chipClass}>
-      <ModeIcon mode={mode} />
     </span>
   );
 }

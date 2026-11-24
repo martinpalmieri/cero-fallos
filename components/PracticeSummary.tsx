@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { PwaInstallPrompt } from "@/components/PwaInstallPrompt";
+import { ResultSign } from "@/components/quiz/ResultSign";
 import { ShareButton } from "@/components/ShareButton";
 import type { PracticeSummaryCta } from "@/lib/analytics/events";
 import {
@@ -14,6 +15,7 @@ import {
   primaryButtonBaseClass,
   secondaryControlClass,
 } from "@/lib/ui/buttonClasses";
+import { cardClass } from "@/lib/ui/layout";
 import { shareUrls } from "@/lib/share/shareUrls";
 
 type PracticeSummaryProps = {
@@ -39,6 +41,7 @@ export function PracticeSummary({
   const tier = getMistakeTier(wrong);
   const recommendation = getRecommendation(wrong);
   const shareText = `Estoy practicando el teórico del permiso B en Cero Fallos. Es rápido y te guarda los fallos.\n${shareUrls.practice}`;
+  const percentage = total === 0 ? 0 : Math.round((correct / total) * 100);
 
   function handleLinkClick(cta: PracticeSummaryCta) {
     onCtaClick(cta);
@@ -55,28 +58,32 @@ export function PracticeSummary({
 
   return (
     <section
-      className="mx-auto flex w-full max-w-lg flex-col gap-6"
+      className="flex flex-col gap-6"
       aria-labelledby="practice-summary-heading"
     >
-      <header className="flex flex-col gap-3 rounded-card border border-border bg-surface p-5 shadow-card sm:p-6">
-        <h1
-          id="practice-summary-heading"
-          className="font-heading text-xl font-semibold tracking-tight text-foreground sm:text-2xl"
-        >
+      <header className={`flex flex-col gap-5 p-5 sm:p-7 ${cardClass}`}>
+        <h1 id="practice-summary-heading" className="sr-only">
           Resultado de la práctica
         </h1>
-        <div className="flex flex-col gap-1">
-          <p className="font-heading text-2xl font-semibold text-foreground sm:text-3xl">
-            {correct}/{total} correctas
+        <ResultSign
+          fallos={wrong}
+          status={
+            wrong === 0
+              ? "Sin fallos"
+              : wrong <= 2
+                ? "Buen ritmo"
+                : "Sigue practicando"
+          }
+          tone={wrong === 0 ? "pass" : wrong <= 2 ? "neutral" : "fail"}
+        >
+          <p className="text-base leading-relaxed text-muted-foreground">
+            {correct}/{total} correctas · {percentage}% de aciertos
           </p>
-          <p className="text-base text-muted-foreground">
-            {wrong} {wrong === 1 ? "fallo" : "fallos"}
-          </p>
-        </div>
+        </ResultSign>
       </header>
 
-      <div className="flex flex-col gap-3 rounded-card border border-border bg-surface p-5 shadow-card sm:p-6">
-        <h2 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">
+      <div className={`flex flex-col gap-3 p-5 sm:p-6 ${cardClass}`}>
+        <h2 className="text-xs font-bold uppercase tracking-[0.12em] text-muted-foreground">
           Temas a repasar
         </h2>
         {weakTopics.length === 0 ? (
@@ -86,24 +93,25 @@ export function PracticeSummary({
         ) : (
           <ul className="flex flex-col gap-2" role="list">
             {weakTopics.map((topic) => (
-              <li
-                key={topic.topicId}
-                className="flex items-baseline justify-between gap-3 text-sm text-foreground"
-              >
-                <span className="font-medium">{topic.label}</span>
-                <span className="shrink-0 text-muted-foreground">
-                  {topic.count}{" "}
-                  {topic.count === 1 ? "fallo" : "fallos"}
-                </span>
+              <li key={topic.topicId}>
+                <Link
+                  href={`/temas/${topic.topicId}`}
+                  className="flex min-h-11 items-center justify-between gap-3 rounded-control border border-border bg-background px-4 text-sm font-semibold text-foreground transition-colors hover:border-foreground"
+                >
+                  <span>{topic.label}</span>
+                  <span className="shrink-0 text-muted-foreground">
+                    {topic.count} {topic.count === 1 ? "fallo" : "fallos"}
+                  </span>
+                </Link>
               </li>
             ))}
           </ul>
         )}
       </div>
 
-      <div className="flex flex-col gap-2 rounded-card border border-border bg-surface p-5 shadow-card sm:p-6">
-        <h2 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">
-          Recomendación
+      <div className={`flex flex-col gap-2 p-5 sm:p-6 ${cardClass}`}>
+        <h2 className="text-xs font-bold uppercase tracking-[0.12em] text-muted-foreground">
+          Siguiente paso
         </h2>
         <p className="text-sm leading-relaxed text-foreground">
           {recommendation}
@@ -125,7 +133,7 @@ export function PracticeSummary({
               onClick={handleNewPracticeClick}
               className={secondaryButtonClass}
             >
-              Practicar otro bloque
+              Practicar otra vez
             </button>
             {wrong > 0 ? (
               <Link
@@ -151,7 +159,7 @@ export function PracticeSummary({
               onClick={handleNewPracticeClick}
               className={secondaryButtonClass}
             >
-              Practicar otro bloque
+              Practicar otra vez
             </button>
             <Link
               href="/test"
@@ -182,7 +190,7 @@ export function PracticeSummary({
               onClick={handleNewPracticeClick}
               className={secondaryButtonClass}
             >
-              Practicar otro bloque
+              Practicar otra vez
             </button>
           </>
         )}

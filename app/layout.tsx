@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Analytics } from "@vercel/analytics/next";
-import { Inter, Sora } from "next/font/google";
+import { Inter } from "next/font/google";
 import { AppFooter } from "@/components/AppFooter";
 import { AppHeader } from "@/components/AppHeader";
 import { PostHogProvider } from "@/components/PostHogProvider";
@@ -10,12 +10,6 @@ import "./globals.css";
 
 const inter = Inter({
   variable: "--font-body",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const sora = Sora({
-  variable: "--font-sora",
   subsets: ["latin"],
   display: "swap",
 });
@@ -85,8 +79,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#061e33" },
-    { media: "(prefers-color-scheme: dark)", color: "#061e33" },
+    { media: "(prefers-color-scheme: light)", color: "#f6f3ec" },
+    { media: "(prefers-color-scheme: dark)", color: "#f6f3ec" },
   ],
 };
 
@@ -98,13 +92,19 @@ export default function RootLayout({
   return (
     <html
       lang="es"
-      className={`${inter.variable} ${sora.variable} h-full antialiased`}
+      className={`${inter.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col font-sans text-foreground">
         <PostHogProvider>
           <PwaRegister />
           <AppHeader />
-          {children}
+          <div
+            id="contenido"
+            tabIndex={-1}
+            className="flex flex-1 flex-col outline-none"
+          >
+            {children}
+          </div>
           <AppFooter />
         </PostHogProvider>
         <Analytics />

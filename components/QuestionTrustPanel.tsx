@@ -236,7 +236,7 @@ export function QuestionTrustPanel({
               href={sourceUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-medium text-primary underline-offset-2 hover:underline"
+              className="font-medium text-foreground underline decoration-primary decoration-2 underline-offset-2 hover:decoration-foreground"
             >
               Ver fuente
             </a>
@@ -317,7 +317,7 @@ export function QuestionTrustPanel({
             <button
               type="button"
               onClick={handleCancel}
-              className="cursor-pointer rounded-full border border-border bg-surface px-4 py-2 text-xs font-semibold text-foreground hover:bg-muted/50"
+              className="cursor-pointer rounded-control border border-border bg-surface px-4 py-2 text-xs font-semibold text-foreground hover:bg-muted/50"
             >
               Cancelar
             </button>

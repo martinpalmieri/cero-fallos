@@ -37,9 +37,12 @@ export type ReadinessSummary = {
   weakTopics: TopicWeakness[];
 };
 
+/** Readiness only needs each question's id and topic. */
+export type ReadinessQuestion = Pick<Question, "id" | "topic">;
+
 type GetReadinessSummaryArgs = {
   progress: QuestionProgressMap;
-  questions: readonly Question[];
+  questions: readonly ReadinessQuestion[];
   getTopicLabel: (topic: string) => string;
 };
 

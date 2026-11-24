@@ -1,6 +1,6 @@
 # Security audit — Cero Fallos
 
-Last updated: 2026-10-21
+Last updated: 2026-11-24
 
 ## Checked areas
 
@@ -12,11 +12,13 @@ Last updated: 2026-10-21
 - Analytics payloads (no free-text report notes; `$pageview` sends pathname only; `seo_cta_clicked` with page slug, target path, position only; `question_reported` now includes coarse `saved: remote | local`)
 - Static SEO landing pages (no new API routes; no question data exposure)
 - Public write/read API input validation and rate limiting
+- Homepage / client bundle data loading after the Option B redesign
 
 ## Fixed
 
 - Reduced `/mistakes` client payload by resolving failed question IDs through `/api/questions/by-ids` instead of sending the full published question set.
 - Question report UI no longer presents a local-storage fallback as a successful remote submit. Local copies are not retried; the copy now says the report was not sent and will not resend itself.
+- Homepage progress widget now receives only `{ id, topic }` readiness rows instead of serializing the full published question bank into the page HTML/client payload.
 
 ## Deferred / accepted risk
 

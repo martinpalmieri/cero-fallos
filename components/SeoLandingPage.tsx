@@ -10,7 +10,8 @@ import {
   secondaryLinkClass,
 } from "@/lib/ui/buttonClasses";
 
-const containerClass = "mx-auto max-w-3xl px-4 py-12 sm:px-6 lg:px-8";
+const containerClass =
+  "mx-auto w-full max-w-[48rem] px-4 py-10 sm:px-6 sm:py-14";
 
 type SeoLandingPageProps = {
   config: SeoPageConfig;
@@ -259,15 +260,17 @@ export function SeoLandingPage({ config }: SeoLandingPageProps) {
           ) : null}
         </div>
 
-        <div className="mt-10 rounded-card border border-border bg-accent-soft p-6 sm:p-8">
-          <p className="font-heading text-xl font-bold tracking-tight text-foreground">
-            {config.footerHeading ?? "¿Listo para practicar?"}
-          </p>
-          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-            {config.footerSubcopy ??
-              "Elige el modo que mejor encaje con tu objetivo de hoy."}
-          </p>
-          <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center">
+        <div className="mt-10 rounded-card border border-border bg-surface p-5 sm:flex sm:items-center sm:justify-between sm:gap-6 sm:p-6">
+          <div className="flex flex-col gap-1">
+            <p className="font-heading text-lg font-extrabold tracking-tight text-foreground">
+              {config.footerHeading ?? "¿Listo para practicar?"}
+            </p>
+            <p className="text-sm leading-relaxed text-muted-foreground">
+              {config.footerSubcopy ??
+                "Elige el modo que mejor encaje con tu objetivo de hoy."}
+            </p>
+          </div>
+          <div className="mt-4 flex flex-col gap-3 sm:mt-0 sm:flex-row sm:items-center">
             <SeoTrackedLink
               href={config.primaryCta.href}
               page={config.slug}

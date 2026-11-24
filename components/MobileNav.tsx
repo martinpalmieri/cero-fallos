@@ -4,15 +4,29 @@ import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { withoutJugarLink } from "@/lib/features/jugar";
+import { IconChevronRight } from "@/lib/ui/icons";
 
-const menuLinks = withoutJugarLink([
-  { href: "/practice", label: "Practicar" },
-  { href: "/test", label: "Simulacro" },
-  { href: "/mistakes", label: "Fallos" },
-  { href: "/temas", label: "Temas" },
+const primaryLinks = withoutJugarLink([
+  { href: "/test", label: "Simulacro de examen" },
+  { href: "/practice", label: "Práctica rápida" },
+  { href: "/temas", label: "Practicar por temas" },
+  { href: "/mistakes", label: "Repasar fallos" },
+  { href: "/#progreso", label: "Mi progreso" },
   { href: "/jugar", label: "Jugar" },
-  { href: "/primer-coche", label: "Primer coche" },
 ] as const);
+
+const moreLinks = [
+  { href: "/permiso-b", label: "Permiso B" },
+  { href: "/primer-coche", label: "Primer coche" },
+] as const;
+
+const focusRingClass =
+  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground";
+
+function isActivePath(pathname: string, href: string): boolean {
+  if (href.includes("#")) return false;
+  return pathname === href || pathname.startsWith(`${href}/`);
+}
 
 export function MobileNav() {
   const [open, setOpen] = useState(false);
@@ -43,11 +57,30 @@ export function MobileNav() {
     };
   }, [open]);
 
+  function renderLink(link: { href: string; label: string }) {
+    const isActive = isActivePath(pathname, link.href);
+    return (
+      <li key={link.href}>
+        <Link
+          href={link.href}
+          aria-current={isActive ? "page" : undefined}
+          className={`flex min-h-12 items-center justify-between gap-3 rounded-control px-3 text-base font-semibold transition-colors hover:bg-muted focus-visible:outline-offset-[-2px] ${focusRingClass} ${
+            isActive ? "bg-primary-soft text-foreground" : "text-foreground"
+          }`}
+          onClick={() => setOpen(false)}
+        >
+          {link.label}
+          <IconChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" />
+        </Link>
+      </li>
+    );
+  }
+
   return (
-    <div ref={rootRef} className="relative md:hidden">
+    <div ref={rootRef} className="md:hidden">
       <button
         type="button"
-        className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-lg border border-border bg-surface text-foreground transition-colors hover:bg-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
+        className={`inline-flex h-11 cursor-pointer items-center gap-2 rounded-control border border-border-strong bg-surface px-3 text-sm font-semibold text-foreground transition-colors hover:border-foreground ${focusRingClass}`}
         aria-expanded={open}
         aria-controls={menuId}
         aria-label={open ? "Cerrar menú" : "Abrir menú"}
@@ -72,33 +105,19 @@ export function MobileNav() {
             </>
           )}
         </svg>
+        <span aria-hidden>Menú</span>
       </button>
 
       {open ? (
         <nav
           id={menuId}
-          className="absolute right-0 top-[calc(100%+0.5rem)] z-50 min-w-[12rem] rounded-xl border border-border bg-surface py-2 shadow-lg"
+          className="fixed inset-x-0 top-16 z-50 max-h-[calc(100svh-4rem)] overflow-y-auto border-b border-border bg-background px-4 pb-5 pt-3 shadow-raised"
           aria-label="Principal"
         >
-          {menuLinks.map((link) => {
-            const isActive =
-              pathname === link.href ||
-              pathname.startsWith(`${link.href}/`);
-            return (
-              <Link
-                key={link.href}
-                href={link.href}
-                className={`block px-4 py-3 text-sm font-medium transition-colors hover:bg-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-foreground ${
-                  isActive
-                    ? "bg-warning-soft font-bold text-foreground"
-                    : "text-muted-foreground hover:text-foreground"
-                }`}
-                onClick={() => setOpen(false)}
-              >
-                {link.label}
-              </Link>
-            );
-          })}
+          <ul className="flex flex-col gap-0.5">{primaryLinks.map(renderLink)}</ul>
+          <ul className="mt-3 flex flex-col gap-0.5 border-t border-border pt-3">
+            {moreLinks.map(renderLink)}
+          </ul>
         </nav>
       ) : null}
     </div>

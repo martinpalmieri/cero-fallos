@@ -1,28 +1,12 @@
+import { StatItem } from "@/components/ui/StatItem";
+import { cardClass } from "@/lib/ui/layout";
+
 type MistakesSummaryProps = {
   pendingCount: number;
   topicCount: number;
   resolvedCount: number;
   repeatedCount?: number;
 };
-
-function SummaryCard({
-  label,
-  value,
-}: {
-  label: string;
-  value: number;
-}) {
-  return (
-    <div className="flex flex-col gap-1 rounded-card border border-border bg-surface p-4 shadow-card">
-      <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-        {label}
-      </p>
-      <p className="font-heading text-2xl font-semibold text-foreground">
-        {value}
-      </p>
-    </div>
-  );
-}
 
 export function MistakesSummary({
   pendingCount,
@@ -32,11 +16,21 @@ export function MistakesSummary({
 }: MistakesSummaryProps) {
   return (
     <div className="flex flex-col gap-3">
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-        <SummaryCard label="Fallos pendientes" value={pendingCount} />
-        <SummaryCard label="Temas afectados" value={topicCount} />
-        <SummaryCard label="Corregidas" value={resolvedCount} />
-      </div>
+      <dl
+        className={`grid grid-cols-3 divide-x divide-border overflow-hidden ${cardClass}`}
+      >
+        <StatItem
+          className="p-4 sm:p-5"
+          label="Para repasar"
+          value={pendingCount}
+        />
+        <StatItem className="p-4 sm:p-5" label="Temas" value={topicCount} />
+        <StatItem
+          className="p-4 sm:p-5"
+          label="Corregidas"
+          value={resolvedCount}
+        />
+      </dl>
       {typeof repeatedCount === "number" && repeatedCount > 0 ? (
         <p className="text-sm text-muted-foreground">
           Fallos repetidos: {repeatedCount}

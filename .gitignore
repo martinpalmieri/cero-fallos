@@ -45,3 +45,6 @@ next-env.d.ts
 
 # private source PDFs (DGT manuals, directives) — not for version control
 docs/sources/private/
+
+# local design brief extracts (not product code)
+_redesign_package/

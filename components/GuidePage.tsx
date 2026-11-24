@@ -1,9 +1,11 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { PracticeCta } from "@/components/content/PracticeCta";
 import { GuideRelatedGuides } from "@/components/guide/GuideRelatedGuides";
 import type { GuideMeta } from "@/lib/guides/catalog";
+import { buttonClass } from "@/lib/ui/buttonClasses";
 
-const containerClass = "mx-auto max-w-3xl px-4 py-12 sm:px-6 lg:px-8";
+const articleClass = "mx-auto w-full max-w-[48rem] px-4 py-10 sm:px-6 sm:py-14";
 
 export type GuideCta = {
   href: string;
@@ -20,6 +22,8 @@ type GuidePageProps = {
   metadata?: ReactNode;
   beforeContent?: ReactNode;
   relatedGuides?: GuideMeta[];
+  /** When true, append the standard practice CTA after the article. */
+  showPracticeCta?: boolean;
 };
 
 export function GuidePage({
@@ -31,10 +35,11 @@ export function GuidePage({
   metadata,
   beforeContent,
   relatedGuides,
+  showPracticeCta = true,
 }: GuidePageProps) {
   return (
     <main className="flex flex-1 flex-col">
-      <article className={containerClass}>
+      <article className={articleClass}>
         <nav
           className="mb-6 flex flex-wrap items-center gap-2 text-sm text-muted-foreground"
           aria-label="Breadcrumb"
@@ -61,7 +66,7 @@ export function GuidePage({
         </nav>
 
         <header className="mb-8">
-          <h1 className="font-heading text-2xl font-extrabold leading-tight tracking-tight text-foreground sm:text-3xl lg:text-4xl">
+          <h1 className="font-heading text-3xl font-extrabold leading-tight tracking-tight text-foreground sm:text-4xl">
             {title}
           </h1>
           {intro ? (
@@ -83,28 +88,25 @@ export function GuidePage({
         </div>
 
         {ctas && ctas.length > 0 ? (
-          <div className="mt-10 rounded-card border border-border bg-accent-soft p-6 sm:p-8">
-            <p className="font-heading text-xl font-bold tracking-tight text-foreground">
-              Pasa de la teoría a la práctica
-            </p>
-            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-              Mejor que leer: responde preguntas y mide cuántos fallos cometes.
-            </p>
-            <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center">
-              {ctas.map((cta) => (
-                <Link
-                  key={cta.href}
-                  href={cta.href}
-                  className={
-                    cta.variant === "secondary"
-                      ? "inline-flex h-12 items-center justify-center rounded-full border border-border-strong bg-surface px-6 text-sm font-bold text-foreground transition-colors hover:border-foreground hover:bg-muted"
-                      : "inline-flex h-12 items-center justify-center rounded-full bg-primary px-6 text-sm font-extrabold text-primary-foreground shadow-soft transition-colors hover:bg-primary-hover"
-                  }
-                >
-                  {cta.label}
-                </Link>
-              ))}
-            </div>
+          <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
+            {ctas.map((cta) => (
+              <Link
+                key={cta.href}
+                href={cta.href}
+                className={buttonClass({
+                  variant:
+                    cta.variant === "secondary" ? "secondary" : "primary",
+                  size: "lg",
+                })}
+              >
+                {cta.label}
+              </Link>
+            ))}
+          </div>
+        ) : showPracticeCta ? (
+          <div className="mt-10 flex flex-col gap-3">
+            <PracticeCta variant="practice" />
+            <PracticeCta variant="exam" />
           </div>
         ) : null}
 

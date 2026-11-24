@@ -1,90 +1,73 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { BrandMark } from "@/components/brand/BrandMark";
 import { MobileNav } from "@/components/MobileNav";
 import { withoutJugarLink } from "@/lib/features/jugar";
+import { IconCar } from "@/lib/ui/icons";
 
 const navLinks = withoutJugarLink([
-  { href: "/practice", label: "Practicar" },
-  { href: "/test", label: "Simulacro" },
-  { href: "/mistakes", label: "Fallos" },
+  { href: "/test", label: "Tests" },
   { href: "/temas", label: "Temas" },
+  { href: "/#progreso", label: "Mi progreso" },
   { href: "/jugar", label: "Jugar" },
 ] as const);
+
+const focusRingClass =
+  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground";
+
+function isActivePath(pathname: string, href: string): boolean {
+  if (href.includes("#")) return false;
+  return pathname === href || pathname.startsWith(`${href}/`);
+}
 
 export function AppHeader() {
   const pathname = usePathname();
   if (pathname === "/jugar") return null;
-  const isExamPage =
-    pathname === "/test" ||
-    pathname === "/practice" ||
-    pathname === "/mistakes";
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border bg-background/85 backdrop-blur">
-      <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6 sm:py-4 lg:px-8">
-        <Link
-          href="/"
-          className="shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
-          aria-label="Cero Fallos — inicio"
-        >
-          <Image
-            src="/cerofallos-isotipo-transparent.png"
-            alt=""
-            width={40}
-            height={46}
-            className="md:hidden"
-            style={{ width: "auto", height: "2.5rem" }}
-            priority
-          />
-          <Image
-            src="/cerofallos-logotipo-transparent.png"
-            alt=""
-            width={130}
-            height={40}
-            className="hidden md:block"
-            style={{ width: "auto", height: "2.5rem" }}
-            priority
-          />
-        </Link>
+    <header className="sticky top-0 z-50 border-b border-border bg-background">
+      <a
+        href="#contenido"
+        className={`absolute left-4 top-2 z-[60] -translate-y-24 rounded-control bg-foreground px-4 py-3 text-sm font-bold text-background focus:translate-y-0 ${focusRingClass}`}
+      >
+        Saltar al contenido
+      </a>
+      <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+        <div className="flex items-center gap-6 lg:gap-10">
+          <BrandMark size="md" />
 
-        <nav
-          className="hidden items-center gap-1 md:flex"
-          aria-label="Principal"
-        >
-          {navLinks.map((link) => {
-            const isActive =
-              pathname === link.href ||
-              pathname.startsWith(`${link.href}/`);
-            return (
-              <Link
-                key={link.label}
-                href={link.href}
-                className={
-                  isActive
-                    ? "nav-link rounded-full border border-primary bg-warning-soft px-3 py-2 text-sm font-bold text-foreground"
-                    : "nav-link rounded-full px-3 py-2 text-sm font-semibold text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
-                }
-              >
-                {link.label}
-              </Link>
-            );
-          })}
-        </nav>
+          <nav className="hidden h-16 items-stretch md:flex" aria-label="Principal">
+            {navLinks.map((link) => {
+              const isActive = isActivePath(pathname, link.href);
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  aria-current={isActive ? "page" : undefined}
+                  className={`relative inline-flex items-center px-3 text-sm font-semibold transition-colors after:absolute after:inset-x-3 after:-bottom-px after:h-[3px] after:rounded-full ${focusRingClass} ${
+                    isActive
+                      ? "text-foreground after:bg-primary"
+                      : "text-muted-foreground hover:text-foreground hover:after:bg-border-strong"
+                  }`}
+                >
+                  {link.label}
+                </Link>
+              );
+            })}
+          </nav>
+        </div>
 
         <div className="flex items-center gap-2">
-          {!isExamPage ? (
-            <Link
-              href="/test"
-              className="nav-link hidden h-11 shrink-0 items-center justify-center rounded-full bg-primary px-4 text-sm font-extrabold text-primary-foreground shadow-soft transition-colors hover:bg-primary-hover md:inline-flex"
-            >
-              Empezar
-            </Link>
-          ) : (
-            <span className="hidden h-11 w-[4.5rem] shrink-0 md:block" aria-hidden />
-          )}
+          <Link
+            href="/permiso-b"
+            aria-current={pathname === "/permiso-b" ? "page" : undefined}
+            className={`hidden h-10 items-center gap-2 rounded-control border border-border-strong bg-surface px-3 text-sm font-semibold text-foreground transition-colors hover:border-foreground md:inline-flex ${focusRingClass}`}
+          >
+            <IconCar className="h-4 w-4" />
+            Permiso B
+          </Link>
           <MobileNav />
         </div>
       </div>

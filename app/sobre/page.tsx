@@ -16,6 +16,7 @@ export default function SobrePage() {
     <GuidePage
       title="Sobre Cero Fallos"
       breadcrumb={null}
+      showPracticeCta={false}
       intro="Cero Fallos es una web para practicar el examen teórico del permiso B en España. Está pensada para quien quiere entrenar con preguntas tipo examen, medir su nivel y corregir fallos antes de presentarse."
       ctas={[
         { href: "/practice", label: "Practicar preguntas" },
