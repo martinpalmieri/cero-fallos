@@ -21,7 +21,32 @@ The database table `public.question_reports` includes a `status` column. Treat i
 - **fixed**: question was corrected (and ideally deployed)
 - **dismissed**: report is invalid / not actionable / duplicate
 
-### Suggested daily flow
+### Weekly classification
+
+Review new Supabase reports once a week. Group them by question and classify each one as:
+
+- `wrong_answer`
+- `ambiguous`
+- `outdated_regulation`
+- `bad_explanation`
+- `duplicate`
+- `image_problem`
+- `other`
+
+The public form still stores the shorter reason set (`wrong_answer`, `confusing`, `outdated`, `typo`, `other`). Map `confusing` to `ambiguous` or `bad_explanation`, and `typo` to `other`, when you review.
+
+Flag a question for manual review when it has 2 or more non-dismissed reports. A high error rate is a separate signal and does not mean the question is wrong. Do not publish an error-rate ranking until there is an anonymous server aggregate with at least 100 answers for that question. Progress today lives in each browser, so there is no public statistic to show.
+
+```sql
+select question_id, reason, count(*) as reports
+from public.question_reports
+where status <> 'dismissed'
+group by question_id, reason
+having count(*) >= 2
+order by reports desc;
+```
+
+## Suggested daily flow
 
 - **Triage new reports**: group by `question_id` + `reason`.
 - **Fix the question** if the report is valid.

@@ -7,6 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
+    "test": "node --experimental-strip-types --test lib/challenges/token.test.ts lib/pwa/installGate.test.ts lib/seo/selectStudyQuestions.test.ts",
     "audit:questions": "node scripts/audit-dgt-dataset.mjs",
     "questions:audit": "node scripts/audit-question-coverage.mjs",
     "questions:validate": "node scripts/validate-questions.mjs",

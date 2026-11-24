@@ -1,6 +1,7 @@
 import { getPublishedQuestions } from "@/lib/questions/loadQuestions";
 import { JUGAR_PUBLIC_LINKS } from "@/lib/features/jugar";
 import { getAllSeoPageConfigs } from "@/lib/seo/permisoBPages";
+import { getStudyPages } from "@/lib/seo/studyPages";
 import { siteConfig } from "@/lib/site";
 
 export const GUIDE_SLUGS = [
@@ -24,6 +25,7 @@ export function getIndexableUrls(): string[] {
     ...(JUGAR_PUBLIC_LINKS ? [`${base}/jugar`] : []),
     `${base}/test`,
     ...getAllSeoPageConfigs().map((page) => `${base}/${page.slug}`),
+    ...getStudyPages().map((page) => `${base}/${page.slug}`),
     `${base}/temas`,
     ...getTopicIds().map((topic) => `${base}/temas/${topic}`),
     `${base}/primer-coche`,

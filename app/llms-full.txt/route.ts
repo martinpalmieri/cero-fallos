@@ -3,6 +3,7 @@ import { JUGAR_PUBLIC_LINKS } from "@/lib/features/jugar";
 import { getTopicLabel } from "@/lib/questions/topics";
 import { SEO_PAGE_LLM_DESCRIPTIONS } from "@/lib/seo/internalLinks";
 import { SEO_PAGE_LABELS, SEO_PAGE_SLUGS } from "@/lib/seo/permisoBPages";
+import { getStudyPages } from "@/lib/seo/studyPages";
 import { siteConfig } from "@/lib/site";
 
 const GUIDE_TITLES: Record<(typeof GUIDE_SLUGS)[number], string> = {
@@ -13,6 +14,10 @@ const GUIDE_TITLES: Record<(typeof GUIDE_SLUGS)[number], string> = {
 
 function buildContent(): string {
   const base = siteConfig.url;
+  const studyLines = getStudyPages()
+    .map((page) => `- ${page.h1}: ${base}/${page.slug}`)
+    .join("\n");
+
   const topicLines = getTopicIds()
     .map(
       (topic) =>
@@ -91,6 +96,7 @@ ${mainFeaturesGame}- Reporte de preguntas (para mejorar calidad; no es un canal 
 - Simulacro: ${base}/test
 - Fallos (guardado local): ${base}/mistakes
 - Temas: ${base}/temas
+${studyLines}
 ${routesGame}- Guías: ${base}/guias
 - Primer coche: ${base}/primer-coche
 - Sobre: ${base}/sobre

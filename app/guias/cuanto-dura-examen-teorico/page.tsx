@@ -29,7 +29,15 @@ export default function CuantoDuraPage() {
         </>
       }
       beforeContent={<GuideExamFacts />}
-      ctas={[{ href: "/test", label: "Hacer simulacro de 30 minutos" }]}
+      ctas={[
+        { href: "/test", label: "Hacer simulacro de 30 minutos" },
+        {
+          href: "/test-senales",
+          label: "Probar el test de señales",
+          variant: "secondary",
+        },
+      ]}
+      analyticsSlug="cuanto-dura-examen-teorico"
       relatedGuides={getRelatedGuides("cuanto-dura-examen-teorico")}
     >
       <h2>30 minutos para 30 preguntas</h2>

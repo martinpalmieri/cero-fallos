@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { InternalLinksSection } from "@/components/InternalLinksSection";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Eyebrow } from "@/components/ui/Eyebrow";
@@ -6,7 +7,8 @@ import { TopicCard } from "@/components/ui/TopicCard";
 import { groupPublishedTopics } from "@/lib/questions/topicGroups";
 import { getPublishedTopicRows } from "@/lib/questions/topicRows";
 import { TEMAS_RESOURCES_LINKS } from "@/lib/seo/internalLinks";
-import { pageContainerClass } from "@/lib/ui/layout";
+import { getStudyPages } from "@/lib/seo/studyPages";
+import { pageContainerClass, textLinkClass } from "@/lib/ui/layout";
 
 export const metadata: Metadata = {
   title: "Tests por tema para el permiso B",
@@ -20,6 +22,7 @@ export const metadata: Metadata = {
 export default function TopicsIndexPage() {
   const rows = getPublishedTopicRows();
   const groups = groupPublishedTopics(rows);
+  const topicTests = getStudyPages().filter((page) => page.kind === "topic");
 
   return (
     <main className="flex flex-1 flex-col">
@@ -42,6 +45,21 @@ export default function TopicsIndexPage() {
             </ButtonLink>
           </div>
         </div>
+      </section>
+
+      <section className={`${pageContainerClass} flex flex-col gap-4 py-8`}>
+        <h2 className="font-heading text-xl font-extrabold tracking-tight text-foreground">
+          Tests con explicación
+        </h2>
+        <ul className="flex flex-col gap-1 sm:flex-row sm:flex-wrap sm:gap-x-5">
+          {topicTests.map((page) => (
+            <li key={page.slug}>
+              <Link href={`/${page.slug}`} className={`inline-flex min-h-11 items-center ${textLinkClass}`}>
+                {page.h1}
+              </Link>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section className={`${pageContainerClass} flex flex-col gap-12 py-10 sm:py-14`}>

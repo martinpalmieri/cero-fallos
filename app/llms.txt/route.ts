@@ -2,8 +2,13 @@ import { JUGAR_PUBLIC_LINKS } from "@/lib/features/jugar";
 import { SEO_PAGE_LLM_DESCRIPTIONS } from "@/lib/seo/internalLinks";
 import { siteConfig } from "@/lib/site";
 import { SEO_PAGE_LABELS, SEO_PAGE_SLUGS } from "@/lib/seo/permisoBPages";
+import { getStudyPages } from "@/lib/seo/studyPages";
 
 function buildContent(): string {
+  const studyLines = getStudyPages()
+    .map((page) => `- ${page.h1}: ${siteConfig.url}/${page.slug}`)
+    .join("\n");
+
   const seoLines = SEO_PAGE_SLUGS.map(
     (slug) =>
       `- ${SEO_PAGE_LABELS[slug]}: ${SEO_PAGE_LLM_DESCRIPTIONS[slug]}. ${siteConfig.url}/${slug}`,
@@ -55,6 +60,8 @@ ${featuresGameLine}- Reporte de preguntas confusas, incorrectas o desactualizada
 - Práctica: ${siteConfig.url}/practice
 ${jugarPageLine}- Simulacro: ${siteConfig.url}/test
 - Temas: ${siteConfig.url}/temas
+- Tests y conceptos:
+${studyLines}
 - Fallos (guardado local): ${siteConfig.url}/mistakes
 - Páginas SEO permiso B:
 ${seoLines}

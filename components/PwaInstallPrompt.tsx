@@ -2,25 +2,28 @@
 
 import { useEffect, useRef, useState } from "react";
 import {
+  trackPwaInstallCompleted,
+  trackPwaInstallCtaClicked,
+  trackPwaInstallPromptAvailable,
   trackPwaInstallPromptClicked,
   trackPwaInstallPromptDismissed,
   trackPwaInstallPromptShown,
   trackPwaInstalled,
+  type PwaInstallMode,
   type PwaInstallPromptSource,
 } from "@/lib/analytics/events";
 import {
   clearDeferredInstallPrompt,
   ensureDeferredInstallPromptListener,
   getDeferredInstallPrompt,
+  subscribeInstallPrompt,
   type BeforeInstallPromptEvent,
 } from "@/lib/pwa/deferredPrompt";
+import { readCanOfferPwaInstall } from "@/lib/pwa/installPromptState";
 import {
   dismissInstallPrompt,
   getPwaPlatform,
-  isInstallPromptDismissed,
   isIosMobile,
-  isStandaloneMode,
-  type PwaInstallMode,
 } from "@/lib/pwa/platform";
 import { secondaryControlClass } from "@/lib/ui/buttonClasses";
 
@@ -33,8 +36,8 @@ type PromptState = {
   mode: PwaInstallMode;
 };
 
-function resolveInitialPromptState(): PromptState {
-  if (isStandaloneMode() || isInstallPromptDismissed()) {
+function resolvePromptState(): PromptState {
+  if (!readCanOfferPwaInstall()) {
     return { visible: false, mode: "native_prompt" };
   }
 
@@ -52,22 +55,41 @@ function resolveInitialPromptState(): PromptState {
 }
 
 export function PwaInstallPrompt({ source }: PwaInstallPromptProps) {
-  const [promptState, setPromptState] = useState<PromptState>(resolveInitialPromptState);
+  const [promptState, setPromptState] = useState<PromptState>({
+    visible: false,
+    mode: "native_prompt",
+  });
   const shownTrackedRef = useRef(false);
+  const installTrackedRef = useRef(false);
+
+  useEffect(() => {
+    ensureDeferredInstallPromptListener();
+
+    function sync() {
+      setPromptState(resolvePromptState());
+    }
+
+    sync();
+    return subscribeInstallPrompt(sync);
+  }, []);
 
   useEffect(() => {
     if (!promptState.visible || shownTrackedRef.current) return;
-
     shownTrackedRef.current = true;
-    trackPwaInstallPromptShown({
+    const payload = {
       source,
       platform: getPwaPlatform(),
       mode: promptState.mode,
-    });
+    };
+    trackPwaInstallPromptAvailable(payload);
+    trackPwaInstallPromptShown(payload);
 
     function handleAppInstalled() {
+      if (installTrackedRef.current) return;
+      installTrackedRef.current = true;
       trackPwaInstalled({ platform: getPwaPlatform() });
-      setPromptState({ visible: false, mode: promptState.mode });
+      trackPwaInstallCompleted({ platform: getPwaPlatform() });
+      setPromptState((current) => ({ visible: false, mode: current.mode }));
       clearDeferredInstallPrompt();
     }
 
@@ -82,6 +104,13 @@ export function PwaInstallPrompt({ source }: PwaInstallPromptProps) {
   const platform = getPwaPlatform();
   const { mode } = promptState;
 
+  function trackInstallOnce() {
+    if (installTrackedRef.current) return;
+    installTrackedRef.current = true;
+    trackPwaInstalled({ platform });
+    trackPwaInstallCompleted({ platform });
+  }
+
   function handleDismiss() {
     dismissInstallPrompt();
     trackPwaInstallPromptDismissed({ source, platform, mode });
@@ -91,6 +120,7 @@ export function PwaInstallPrompt({ source }: PwaInstallPromptProps) {
 
   async function handleInstall() {
     trackPwaInstallPromptClicked({ source, platform, mode });
+    trackPwaInstallCtaClicked({ source, platform, mode });
 
     if (mode === "ios_hint") {
       handleDismiss();
@@ -106,6 +136,7 @@ export function PwaInstallPrompt({ source }: PwaInstallPromptProps) {
     clearDeferredInstallPrompt();
 
     if (choice.outcome === "accepted") {
+      trackInstallOnce();
       setPromptState({ visible: false, mode });
       return;
     }
@@ -123,13 +154,18 @@ export function PwaInstallPrompt({ source }: PwaInstallPromptProps) {
       <div className="flex flex-col gap-3">
         <div className="flex flex-col gap-1">
           <p className="font-heading text-sm font-bold text-foreground">
-            Instala Cero Fallos
+            Practica más rápido desde tu móvil
           </p>
           <p className="text-sm leading-relaxed text-muted-foreground">
-            {isIosHint
-              ? "En iPhone o iPad, abre el menú compartir del navegador y elige «Añadir a pantalla de inicio»."
-              : "Accede más rápido desde la pantalla de inicio y continúa practicando cuando quieras."}
+            Instala Cero Fallos y ten tus tests a mano.
           </p>
+          {isIosHint ? (
+            <p className="text-sm leading-relaxed text-muted-foreground">
+              En iPhone o iPad, abre Compartir en el navegador y elige «Añadir
+              a pantalla de inicio». Safari no avisa a la web cuando termina la
+              instalación.
+            </p>
+          ) : null}
         </div>
         <div className="flex flex-col gap-2 sm:flex-row">
           <button
@@ -139,15 +175,13 @@ export function PwaInstallPrompt({ source }: PwaInstallPromptProps) {
           >
             {isIosHint ? "Entendido" : "Instalar"}
           </button>
-          {!isIosHint ? (
-            <button
-              type="button"
-              onClick={handleDismiss}
-              className={`${secondaryControlClass} w-full sm:w-auto`}
-            >
-              Ahora no
-            </button>
-          ) : null}
+          <button
+            type="button"
+            onClick={handleDismiss}
+            className={`${secondaryControlClass} w-full sm:w-auto`}
+          >
+            Ahora no
+          </button>
         </div>
       </div>
     </aside>

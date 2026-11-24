@@ -2,22 +2,23 @@ import type { MetadataRoute } from "next";
 import { GUIDE_SLUGS, getTopicIds } from "@/lib/indexnow/urls";
 import { JUGAR_PUBLIC_LINKS } from "@/lib/features/jugar";
 import { getAllSeoPageConfigs } from "@/lib/seo/permisoBPages";
-import { siteConfig } from "@/lib/site";
+import { getStudyPages } from "@/lib/seo/studyPages";
+import { siteConfig, siteContentLastModified } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
+  const lastModified = siteContentLastModified;
   const topicIds = getTopicIds();
 
   return [
     {
       url: `${siteConfig.url}/`,
-      lastModified: now,
+      lastModified,
       changeFrequency: "weekly",
       priority: 1,
     },
     {
       url: `${siteConfig.url}/practice`,
-      lastModified: now,
+      lastModified,
       changeFrequency: "weekly",
       priority: 0.9,
     },
@@ -25,7 +26,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       ? [
           {
             url: `${siteConfig.url}/jugar`,
-            lastModified: now,
+            lastModified,
             changeFrequency: "weekly" as const,
             priority: 0.9,
           },
@@ -33,67 +34,73 @@ export default function sitemap(): MetadataRoute.Sitemap {
       : []),
     {
       url: `${siteConfig.url}/test`,
-      lastModified: now,
+      lastModified,
       changeFrequency: "weekly",
       priority: 0.9,
     },
     ...getAllSeoPageConfigs().map((page) => ({
       url: `${siteConfig.url}/${page.slug}`,
-      lastModified: now,
+      lastModified,
+      changeFrequency: "weekly" as const,
+      priority: page.sitemapPriority,
+    })),
+    ...getStudyPages().map((page) => ({
+      url: `${siteConfig.url}/${page.slug}`,
+      lastModified,
       changeFrequency: "weekly" as const,
       priority: page.sitemapPriority,
     })),
     {
       url: `${siteConfig.url}/temas`,
-      lastModified: now,
+      lastModified,
       changeFrequency: "weekly",
       priority: 0.8,
     },
     ...topicIds.map((topic) => ({
       url: `${siteConfig.url}/temas/${topic}`,
-      lastModified: now,
+      lastModified,
       changeFrequency: "weekly" as const,
       priority: 0.7,
     })),
     {
       url: `${siteConfig.url}/primer-coche`,
-      lastModified: now,
+      lastModified,
       changeFrequency: "weekly",
       priority: 0.8,
     },
     {
       url: `${siteConfig.url}/guias`,
-      lastModified: now,
+      lastModified,
       changeFrequency: "monthly",
       priority: 0.6,
     },
     ...GUIDE_SLUGS.map((slug) => ({
       url: `${siteConfig.url}/guias/${slug}`,
-      lastModified: now,
+      lastModified,
       changeFrequency: "monthly" as const,
       priority: 0.5,
     })),
     {
       url: `${siteConfig.url}/sobre`,
-      lastModified: now,
+      lastModified,
       changeFrequency: "monthly",
       priority: 0.5,
     },
     {
       url: `${siteConfig.url}/fuentes`,
-      lastModified: now,
+      lastModified,
       changeFrequency: "monthly",
       priority: 0.5,
     },
     {
       url: `${siteConfig.url}/llms.txt`,
-      lastModified: now,
+      lastModified,
       changeFrequency: "monthly",
       priority: 0.3,
     },
     {
       url: `${siteConfig.url}/llms-full.txt`,
-      lastModified: now,
+      lastModified,
       changeFrequency: "monthly",
       priority: 0.3,
     },

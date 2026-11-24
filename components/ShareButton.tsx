@@ -26,7 +26,7 @@ type ShareButtonProps = {
   label?: string;
 };
 
-type ShareState = "idle" | "success" | "error";
+type ShareState = "idle" | "shared" | "copied" | "error";
 
 const FEEDBACK_MS = 2500;
 
@@ -75,7 +75,10 @@ export function ShareButton({
     ) {
       return false;
     }
-    await navigator.clipboard.writeText(shareText);
+    const payload = shareText.includes(shareUrl)
+      ? shareText
+      : `${shareText}\n${shareUrl}`;
+    await navigator.clipboard.writeText(payload);
     return true;
   }
 
@@ -94,7 +97,7 @@ export function ShareButton({
           method: "native_share",
           ...analytics,
         });
-        setState("success");
+        setState("shared");
         scheduleReset();
         return;
       } catch (error) {
@@ -118,7 +121,7 @@ export function ShareButton({
         method: "copy",
         ...analytics,
       });
-      setState("success");
+      setState("copied");
       scheduleReset();
     } catch {
       setState("error");
@@ -126,9 +129,10 @@ export function ShareButton({
     }
   }
 
-  const defaultLabel = nativeShare ? "Compartir" : "Copiar resultado";
+  const defaultLabel = nativeShare ? "Compartir" : "Copiar enlace";
   let label = labelOverride ?? defaultLabel;
-  if (state === "success") label = "Resultado copiado";
+  if (state === "shared") label = "Compartido";
+  if (state === "copied") label = "Enlace copiado";
   if (state === "error") label = "No se pudo copiar";
 
   const className =

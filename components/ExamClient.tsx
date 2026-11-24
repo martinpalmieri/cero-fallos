@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { InternalLinksSection } from "@/components/InternalLinksSection";
+import { PwaInstallPrompt } from "@/components/PwaInstallPrompt";
 import { AnswerList, AnswerOption } from "@/components/quiz/AnswerOption";
 import { FinishExamDialog } from "@/components/quiz/FinishExamDialog";
 import { ResultSign } from "@/components/quiz/ResultSign";
@@ -16,17 +17,29 @@ import {
 } from "@/lib/ui/buttonClasses";
 import { cardClass } from "@/lib/ui/layout";
 import {
+  trackChallengeCreated,
+  trackChallengeTestCompleted,
+  trackChallengeTestStarted,
   trackExamAnswered,
   trackExamCompleted,
   trackExamStarted,
 } from "@/lib/analytics/events";
+import {
+  buildExamShareText,
+  challengeComparisonLine,
+  formatDuration,
+  formatWrongLabel,
+} from "@/lib/challenges/copy";
+import { encodeChallenge } from "@/lib/challenges/token";
 import { recordAnswer } from "@/lib/progress/localProgress";
 import { recordPracticeDay } from "@/lib/progress/streak";
 import type { Question } from "@/lib/questions/schema";
 import { getTopicLabel } from "@/lib/questions/topics";
 import { TEST_FINISH_LINKS } from "@/lib/seo/internalLinks";
 import { JUGAR_PUBLIC_LINKS } from "@/lib/features/jugar";
+import { markExamCompleted } from "@/lib/pwa/installPromptState";
 import { shareUrls } from "@/lib/share/shareUrls";
+import { siteConfig } from "@/lib/site";
 
 const EXAM_TIME_SECONDS = 30 * 60;
 const MAX_ERRORS = 3;
@@ -35,8 +48,14 @@ const ANSWER_TRANSITION_MS = 500;
 type AnswerMap = Record<string, "A" | "B" | "C">;
 type ExamStatus = "in_progress" | "finished";
 
+type ExamChallengeContext = {
+  challengerWrong: number;
+  challengerSeconds: number;
+};
+
 type ExamClientProps = {
   questions: readonly Question[];
+  challenge?: ExamChallengeContext;
 };
 
 type ExamResult = {
@@ -45,12 +64,6 @@ type ExamResult = {
   correctAnswerId: "A" | "B" | "C";
   isCorrect: boolean;
 };
-
-function formatTime(seconds: number): string {
-  const minutes = Math.floor(seconds / 60);
-  const rest = seconds % 60;
-  return `${minutes}:${rest.toString().padStart(2, "0")}`;
-}
 
 function getAnswerText(
   question: Question,
@@ -61,7 +74,7 @@ function getAnswerText(
   return answer ? `${answerId}. ${answer.text}` : answerId;
 }
 
-export function ExamClient({ questions }: ExamClientProps) {
+export function ExamClient({ questions, challenge }: ExamClientProps) {
   const questionCount = questions.length;
 
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -83,8 +96,12 @@ export function ExamClient({ questions }: ExamClientProps) {
   useEffect(() => {
     if (startedTrackedRef.current) return;
     startedTrackedRef.current = true;
+    if (challenge) {
+      trackChallengeTestStarted({ total: questionCount });
+      return;
+    }
     trackExamStarted({ total: questionCount });
-  }, [questionCount]);
+  }, [challenge, questionCount]);
 
   useEffect(() => {
     secondsLeftRef.current = secondsLeft;
@@ -121,6 +138,7 @@ export function ExamClient({ questions }: ExamClientProps) {
       }
       setIsAnswering(false);
       setConfirmOpen(false);
+      markExamCompleted();
       setSecondsUsed(EXAM_TIME_SECONDS - secondsLeftRef.current);
       setStatus("finished");
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -151,6 +169,7 @@ export function ExamClient({ questions }: ExamClientProps) {
       setSecondsLeft((prev) => {
         if (prev <= 1) {
           window.clearInterval(intervalId);
+          markExamCompleted();
           setSecondsUsed(EXAM_TIME_SECONDS);
           setStatus("finished");
           return 0;
@@ -188,6 +207,28 @@ export function ExamClient({ questions }: ExamClientProps) {
         : Math.round((correctCount / questionCount) * 100);
 
     completedTrackedRef.current = true;
+    const shareToken = encodeChallenge({
+      questionIds: questions.map((question) => question.id),
+      wrong: wrongCount,
+      seconds: secondsUsed,
+    });
+    if (shareToken) {
+      trackChallengeCreated({
+        total: questionCount,
+        wrong: wrongCount,
+        passed,
+        origin: challenge ? "challenge" : "exam",
+      });
+    }
+    if (challenge) {
+      trackChallengeTestCompleted({
+        total: questionCount,
+        wrong: wrongCount,
+        passed,
+        beat_challenge: wrongCount < challenge.challengerWrong,
+      });
+      return;
+    }
     trackExamCompleted({
       total: questionCount,
       correct: correctCount,
@@ -197,6 +238,7 @@ export function ExamClient({ questions }: ExamClientProps) {
       passed,
     });
   }, [
+    challenge,
     status,
     secondsUsed,
     questionCount,
@@ -204,6 +246,7 @@ export function ExamClient({ questions }: ExamClientProps) {
     wrongCount,
     unansweredCount,
     passed,
+    questions,
   ]);
 
   function selectAnswer(questionId: string, answerId: "A" | "B" | "C") {
@@ -249,9 +292,20 @@ export function ExamClient({ questions }: ExamClientProps) {
   }
 
   if (status === "finished" && secondsUsed !== null) {
-    const shareText = passed
-      ? `He hecho un simulacro del permiso B en Cero Fallos: ${correctCount}/${questionCount} correctas.\nPractica gratis en ${shareUrls.test}`
-      : `Estoy practicando el teórico del permiso B en Cero Fallos. Tiene simulacros, fallos y explicaciones.\n${shareUrls.test}`;
+    const shareToken = encodeChallenge({
+      questionIds: questions.map((question) => question.id),
+      wrong: wrongCount,
+      seconds: secondsUsed,
+    });
+    const shareUrl = shareToken
+      ? `${siteConfig.url}/reto/${shareToken}`
+      : shareUrls.test;
+    const shareText = buildExamShareText({
+      passed,
+      wrong: wrongCount,
+      total: questionCount,
+      seconds: secondsUsed,
+    });
 
     return (
       <QuizPage>
@@ -263,16 +317,44 @@ export function ExamClient({ questions }: ExamClientProps) {
           >
             <p className="text-base leading-relaxed text-muted-foreground">
               {passed
-                ? `Has aprobado con ${wrongCount === 1 ? "1 fallo" : `${wrongCount} fallos`} (máximo ${MAX_ERRORS}).`
+                ? `Has aprobado con ${formatWrongLabel(wrongCount)} (máximo ${MAX_ERRORS}).`
                 : `Necesitas bajar a ${MAX_ERRORS} fallos o menos.`}
             </p>
             <p className="text-sm text-muted-foreground">
               {correctCount}/{questionCount} correctas · Tiempo{" "}
-              {formatTime(secondsUsed)}
+              {formatDuration(secondsUsed)}
             </p>
+            {challenge ? (
+              <div className="mt-2 flex flex-col gap-1 text-sm text-foreground">
+                <p>Tú: {formatWrongLabel(wrongCount)}</p>
+                <p>Reto: {formatWrongLabel(challenge.challengerWrong)}</p>
+                <p className="text-muted-foreground">
+                  {challengeComparisonLine(wrongCount, challenge.challengerWrong)}
+                </p>
+              </div>
+            ) : null}
           </ResultSign>
 
-          <div className="flex flex-col gap-2 border-t border-border pt-5 sm:flex-row">
+          <div className="flex flex-col gap-2 border-t border-border pt-5">
+            <p className="font-heading text-lg font-extrabold tracking-tight text-foreground">
+              ¿Me ganas?
+            </p>
+            <ShareButton
+              shareText={shareText}
+              shareUrl={shareUrl}
+              source={challenge ? "challenge" : "exam"}
+              target={challenge ? "challenge" : "exam"}
+              label="Compartir resultado"
+              analytics={{
+                correct: correctCount,
+                total: questionCount,
+                wrong: wrongCount,
+                passed,
+              }}
+            />
+          </div>
+
+          <div className="flex flex-col gap-2 sm:flex-row">
             {errors.length > 0 ? (
               <Link
                 href="/mistakes"
@@ -299,20 +381,7 @@ export function ExamClient({ questions }: ExamClientProps) {
             ) : null}
           </div>
 
-          <ShareButton
-            shareText={shareText}
-            shareUrl={shareUrls.test}
-            source="exam"
-            target="exam"
-            variant="secondary"
-            label="Compartir resultado"
-            analytics={{
-              correct: correctCount,
-              total: questionCount,
-              wrong: wrongCount,
-              passed,
-            }}
-          />
+          <PwaInstallPrompt source="exam_summary" />
         </header>
 
         {JUGAR_PUBLIC_LINKS ? (
@@ -423,7 +492,7 @@ export function ExamClient({ questions }: ExamClientProps) {
             aria-live="polite"
             aria-atomic="true"
           >
-            {formatTime(secondsLeft)}
+            {formatDuration(secondsLeft)}
           </span>
         </div>
 

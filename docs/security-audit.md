@@ -13,6 +13,8 @@ Last updated: 2026-11-24
 - Static SEO landing pages (no new API routes; no question data exposure)
 - Public write/read API input validation and rate limiting
 - Homepage / client bundle data loading after the Option B redesign
+- Challenge links (`/reto/[id]`): stateless token, no account, no stored personal data
+- New analytics events for SEO landings, challenges, and PWA install timing
 
 ## Fixed
 
@@ -31,4 +33,7 @@ Last updated: 2026-11-24
 ## Notes
 
 - `/api/questions/by-ids` is read-only, input-limited (max 100 IDs, 80 chars each), returns only published/draft-public questions via `getPublishedQuestions()`, and is rate-limited to 60 requests per 10 minutes per IP (in-memory, best-effort on serverless).
-- `seo_cta_clicked` targets are controlled paths (`/practice`, `/test`, `/temas`, `/temas/{topicId}`, existing SEO slugs). Topic IDs come from the published topic list, not free text.
+- `seo_cta_clicked` targets are site paths chosen in code (practice, test, temas, SEO pages, and the new topic/concept pages). Topic ids in analytics come from the question bank, not from free text.
+- `/reto/[id]` decodes a base64url payload of public question ids, a wrong-count, and a duration. It does not include which answers were chosen. Ids are checked against `getPublishedQuestions()` before the test starts. Invalid tokens 404. Challenges are `noindex` and are not in the sitemap. Share text and analytics do not include the token or free-text notes.
+- PWA install events send platform and prompt mode only. iOS cannot report a completed install. Chromium reports it via `appinstalled` or an accepted install prompt, and the client fires that completion once.
+- Breadcrumb JSON-LD on the new study pages is `JSON.stringify` of titles written in the repo, the same pattern as the existing SEO breadcrumbs. Challenge pages do not emit it.

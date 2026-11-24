@@ -245,8 +245,7 @@ export function QuestionTrustPanel({
       </div>
 
       <p className="leading-relaxed">
-        Esta explicación es orientativa. Usa esto si crees que la pregunta, la
-        respuesta correcta o la explicación tienen algún problema.
+        Esta explicación es orientativa.
       </p>
 
       {submitted ? (
@@ -328,9 +327,9 @@ export function QuestionTrustPanel({
           <button
             type="button"
             onClick={handleOpenForm}
-            className="cursor-pointer rounded-full border border-border bg-surface px-3 py-1.5 text-xs font-semibold text-foreground transition-colors hover:bg-muted/50"
+            className="inline-flex min-h-11 cursor-pointer items-center rounded-full border border-border bg-surface px-4 text-sm font-semibold text-foreground transition-colors hover:bg-muted/50"
           >
-            Avisar de un error
+            ¿Hay algo mal en esta pregunta?
           </button>
         </div>
       )}
