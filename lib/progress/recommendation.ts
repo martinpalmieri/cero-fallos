@@ -1,0 +1,45 @@
+import type { ReadinessLevel, ReadinessSummary } from "./readiness";
+
+export type DailyRecommendation = {
+  title: string;
+  ctaLabel: string;
+  ctaHref: string;
+};
+
+export function getDailyRecommendation(
+  summary: ReadinessSummary,
+): DailyRecommendation {
+  const level: ReadinessLevel = summary.level;
+  switch (level) {
+    case "no_data":
+      return {
+        title: "Empieza con 10 preguntas",
+        ctaLabel: "Practicar preguntas",
+        ctaHref: "/practice",
+      };
+    case "starting":
+      return {
+        title: "Haz otra práctica rápida",
+        ctaLabel: "Practicar preguntas",
+        ctaHref: "/practice",
+      };
+    case "needs_review":
+      return {
+        title: "Hoy toca repasar fallos",
+        ctaLabel: "Repasar fallos",
+        ctaHref: "/mistakes",
+      };
+    case "keep_practicing":
+      return {
+        title: "Refuerza un tema débil",
+        ctaLabel: "Practicar por temas",
+        ctaHref: "/temas",
+      };
+    case "exam_ready":
+      return {
+        title: "Haz un simulacro completo",
+        ctaLabel: "Hacer simulacro",
+        ctaHref: "/test",
+      };
+  }
+}

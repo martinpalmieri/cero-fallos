@@ -47,13 +47,13 @@ export default function PrimerCochePage() {
             <FirstCarTrackedAnchor
               href="#recomendador"
               source="hero"
-              className="inline-flex min-h-11 w-full cursor-pointer items-center justify-center rounded-full bg-primary px-6 text-sm font-semibold text-primary-foreground transition-opacity hover:bg-primary-hover shadow-soft sm:w-auto"
+              className="inline-flex min-h-11 w-full cursor-pointer items-center justify-center rounded-control border border-primary-hover bg-primary px-6 text-sm font-bold text-primary-foreground transition-colors hover:bg-primary-hover sm:w-auto"
             >
               Encontrar mi primer coche
             </FirstCarTrackedAnchor>
             <a
               href="#checklist"
-              className="inline-flex min-h-11 w-full cursor-pointer items-center justify-center rounded-full border border-border bg-surface px-6 text-sm font-semibold text-foreground transition-colors hover:border-foreground/30 hover:bg-muted/30 sm:w-auto"
+              className="inline-flex min-h-11 w-full cursor-pointer items-center justify-center rounded-control border border-foreground bg-surface px-6 text-sm font-bold text-foreground transition-colors hover:border-foreground/30 hover:bg-muted/30 sm:w-auto"
             >
               Ver checklist de compra
             </a>
@@ -237,14 +237,14 @@ export default function PrimerCochePage() {
           ¿Sigues con el teórico?{" "}
           <Link
             href="/practice"
-            className="cursor-pointer font-semibold text-primary transition-opacity hover:opacity-80"
+            className="cursor-pointer font-semibold text-foreground underline decoration-primary decoration-2 underline-offset-4 transition-colors hover:decoration-foreground"
           >
             Practica preguntas
           </Link>{" "}
           o{" "}
           <Link
             href="/test"
-            className="cursor-pointer font-semibold text-primary transition-opacity hover:opacity-80"
+            className="cursor-pointer font-semibold text-foreground underline decoration-primary decoration-2 underline-offset-4 transition-colors hover:decoration-foreground"
           >
             haz un simulacro
           </Link>

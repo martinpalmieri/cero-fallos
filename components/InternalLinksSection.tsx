@@ -11,7 +11,7 @@ type InternalLinksSectionProps = InternalLinksBlock & {
 };
 
 const linkClass =
-  "inline-flex min-h-11 items-center rounded-sm text-sm font-medium text-foreground underline-offset-4 transition-colors hover:text-primary hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground";
+  "inline-flex min-h-11 items-center rounded-sm text-sm font-medium text-foreground decoration-primary decoration-2 underline-offset-4 transition-colors hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground";
 
 export function InternalLinksSection({
   heading,
@@ -24,7 +24,7 @@ export function InternalLinksSection({
 
   return (
     <section
-      className={`rounded-card border border-border bg-muted/40 p-4 sm:p-5 ${className}`.trim()}
+      className={`rounded-card border border-border bg-surface p-4 sm:p-5 ${className}`.trim()}
     >
       <h2 className="font-heading text-sm font-bold text-foreground">{heading}</h2>
       <ul className="mt-3 flex flex-col gap-1">

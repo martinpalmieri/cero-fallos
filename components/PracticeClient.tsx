@@ -5,19 +5,16 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { InternalLinksSection } from "@/components/InternalLinksSection";
 import { PracticeSummary } from "@/components/PracticeSummary";
-import { QuestionProgressIndicators } from "@/components/QuestionProgressIndicators";
-import { QuestionTrustPanel } from "@/components/QuestionTrustPanel";
+import { AnswerList, AnswerOption } from "@/components/quiz/AnswerOption";
+import { FeedbackPanel } from "@/components/quiz/FeedbackPanel";
 import {
-  answerOptionCorrectBadgeClass,
-  answerOptionCorrectClass,
-  answerOptionCorrectRevealClass,
-  answerOptionDefaultBadgeClass,
-  answerOptionDefaultClass,
-  answerOptionDimmedClass,
-  answerOptionWrongBadgeClass,
-  answerOptionWrongClass,
-} from "@/lib/ui/answerOptionStyles";
+  QuizPage,
+  SessionChrome,
+  SessionProgressBar,
+} from "@/components/quiz/SessionChrome";
+import { QuestionTrustPanel } from "@/components/QuestionTrustPanel";
 import { primaryButtonBaseClass } from "@/lib/ui/buttonClasses";
+import { cardClass } from "@/lib/ui/layout";
 import {
   trackPracticeAnswered,
   trackPracticeCompleted,
@@ -34,9 +31,6 @@ import { getTopicLabel } from "@/lib/questions/topics";
 import { PRACTICE_BOTTOM_LINKS } from "@/lib/seo/internalLinks";
 import { JUGAR_PUBLIC_LINKS } from "@/lib/features/jugar";
 
-const containerClass =
-  "mx-auto w-full max-w-6xl px-4 py-6 sm:px-6 lg:px-8";
-
 type AnswerId = "A" | "B" | "C";
 
 type PracticeAnswer = {
@@ -51,6 +45,8 @@ type PracticeStatus = "in_progress" | "finished";
 
 type PracticeClientProps = {
   questions: readonly Question[];
+  /** When set, labels the session as topic practice. */
+  topicLabel?: string;
 };
 
 function getAnswerText(question: Question, answerId: AnswerId): string {
@@ -58,7 +54,10 @@ function getAnswerText(question: Question, answerId: AnswerId): string {
   return answer ? `${answerId}. ${answer.text}` : answerId;
 }
 
-export function PracticeClient({ questions }: PracticeClientProps) {
+export function PracticeClient({
+  questions,
+  topicLabel,
+}: PracticeClientProps) {
   const router = useRouter();
   const questionCount = questions.length;
 
@@ -217,39 +216,37 @@ export function PracticeClient({ questions }: PracticeClientProps) {
     }));
 
     return (
-      <main className="flex flex-1 flex-col">
-        <div className={`${containerClass} flex flex-col gap-8 pb-12 pt-4`}>
-          <PracticeSummary
-            total={questionCount}
-            correct={correctCount}
-            wrong={wrongCount}
-            sessionAnswers={sessionAnswers}
-            onCtaClick={handleSummaryCtaClick}
-            onNewPractice={handleNewPractice}
-          />
+      <QuizPage>
+        <PracticeSummary
+          total={questionCount}
+          correct={correctCount}
+          wrong={wrongCount}
+          sessionAnswers={sessionAnswers}
+          onCtaClick={handleSummaryCtaClick}
+          onNewPractice={handleNewPractice}
+        />
 
-          {JUGAR_PUBLIC_LINKS ? (
-            <div className="mx-auto w-full max-w-lg rounded-card border border-border bg-surface p-5 shadow-card sm:p-6">
-              <p className="text-sm leading-relaxed text-muted-foreground">
-                ¿Quieres practicar de otra forma? Prueba la{" "}
-                <Link
-                  href="/jugar"
-                  className="font-semibold text-foreground underline decoration-primary underline-offset-4"
-                >
-                  ruta de autoescuela
-                </Link>
-                .
-              </p>
-            </div>
-          ) : null}
+        {JUGAR_PUBLIC_LINKS ? (
+          <div className={`p-5 ${cardClass}`}>
+            <p className="text-sm leading-relaxed text-muted-foreground">
+              ¿Quieres practicar de otra forma? Prueba la{" "}
+              <Link
+                href="/jugar"
+                className="font-semibold text-foreground underline decoration-primary underline-offset-4"
+              >
+                ruta de autoescuela
+              </Link>
+              .
+            </p>
+          </div>
+        ) : null}
 
-          <InternalLinksSection
-            {...PRACTICE_BOTTOM_LINKS}
-            sourcePage="/practice"
-            position="practice_bottom"
-          />
-        </div>
-      </main>
+        <InternalLinksSection
+          {...PRACTICE_BOTTOM_LINKS}
+          sourcePage="/practice"
+          position="practice_bottom"
+        />
+      </QuizPage>
     );
   }
 
@@ -257,159 +254,116 @@ export function PracticeClient({ questions }: PracticeClientProps) {
     return null;
   }
 
+  const topicName = topicLabel ?? getTopicLabel(currentQuestion.topic);
   const correctAnswerText = getAnswerText(
     currentQuestion,
     currentQuestion.correctAnswerId,
   );
 
-  const showIntroCopy = currentIndex === 0 && !hasAnswered;
-
   return (
-    <main className="flex flex-1 flex-col">
-      <div
-        className={`${containerClass} flex flex-col gap-4 pb-12 pt-4 sm:gap-6`}
-      >
-        <div ref={questionTopRef} className="flex flex-col gap-3 scroll-mt-4">
-          <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between sm:gap-3">
-            <div className="flex min-w-0 flex-col">
-              <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-                Práctica rápida
-              </span>
-              <span className="text-sm font-semibold text-foreground sm:text-base">
-                Pregunta {currentIndex + 1} de {questionCount}
-              </span>
-            </div>
-            <QuestionProgressIndicators
-              total={questionCount}
-              currentIndex={currentIndex}
-              getStatus={(index) => {
-                const answer = answers.find(
-                  (a) => a.questionId === questions[index]?.id,
-                );
-                if (!answer) return "pending";
-                return answer.isCorrect ? "correct" : "wrong";
-              }}
+    <QuizPage>
+      <div ref={questionTopRef} className="scroll-mt-20">
+        <SessionChrome
+          modeLabel={topicLabel ? "Práctica por tema" : "Práctica rápida"}
+          title={`Pregunta ${currentIndex + 1} / ${questionCount}`}
+          meta={topicName}
+          progress={
+            <SessionProgressBar
+              value={answers.length}
+              max={questionCount}
+              label={`Respondidas ${answers.length} de ${questionCount}`}
             />
-          </div>
-          {showIntroCopy ? (
-            <p className="hidden text-sm text-muted-foreground sm:block">
-              Responde y revisa la explicación al instante.
-            </p>
-          ) : null}
-        </div>
+          }
+        />
+      </div>
 
-        <article className="flex flex-col gap-4 rounded-card border border-border bg-surface shadow-card p-4 sm:gap-5 sm:p-6 lg:p-8">
-          <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-muted-foreground">
-            <span className="font-medium">Pregunta {currentIndex + 1}</span>
-            <span>{getTopicLabel(currentQuestion.topic)}</span>
-          </div>
+      <article className={`flex flex-col gap-5 p-4 sm:gap-6 sm:p-7 ${cardClass}`}>
+        <p className="text-sm font-medium text-muted-foreground">
+          Pregunta {currentIndex + 1} · {topicName}
+        </p>
 
-          <p className="text-lg font-medium leading-relaxed text-foreground sm:text-xl">
-            {currentQuestion.question}
-          </p>
+        <h1 className="font-heading text-xl font-extrabold leading-snug tracking-tight text-foreground sm:text-2xl">
+          {currentQuestion.question}
+        </h1>
 
-          <ul className="flex flex-col gap-3" role="list">
-            {currentQuestion.answers.map((answer) => {
-              const isSelected = currentAnswer?.selectedAnswerId === answer.id;
-              const isCorrectAnswer =
-                answer.id === currentQuestion.correctAnswerId;
+        <AnswerList>
+          {currentQuestion.answers.map((answer) => {
+            const isSelected = currentAnswer?.selectedAnswerId === answer.id;
+            const isCorrectAnswer =
+              answer.id === currentQuestion.correctAnswerId;
 
-              let stateClass = answerOptionDefaultClass;
-              let badgeClass = answerOptionDefaultBadgeClass;
+            let state: "default" | "correct" | "wrong" | "correct_reveal" | "dimmed" =
+              "default";
+            let statusLabel: string | undefined;
 
-              if (hasAnswered) {
-                if (isSelected && currentAnswer?.isCorrect) {
-                  stateClass = answerOptionCorrectClass;
-                  badgeClass = answerOptionCorrectBadgeClass;
-                } else if (isSelected && !currentAnswer?.isCorrect) {
-                  stateClass = answerOptionWrongClass;
-                  badgeClass = answerOptionWrongBadgeClass;
-                } else if (isCorrectAnswer) {
-                  stateClass = answerOptionCorrectRevealClass;
-                  badgeClass = answerOptionCorrectBadgeClass;
-                } else {
-                  stateClass = answerOptionDimmedClass;
-                  badgeClass = answerOptionDefaultBadgeClass;
-                }
+            if (hasAnswered) {
+              if (isSelected && currentAnswer?.isCorrect) {
+                state = "correct";
+                statusLabel = "Correcta";
+              } else if (isSelected && !currentAnswer?.isCorrect) {
+                state = "wrong";
+                statusLabel = "Tu respuesta";
+              } else if (isCorrectAnswer) {
+                state = "correct_reveal";
+                statusLabel = "Respuesta correcta";
+              } else {
+                state = "dimmed";
               }
+            }
 
-              return (
-                <li key={answer.id}>
-                  <button
-                    type="button"
-                    onClick={() => selectAnswer(answer.id)}
-                    disabled={hasAnswered}
-                    aria-pressed={isSelected}
-                    className={`flex min-h-11 w-full items-start gap-3 rounded-xl border px-4 py-3.5 text-left text-base transition-colors disabled:cursor-default sm:gap-4 sm:py-4 ${stateClass}`}
-                  >
-                    <span className={badgeClass}>{answer.id}</span>
-                    <span className="pt-1 leading-relaxed text-foreground">
-                      {answer.text}
-                    </span>
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
+            return (
+              <li key={answer.id}>
+                <AnswerOption
+                  id={`practice-answer-${answer.id}`}
+                  label={answer.id}
+                  text={answer.text}
+                  state={state}
+                  disabled={hasAnswered}
+                  statusLabel={statusLabel}
+                  onClick={() => selectAnswer(answer.id)}
+                />
+              </li>
+            );
+          })}
+        </AnswerList>
 
-          {hasAnswered && currentAnswer ? (
-            <div
-              aria-live="polite"
-              className={`flex flex-col gap-3 rounded-xl p-4 ${
-                currentAnswer.isCorrect ? "bg-success-soft" : "bg-danger-soft"
-              }`}
-            >
-              <p
-                className={`font-heading text-lg font-semibold ${
-                  currentAnswer.isCorrect ? "text-success" : "text-danger"
-                }`}
-              >
-                {currentAnswer.isCorrect ? "Correcto." : "Incorrecto."}
-              </p>
-              {!currentAnswer.isCorrect ? (
-                <p className="text-sm leading-relaxed text-foreground">
-                  <span className="font-semibold">
-                    La respuesta correcta es:{" "}
-                  </span>
-                  {correctAnswerText}
-                </p>
-              ) : null}
-              <div className="flex flex-col gap-1">
-                <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-                  Explicación
-                </p>
-                <p className="text-sm leading-relaxed text-foreground">
-                  {currentQuestion.explanation}
-                </p>
-              </div>
+        {hasAnswered && currentAnswer ? (
+          <FeedbackPanel
+            isCorrect={currentAnswer.isCorrect}
+            correctAnswerText={
+              currentAnswer.isCorrect ? undefined : correctAnswerText
+            }
+            explanation={currentQuestion.explanation}
+            trust={
               <QuestionTrustPanel
                 questionId={currentQuestion.id}
                 topic={currentQuestion.topic}
                 sourceType={currentQuestion.sourceType}
                 source={currentQuestion.source}
               />
-            </div>
-          ) : null}
+            }
+          />
+        ) : null}
 
-          <div className="mt-4 flex sm:justify-end">
-            <button
-              ref={nextButtonRef}
-              type="button"
-              onClick={goNext}
-              disabled={!hasAnswered}
-              className={`${primaryButtonBaseClass} w-full cursor-pointer sm:w-auto`}
-            >
-              {isLastQuestion ? "Ver resultado" : "Siguiente pregunta"}
-            </button>
-          </div>
-        </article>
+        <div className="flex border-t border-border pt-4 sm:justify-end">
+          <button
+            ref={nextButtonRef}
+            type="button"
+            onClick={goNext}
+            disabled={!hasAnswered}
+            className={`${primaryButtonBaseClass} w-full cursor-pointer sm:w-auto`}
+          >
+            {isLastQuestion ? "Ver resultado" : "Siguiente pregunta"}
+          </button>
+        </div>
+      </article>
 
-        <InternalLinksSection
-          {...PRACTICE_BOTTOM_LINKS}
-          sourcePage="/practice"
-          position="practice_bottom"
-        />
-      </div>
-    </main>
+      {!hasAnswered && currentIndex === 0 ? (
+        <p className="text-sm leading-relaxed text-muted-foreground">
+          Responde y revisa la explicación al instante. Los fallos se guardan
+          en este dispositivo para repasarlos después.
+        </p>
+      ) : null}
+    </QuizPage>
   );
 }

@@ -12,23 +12,21 @@ import {
 import { InternalLinksSection } from "@/components/InternalLinksSection";
 import { MistakesReviewSummary } from "@/components/MistakesReviewSummary";
 import { MistakesSummary } from "@/components/MistakesSummary";
-import { QuestionTrustPanel } from "@/components/QuestionTrustPanel";
+import { AnswerList, AnswerOption } from "@/components/quiz/AnswerOption";
+import { FeedbackPanel } from "@/components/quiz/FeedbackPanel";
 import {
-  answerOptionCorrectBadgeClass,
-  answerOptionCorrectClass,
-  answerOptionCorrectRevealClass,
-  answerOptionDefaultBadgeClass,
-  answerOptionDefaultClass,
-  answerOptionDimmedClass,
-  answerOptionWrongBadgeClass,
-  answerOptionWrongClass,
-} from "@/lib/ui/answerOptionStyles";
+  QuizPage,
+  SessionChrome,
+  SessionProgressBar,
+} from "@/components/quiz/SessionChrome";
+import { QuestionTrustPanel } from "@/components/QuestionTrustPanel";
 import {
   primaryButtonBaseClass,
   secondaryControlClass,
   secondaryLinkClass,
 } from "@/lib/ui/buttonClasses";
 import { IconRefresh } from "@/lib/ui/icons";
+import { cardClass } from "@/lib/ui/layout";
 import {
   trackMistakesCtaClicked,
   trackMistakesCleared,
@@ -58,9 +56,6 @@ import { recordPracticeDay } from "@/lib/progress/streak";
 import type { Question } from "@/lib/questions/schema";
 import { getTopicLabel } from "@/lib/questions/topics";
 import { MISTAKES_BOTTOM_LINKS } from "@/lib/seo/internalLinks";
-
-const containerClass =
-  "mx-auto w-full max-w-6xl px-4 py-6 sm:px-6 lg:px-8";
 
 type AnswerId = "A" | "B" | "C";
 
@@ -380,32 +375,28 @@ export function MistakesClient() {
 
   if (!hydrated || isLoadingQuestions) {
     return (
-      <main className="flex flex-1 flex-col">
-        <div className={`${containerClass} flex flex-col gap-4 pb-12 pt-4`}>
-          <p className="text-sm text-muted-foreground">
-            {hydrated ? "Cargando tus fallos..." : "Cargando repaso…"}
-          </p>
-        </div>
-      </main>
+      <QuizPage>
+        <p className="text-sm text-muted-foreground">
+          {hydrated ? "Cargando tus fallos..." : "Cargando repaso…"}
+        </p>
+      </QuizPage>
     );
   }
 
   if (loadError) {
     return (
-      <main className="flex flex-1 flex-col">
-        <div className={`${containerClass} flex flex-col gap-4 pb-12 pt-4`}>
-          <p className="text-sm text-muted-foreground">
-            No hemos podido cargar tus fallos. Inténtalo de nuevo.
-          </p>
-          <button
-            type="button"
-            onClick={() => window.location.reload()}
-            className={`${primaryButtonBaseClass} w-full sm:w-auto`}
-          >
-            Reintentar
-          </button>
-        </div>
-      </main>
+      <QuizPage>
+        <p className="text-sm text-muted-foreground">
+          No hemos podido cargar tus fallos. Inténtalo de nuevo.
+        </p>
+        <button
+          type="button"
+          onClick={() => window.location.reload()}
+          className={`${primaryButtonBaseClass} w-full sm:w-auto`}
+        >
+          Reintentar
+        </button>
+      </QuizPage>
     );
   }
 
@@ -414,21 +405,19 @@ export function MistakesClient() {
     const stillPending = countPendingMistakes(progress);
 
     return (
-      <main className="flex flex-1 flex-col">
-        <div className={`${containerClass} flex flex-col gap-8 pb-12 pt-4`}>
-          <MistakesReviewSummary
-            corrected={corrected}
-            stillPending={stillPending}
-            onCtaClick={handleCtaClick}
-            onRetryPending={handleRetryPending}
-          />
-          <InternalLinksSection
-            {...MISTAKES_BOTTOM_LINKS}
-            sourcePage="/mistakes"
-            position="mistakes_bottom"
-          />
-        </div>
-      </main>
+      <QuizPage>
+        <MistakesReviewSummary
+          corrected={corrected}
+          stillPending={stillPending}
+          onCtaClick={handleCtaClick}
+          onRetryPending={handleRetryPending}
+        />
+        <InternalLinksSection
+          {...MISTAKES_BOTTOM_LINKS}
+          sourcePage="/mistakes"
+          position="mistakes_bottom"
+        />
+      </QuizPage>
     );
   }
 
@@ -438,348 +427,308 @@ export function MistakesClient() {
       currentQuestion.correctAnswerId,
     );
     const stats = progress[currentQuestion.id];
+    const topicName = getTopicLabel(currentQuestion.topic);
 
     return (
-      <main className="flex flex-1 flex-col">
-        <div
-          className={`${containerClass} flex flex-col gap-4 pb-12 pt-4 sm:gap-6`}
-        >
-          <div className="flex flex-col gap-3">
-            <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between sm:gap-3">
-              <div className="flex flex-col">
-                <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-                  Repaso de fallos
-                </span>
-                <span className="text-base font-semibold text-foreground">
-                  Pregunta {currentIndex + 1} de {questionCount}
-                </span>
-              </div>
-            </div>
-          </div>
+      <QuizPage>
+        <SessionChrome
+          modeLabel="Repaso de fallos"
+          title={`Pregunta ${currentIndex + 1} / ${questionCount}`}
+          meta={topicName}
+          progress={
+            <SessionProgressBar
+              value={answers.length}
+              max={questionCount}
+              label={`Respondidas ${answers.length} de ${questionCount}`}
+            />
+          }
+        />
 
-          {stats && stats.timesWrong >= 2 ? (
-            <div className="flex flex-col gap-2 rounded-2xl border border-danger/30 bg-danger-soft px-5 py-4 text-sm text-foreground sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-6 sm:gap-y-1">
-              <span>
-                <span className="font-heading font-bold text-danger">
-                  Fallada {stats.timesWrong}
-                </span>{" "}
-                {stats.timesWrong === 1 ? "vez" : "veces"}
-              </span>
-            </div>
-          ) : null}
+        {stats && stats.timesWrong >= 2 ? (
+          <p className="rounded-control border border-danger/30 bg-danger-soft px-4 py-3 text-sm text-foreground">
+            <span className="font-heading font-bold text-danger">
+              Fallada {stats.timesWrong}
+            </span>{" "}
+            {stats.timesWrong === 1 ? "vez" : "veces"} · conviene dominarla
+          </p>
+        ) : null}
 
-          <article className="mx-auto flex w-full max-w-3xl flex-col gap-4 rounded-card border border-border bg-surface shadow-card p-4 sm:gap-5 sm:p-6 lg:p-8">
-            <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-muted-foreground">
-              <span className="font-medium">Pregunta {currentIndex + 1}</span>
-              <span>{getTopicLabel(currentQuestion.topic)}</span>
-            </div>
+        <article className={`flex flex-col gap-5 p-4 sm:gap-6 sm:p-7 ${cardClass}`}>
+          <p className="text-sm font-medium text-muted-foreground">
+            Pregunta {currentIndex + 1} · {topicName}
+          </p>
 
-            <p className="text-lg font-medium leading-relaxed text-foreground sm:text-xl">
-              {currentQuestion.question}
-            </p>
+          <h1 className="font-heading text-xl font-extrabold leading-snug tracking-tight text-foreground sm:text-2xl">
+            {currentQuestion.question}
+          </h1>
 
-            <ul className="flex flex-col gap-3" role="list">
-              {currentQuestion.answers.map((answer) => {
-                const isSelected =
-                  currentAnswer?.selectedAnswerId === answer.id;
-                const isCorrectAnswer =
-                  answer.id === currentQuestion.correctAnswerId;
+          <AnswerList>
+            {currentQuestion.answers.map((answer) => {
+              const isSelected = currentAnswer?.selectedAnswerId === answer.id;
+              const isCorrectAnswer =
+                answer.id === currentQuestion.correctAnswerId;
 
-                let stateClass = answerOptionDefaultClass;
-                let badgeClass = answerOptionDefaultBadgeClass;
+              let state:
+                | "default"
+                | "correct"
+                | "wrong"
+                | "correct_reveal"
+                | "dimmed" = "default";
+              let statusLabel: string | undefined;
 
-                if (hasAnswered) {
-                  if (isSelected && currentAnswer?.isCorrect) {
-                    stateClass = answerOptionCorrectClass;
-                    badgeClass = answerOptionCorrectBadgeClass;
-                  } else if (isSelected && !currentAnswer?.isCorrect) {
-                    stateClass = answerOptionWrongClass;
-                    badgeClass = answerOptionWrongBadgeClass;
-                  } else if (isCorrectAnswer) {
-                    stateClass = answerOptionCorrectRevealClass;
-                    badgeClass = answerOptionCorrectBadgeClass;
-                  } else {
-                    stateClass = answerOptionDimmedClass;
-                    badgeClass = answerOptionDefaultBadgeClass;
-                  }
+              if (hasAnswered) {
+                if (isSelected && currentAnswer?.isCorrect) {
+                  state = "correct";
+                  statusLabel = "Correcta";
+                } else if (isSelected && !currentAnswer?.isCorrect) {
+                  state = "wrong";
+                  statusLabel = "Tu respuesta";
+                } else if (isCorrectAnswer) {
+                  state = "correct_reveal";
+                  statusLabel = "Respuesta correcta";
+                } else {
+                  state = "dimmed";
                 }
+              }
 
-                return (
-                  <li key={answer.id}>
-                    <button
-                      type="button"
-                      onClick={() => selectAnswer(answer.id)}
-                      disabled={hasAnswered}
-                      aria-pressed={isSelected}
-                      className={`flex min-h-11 w-full items-start gap-3 rounded-xl border px-4 py-3.5 text-left text-base transition-colors disabled:cursor-default sm:gap-4 sm:py-4 ${stateClass}`}
-                    >
-                      <span className={badgeClass}>{answer.id}</span>
-                      <span className="pt-1 leading-relaxed text-foreground">
-                        {answer.text}
-                      </span>
-                    </button>
-                  </li>
-                );
-              })}
-            </ul>
+              return (
+                <li key={answer.id}>
+                  <AnswerOption
+                    id={`mistake-answer-${answer.id}`}
+                    label={answer.id}
+                    text={answer.text}
+                    state={state}
+                    disabled={hasAnswered}
+                    statusLabel={statusLabel}
+                    onClick={() => selectAnswer(answer.id)}
+                  />
+                </li>
+              );
+            })}
+          </AnswerList>
 
-            {hasAnswered && currentAnswer ? (
-              <div
-                aria-live="polite"
-                className={`flex flex-col gap-3 rounded-xl p-4 ${
-                  currentAnswer.isCorrect ? "bg-success-soft" : "bg-danger-soft"
-                }`}
-              >
-                <p
-                  className={`font-heading text-lg font-semibold ${
-                    currentAnswer.isCorrect ? "text-success" : "text-danger"
-                  }`}
-                >
-                  {currentAnswer.isCorrect ? "Correcto." : "Incorrecto."}
-                </p>
-                {!currentAnswer.isCorrect ? (
-                  <p className="text-sm leading-relaxed text-foreground">
-                    <span className="font-semibold">
-                      La respuesta correcta es:{" "}
-                    </span>
-                    {correctAnswerText}
-                  </p>
-                ) : null}
-                <div className="flex flex-col gap-1">
-                  <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-                    Explicación
-                  </p>
-                  <p className="text-sm leading-relaxed text-foreground">
-                    {currentQuestion.explanation}
-                  </p>
-                </div>
+          {hasAnswered && currentAnswer ? (
+            <FeedbackPanel
+              isCorrect={currentAnswer.isCorrect}
+              correctAnswerText={
+                currentAnswer.isCorrect ? undefined : correctAnswerText
+              }
+              explanation={currentQuestion.explanation}
+              trust={
                 <QuestionTrustPanel
                   questionId={currentQuestion.id}
                   topic={currentQuestion.topic}
                   sourceType={currentQuestion.sourceType}
                   source={currentQuestion.source}
                 />
-              </div>
-            ) : null}
+              }
+            />
+          ) : null}
 
-            <div className="mt-4 flex sm:justify-end">
-              <button
-                ref={nextButtonRef}
-                type="button"
-                onClick={goNext}
-                disabled={!hasAnswered}
-                className={`${primaryButtonBaseClass} w-full cursor-pointer sm:w-auto`}
-              >
-                {isLastQuestion ? "Ver resultado" : "Siguiente pregunta"}
-              </button>
-            </div>
-          </article>
-        </div>
-      </main>
+          <div className="flex border-t border-border pt-4 sm:justify-end">
+            <button
+              ref={nextButtonRef}
+              type="button"
+              onClick={goNext}
+              disabled={!hasAnswered}
+              className={`${primaryButtonBaseClass} w-full cursor-pointer sm:w-auto`}
+            >
+              {isLastQuestion ? "Ver resultado" : "Siguiente pregunta"}
+            </button>
+          </div>
+        </article>
+      </QuizPage>
     );
   }
 
   if (!summary.hasAnyMistakes) {
     return (
-      <main className="flex flex-1 flex-col">
-        <div className={`${containerClass} flex flex-col gap-8 pb-12 pt-4`}>
-          <header className="flex flex-col gap-1">
-            <h1 className="font-heading text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
-              Repaso de fallos
-            </h1>
-            <p className="text-sm text-muted-foreground">
-              Guarda las preguntas que fallas y repásalas hasta corregirlas.
-            </p>
-          </header>
+      <QuizPage>
+        <header className="flex flex-col gap-2">
+          <h1 className="font-heading text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">
+            Repaso de fallos
+          </h1>
+          <p className="text-base text-muted-foreground">
+            Guarda las preguntas que fallas y repásalas hasta corregirlas.
+          </p>
+        </header>
 
-          <div className="flex flex-col gap-4 rounded-card border border-border bg-surface p-6 shadow-card sm:p-8">
-            <span
-              className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-warning-soft text-foreground"
-              aria-hidden
+        <div className={`flex flex-col gap-4 p-6 sm:p-8 ${cardClass}`}>
+          <span
+            className="inline-flex h-12 w-12 items-center justify-center rounded-xl border border-border bg-primary-soft text-foreground"
+            aria-hidden
+          >
+            <IconRefresh className="h-6 w-6" />
+          </span>
+          <p className="font-heading text-2xl font-extrabold text-foreground">
+            No tienes fallos pendientes.
+          </p>
+          <p className="text-sm leading-relaxed text-muted-foreground">
+            Practica algunas preguntas y guardaremos aquí las que falles para
+            repasarlas después.
+          </p>
+          <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <Link
+              href="/practice"
+              onClick={() => handleCtaClick("practice")}
+              className={`${primaryButtonBaseClass} w-full sm:w-auto`}
             >
-              <IconRefresh className="h-6 w-6" />
-            </span>
-            <p className="font-heading text-2xl font-extrabold text-foreground">
-              Todavía no hay fallos guardados.
-            </p>
-            <p className="text-sm leading-relaxed text-muted-foreground">
-              Practica algunas preguntas y guardaremos aquí las que falles para
-              repasarlas después.
-            </p>
-            <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-              <Link
-                href="/practice"
-                onClick={() => handleCtaClick("practice")}
-                className={`${primaryButtonBaseClass} w-full sm:w-auto`}
-              >
-                Practicar preguntas
-              </Link>
-              <Link
-                href="/test"
-                onClick={() => handleCtaClick("exam")}
-                className={secondaryLinkClass}
-              >
-                Hacer simulacro
-              </Link>
-            </div>
+              Seguir practicando
+            </Link>
+            <Link
+              href="/test"
+              onClick={() => handleCtaClick("exam")}
+              className={secondaryLinkClass}
+            >
+              Hacer simulacro
+            </Link>
           </div>
         </div>
-      </main>
+      </QuizPage>
     );
   }
 
   if (summary.pendingCount === 0) {
     return (
-      <main className="flex flex-1 flex-col">
-        <div className={`${containerClass} flex flex-col gap-8 pb-12 pt-4`}>
-          <header className="flex flex-col gap-1">
-            <h1 className="font-heading text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
-              Repaso de fallos
-            </h1>
-            <p className="text-sm text-muted-foreground">
-              Guarda las preguntas que fallas y repásalas hasta corregirlas.
-            </p>
-          </header>
+      <QuizPage>
+        <header className="flex flex-col gap-2">
+          <h1 className="font-heading text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">
+            Repaso de fallos
+          </h1>
+          <p className="text-base text-muted-foreground">
+            Has corregido lo que tenías pendiente.
+          </p>
+        </header>
 
-          <MistakesSummary
-            pendingCount={0}
-            topicCount={0}
-            resolvedCount={summary.resolvedCount}
-          />
+        <MistakesSummary
+          pendingCount={0}
+          topicCount={0}
+          resolvedCount={summary.resolvedCount}
+        />
 
-          <div className="flex flex-col gap-4 rounded-card border border-border bg-surface p-6 shadow-card sm:p-8">
-            <p className="font-heading text-xl font-semibold text-foreground">
-              No tienes fallos pendientes.
-            </p>
-            <p className="text-sm leading-relaxed text-muted-foreground">
-              Buen momento para probar un simulacro completo.
-            </p>
-            <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-              <Link
-                href="/test"
-                onClick={() => handleCtaClick("exam")}
-                className={`${primaryButtonBaseClass} w-full sm:w-auto`}
-              >
-                Hacer simulacro
-              </Link>
-              <Link
-                href="/practice"
-                onClick={() => handleCtaClick("practice")}
-                className={secondaryLinkClass}
-              >
-                Practicar preguntas
-              </Link>
-            </div>
+        <div className={`flex flex-col gap-4 p-6 sm:p-8 ${cardClass}`}>
+          <p className="font-heading text-xl font-extrabold text-foreground">
+            No tienes fallos pendientes.
+          </p>
+          <p className="text-sm leading-relaxed text-muted-foreground">
+            Buen momento para medir tu nivel con un simulacro completo.
+          </p>
+          <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <Link
+              href="/test"
+              onClick={() => handleCtaClick("exam")}
+              className={`${primaryButtonBaseClass} w-full sm:w-auto`}
+            >
+              Hacer simulacro
+            </Link>
+            <Link
+              href="/practice"
+              onClick={() => handleCtaClick("practice")}
+              className={secondaryLinkClass}
+            >
+              Seguir practicando
+            </Link>
           </div>
-
-          <button
-            type="button"
-            onClick={handleResetProgress}
-            className="inline-flex min-h-11 w-fit cursor-pointer items-center self-start rounded-full border border-border bg-background px-4 text-xs font-medium text-muted-foreground transition-colors hover:border-danger/40 hover:text-danger"
-          >
-            Borrar progreso
-          </button>
         </div>
-      </main>
+
+        <button
+          type="button"
+          onClick={handleResetProgress}
+          className="inline-flex min-h-11 w-fit cursor-pointer items-center self-start rounded-control border border-border bg-background px-4 text-xs font-medium text-muted-foreground transition-colors hover:border-danger/40 hover:text-danger"
+        >
+          Borrar progreso
+        </button>
+      </QuizPage>
     );
   }
 
   const topWeakTopic = weakTopics[0];
 
   return (
-    <main className="flex flex-1 flex-col">
-      <div className={`${containerClass} flex flex-col gap-8 pb-12 pt-4`}>
-        <header className="flex flex-col gap-1">
-          <h1 className="font-heading text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
-            Repaso de fallos
-          </h1>
-          <p className="text-sm text-muted-foreground">
-            Tus fallos guardados te muestran qué temas conviene reforzar antes
-            del simulacro.
-          </p>
-        </header>
+    <QuizPage>
+      <header className="flex flex-col gap-2">
+        <h1 className="font-heading text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">
+          {summaryWithTopics.pendingCount} preguntas para repasar
+        </h1>
+        <p className="text-base text-muted-foreground">
+          Estas son las cosas que necesitas corregir antes del examen.
+        </p>
+      </header>
 
-        <MistakesSummary
-          pendingCount={summaryWithTopics.pendingCount}
-          topicCount={summaryWithTopics.topicCount}
-          resolvedCount={summaryWithTopics.resolvedCount}
-          repeatedCount={summaryWithTopics.repeatedCount}
-        />
+      <MistakesSummary
+        pendingCount={summaryWithTopics.pendingCount}
+        topicCount={summaryWithTopics.topicCount}
+        resolvedCount={summaryWithTopics.resolvedCount}
+        repeatedCount={summaryWithTopics.repeatedCount}
+      />
 
-        <section className="flex flex-col gap-3 rounded-card border border-border bg-surface p-5 shadow-card sm:p-6">
-          <h2 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">
-            Temas a repasar
-          </h2>
-          {weakTopics.length === 0 ? (
-            <p className="text-sm leading-relaxed text-muted-foreground">
-              No tienes fallos pendientes.
-            </p>
-          ) : (
-            <ul className="flex flex-col gap-2" role="list">
-              {weakTopics.map((topic) => (
-                <li
-                  key={topic.topicId}
-                  className="flex flex-col gap-2 rounded-xl border border-border bg-background px-4 py-3 sm:flex-row sm:items-center sm:justify-between"
-                >
-                  <div className="flex flex-col gap-0.5">
-                    <span className="font-medium text-foreground">
-                      {topic.label}
-                    </span>
-                    <span className="text-sm text-muted-foreground">
-                      {topic.pendingCount}{" "}
-                      {topic.pendingCount === 1 ? "fallo" : "fallos"}
-                    </span>
-                  </div>
-                  <Link
-                    href={`/temas/${topic.topicId}`}
-                    onClick={() => handleCtaClick("topic_practice")}
-                    className={`${secondaryControlClass} w-full sm:w-auto`}
-                  >
-                    Repasar tema
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          )}
-        </section>
-
-        <section className="flex flex-col gap-4 rounded-card border border-border bg-surface p-5 shadow-card sm:p-6">
-          <h2 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">
-            Cola de repaso
-          </h2>
-          <div className="flex flex-col gap-2">
-            <button
-              type="button"
-              onClick={() => startReview("start_review")}
-              className={`${primaryButtonBaseClass} w-full`}
-            >
-              Empezar repaso
-            </button>
-            {topWeakTopic ? (
-              <Link
-                href={`/temas/${topWeakTopic.topicId}`}
-                onClick={() => handleCtaClick("topic_practice")}
-                className={`${secondaryControlClass} w-full`}
-              >
-                Practicar tema débil
-              </Link>
-            ) : null}
-            <button
-              type="button"
-              onClick={handleResetProgress}
-              className="inline-flex min-h-11 w-full cursor-pointer items-center justify-center rounded-full border border-border bg-background px-4 text-xs font-medium text-muted-foreground transition-colors hover:border-danger/40 hover:text-danger sm:w-auto sm:self-start"
-            >
-              Borrar progreso
-            </button>
-          </div>
-        </section>
-
-        <InternalLinksSection
-          {...MISTAKES_BOTTOM_LINKS}
-          sourcePage="/mistakes"
-          position="mistakes_bottom"
-        />
+      <div className={`flex flex-col gap-4 p-5 sm:p-6 ${cardClass}`}>
+        <button
+          type="button"
+          onClick={() => startReview("start_review")}
+          className={`${primaryButtonBaseClass} w-full`}
+        >
+          Empezar repaso
+        </button>
+        {topWeakTopic ? (
+          <Link
+            href={`/temas/${topWeakTopic.topicId}`}
+            onClick={() => handleCtaClick("topic_practice")}
+            className={`${secondaryControlClass} w-full`}
+          >
+            Practicar {topWeakTopic.label}
+          </Link>
+        ) : null}
       </div>
-    </main>
+
+      <section className={`flex flex-col gap-3 p-5 sm:p-6 ${cardClass}`}>
+        <h2 className="text-xs font-bold uppercase tracking-[0.12em] text-muted-foreground">
+          Por tema
+        </h2>
+        {weakTopics.length === 0 ? (
+          <p className="text-sm leading-relaxed text-muted-foreground">
+            No tienes fallos pendientes.
+          </p>
+        ) : (
+          <ul className="flex flex-col gap-2" role="list">
+            {weakTopics.map((topic) => (
+              <li key={topic.topicId}>
+                <Link
+                  href={`/temas/${topic.topicId}`}
+                  onClick={() => handleCtaClick("topic_practice")}
+                  className="flex min-h-12 items-center justify-between gap-3 rounded-control border border-border bg-background px-4 text-sm font-semibold text-foreground transition-colors hover:border-foreground"
+                >
+                  <span className="inline-flex items-center gap-2">
+                    <span
+                      aria-hidden
+                      className="h-2 w-2 shrink-0 rounded-full bg-primary"
+                    />
+                    {topic.label}
+                  </span>
+                  <span className="shrink-0 text-muted-foreground">
+                    {topic.pendingCount}{" "}
+                    {topic.pendingCount === 1 ? "fallo" : "fallos"}
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+
+      <button
+        type="button"
+        onClick={handleResetProgress}
+        className="inline-flex min-h-11 w-fit cursor-pointer items-center self-start rounded-control border border-border bg-background px-4 text-xs font-medium text-muted-foreground transition-colors hover:border-danger/40 hover:text-danger"
+      >
+        Borrar progreso
+      </button>
+
+      <InternalLinksSection
+        {...MISTAKES_BOTTOM_LINKS}
+        sourcePage="/mistakes"
+        position="mistakes_bottom"
+      />
+    </QuizPage>
   );
 }

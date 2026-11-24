@@ -1,8 +1,10 @@
 import Link from "next/link";
+import { ResultSign } from "@/components/quiz/ResultSign";
 import {
   primaryButtonBaseClass,
   secondaryControlClass,
 } from "@/lib/ui/buttonClasses";
+import { cardClass } from "@/lib/ui/layout";
 import type { MistakesCta } from "@/lib/analytics/events";
 
 type MistakesReviewSummaryProps = {
@@ -12,7 +14,7 @@ type MistakesReviewSummaryProps = {
   onRetryPending: () => void;
 };
 
-const secondaryButtonClass = `${secondaryControlClass} w-full sm:w-auto`;
+const secondaryButtonClass = `${secondaryControlClass} w-full`;
 
 export function MistakesReviewSummary({
   corrected,
@@ -27,20 +29,23 @@ export function MistakesReviewSummary({
       className="flex flex-col gap-6"
       aria-labelledby="mistakes-review-summary-heading"
     >
-      <header className="flex flex-col gap-2 rounded-card border border-border bg-surface p-5 shadow-card sm:p-6">
-        <h1
-          id="mistakes-review-summary-heading"
-          className="font-heading text-xl font-semibold tracking-tight text-foreground sm:text-2xl"
-        >
+      <header className={`flex flex-col gap-5 p-5 sm:p-7 ${cardClass}`}>
+        <h1 id="mistakes-review-summary-heading" className="sr-only">
           Repaso terminado
         </h1>
-        <p className="text-base text-foreground">
-          {corrected} {corrected === 1 ? "corregida" : "corregidas"}
-        </p>
-        <p className="text-sm text-muted-foreground">
-          {stillPending}{" "}
-          {stillPending === 1 ? "todavía pendiente" : "todavía pendientes"}
-        </p>
+        <ResultSign
+          fallos={stillPending}
+          status={allResolved ? "Cola limpia" : "Sigue repasando"}
+          tone={allResolved ? "pass" : "neutral"}
+        >
+          <p className="text-base leading-relaxed text-muted-foreground">
+            {corrected} {corrected === 1 ? "corregida" : "corregidas"} en esta
+            sesión
+            {allResolved
+              ? "."
+              : ` · ${stillPending} ${stillPending === 1 ? "sigue pendiente" : "siguen pendientes"}.`}
+          </p>
+        </ResultSign>
       </header>
 
       <div className="flex flex-col gap-2">
@@ -58,7 +63,7 @@ export function MistakesReviewSummary({
               onClick={() => onCtaClick("practice")}
               className={secondaryButtonClass}
             >
-              Practicar preguntas
+              Seguir practicando
             </Link>
           </>
         ) : (

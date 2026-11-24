@@ -1,8 +1,8 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { BrandMark } from "@/components/brand/BrandMark";
 import { siteConfig } from "@/lib/site";
 import { withoutJugarLink } from "@/lib/features/jugar";
 
@@ -10,10 +10,10 @@ const linkGroups = [
   {
     title: "Practicar",
     links: withoutJugarLink([
-      { href: "/practice", label: "Practicar" },
       { href: "/test", label: "Simulacro" },
-      { href: "/mistakes", label: "Fallos" },
+      { href: "/practice", label: "Práctica rápida" },
       { href: "/temas", label: "Temas" },
+      { href: "/mistakes", label: "Repasar fallos" },
       { href: "/jugar", label: "Jugar" },
     ]),
   },
@@ -35,7 +35,7 @@ const linkGroups = [
     ],
   },
   {
-    title: "Legal / información",
+    title: "Información",
     links: [
       { href: "/sobre", label: "Sobre" },
       { href: "/fuentes", label: "Fuentes" },
@@ -44,6 +44,9 @@ const linkGroups = [
   },
 ] as const;
 
+const focusRingClass =
+  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground";
+
 export function AppFooter() {
   const pathname = usePathname();
   if (pathname === "/jugar") return null;
@@ -51,41 +54,31 @@ export function AppFooter() {
 
   return (
     <footer className="mt-auto border-t border-border bg-surface">
-      <div className="mx-auto grid max-w-7xl gap-8 px-4 py-10 sm:px-6 lg:grid-cols-[1.2fr_2fr] lg:px-8">
-        <div className="flex flex-col gap-4">
-          <Link
-            href="/"
-            className="w-fit rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
-            aria-label="Cero Fallos — inicio"
-          >
-            <Image
-              src="/cerofallos-logotipo-transparent.png"
-              alt=""
-              width={130}
-              height={40}
-              style={{ width: "auto", height: "2rem" }}
-            />
-          </Link>
+      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-14 lg:px-8">
+        <div className="flex flex-col items-start gap-4">
+          <BrandMark size="lg" />
           <p className="max-w-xs text-sm leading-relaxed text-muted-foreground">
-            Practica el teórico del permiso B hasta llegar a cero fallos.
+            Tests tipo DGT para preparar el teórico del permiso B: simulacros,
+            práctica por temas y repaso de fallos.
           </p>
-          <span className="inline-flex w-fit items-center rounded-full border border-border bg-muted px-3 py-1 text-xs font-bold text-muted-foreground">
+          <p className="inline-flex items-center gap-2 rounded-control border border-border bg-background px-3 py-1.5 text-xs font-bold text-foreground">
+            <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-primary-hover" />
             No afiliado a la DGT
-          </span>
+          </p>
         </div>
 
-        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-4">
           {linkGroups.map((group) => (
             <nav key={group.title} aria-label={group.title}>
-              <h2 className="font-heading text-xs font-bold uppercase tracking-[0.08em] text-foreground">
+              <h2 className="text-xs font-bold uppercase tracking-[0.12em] text-foreground">
                 {group.title}
               </h2>
-              <ul className="mt-3 flex flex-col gap-1">
+              <ul className="mt-3 flex flex-col">
                 {group.links.map((link) => (
                   <li key={link.href}>
                     <Link
                       href={link.href}
-                      className="inline-flex min-h-10 items-center rounded-sm text-sm font-medium text-muted-foreground transition-colors hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
+                      className={`inline-flex min-h-10 items-center rounded-sm text-sm text-muted-foreground transition-colors hover:text-foreground hover:underline hover:underline-offset-4 ${focusRingClass}`}
                     >
                       {link.label}
                     </Link>
@@ -98,7 +91,7 @@ export function AppFooter() {
       </div>
 
       <div className="border-t border-border">
-        <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-6 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6 lg:px-8">
           <p className="text-xs leading-6 text-muted-foreground">
             © {year} {siteConfig.name}. Cero Fallos no está afiliado a la DGT ni
             a ninguna autoescuela. Las preguntas están redactadas para practicar

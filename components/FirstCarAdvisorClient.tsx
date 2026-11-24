@@ -96,7 +96,7 @@ export function FirstCarAdvisorClient() {
         <button
           type="button"
           onClick={startQuiz}
-          className="inline-flex min-h-11 w-full cursor-pointer items-center justify-center rounded-full bg-primary px-6 text-sm font-semibold text-primary-foreground transition-opacity hover:bg-primary-hover sm:w-fit"
+          className="inline-flex min-h-11 w-full cursor-pointer items-center justify-center rounded-control border border-primary-hover bg-primary px-6 text-sm font-bold text-primary-foreground transition-opacity hover:bg-primary-hover sm:w-fit"
         >
           Empezar recomendador
         </button>
@@ -116,7 +116,7 @@ export function FirstCarAdvisorClient() {
           <button
             type="button"
             onClick={goBack}
-            className="cursor-pointer text-sm font-semibold text-primary transition-opacity hover:opacity-80"
+            className="cursor-pointer text-sm font-semibold text-foreground underline decoration-primary decoration-2 underline-offset-4 transition-colors hover:decoration-foreground"
           >
             {questionIndex === 0 ? "Cancelar" : "Atrás"}
           </button>
@@ -180,7 +180,7 @@ export function FirstCarAdvisorClient() {
           <button
             type="button"
             onClick={restart}
-            className="mt-4 cursor-pointer text-sm font-semibold text-primary transition-opacity hover:opacity-80"
+            className="mt-4 cursor-pointer text-sm font-semibold text-foreground underline decoration-primary decoration-2 underline-offset-4 transition-colors hover:decoration-foreground"
           >
             Volver a hacer el cuestionario
           </button>
@@ -215,7 +215,7 @@ export function FirstCarAdvisorClient() {
                 key={item}
                 className="flex items-start gap-2 text-sm text-muted-foreground"
               >
-                <span className="mt-0.5 text-primary" aria-hidden>
+                <span className="mt-0.5 font-bold text-foreground" aria-hidden>
                   ✓
                 </span>
                 {item}
@@ -225,7 +225,7 @@ export function FirstCarAdvisorClient() {
           <p className="mt-4 text-sm text-muted-foreground">
             <a
               href="#checklist"
-              className="cursor-pointer font-semibold text-primary transition-opacity hover:opacity-80"
+              className="cursor-pointer font-semibold text-foreground underline decoration-primary decoration-2 underline-offset-4 transition-colors hover:decoration-foreground"
             >
               Ver checklist completa ↓
             </a>
@@ -238,14 +238,14 @@ export function FirstCarAdvisorClient() {
             onClick={() =>
               trackFirstCarCtaClicked({ source: "quiz_result" })
             }
-            className="inline-flex min-h-11 w-full cursor-pointer items-center justify-center rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground transition-opacity hover:bg-primary-hover sm:w-auto"
+            className="inline-flex min-h-11 w-full cursor-pointer items-center justify-center rounded-control border border-primary-hover bg-primary px-5 text-sm font-bold text-primary-foreground transition-opacity hover:bg-primary-hover sm:w-auto"
           >
             Revisar un anuncio (próximamente)
           </a>
           <button
             type="button"
             onClick={restart}
-            className="inline-flex min-h-11 w-full cursor-pointer items-center justify-center rounded-full border border-border bg-surface px-5 text-sm font-semibold text-foreground transition-colors hover:border-foreground/30 hover:bg-muted/30 sm:w-auto"
+            className="inline-flex min-h-11 w-full cursor-pointer items-center justify-center rounded-control border border-foreground bg-surface px-5 text-sm font-bold text-foreground transition-colors hover:border-foreground/30 hover:bg-muted/30 sm:w-auto"
           >
             Repetir cuestionario
           </button>
