@@ -29,7 +29,15 @@ export default function CuantosFallosPage() {
         </>
       }
       beforeContent={<GuideExamFacts />}
-      ctas={[{ href: "/test", label: "Hacer simulacro de 30 preguntas" }]}
+      ctas={[
+        { href: "/test", label: "Hacer simulacro de 30 preguntas" },
+        {
+          href: "/temas/prioridad",
+          label: "Practicar 10 preguntas de prioridad",
+          variant: "secondary",
+        },
+      ]}
+      analyticsSlug="cuantos-fallos-examen-teorico"
       relatedGuides={getRelatedGuides("cuantos-fallos-examen-teorico")}
     >
       <h2>30 preguntas, máximo 3 fallos</h2>
@@ -57,8 +65,11 @@ export default function CuantosFallosPage() {
       <h2>Cómo bajar el número de fallos</h2>
       <p>
         Las dos palancas más útiles son repasar tus errores y reforzar los temas
-        más flojos: señales, prioridad, velocidades o maniobras. Una buena rutina
-        es alternar simulacros con sesiones cortas por tema en{" "}
+        más flojos: <Link href="/test-senales">señales</Link>,{" "}
+        <Link href="/test-prioridad">prioridad</Link>,{" "}
+        <Link href="/test-velocidad">velocidades</Link> o{" "}
+        <Link href="/test-maniobras">maniobras</Link>. Una buena rutina es
+        alternar simulacros con sesiones cortas por tema en{" "}
         <Link href="/temas">tests por tema</Link>.
       </p>
 

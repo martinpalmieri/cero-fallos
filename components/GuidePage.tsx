@@ -2,6 +2,8 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { PracticeCta } from "@/components/content/PracticeCta";
 import { GuideRelatedGuides } from "@/components/guide/GuideRelatedGuides";
+import { SeoTrackedLink } from "@/components/SeoTrackedLink";
+import { TrackSeoLanding } from "@/components/TrackSeoLanding";
 import type { GuideMeta } from "@/lib/guides/catalog";
 import { buttonClass } from "@/lib/ui/buttonClasses";
 
@@ -24,7 +26,17 @@ type GuidePageProps = {
   relatedGuides?: GuideMeta[];
   /** When true, append the standard practice CTA after the article. */
   showPracticeCta?: boolean;
+  /** Guide slug used for SEO landing analytics. */
+  analyticsSlug?: string;
 };
+
+function guideGrowthIntent(
+  href: string,
+): "full_test" | "topic_practice" | undefined {
+  if (href === "/test") return "full_test";
+  if (href.startsWith("/temas/")) return "topic_practice";
+  return undefined;
+}
 
 export function GuidePage({
   title,
@@ -36,9 +48,13 @@ export function GuidePage({
   beforeContent,
   relatedGuides,
   showPracticeCta = true,
+  analyticsSlug,
 }: GuidePageProps) {
   return (
     <main className="flex flex-1 flex-col">
+      {analyticsSlug ? (
+        <TrackSeoLanding pageType="guide" slug={analyticsSlug} />
+      ) : null}
       <article className={articleClass}>
         <nav
           className="mb-6 flex flex-wrap items-center gap-2 text-sm text-muted-foreground"
@@ -89,19 +105,37 @@ export function GuidePage({
 
         {ctas && ctas.length > 0 ? (
           <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
-            {ctas.map((cta) => (
-              <Link
-                key={cta.href}
-                href={cta.href}
-                className={buttonClass({
-                  variant:
-                    cta.variant === "secondary" ? "secondary" : "primary",
-                  size: "lg",
-                })}
-              >
-                {cta.label}
-              </Link>
-            ))}
+            {ctas.map((cta) =>
+              analyticsSlug ? (
+                <SeoTrackedLink
+                  key={cta.href}
+                  href={cta.href}
+                  page={analyticsSlug}
+                  position="footer"
+                  pageType="guide"
+                  growthIntent={guideGrowthIntent(cta.href)}
+                  className={buttonClass({
+                    variant:
+                      cta.variant === "secondary" ? "secondary" : "primary",
+                    size: "lg",
+                  })}
+                >
+                  {cta.label}
+                </SeoTrackedLink>
+              ) : (
+                <Link
+                  key={cta.href}
+                  href={cta.href}
+                  className={buttonClass({
+                    variant:
+                      cta.variant === "secondary" ? "secondary" : "primary",
+                    size: "lg",
+                  })}
+                >
+                  {cta.label}
+                </Link>
+              ),
+            )}
           </div>
         ) : showPracticeCta ? (
           <div className="mt-10 flex flex-col gap-3">

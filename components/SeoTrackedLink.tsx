@@ -3,16 +3,21 @@
 import Link from "next/link";
 import {
   trackSeoCtaClicked,
+  trackSeoToFullTestClicked,
+  trackSeoToTopicPracticeClicked,
   type SeoCtaPosition,
+  type SeoLandingPageType,
 } from "@/lib/analytics/events";
-import type { SeoCtaTarget } from "@/lib/seo/permisoBPages";
 
 type SeoTrackedLinkProps = {
-  href: SeoCtaTarget;
+  href: string;
   page: string;
-  position: SeoCtaPosition;
+  position: SeoCtaPosition | string;
   className?: string;
   children: React.ReactNode;
+  pageType?: SeoLandingPageType;
+  topic?: string;
+  growthIntent?: "full_test" | "topic_practice";
 };
 
 export function SeoTrackedLink({
@@ -21,18 +26,28 @@ export function SeoTrackedLink({
   position,
   className,
   children,
+  pageType,
+  topic,
+  growthIntent,
 }: SeoTrackedLinkProps) {
   return (
     <Link
       href={href}
       className={className}
-      onClick={() =>
+      onClick={() => {
         trackSeoCtaClicked({
           page,
           target: href,
           position,
-        })
-      }
+        });
+        if (!pageType || !growthIntent) return;
+        const payload = { page_type: pageType, slug: page, topic };
+        if (growthIntent === "full_test") {
+          trackSeoToFullTestClicked(payload);
+          return;
+        }
+        trackSeoToTopicPracticeClicked(payload);
+      }}
     >
       {children}
     </Link>

@@ -343,7 +343,8 @@ export type ShareSource =
   | "exam"
   | "game"
   | "mistakes"
-  | "homepage";
+  | "homepage"
+  | "challenge";
 
 export type ShareTarget = ShareSource;
 
@@ -404,6 +405,7 @@ export type PwaInstallMode = "native_prompt" | "ios_hint";
 
 export type PwaInstallPromptSource =
   | "practice_summary"
+  | "exam_summary"
   | "mistakes_summary"
   | "manual";
 
@@ -445,4 +447,85 @@ export function trackServiceWorkerRegistered(): void {
 
 export function trackServiceWorkerRegistrationFailed(): void {
   trackEvent("service_worker_registration_failed");
+}
+
+export type SeoLandingPageType = "topic" | "question" | "guide" | "data";
+
+export type SeoLandingProperties = {
+  page_type: SeoLandingPageType;
+  slug: string;
+  topic?: string;
+};
+
+export function trackSeoLandingViewed(args: SeoLandingProperties): void {
+  trackEvent("seo_landing_viewed", args);
+}
+
+export function trackSeoMiniTestStarted(args: SeoLandingProperties): void {
+  trackEvent("seo_mini_test_started", args);
+}
+
+export function trackSeoMiniTestCompleted(
+  args: SeoLandingProperties & { total: number; correct: number },
+): void {
+  trackEvent("seo_mini_test_completed", args);
+}
+
+export function trackSeoToFullTestClicked(args: SeoLandingProperties): void {
+  trackEvent("seo_to_full_test_clicked", args);
+}
+
+export function trackSeoToTopicPracticeClicked(args: SeoLandingProperties): void {
+  trackEvent("seo_to_topic_practice_clicked", args);
+}
+
+export function trackChallengeCreated(args: {
+  total: number;
+  wrong: number;
+  passed: boolean;
+  origin: "exam" | "challenge";
+}): void {
+  trackEvent("challenge_created", args);
+}
+
+export function trackChallengeLandingViewed(args: {
+  total: number;
+  challenger_wrong: number;
+}): void {
+  trackEvent("challenge_landing_viewed", args);
+}
+
+export function trackChallengeTestStarted(args: { total: number }): void {
+  trackEvent("challenge_test_started", args);
+}
+
+export function trackChallengeTestCompleted(args: {
+  total: number;
+  wrong: number;
+  passed: boolean;
+  beat_challenge: boolean;
+}): void {
+  trackEvent("challenge_test_completed", args);
+}
+
+export function trackPwaInstallPromptAvailable(args: {
+  source: PwaInstallPromptSource;
+  platform: PwaPlatform;
+  mode: PwaInstallMode;
+}): void {
+  trackEvent("pwa_install_prompt_available", args);
+}
+
+export function trackPwaInstallCtaClicked(args: {
+  source: PwaInstallPromptSource | string;
+  platform: PwaPlatform | string;
+  mode: PwaInstallMode | string;
+}): void {
+  trackEvent("pwa_install_cta_clicked", args);
+}
+
+export function trackPwaInstallCompleted(args: {
+  platform: PwaPlatform | string;
+}): void {
+  trackEvent("pwa_install_completed", args);
 }

@@ -43,10 +43,12 @@ export const TEST_FINISH_LINKS: InternalLinksBlock = {
 export const TEMAS_RESOURCES_LINKS: InternalLinksBlock = {
   heading: "Recursos para preparar el teórico",
   links: [
+    { href: "/test-senales", label: "Test de señales" },
+    { href: "/test-prioridad", label: "Test de prioridad" },
+    { href: "/test-velocidad", label: "Test de velocidad" },
     { href: "/preguntas-examen-permiso-b", label: "Preguntas examen permiso B" },
     { href: "/examen-dgt", label: "Examen DGT" },
     { href: "/permiso-b", label: "Permiso B" },
-    { href: "/test-permiso-b", label: "Test permiso B" },
   ],
 };
 

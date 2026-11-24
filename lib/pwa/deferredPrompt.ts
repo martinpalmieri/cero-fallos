@@ -5,6 +5,18 @@ export type BeforeInstallPromptEvent = Event & {
 
 let deferredPrompt: BeforeInstallPromptEvent | null = null;
 let listenerAttached = false;
+const listeners = new Set<() => void>();
+
+function notifyInstallPromptListeners(): void {
+  for (const listener of listeners) listener();
+}
+
+export function subscribeInstallPrompt(listener: () => void): () => void {
+  listeners.add(listener);
+  return () => {
+    listeners.delete(listener);
+  };
+}
 
 export function getDeferredInstallPrompt(): BeforeInstallPromptEvent | null {
   return deferredPrompt;
@@ -22,9 +34,11 @@ export function ensureDeferredInstallPromptListener(): void {
   window.addEventListener("beforeinstallprompt", (event) => {
     event.preventDefault();
     deferredPrompt = event as BeforeInstallPromptEvent;
+    notifyInstallPromptListeners();
   });
 
   window.addEventListener("appinstalled", () => {
     deferredPrompt = null;
+    notifyInstallPromptListeners();
   });
 }

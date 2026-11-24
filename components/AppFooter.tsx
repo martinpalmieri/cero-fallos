@@ -11,6 +11,9 @@ const linkGroups = [
     title: "Practicar",
     links: withoutJugarLink([
       { href: "/test", label: "Simulacro" },
+      { href: "/test-senales", label: "Test de señales" },
+      { href: "/test-prioridad", label: "Test de prioridad" },
+      { href: "/test-velocidad", label: "Test de velocidad" },
       { href: "/practice", label: "Práctica rápida" },
       { href: "/temas", label: "Temas" },
       { href: "/mistakes", label: "Repasar fallos" },
@@ -78,7 +81,7 @@ export function AppFooter() {
                   <li key={link.href}>
                     <Link
                       href={link.href}
-                      className={`inline-flex min-h-10 items-center rounded-sm text-sm text-muted-foreground transition-colors hover:text-foreground hover:underline hover:underline-offset-4 ${focusRingClass}`}
+                      className={`inline-flex min-h-11 items-center rounded-sm text-sm text-muted-foreground transition-colors hover:text-foreground hover:underline hover:underline-offset-4 ${focusRingClass}`}
                     >
                       {link.label}
                     </Link>

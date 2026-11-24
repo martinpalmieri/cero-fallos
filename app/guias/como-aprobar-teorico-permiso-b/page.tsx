@@ -30,9 +30,10 @@ export default function ComoAprobarTeoricoPage() {
       }
       beforeContent={<GuideExamFacts />}
       ctas={[
-        { href: "/practice", label: "Practicar preguntas" },
+        { href: "/temas/senales", label: "Practicar 10 preguntas de señales" },
         { href: "/test", label: "Hacer simulacro", variant: "secondary" },
       ]}
+      analyticsSlug="como-aprobar-teorico-permiso-b"
       relatedGuides={getRelatedGuides("como-aprobar-teorico-permiso-b")}
     >
       <h2>La clave es practicar tests, no solo leer teoría</h2>
@@ -64,10 +65,13 @@ export default function ComoAprobarTeoricoPage() {
       <h2>Estudia por temas débiles</h2>
       <p>
         En vez de repasar todo cada día, identifica los temas en los que más
-        fallas: señales, prioridad, velocidades, documentación, maniobras,
-        luces, alcohol y drogas. Dedica sesiones cortas a esos temas concretos.
-        Tienes <Link href="/temas">tests por tema</Link> para hacerlo de forma
-        dirigida.
+        fallas: <Link href="/test-senales">señales</Link>,{" "}
+        <Link href="/test-prioridad">prioridad</Link>,{" "}
+        <Link href="/test-velocidad">velocidades</Link>, documentación,{" "}
+        <Link href="/test-maniobras">maniobras</Link>,{" "}
+        <Link href="/test-luces">luces</Link>, alcohol y drogas. Dedica sesiones
+        cortas a esos temas concretos. Tienes{" "}
+        <Link href="/temas">tests por tema</Link> para hacerlo de forma dirigida.
       </p>
 
       <h2>No te presentes por un solo buen resultado</h2>

@@ -7,12 +7,14 @@ import {
   trackServiceWorkerRegistrationFailed,
 } from "@/lib/analytics/events";
 import { ensureDeferredInstallPromptListener } from "@/lib/pwa/deferredPrompt";
+import { recordVisit } from "@/lib/pwa/installPromptState";
 import { getPwaDisplayMode } from "@/lib/pwa/platform";
 
 const PWA_LAUNCHED_KEY = "cero-fallos:pwa-launched-tracked";
 
 export function PwaRegister() {
   useEffect(() => {
+    recordVisit();
     ensureDeferredInstallPromptListener();
 
     if (isStandaloneSession()) {
