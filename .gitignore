@@ -48,3 +48,11 @@ docs/sources/private/
 
 # local design brief extracts (not product code)
 _redesign_package/
+
+# Local Supabase CLI metadata
+supabase/.temp/
+
+# Synthetic browser acceptance output (never session traces)
+/test-results/
+/playwright-report/
+/acceptance-artifacts/

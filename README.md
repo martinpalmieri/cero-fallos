@@ -125,3 +125,11 @@ notes are sent.
 - Persistencia de intentos y progreso (Supabase).
 - Panel de administración para revisar y publicar preguntas (`draft` → `reviewed` → `published`).
 - Modo estudio por tema y modo "preguntas más falladas".
+
+### Mi carnet accounts (slice 01)
+
+Voluntary accounts, OTP sign-in and privacy lifecycle are staged behind a server signup flag. Existing practice remains anonymous. See [the accounts runbook](docs/mi-carnet-accounts.md) for env names, required Auth settings, migration, local RLS checks, privacy/SMTP release gates and rollback. Public registration must remain disabled until all listed gates pass.
+
+### Mi carnet private tracker (slice 02 v2)
+
+Local implementation behind `MI_CARNET_ENABLED=false` and a database rollout gate that also defaults closed. No public sharing or observatory. See [tracker implementation and release checks](docs/mi-carnet-tracker.md). Keep public registration disabled until the separate [accounts prerequisites](docs/mi-carnet-accounts.md) pass.

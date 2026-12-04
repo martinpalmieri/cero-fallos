@@ -1,4 +1,5 @@
 import posthog from "posthog-js";
+import { isAccountPath } from "@/lib/accounts/paths";
 
 type AnalyticsProperties = Record<
   string,
@@ -20,7 +21,7 @@ function cleanProperties(properties?: AnalyticsProperties) {
 }
 
 export function trackEvent(name: string, properties?: AnalyticsProperties) {
-  if (!isBrowser) return;
+  if (!isBrowser || isAccountPath(window.location.pathname)) return;
 
   const cleaned = cleanProperties(properties);
 

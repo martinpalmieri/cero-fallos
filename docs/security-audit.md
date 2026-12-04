@@ -110,3 +110,35 @@ All were absent in the final full and production audit.
 - `sharp`: `GHSA-f88m-g3jw-g9cj`, `GHSA-rgj7-g3m4-5g8c`, `GHSA-wq5f-xc86-pv6w`
 - `source-map-js`: `GHSA-68fv-2mgg-jv7q`
 - `zod`: `GHSA-mrhx-c7xc-m3w5`
+
+## Mi carnet accounts follow-up — 2026-12-04
+
+Local implementation after `3d998b7`; not deployed. Detailed contracts, evidence, migration sequence, retention proposals and rollback: [accounts runbook](mi-carnet-accounts.md).
+
+Applied `skills/tdd.md`, Supabase skill and AGENTS.md API/rate-limit, production-risk, server/client, analytics and data-access checklists. Checked new credentials boundaries, strict input schemas, origin enforcement, public-write throttles, generic error handling, explicit ownership, missing profiles, immutable audit fields, stale JWT/deletion handling, PWA response caching, client bundle and anonymous study regressions. No changes to question visibility/scoring or report fallback; no personal/free-text analytics, HTML rendering, new question dataset imports or unnecessary storage.
+
+High findings fixed in source: service-worker navigation/RSC caching now excludes accounts and private/no-store responses, old cache version invalidated; SSR refresh cookies preserved with private headers; owner-only profiles with explicit grants and no direct client writes; deletion marks access blocked before provider operations. Privileged initialization/export/delete derive identity from verified Auth, never metadata or submitted UID. Wrong-origin requests fail before Auth/storage. All account analytics suppressed, including PWA event calls.
+
+High release blockers: actual RLS/grant/Auth verification unavailable; no Docker for local replay or Data API adversarial test; SMTP/non-team delivery and direct Supabase signup disablement unverified; incomplete production privacy mailbox/provider/retention review. Keep signup false. The application flag requires Supabase public signup disabled so direct Auth calls cannot bypass it. Unverified accounts created by the controlled admin path need an approved 24-hour cleanup workflow before launch. No production settings modified.
+
+Medium residuals: in-memory limits are per-instance; distributed limits still need verification. Real authenticated multi-tab, account switch, offline/cache upgrade and 360–430 px acceptance are pending. Generic Supabase JWTs outlive logout until token expiry; active-profile RLS additionally blocks pending/deleted accounts. Future tables must reuse active-profile ownership, and export/deletion coverage must expand with each slice. Backup/log retention proposals are not verified settings. No claim of immediate backup deletion.
+
+Low/deferred: account success metrics await a consent-aware analytics gate. Existing Phaser Webpack warnings are unrelated to this slice. Standard Turbopack build blocked by worker port permissions; fallback Webpack production build passes, but normal CI remains required.
+
+Evidence: 40 automated tests, lint, typecheck and structural audit pass. Existing production HTTP regression smoke passes against fallback build; synthetic privileged marker absent in static assets. Gitleaks scanned 55 accessible commits plus current source snapshot with no findings. Full dependency audit and open GitHub security alert checks returned no findings. Hosted table metadata timed out; advisor tool reported hibernation; no automatic infrastructure recovery attempted. Normal build and live integration are explicitly not claimed to pass. No manual key rotation indicated by these checks. Review the announced December 15 Next.js security release before a later public launch.
+
+## Private tracker v2 follow-up — 2026-12-04
+
+Local slice 02; no hosted changes or deployment. Applied repository TDD, Supabase and Postgres skills, plus API/rate-limit, production-risk, server/client, analytics and data-access checklists. Detailed model/limits, evidence and acceptance: [tracker runbook](mi-carnet-tracker.md).
+
+Checked: additive schema and grants, parent ownership/cascade, active-profile RLS, immutable owner, invoker RPC, direct REST rollout gate, strict request and document schemas, bounded input/rate limit, generic errors, cross-device revisions/idempotency, coverage invalidation, no double counting, export across historical journeys, private cache/session boundary and anonymous practice. No changes to question visibility/scoring or report fallback. No private tracker analytics, localStorage, uploads, HTML rendering or new JS dependency.
+
+High fixes in source: DB validation denies mismatched school/payment/service links and summary/detail overlap; atomic updates use row locks and revision checks; DB and app rollout both default closed. Ordinary reads/writes never use service role. Existing lifecycle export explicitly scopes its privileged read to the verified owner on every page and handles the not-yet-migrated installation safely. Auth deletion cascades all embedded records through the profile FK.
+
+High release blockers: real pg_jsonschema + Supabase Auth/Data API migration/RLS tests and generated type reconciliation have not run (Docker unavailable); production authentication/mailbox and original slice 01 prerequisites remain open. Supplemental PostgreSQL tests passed but deliberately stubbed JSON Schema and Auth infrastructure; they are not full Supabase acceptance. No claim that production is ready.
+
+Medium residuals: authenticated phone/laptop, 320px/keyboard/screen-reader, account-switch and PWA/offline acceptance pending; in-memory throttling is per-instance; full owner history rendering may need UI pagination for unusually large accounts. Aggregate documents are bounded to 512 KiB with per-array limits; future public queries require a separately reviewed extraction design. No production recovery, key rotation or settings change was attempted.
+
+Low/deferred: analytics success events await a consent-aware gate. Typed database contract is handwritten pending CLI generation. No observatory or community consent mechanism implemented.
+
+Validation evidence for this slice: 53 tests passed (25 pure/domain + 28 route/lifecycle), `pnpm lint`, `pnpm typecheck`, `pnpm security:audit` and `git diff --check` passed. Full `pnpm audit` returned no known vulnerabilities; Gitleaks scanned the current tracked and untracked source snapshot with no findings. Isolated PostgreSQL checks passed with the limitation above, and the temporary server was stopped. `pnpm build` remains blocked by local Turbopack worker-port EPERM; `pnpm exec next build --webpack` passed with pre-existing Phaser warnings. Production HTTP smoke passed for public study/content routes, question visibility/report fallback, private no-store headers and closed tracker API. Normal CI and authenticated browser acceptance remain required.

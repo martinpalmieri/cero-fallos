@@ -3,6 +3,7 @@
 import { usePathname } from "next/navigation";
 import posthog from "posthog-js";
 import { useEffect } from "react";
+import { isAccountPath } from "@/lib/accounts/paths";
 import { trackPageView } from "@/lib/analytics/events";
 
 const posthogKey =
@@ -13,7 +14,7 @@ export function PostHogProvider({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
 
   useEffect(() => {
-    if (!posthogKey || posthog.__loaded) return;
+    if (!posthogKey || posthog.__loaded || isAccountPath(pathname)) return;
 
     const host =
       process.env.NEXT_PUBLIC_POSTHOG_HOST ?? "https://eu.i.posthog.com";
@@ -31,10 +32,10 @@ export function PostHogProvider({ children }: { children: React.ReactNode }) {
         }
       },
     });
-  }, []);
+  }, [pathname]);
 
   useEffect(() => {
-    if (!pathname) return;
+    if (!pathname || isAccountPath(pathname)) return;
     trackPageView({ pathname });
   }, [pathname]);
 

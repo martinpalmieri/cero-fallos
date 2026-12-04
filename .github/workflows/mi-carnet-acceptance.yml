@@ -1,0 +1,69 @@
+name: Mi carnet acceptance
+on:
+  push:
+    branches: [codex/mi-carnet-acceptance]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: mi-carnet-acceptance-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  acceptance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      NEXT_TELEMETRY_DISABLED: '1'
+      NEXT_PUBLIC_POSTHOG_KEY: ''
+      NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN: ''
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm install --global pnpm@11.22.0
+      - run: pnpm install --frozen-lockfile
+      - name: Start isolated Supabase (no hosted credentials)
+        run: |
+          pnpm dlx supabase@3.5.0 start -x studio,edge-runtime,logflare,vector,supavisor,imgproxy > "$RUNNER_TEMP/supabase-start.log" 2>&1 || { tail -60 "$RUNNER_TEMP/supabase-start.log"; exit 1; }
+          pnpm dlx supabase@3.5.0 status -o env > "$RUNNER_TEMP/supabase.env"
+          node scripts/acceptance/export-env.mjs "$RUNNER_TEMP/supabase.env"
+      - name: Replay migrations with real pg_jsonschema
+        run: |
+          pnpm dlx supabase@3.5.0 db reset --no-seed
+          psql 'postgresql://postgres:postgres@127.0.0.1:54322/postgres' -v ON_ERROR_STOP=1 -c "select extname, extversion from pg_extension where extname='pg_jsonschema';"
+          psql 'postgresql://postgres:postgres@127.0.0.1:54322/postgres' -v ON_ERROR_STOP=1 -c "do \$\$ begin if extensions.jsonb_matches_schema('{\"type\":\"string\"}', '123'::jsonb) then raise exception 'JSON Schema enforcement failed'; end if; end \$\$;"
+      - name: Real Auth and RLS integration
+        run: |
+          node scripts/test-account-rls.mjs
+          node --experimental-strip-types scripts/test-tracker-rls.mjs
+      - name: Generate database types
+        run: |
+          mkdir -p acceptance-artifacts
+          pnpm dlx supabase@3.5.0 gen types typescript --schema public > acceptance-artifacts/database.generated.ts
+      - name: Code checks and standard Turbopack build
+        run: |
+          pnpm lint
+          pnpm test
+          pnpm typecheck
+          pnpm security:audit
+          pnpm build
+      - name: Authenticated desktop and responsive browser acceptance
+        run: |
+          pnpm exec playwright install --with-deps chromium webkit
+          pnpm exec playwright test
+      - name: Public regression smoke
+        run: node scripts/security-smoke.mjs
+      - name: Upload safe evidence only
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: mi-carnet-acceptance-${{ github.sha }}
+          path: acceptance-artifacts/
+          retention-days: 7
+          if-no-files-found: ignore
+      - name: Destroy isolated stack
+        if: always()
+        run: pnpm dlx supabase@3.5.0 stop --no-backup
