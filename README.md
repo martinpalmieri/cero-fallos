@@ -6,6 +6,8 @@ Esta primera iteración deja lista la base técnica: un banco de preguntas en JS
 
 ## Empezar
 
+Usa Node 22 y pnpm 11.22.0 (`packageManager`). `pnpm-lock.yaml` es el único lockfile; Vercel y CI usan `pnpm install --frozen-lockfile`.
+
 ```bash
 pnpm install
 pnpm dev
@@ -86,7 +88,7 @@ produzca un simulacro distinto.
 
 Los reportes se envían a `/api/question-reports`. Requieren las variables de entorno anteriores; si faltan o Supabase no responde, la API falla y el cliente guarda una copia en `localStorage` de ese navegador. Esa copia **no se reenvía sola** cuando Supabase vuelve: sirve para `/dev/reports` en el mismo dispositivo. El usuario debe intentar el aviso otra vez.
 
-Comprueba la configuración en producción con `/api/health`.
+`/api/health` solo comprueba que la app responde; no publica configuración de servicios. Revisa las variables de reportes en el panel privado de Vercel.
 
 ## Analytics
 

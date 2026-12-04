@@ -1,6 +1,6 @@
+import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { LocalReportsClient } from "@/components/LocalReportsClient";
-import { getAllQuestions } from "@/lib/questions/loadQuestions";
 import { getTopicLabel } from "@/lib/questions/topics";
 
 export const metadata: Metadata = {
@@ -14,7 +14,9 @@ export const metadata: Metadata = {
 const containerClass =
   "mx-auto w-full max-w-6xl px-4 py-6 sm:px-6 lg:px-8";
 
-export default function DevReportsPage() {
+export default async function DevReportsPage() {
+  if (process.env.NODE_ENV !== "development") notFound();
+  const { getAllQuestions } = await import("@/lib/questions/loadQuestions");
   const allQuestions = getAllQuestions();
   const questionRefs = allQuestions.map((question) => ({
     id: question.id,
