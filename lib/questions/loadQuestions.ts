@@ -24,3 +24,10 @@ export function getPublishedQuestions(): readonly Question[] {
     (q) => q.status === "published" || q.status === "draft",
   );
 }
+
+// One server lookup index; visibility is exactly the existing public contract.
+let publicIndex: ReadonlyMap<string, Question> | undefined;
+export function getPublishedQuestionById(id: string): Question | undefined {
+  publicIndex ??= new Map(getPublishedQuestions().map((question) => [question.id, question]));
+  return publicIndex.get(id);
+}

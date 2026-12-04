@@ -139,7 +139,7 @@ export function QuestionTrustPanel({
 
     const trimmedNote = trimmedValue ? trimmedValue : undefined;
     const pageUrl =
-      typeof window !== "undefined" ? window.location.href : undefined;
+      typeof window !== "undefined" ? window.location.pathname : undefined;
 
     const result = await submitQuestionReport({
       questionId,

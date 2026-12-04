@@ -6,3 +6,8 @@ allowBuilds:
 ignoredBuiltDependencies:
   - sharp
   - unrs-resolver
+# Babel's ^4.24.0 range permits this patch, but pnpm retains 4.28.2 even after
+# update --depth Infinity/dedupe. Remove once parent resolution stays patched.
+# GHSA-c83g-rgw3-j3cx / GHSA-73wf-gq98-2v4g; reviewed 2026-12-04.
+overrides:
+  'browserslist@<4.28.7': '4.29.6'

@@ -175,23 +175,14 @@ export function GET() {
                     properties: {
                       ok: { type: "boolean" },
                       app: { type: "string" },
-                      supabaseConfigured: { type: "boolean" },
-                      reportsConfigured: { type: "boolean" },
                     },
-                    required: [
-                      "ok",
-                      "app",
-                      "supabaseConfigured",
-                      "reportsConfigured",
-                    ],
+                    required: ["ok", "app"],
                   },
                   examples: {
                     ok: {
                       value: {
                         ok: true,
                         app: "Cero Fallos",
-                        supabaseConfigured: true,
-                        reportsConfigured: true,
                       },
                     },
                   },

@@ -1,39 +1,112 @@
 # Security audit — Cero Fallos
 
-Last updated: 2026-11-24
+Last checked: 2026-12-04. Baseline: `9973fde5c5d8360a6ddae8766e91dcc286e3da98`.
+Branch: `codex/security-hardening`. **Not deployed to production.** PR #13 automatically triggered a successful Vercel preview; this does not establish that production is patched.
 
-## Checked areas
+## Approach and production risk checklist
 
-- API routes (`/api/question-reports`, `/api/questions/by-ids`, `/api/health`)
-- Env variable handling (`lib/env.ts`, `.env.example`)
-- Supabase service-role usage (server-only; `import "server-only"`)
-- Client/server boundaries for admin Supabase clients
-- Question visibility (`getPublishedQuestions()` vs `getAllQuestions()`)
-- Analytics payloads (no free-text report notes; `$pageview` sends pathname only; `seo_cta_clicked` with page slug, target path, position only; `question_reported` now includes coarse `saved: remote | local`)
-- Static SEO landing pages (no new API routes; no question data exposure)
-- Public write/read API input validation and rate limiting
-- Homepage / client bundle data loading after the Option B redesign
-- Challenge links (`/reto/[id]`): stateless token, no account, no stored personal data
-- New analytics events for SEO landings, challenges, and PWA install timing
+Applied `skills/tdd.md`, AGENTS.md security, production-risk, API/rate-limit, server/client boundary and data-access checklists, plus the Supabase skill. Changes target dependencies, defensive API boundaries, bounded throttling and prevention. Existing public draft/published visibility, scoring, anonymous study, challenge format, UI copy/layout, analytics event shapes and PWA logic are preserved.
 
-## Fixed
+Checked: tracked/historical secrets and env files; server-only service-role boundary; source RLS policies and live policy access; input validation and public writes; generic errors without submitted/provider text; dataset loading and cached public lookup; analytics payloads and rendered notes; no new auth/admin/upload/payment capability; no new runtime dependency. Mobile layout code is unchanged; device-level acceptance remains pending.
 
-- Reduced `/mistakes` client payload by resolving failed question IDs through `/api/questions/by-ids` instead of sending the full published question set.
-- Question report UI no longer presents a local-storage fallback as a successful remote submit. Local copies are not retried; the copy now says the report was not sent and will not resend itself.
-- Homepage progress widget now receives only `{ id, topic }` readiness rows instead of serializing the full published question bank into the page HTML/client payload.
+## Evidence and disposition
 
-## Deferred / accepted risk
+| Finding / priority | Status | Change / evidence | Residual risk / owner action |
+| --- | --- | --- | --- |
+| P0 credential exposure | PASS within recorded coverage | Gitleaks 8.30.1, official binary checksum verified; history, source tree, historical SQLite dump, public PRs/comments and Actions logs: zero findings | Deleted/unreachable remote objects, forks/caches and expired artifacts cannot be certified |
+| P0 dependencies | PASS locally; deployment pending | Next 16.2.6 → 16.5.0; React/DOM 19.2.4 → 19.3.1; matching eslint-config-next; compatible security patches in pnpm lock | Deploy after review; recheck advisories and production version |
+| P1 report validation | PASS | Reports route and validation helper: public ID lookup, canonical source, bounded note/agent, same-origin path context; mocked storage tests | Service-role remains server-only; no new write credential/infrastructure |
+| P1 bounded bodies | PASS | `lib/http/readJsonBody.ts`: 32 KiB actual-byte limit, early Content-Length check, streamed cancellation, JSON media-type gate | Byte limit does not replace platform connection/time limits |
+| P1 rate limits | PASS per-instance; distributed BLOCKED | 5 reports / 60 lookups per 10 minutes; namespace isolation, 10,000 total bucket cap, incremental cleanup (32 entries/request), fail-closed overflow, Retry-After | Multi-instance bypass remains possible; see WAF checklist |
+| P1 ingress trust | PASS code; topology BLOCKED | Forwarded IP accepted only with server-side VERCEL=1, validated/canonicalized | Verify production/preview/custom-domain topology; other hosts share conservative unknown bucket |
+| P1 live Supabase policies | BLOCKED | Source migration enables RLS, creates no public policy. Project metadata reports ACTIVE_HEALTHY; two read-only metadata SQL requests timed out | Confirm live RLS, grants and policies; no project resume or DB writes performed |
+| P2 development reports | PASS production build | Development-only guard and lazy dataset import after guard; real HTTP 404 | This page contains browser-local reports, not remote report rows |
+| P2 health disclosure | PASS | Minimal `{ok, app}`; README/OpenAPI updated; HTTP 200 | Configuration health must be checked privately |
+| P2 secondary surfaces | PASS source/local checks | Existing bounded unsigned challenge tokens and OG; PostHog rewrite unchanged; nosniff/referrer headers added | CSP/framing policy deferred pending compatibility requirements |
+| P1 repository protections | PASS settings readback | Secret scanning/push protection/private reporting enabled; no secret alerts returned; Dependabot security updates already enabled | Recheck asynchronous scans; optional non-provider/validity detection not enabled |
+| P1 preventive CI | PASS local and hosted | Pinned actions/scanner, read-only permissions, full refs, redacted output, synthetic detector proof, frozen install/audits/lint/tests/typecheck/build/smoke | Required branch checks deferred until first reliable hosted run |
 
-- The free Supabase project used for question reports is paused. Until the owner resumes it, reports fall back to `localStorage` on that browser only and are not retried when Supabase returns. The API returns 503 when the service-role client cannot insert. Core study routes do not depend on Supabase.
+## Credential audit coverage
 
-## Manual actions required
+Full (non-shallow) local repository, all fetched branches and tags. `git fetch --all --tags` succeeded; `git rev-parse --is-shallow-repository` returned false. Gitleaks reported 53 commits with scanned patches (merges need not produce a patch). No real secret values are included in this report.
 
-- Resume the existing `cero-fallos` Supabase project if question reports should be collected remotely again. Do not recreate the project or upgrade the plan without an explicit decision. After resume, submit one test report and mark it dismissed.
+Initial refs: local `main`, `cursor/remove-legacy-home-components`, `cursor/topic-pages-and-challenges`, `codex/security-hardening`; origin `main`, `cursor/remove-legacy-home-components`, `cursor/topic-pages-and-challenges`, `codex/analyze-button-click-issue-in-chrome-emulator`, `codex/fix-mobile-responsiveness-for-juego-section`; origin HEAD and the accessible local Codex capture ref. No tags were present.
 
-## Notes
+Commands: `gitleaks git --log-opts=--all --redact=100 --max-archive-depth=2 .` and `gitleaks dir --redact=100 --max-archive-depth=2 <clean-source-tree>`. No broad allowlist or suppression was introduced. Directory snapshot includes all question data, scripts and new files; excludes local ignored build/dependency caches.
 
-- `/api/questions/by-ids` is read-only, input-limited (max 100 IDs, 80 chars each), returns only published/draft-public questions via `getPublishedQuestions()`, and is rate-limited to 60 requests per 10 minutes per IP (in-memory, best-effort on serverless).
-- `seo_cta_clicked` targets are site paths chosen in code (practice, test, temas, SEO pages, and the new topic/concept pages). Topic ids in analytics come from the question bank, not from free text.
-- `/reto/[id]` decodes a base64url payload of public question ids, a wrong-count, and a duration. It does not include which answers were chosen. Ids are checked against `getPublishedQuestions()` before the test starts. Invalid tokens 404. Challenges are `noindex` and are not in the sitemap. Share text and analytics do not include the token or free-text notes.
-- PWA install events send platform and prompt mode only. iOS cannot report a completed install. Chromium reports it via `appinstalled` or an accepted install prompt, and the client fires that completion once.
-- Breadcrumb JSON-LD on the new study pages is `JSON.stringify` of titles written in the repo, the same pattern as the existing SEO breadcrumbs. Challenge pages do not emit it.
+Historical filenames were reviewed for private env/key/certificate/PDF/dump/archive artifacts. The one historical `.pnpm-store/v11/index.db` blob (`7f9770bd25137067815560f9ef52a33e713f2b53`) is an 8 KiB SQLite database: one `package_index` table, zero rows. Opened offline using SQLite immutable mode and scanned its full SQL dump; zero findings. No accompanying historical WAL was found. Binary/archive detection is bounded, not a proof over all encodings.
+
+Public coverage: 12 accessible PR patches, open/closed issue and PR descriptions, issue/review comments, 11 downloadable Actions log archives (archive depth 2); all scanned with zero findings. No releases or Actions artifacts were present. Secret-scanning alerts were initially inaccessible because scanning was disabled; after enablement the alert list returned empty. Dependabot alerts were readable. Deleted remote refs/objects, expired logs/artifacts and external forks/caches remain outside coverage.
+
+Ignored local `.env.local` was separately scanned: two detections classified as local configuration (service credential) and an intentionally public PostHog project ingestion token. The actual local privileged credential had **zero exact matches across every accessible historical Git blob**. Public project URLs/ingestion tokens are not privileged credentials. No discovered credential was used to test access; no rotation/history rewrite is justified by these results alone. Temporary reports were kept outside Git with restricted directory permissions; the temporary copy of local env was removed.
+
+Synthetic detector proof: an initial sequential example token was ignored by scanner heuristics; replaced with a generated, never-issued high-entropy GitHub-format token outside Git. Scanner exited 1 with the fixture and 0 after removal. CI repeats this proof without printing the token or uploading results.
+
+## Dependency remediation
+
+Node 22.22.3; pnpm 11.22.0. Repository instructions/README already select pnpm. Prior deployed dashboard install settings could not be read; `packageManager`, Node engine, `.nvmrc`, `vercel.json` and CI now explicitly select pnpm/frozen installation, so the competing npm lockfile was removed. No claim is made about which lockfile an earlier deployment used.
+
+Before: full audit 6 critical / 33 high / 32 moderate / 10 low; production audit 5 critical / 19 high / 27 moderate / 10 low. After: full and production audits both **zero advisories**, exit 0. Counts are audit findings, not distinct exploitable vulnerabilities.
+
+Next 16.5.0 and React 19.3.1 stable registry tags and vendor releases were verified. The app uses `ImageResponse`, making the cited next/og advisory relevant to remediation; no exploit was attempted. Other affected paths include PostHog → DOMPurify/telemetry, Supabase → realtime/protobuf, Next → Sharp/PostCSS/Babel and ESLint tooling. Compatible parent/transitive updates resolve these paths. No force audit fix or unrelated major update was used.
+
+A **narrow** pnpm override selects Browserslist 4.29.6 only for vulnerable `<4.28.7` resolutions. Babel's `^4.24.0` range permits it; repeated update/dedupe retained 4.28.2. The patched tarball/version were independently checked. Remove this override when ordinary resolution stays patched; owner review at the next monthly dependency review. ESLint 9 emits an end-of-support warning; current audit is clean, and migration to ESLint 10 is deferred as an unrelated major change.
+
+## Verification
+
+- PASS: initial seven tests and lint. Initial sandbox build failed fetching Google Fonts; network-enabled patched build succeeded.
+- PASS: frozen installation, lint, test (22 tests: 16 helper/domain + 6 route tests), typecheck, production build, structural security audit, production dependency audit and full dependency audit.
+- PASS: byte/media/JSON limits; raw ID array cap before dedup; unknown/reference-only report rejection; canonical provenance; note rules; safe storage 503/500; no write on rejection; threshold/reset/namespaces/capacity/cleanup/IP handling/Retry-After.
+- PASS: production HTTP smoke for homepage, dynamic test/practice/topics/mistakes, SEO landing, robots/sitemap/manifest/offline/service-worker asset, valid challenge and OG, invalid challenge 404, dev reports 404, minimal health, public-only lookup and unavailable report storage. Synthetic service-key marker absent from `.next/static`.
+- PASS: desktop browser homepage and quick-practice answer feedback. Browser testing found an internal-hostname mismatch in report page-context validation; a failing route regression test reproduced it and now passes. The fix uses routed Host only for page-context validation (never authentication/outbound requests), and new clients send pathname only. Queries/fragments are discarded.
+- PASS: browser fallback recheck at 360 px; full 30-question exam completion at 430 px; saved mistakes loaded and review started. Clean isolated copy without local env/node_modules passed frozen install, lint, 22 tests, typecheck, structural audit and build.
+- PASS: development server `/dev/reports` returned 200 with its expected heading; production-build route returned 404.
+- PASS: [hosted Security workflow](https://github.com/martinpalmieri/cero-fallos/actions/runs/47330984831) on implementation commit `30e01ea`: full scans and synthetic detector proof, frozen install, both audits, structural audit, lint, 22 tests, typecheck, build and HTTP smoke. CodeQL and automatic Vercel preview build also passed on [PR #13](https://github.com/martinpalmieri/cero-fallos/pull/13).
+- BLOCKED / manual acceptance: physical-device coverage beyond the 360/430 px browser checks, offline navigation and actual install prompt on supported devices, analytics receipt in a nonproduction project. Analytics keys are disabled locally to avoid polluting production. Event payload code is unchanged; report notes never enter analytics.
+
+## Owner checklist and distributed limits
+
+- DONE: [GitHub security settings](https://github.com/martinpalmieri/cero-fallos/settings/security_analysis): secret scanning/push protection on, private reporting on, Dependabot security updates on. [Secret alerts](https://github.com/martinpalmieri/cero-fallos/security/secret-scanning) returned none. Weekly version updates for npm/pnpm and Actions are proposed in `.github/dependabot.yml`; no auto-merge.
+- PENDING: review [Dependabot alerts](https://github.com/martinpalmieri/cero-fallos/security/dependabot) after merging the patched lock. Configure required `Security / verify` only after successful hosted runs; retain sole-maintainer recovery access.
+- BLOCKED: live RLS/grants check in the existing [Supabase project](https://supabase.com/dashboard/project/abiogynllijyynitcuqr/database/tables). Metadata says active; SQL timed out. Verify RLS enabled, no anon/authenticated SELECT/INSERT/UPDATE/DELETE policy, and no unexpectedly permissive grants/definer helpers. Do not resume/recreate/upgrade the project just for this checklist.
+- BLOCKED: Vercel plan/allowances and firewall settings were not accessible. In the project's Firewall, check current free allowance and billing before adding rules. Prefer one rule for **POST /api/question-reports**, keyed by client IP, 5 requests/10 minutes with 429 blocking (no CAPTCHA). If a second free rule exists, use **POST /api/questions/by-ids**, 60/10 minutes. Confirm supported window granularity; do not silently substitute stricter limits. Scope rules to all project domains including direct deployment URLs. The bounded in-app limiter is the no-cost fallback and is explicitly not distributed.
+- PENDING: owner-approved preview validation of thresholds, reset/Retry-After and direct-URL coverage; no production load tests. Roll back a problematic WAF rule by disabling only that rule while retaining in-app validation/rate limits. Do not buy Redis/WAF features.
+- PENDING: review PR, authorize deployment, verify deployed commit/framework version, health/dev 404/study/challenge/SEO routes and analytics/PWA on production. No production deployment was initiated; opening PR #13 automatically triggered the existing Vercel preview integration.
+
+## Secondary review and accepted risks
+
+Source report migration enables RLS without public policies; service-role client and env modules retain `server-only`. Rendered local notes use React text nodes. No report rows were read and no real report was submitted. Public data paths retain `getPublishedQuestions()` or the index built exclusively from it; draft policy and stable IDs are unchanged.
+
+PostHog proxy remains unchanged: the SDK host is configurable, so default direct ingestion alone does not establish unused routes. Added `X-Content-Type-Options: nosniff` and `Referrer-Policy: strict-origin-when-cross-origin`. Production already returns HSTS; it was not duplicated. CSP/framing restrictions need a separate compatibility review rather than risking analytics/PWA/embed behavior.
+
+Challenges remain unsigned and fabricable; no leaderboard/reward exists. Existing token bounds (4,000 chars, 10–30 public IDs, bounded score/duration), invalid-token handling, no private fields, noindex/sitemap exclusion and dynamic rendering remain unchanged. No signing secret or account system was added.
+
+Contributor docs/question bank are retained. Historical public identifiers are not credentials; this audit is not a licensing opinion on every source. No source material was added or copied from commercial banks.
+
+## Maintenance
+
+Review weekly Dependabot PRs without auto-merge. Run frozen install, both audits, lint/tests/typecheck/build and structural audit on each PR. CI scans full fetched history and the tree with pinned Gitleaks, redacts output and uploads no reports. Monthly: verify settings/alerts, scanner/action releases/checksums, rate-limit metrics without persisting raw IPs, and outstanding owner items. For a confirmed exposed credential, privately notify the owner and coordinate revocation first; do not merely delete it or rewrite history automatically.
+
+References: [Next 16.5.0](https://github.com/vercel/next.js/releases/tag/v16.5.0), [React 19.3.1](https://github.com/react/react/releases/tag/v19.3.1), [next/og advisory](https://github.com/vercel/next.js/security/advisories/GHSA-vcvr-r3jv-pc5j), [Vercel request-header trust](https://vercel.com/docs/headers/request-headers), [WAF rate limiting](https://vercel.com/docs/vercel-firewall/vercel-waf/rate-limiting), [Supabase API keys](https://supabase.com/docs/guides/getting-started/api-keys), [Supabase RLS](https://supabase.com/docs/guides/database/postgres/row-level-security), [Dependabot options](https://docs.github.com/en/code-security/reference/supply-chain-security/dependabot-options-reference).
+
+## Resolved advisory IDs
+
+All were absent in the final full and production audit.
+
+- `@babel/core`: `GHSA-4x5r-pxfx-6jf8`
+- `@opentelemetry/core`: `GHSA-8988-4f7v-96qf`
+- `baseline-browser-mapping`: `GHSA-w5vr-8v7q-w6rv`
+- `brace-expansion`: `GHSA-3jxr-9vmj-r5cp`, `GHSA-6j4f-fj2g-mc7p`, `GHSA-mh99-v99m-4gvg`, `GHSA-q2hr-2g5m-vwhr`, `GHSA-qhr7-859c-m2p7`, `GHSA-rgw5-rvv9-x895`
+- `browserslist`: `GHSA-73wf-gq98-2v4g`, `GHSA-c83g-rgw3-j3cx`
+- `cross-spawn`: `GHSA-ghv9-86vm-4v8m`, `GHSA-m6qr-m48x-3xhh`
+- `dompurify`: `GHSA-55q2-fjhq-7xh7`, `GHSA-6688-9rhm-gjv2`, `GHSA-76mc-f452-cxcm`, `GHSA-c2j3-45gr-mqc4`, `GHSA-c6gr-qvv4-5v3f`, `GHSA-cg2g-xh64-v4q7`, `GHSA-cmwh-pvxp-8882`, `GHSA-gvmj-g25r-r7wr`, `GHSA-hpcv-96wg-7vj8`, `GHSA-hrxw-jjj6-2g2j`, `GHSA-mrv2-3pqr-j5jr`, `GHSA-qm7q-q8h9-jg8q`, `GHSA-r47g-fvhr-h676`, `GHSA-rp9w-3fw7-7cwq`, `GHSA-vxr8-fq34-vvx9`, `GHSA-x4vx-rjvf-j5p4`
+- `fflate`: `GHSA-px8p-9vwx-vf98`
+- `js-yaml`: `GHSA-2883-xcg3-v3hh`, `GHSA-52cp-r559-cp3m`, `GHSA-5p4m-2wfm-xmqj`, `GHSA-h67p-54hq-rp68`
+- `minimatch`: `GHSA-c859-jr93-m5j4`, `GHSA-g3hv-75wg-m249`
+- `nanoid`: `GHSA-28wg-ghj8-5hjv`, `GHSA-2v37-7h3g-55p8`
+- `next`: `GHSA-2464-fhr4-w9xw`, `GHSA-2xp9-vwfh-vxw4`, `GHSA-39w2-rjm5-chcv`, `GHSA-4633-3j49-mh5q`, `GHSA-4c39-4ccg-62r3`, `GHSA-4jqv-mc3x-m676`, `GHSA-673q-mjm6-r5xr`, `GHSA-68g3-v927-f742`, `GHSA-6gpp-xcg3-4w24`, `GHSA-7qx7-33qx-rqx2`, `GHSA-89xv-2m56-2m9x`, `GHSA-955p-x3mx-jcvp`, `GHSA-cjq9-62q9-8jv4`, `GHSA-f3mh-rxg3-f5g2`, `GHSA-f87g-xv8r-7p7x`, `GHSA-m99w-x7hq-7vfj`, `GHSA-mcj8-r9mp-w47p`, `GHSA-p293-qw3h-jr36`, `GHSA-p3m5-59mp-jv5r`, `GHSA-p9j2-gv94-2wf4`, `GHSA-pc58-hwjq-p385`, `GHSA-q8wf-6r8g-63ch`, `GHSA-rhh4-g77r-r9qj`, `GHSA-vc7v-qv4w-wrv8`, `GHSA-vcvr-r3jv-pc5j`
+- `postcss`: `GHSA-6g55-p6wh-862q`, `GHSA-fxqj-rqcc-2cmp`, `GHSA-qx2v-qp2m-jg93`, `GHSA-r28c-9q8g-f849`
+- `protobufjs`: `GHSA-f38q-mgvj-vph7`, `GHSA-j3f2-48v5-ccww`, `GHSA-wcpc-wj8m-hjx6`
+- `sharp`: `GHSA-f88m-g3jw-g9cj`, `GHSA-rgj7-g3m4-5g8c`, `GHSA-wq5f-xc86-pv6w`
+- `source-map-js`: `GHSA-68fv-2mgg-jv7q`
+- `zod`: `GHSA-mrhx-c7xc-m3w5`

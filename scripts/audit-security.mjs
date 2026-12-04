@@ -1,107 +1,19 @@
 #!/usr/bin/env node
+// Structural checks complement Gitleaks; this is not a history/credential scan.
+import { execFileSync } from "node:child_process";
+import { readFileSync, existsSync } from "node:fs";
 
-import { execSync } from "node:child_process";
-import { readFileSync, readdirSync, statSync } from "node:fs";
-import { join, relative } from "node:path";
-
-const ROOT = process.cwd();
-
-const IGNORED_DIRS = new Set([
-  "node_modules",
-  ".next",
-  ".git",
-  "out",
-  "build",
-  ".pnpm-store",
-]);
-
-const SECRET_PATTERNS = [
-  { name: "Supabase service role env", regex: /SUPABASE_SERVICE_ROLE_KEY\s*=\s*\S+/ },
-  { name: "OpenAI key", regex: /\bsk-[A-Za-z0-9]{20,}\b/ },
-  { name: "Stripe secret", regex: /\bsk_(live|test)_[A-Za-z0-9]+\b/ },
-  { name: "PostHog project token", regex: /\bphc_[A-Za-z0-9]+\b/ },
-  { name: "JWT-like token", regex: /\beyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]+\./ },
-];
-
-const CLIENT_USE_CLIENT = /^["']use client["'];?\s*$/m;
-
-function walk(dir, files = []) {
-  for (const entry of readdirSync(dir)) {
-    if (IGNORED_DIRS.has(entry)) continue;
-    const fullPath = join(dir, entry);
-    const stat = statSync(fullPath);
-    if (stat.isDirectory()) {
-      walk(fullPath, files);
-    } else {
-      files.push(fullPath);
-    }
-  }
-  return files;
-}
-
-function isTextFile(path) {
-  return /\.(ts|tsx|js|jsx|mjs|cjs|json|md|env|example|sql|yml|yaml)$/i.test(
-    path,
-  );
-}
-
-function getTrackedFiles() {
-  try {
-    return execSync("git ls-files", { encoding: "utf8" })
-      .split("\n")
-      .map((line) => line.trim())
-      .filter(Boolean);
-  } catch {
-    return walk(ROOT).map((file) => relative(ROOT, file));
-  }
-}
-
+// Fail closed if Git cannot enumerate tracked files. Include scripts and nested env files.
+const files = execFileSync("git", ["ls-files", "-z"], { encoding: "utf8" }).split("\0").filter(Boolean);
 const warnings = [];
-
-for (const tracked of getTrackedFiles()) {
-  if (/^\.env(?!\.example)/.test(tracked)) {
-    warnings.push(`Tracked env file: ${tracked}`);
-  }
+for (const file of files) {
+  if (/(^|\/)\.env(?:$|\.)/.test(file) && !file.endsWith(".env.example")) warnings.push(`Tracked env file: ${file}`);
+  if (!existsSync(file) || !/\.(?:[cm]?[jt]sx?|json|md|sql|ya?ml)$/.test(file)) continue;
+  const content = readFileSync(file, "utf8");
+  const client = /^["']use client["'];?\s*$/m.test(content);
+  if (client && /SUPABASE_SERVICE_ROLE_KEY|getSupabaseAdmin|@\/lib\/(env|supabase\/admin)/.test(content)) warnings.push(`Privileged client reference: ${file}`);
+  if (/process\.env\.SUPABASE_SERVICE_ROLE_KEY/.test(content) && !content.includes('import "server-only"') && !file.startsWith("tests/")) warnings.push(`Missing server-only boundary: ${file}`);
 }
-
-for (const file of walk(ROOT)) {
-  if (!isTextFile(file)) continue;
-  const rel = relative(ROOT, file);
-  if (rel.startsWith("node_modules")) continue;
-
-  let content;
-  try {
-    content = readFileSync(file, "utf8");
-  } catch {
-    continue;
-  }
-
-  const isClientFile = CLIENT_USE_CLIENT.test(content);
-  if (rel.startsWith("scripts/")) continue;
-
-  for (const pattern of SECRET_PATTERNS) {
-    if (pattern.regex.test(content)) {
-      if (rel === ".env.example") continue;
-      warnings.push(`${pattern.name} pattern in ${rel}`);
-    }
-  }
-
-  if (
-    isClientFile &&
-    (content.includes("SUPABASE_SERVICE_ROLE_KEY") ||
-      content.includes("getSupabaseAdmin"))
-  ) {
-    warnings.push(`Service role usage in client file: ${rel}`);
-  }
-}
-
-if (warnings.length === 0) {
-  console.log("security:audit — no obvious issues found.");
-  process.exit(0);
-}
-
-console.log("security:audit — warnings:");
-for (const warning of warnings) {
-  console.log(`- ${warning}`);
-}
-process.exit(1);
+for (const warning of warnings) console.error(warning);
+console.log(`security:audit — ${warnings.length ? "FAIL" : "PASS"} tracked env and direct server/client boundaries (run Gitleaks and build separately).`);
+process.exitCode = warnings.length ? 1 : 0;
