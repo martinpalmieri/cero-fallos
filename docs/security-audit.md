@@ -1,7 +1,7 @@
 # Security audit — Cero Fallos
 
 Last checked: 2026-12-04. Baseline: `9973fde5c5d8360a6ddae8766e91dcc286e3da98`.
-Branch: `codex/security-hardening`. **Not deployed.** Local verification does not establish that production is patched.
+Branch: `codex/security-hardening`. **Not deployed to production.** PR #13 automatically triggered a successful Vercel preview; this does not establish that production is patched.
 
 ## Approach and production risk checklist
 
@@ -24,7 +24,7 @@ Checked: tracked/historical secrets and env files; server-only service-role boun
 | P2 health disclosure | PASS | Minimal `{ok, app}`; README/OpenAPI updated; HTTP 200 | Configuration health must be checked privately |
 | P2 secondary surfaces | PASS source/local checks | Existing bounded unsigned challenge tokens and OG; PostHog rewrite unchanged; nosniff/referrer headers added | CSP/framing policy deferred pending compatibility requirements |
 | P1 repository protections | PASS settings readback | Secret scanning/push protection/private reporting enabled; no secret alerts returned; Dependabot security updates already enabled | Recheck asynchronous scans; optional non-provider/validity detection not enabled |
-| P1 preventive CI | LOCAL PASS; hosted run pending | Pinned actions/scanner, read-only permissions, full refs, redacted output, synthetic detector proof, frozen install/audits/lint/tests/typecheck/build/smoke | Required branch checks deferred until first reliable hosted run |
+| P1 preventive CI | PASS local and hosted | Pinned actions/scanner, read-only permissions, full refs, redacted output, synthetic detector proof, frozen install/audits/lint/tests/typecheck/build/smoke | Required branch checks deferred until first reliable hosted run |
 
 ## Credential audit coverage
 
@@ -61,7 +61,7 @@ A **narrow** pnpm override selects Browserslist 4.29.6 only for vulnerable `<4.2
 - PASS: desktop browser homepage and quick-practice answer feedback. Browser testing found an internal-hostname mismatch in report page-context validation; a failing route regression test reproduced it and now passes. The fix uses routed Host only for page-context validation (never authentication/outbound requests), and new clients send pathname only. Queries/fragments are discarded.
 - PASS: browser fallback recheck at 360 px; full 30-question exam completion at 430 px; saved mistakes loaded and review started. Clean isolated copy without local env/node_modules passed frozen install, lint, 22 tests, typecheck, structural audit and build.
 - PASS: development server `/dev/reports` returned 200 with its expected heading; production-build route returned 404.
-- PENDING: hosted CI run.
+- PASS: [hosted Security workflow](https://github.com/martinpalmieri/cero-fallos/actions/runs/47330984831) on implementation commit `30e01ea`: full scans and synthetic detector proof, frozen install, both audits, structural audit, lint, 22 tests, typecheck, build and HTTP smoke. CodeQL and automatic Vercel preview build also passed on [PR #13](https://github.com/martinpalmieri/cero-fallos/pull/13).
 - BLOCKED / manual acceptance: physical-device coverage beyond the 360/430 px browser checks, offline navigation and actual install prompt on supported devices, analytics receipt in a nonproduction project. Analytics keys are disabled locally to avoid polluting production. Event payload code is unchanged; report notes never enter analytics.
 
 ## Owner checklist and distributed limits
@@ -71,7 +71,7 @@ A **narrow** pnpm override selects Browserslist 4.29.6 only for vulnerable `<4.2
 - BLOCKED: live RLS/grants check in the existing [Supabase project](https://supabase.com/dashboard/project/abiogynllijyynitcuqr/database/tables). Metadata says active; SQL timed out. Verify RLS enabled, no anon/authenticated SELECT/INSERT/UPDATE/DELETE policy, and no unexpectedly permissive grants/definer helpers. Do not resume/recreate/upgrade the project just for this checklist.
 - BLOCKED: Vercel plan/allowances and firewall settings were not accessible. In the project's Firewall, check current free allowance and billing before adding rules. Prefer one rule for **POST /api/question-reports**, keyed by client IP, 5 requests/10 minutes with 429 blocking (no CAPTCHA). If a second free rule exists, use **POST /api/questions/by-ids**, 60/10 minutes. Confirm supported window granularity; do not silently substitute stricter limits. Scope rules to all project domains including direct deployment URLs. The bounded in-app limiter is the no-cost fallback and is explicitly not distributed.
 - PENDING: owner-approved preview validation of thresholds, reset/Retry-After and direct-URL coverage; no production load tests. Roll back a problematic WAF rule by disabling only that rule while retaining in-app validation/rate limits. Do not buy Redis/WAF features.
-- PENDING: review PR, authorize deployment, verify deployed commit/framework version, health/dev 404/study/challenge/SEO routes and analytics/PWA on production. No deployment was initiated by this task.
+- PENDING: review PR, authorize deployment, verify deployed commit/framework version, health/dev 404/study/challenge/SEO routes and analytics/PWA on production. No production deployment was initiated; opening PR #13 automatically triggered the existing Vercel preview integration.
 
 ## Secondary review and accepted risks
 
