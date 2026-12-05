@@ -2,6 +2,13 @@
 
 No hosted migration, deployment, registration or tracker rollout is authorized. The `codex/mi-carnet-acceptance` branch disables Vercel Git deployments through its branch-specific `vercel.json` rule. CI uses ephemeral runner-local Supabase, synthetic accounts and Mailpit; no production credentials. Temporary test rollout enables only that isolated database/application. Public registration remains false even in these browser tests.
 
+## Latest final-branch validation
+
+Tested implementation SHA: `1e776b842a31f073e45d6e16836d3f9ba8c877d1`.
+[Acceptance47554345570](https://github.com/martinpalmieri/cero-fallos/actions/runs/47554345570) and [Security47554345389](https://github.com/martinpalmieri/cero-fallos/actions/runs/47554345389) both **PASS**. All69 tests, real database/Auth/RLS/retention and exact generated types, standard build, all12 browser scenarios, public smoke and cleanup passed. Artifact digest: `sha256:ce3efc357b017d8b0ac0515f62f60bf7b82856023ae7af3a704047c9a9450f45`. Downloaded generated types match locally; safe artifacts scanned with no findings. Historical false-positive exception is exact and the scanner's synthetic detection proof still passes. GitHub reports zero acceptance-branch deployments.
+
+This final evidence/option assessment is documentation-only after that tested SHA; no further application, dependency, migration, test or workflow change. No hosted migrations, deployment, paid provisioning, main merge or rollout occurred.
+
 ## Current release decision — 2026-12-05, reconciled branch
 
 **Not ready to enable controlled production access yet.** Implementation and isolated acceptance pass; the remaining operational gates below are not waived by CI. Earlier dated sections are historical evidence.
@@ -122,3 +129,10 @@ Owner read Auth settings: OTP8digits, expiry3600s (correction to600s pending sav
 **Privacy mailbox delivery acceptance: PASS.** Owner reports an external message with subject “Mi Carnet privacy acceptance - external test” received in destination Gmail at19:30:19 Madrid (18:30:19UTC), with receipt independently verified in their check. This session records that supplied verification without claiming a fresh connector inspection. Do not repeat the mailbox test. Delivery does not settle forwarding/inbox retention or processor contracts.
 
 Email budget remains material:30/hour allows720/day, exceeding the published Resend Free100/day cap if sustained. Provider limits bound abuse but do not reserve quota for account deletion or login. For the restricted pilot, the owner must monitor daily/monthly usage and stop new OTP requests during quota incidents, preserving alternative privacy-contact handling. A reviewed lower project limit or native bot protection may be needed before public signup; per-IP WAF is insufficient. No quota configuration was changed by the assistant.
+
+
+### Remaining owner decisions after infrastructure clarification
+
+The owner confirmed there is no suitable backup destination/always-on runner; the available MacBook cannot ensure a daily schedule. Snapshot/ledger policy is accepted in principle, not implemented. ImprovMX Free has no confirmed DPA and the receiving consumer Gmail has no DPA; delivery remains PASS while contractual coverage remains a rollout blocker.
+
+The [operations record](mi-carnet-operations.md#recovery-and-mailbox-options--owner-decision-required-2026-12-05) now contains a sourced direct-mailbox shortlist (Zoho EU Free subject to DPA/eligibility, Lite fallback) and costed backup options (maintained encrypted runner/off-site storage versus Supabase Pro managed backups), missed-run monitoring, key custody and restore verification. No purchases, provider contact, accounts, infrastructure or DNS changes were performed. Choose the recovery approach/maintenance owner and authorize the mailbox contractual setup before implementation. Separately confirm saving OTP600s; only then repeat the one fresh unused-code expiry test. Hosted migration/deploy/enablement approvals remain later gates after these prerequisites are concrete.
