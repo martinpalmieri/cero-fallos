@@ -45,7 +45,7 @@ export async function codeFor(email: string) {
             signal: AbortSignal.timeout(5000),
           })
         ).json();
-        code = String(detail.Text ?? detail.HTML).match(/\b\d{6}\b/)?.[0] ?? "";
+        code = String(detail.Text ?? detail.HTML).match(/\b\d{8}\b/)?.[0] ?? "";
         if (code) consumed.add(message.ID);
         return !!code;
       },
@@ -94,7 +94,11 @@ export async function login(page: Page, email: string) {
   const code = await test.step("Receive fresh OTP from Mailpit", () =>
     codeFor(email));
   await test.step("Fill OTP using its full accessible name", async () => {
-    await page.getByRole("textbox", { name: /^Código del correo/ }).fill(code);
+    const input = page.getByRole("textbox", { name: /^Código del correo/ });
+    expect(code).toHaveLength(8);
+    await input.fill(code);
+    await expect(input).toHaveValue(code);
+    expect(await input.evaluate((element) => (element as HTMLInputElement).checkValidity())).toBe(true);
   });
   await test.step("Verify OTP and establish authenticated cookie session", async () => {
     const response = page.waitForResponse(

@@ -54,3 +54,11 @@ test("mutations require exact configured origin, never trust Host or forwarded h
     assert.equal(isTrustedOrigin(origin, "https://www.cerofallos.es"), false);
   assert.equal(isTrustedOrigin("https://www.cerofallos.es", undefined), false);
 });
+
+
+test("eight-digit hosted OTPs work for sign-in and deletion", () => {
+  assert.equal(authRequestSchema.safeParse({ email: "learner@example.test", eligible: true, noticeAccepted: true, token: "12345678" }).success, true);
+  assert.equal(deleteRequestSchema.safeParse({ token: "12345678", confirmation: "ELIMINAR" }).success, true);
+  for (const token of ["12345", "123456789", "1234abcd", "1234 678"])
+    assert.equal(deleteRequestSchema.safeParse({ token, confirmation: "ELIMINAR" }).success, false);
+});
