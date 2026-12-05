@@ -76,9 +76,9 @@ export default function PrivacyPage() {
           Los plazos publicados para los planes utilizados son 24 horas para los
           registros de API y base de datos de Supabase Free, una hora para los
           registros de ejecución de Vercel Hobby y 30 días para el contenido
-          y los registros de correo de Resend Free. La confirmación del plan
-          de Vercel y Resend y la revisión de registros exportados están
-          pendientes antes de abrir las altas. Estos plazos no significan
+          y los registros de correo de Resend Free. La revisión de posibles
+          registros exportados está pendiente antes de abrir las altas.
+          Estos plazos no significan
           que se borre una copia del correo que conserves en tu buzón.
         </p>
         <p>
