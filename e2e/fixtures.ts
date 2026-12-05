@@ -104,7 +104,7 @@ export async function login(page: Page, email: string) {
 }
 export const test = base.extend<{ account: Account }>({
   account: [
-    async ({}, use, info) => {
+    async ({}, runFixture, info) => {
       let id: string | undefined;
       try {
         const account = await base.step(
@@ -141,7 +141,7 @@ export const test = base.extend<{ account: Account }>({
             return { id, email };
           },
         );
-        await use(account);
+        await runFixture(account);
       } finally {
         const results = await Promise.allSettled([
           id
