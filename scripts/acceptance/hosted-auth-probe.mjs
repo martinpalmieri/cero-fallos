@@ -6,7 +6,7 @@ import { createClient } from '@supabase/supabase-js';
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
 const email = process.env.ACCOUNT_PROBE_EMAIL;
-if (!url || new URL(url).hostname !== 'abiogynllijyynitcuqr.supabase.co' || !key || email !== 'martinpalmieri+cerofallos@gmail.com') throw new Error('Explicit reviewed project and test recipient required');
+if (!url || new URL(url).hostname !== 'abiogynllijyynitcuqr.supabase.co' || !key || !email || email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new Error('Explicit reviewed project and test recipient required');
 const client = () => createClient(url, key, {
   auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
   global: { fetch: (input, init) => fetch(input, { ...init, signal: AbortSignal.timeout(15000) }) },

@@ -1,7 +1,7 @@
 import type { Database } from "@/lib/supabase/database.generated";
 import { z } from "zod";
 
-export const ACCOUNT_NOTICE_VERSION = "2026-12-04";
+export const ACCOUNT_NOTICE_VERSION = "2026-12-05";
 export const otpSchema = z.string().regex(/^\d{6,8}$/);
 export const authRequestSchema = z
   .object({

@@ -7,8 +7,8 @@ export default function PrivacyPage() {
   return (
     <AccountShell title="Privacidad de Mi carnet">
       <p>
-        Versión: 4 de diciembre de 2026. Las altas públicas están desactivadas
-        hasta verificar el buzón de privacidad y los correos de acceso.
+        Versión: 5 de diciembre de 2026. Las altas públicas siguen desactivadas
+        hasta completar la verificación de privacidad, seguridad y recuperación.
       </p>
       <section className="space-y-3">
         <h2 className="text-xl font-bold">Responsable y contacto</h2>
@@ -48,9 +48,11 @@ export default function PrivacyPage() {
         <h2 className="text-xl font-bold">Privacidad y proveedores</h2>
         <p>
           Supabase gestiona la autenticación y almacena el perfil y el recorrido
-          privado; Vercel aloja la web. Antes de abrir las altas verificaremos
-          sus condiciones, la región de alojamiento, el proveedor de correo y
-          las garantías aplicables a transferencias internacionales. No vendemos
+          privado en París (eu-west-3); Vercel aloja la web. Resend envía los
+          códigos de acceso desde la región de Irlanda (eu-west-1). ImprovMX
+          reenvía los mensajes dirigidos al buzón de privacidad. Antes de abrir
+          las altas completaremos la revisión de sus contratos y de las
+          garantías aplicables a transferencias internacionales. No vendemos
           tus datos.
         </p>
         <p>
@@ -71,10 +73,27 @@ export default function PrivacyPage() {
           reintentar la eliminación.
         </p>
         <p>
-          Las copias de seguridad se eliminan mediante su ciclo de rotación, no
-          de forma instantánea. Antes de abrir el registro publicaremos los
-          plazos definitivos de registros técnicos y copias de seguridad, una
-          vez comprobados con los proveedores.
+          Los plazos publicados para los planes utilizados son 24 horas para los
+          registros de API y base de datos de Supabase Free, una hora para los
+          registros de ejecución de Vercel Hobby y 30 días para el contenido
+          y los registros de correo de Resend Free. La confirmación del plan
+          de Vercel y Resend y la revisión de registros exportados están
+          pendientes antes de abrir las altas. Estos plazos no significan
+          que se borre una copia del correo que conserves en tu buzón.
+        </p>
+        <p>
+          Supabase Free no incluye copias automáticas gestionadas. La puesta en
+          marcha de copias cifradas, su plazo de conservación y la prueba de
+          recuperación siguen pendientes; no afirmamos que esa protección esté
+          activa. El registro permanecerá cerrado hasta resolverlo y actualizar
+          este aviso. Las copias que se habiliten deberán caducar según su
+          política y respetar las solicitudes de eliminación al restaurarse.
+        </p>
+        <p>
+          La limpieza de cuentas no verificadas y la revisión de eliminaciones
+          pendientes están preparadas, pero aún no activadas en producción.
+          Antes de abrir las altas verificaremos también la conservación del
+          correo de privacidad y de los registros de reenvío de ImprovMX.
         </p>
       </section>
       <section className="space-y-3">
