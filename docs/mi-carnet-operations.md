@@ -50,6 +50,8 @@ Prepared minimum rule: match path prefix `/api/account/`, all methods, count by 
 
 Supabase Auth limits are required independently because the publishable key permits direct Auth calls: email resend at least 60 seconds, OTP expiry 600 seconds, finite project email/OTP quotas and verification limits. Read back their actual configured values; do not infer them from documentation defaults. Keep public signup and anonymous signup disabled. WAF does not protect the direct Supabase endpoint.
 
+A bounded verifier is prepared at `scripts/acceptance/check-hosted-firewall.mjs --run`. It uses only GETs to a nonexistent account path, rotates synthetic forwarding headers, checks both known hostnames and confirms anonymous study stays available; it never sends OTPs. Do not run until the rule is saved.
+
 Acceptance evidence required before this control is complete: saved rule ID/version and exact match/count/action; provider limit readback; benign controlled requests crossing the WAF threshold receive 429 on every hostname; client spoofed forwarding headers cannot reset the counter; an anonymous study route stays accessible; recovery after the configured window. Use an approved test path/environment, without sending dozens of real emails. Neither a documented rule nor a local in-memory limiter proves distributed enforcement. No live firewall rule was configured because authenticated Vercel settings access is unavailable in this session.
 
 ## Sources and unresolved owner inputs
