@@ -2,6 +2,17 @@
 
 No hosted migration, deployment, registration or tracker rollout is authorized. The `codex/mi-carnet-acceptance` branch disables Vercel Git deployments through its branch-specific `vercel.json` rule. CI uses ephemeral runner-local Supabase, synthetic accounts and Mailpit; no production credentials. Temporary test rollout enables only that isolated database/application. Public registration remains false even in these browser tests.
 
+## Final automated acceptance — PASS (2026-12-05)
+
+Verified code commit: `952527ce9ee610d869405d05124606b10de6aca0`.
+
+- [Full acceptance run 47524428334](https://github.com/martinpalmieri/cero-fallos/actions/runs/47524428334): **success**. Real isolated Supabase migration replay with pg_jsonschema, account/tracker Auth and RLS scripts, exact generated-type comparison, 53 domain/route tests, lint, typecheck, structural security audit, standard Turbopack build and public HTTP regression smoke all passed. Stack destruction passed.
+- **12/12 authenticated browser scenarios passed**, with no retries: four each on desktop Chromium, 320px Chromium and 430px WebKit. Each scenario completed in 1.7–6.9 seconds. Verified real emailed OTPs, separate sessions, responsive entry/totals, stale-edit conflict preservation, idempotent retry, full export, fresh-code deletion/cascade, guest isolation, logout/return and absence of private browser caches. Two-user ownership isolation is additionally covered by real RLS scripts.
+- [Normal security workflow 47524558158](https://github.com/martinpalmieri/cero-fallos/actions/runs/47524558158): **success** on the same commit, including history/tree secret scans, detector proof, production/full dependency audits, standard build and HTTP/client-boundary smoke.
+- Downloaded evidence reviewed: all 12 final statuses passed with no failure/cleanup annotations; generated database types also matched locally; WebKit mobile dashboard inspected. Artifact scan found no secrets. Artifact digest: `sha256:a3c73926618167cba1567ab703008bf006e377dc146a7b7857ce3382e4876946` (GitHub retention: seven days).
+
+**Production release remains blocked**, independently of the successful automated acceptance: operational privacy mailbox and production SMTP evidence; finalized retention/provider/cleanup and distributed-abuse controls; physical-device/screen-reader and production-origin checks; approved legacy migration baseline/backup verification; explicit hosted migration, deployment and rollout approvals. The browser mobile projects are responsive emulation, not physical-device certification. Hosted compatibility was reviewed read-only, not tested by applying migrations to production. Registration remained disabled throughout. GitHub reported zero deployments for the acceptance branch.
+
 ## Real evidence and browser failure investigation
 
 Run 1: https://github.com/martinpalmieri/cero-fallos/actions/runs/47345513679 (`b0449c2`, 2026-12-04).
@@ -58,4 +69,11 @@ The owner accepts JSONB aggregate storage **only for the private tracker**. Futu
 
 Run 47496737521 (`75fb344`) passed all four scenarios on desktop Chromium and 320px Chromium. Each completed in roughly 2–3 seconds; no cleanup errors obscured results. Real database/type/build stages passed again. WebKit failed after successful OTP verification when opening the private tracker; subsequent sign-in requests also failed. These are failed acceptance results, not waived assertions.
 
-A synthetic local WebKit probe confirmed that a `Secure; SameSite=Lax` cookie is rejected over `http://127.0.0.1` and retained over HTTPS. The production app correctly sets Secure cookies. The harness now terminates HTTPS on loopback with an ephemeral self-signed certificate and forwards to the real Next production server. Only the test contexts accept that local self-signed certificate; application cookie security, authentication and assertions remain unchanged. The key/cert live in a temporary directory, are removed at shutdown and are never uploaded. Failure diagnostics now also include allowlisted route/status history, form-validity booleans and cookie count, never cookie values or field contents. The full HTTPS rerun remains the acceptance gate.
+A synthetic local WebKit probe confirmed that a `Secure; SameSite=Lax` cookie is rejected over `http://127.0.0.1` and retained over HTTPS. The production app correctly sets Secure cookies. The harness now terminates HTTPS on loopback with an ephemeral self-signed certificate and forwards to the real Next production server. Only the test contexts accept that local self-signed certificate; application cookie security, authentication and assertions remain unchanged. The key/cert live in a temporary directory, are removed at shutdown and are never uploaded. Failure diagnostics now also include allowlisted route/status history, form-validity booleans and cookie count, never cookie values or field contents. The subsequent HTTPS and hydration results below, and the final pass above, supersede this failed run.
+
+
+## HTTPS and form-readiness follow-up
+
+Run 3: https://github.com/martinpalmieri/cero-fallos/actions/runs/47497459803 (`00ec9ec`, 2026-12-05). All database, Auth/RLS, type comparison and standard build checks passed. Eleven of twelve browser scenarios passed, including WebKit export/deletion and logout/return. The remaining WebKit scenario failed before any OTP request: diagnostics showed an invalid sign-in form and no account API responses. HTTPS resolved the Secure-cookie issue.
+
+The controlled sign-in inputs previously accepted interaction before hydration attached React handlers. The targeted correction disables their fieldset until hydration completes, using React's server/client external-store snapshots. It does not relax validation or security cookies. Browser login now checks retained email/declarations, native form validity, the authenticated account heading and a successful private export response. This also prevents a transient redirect from being mistaken for an authenticated session. Question selection, scoring, SEO, analytics and environment gates are unaffected.
