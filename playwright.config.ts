@@ -7,9 +7,11 @@ export default defineConfig({
   forbidOnly: true,
   timeout: 120_000,
   expect: { timeout: 10_000 },
-  reporter: "list",
+  reporter: "./e2e/safe-reporter.ts",
   use: {
     baseURL: "http://127.0.0.1:3100",
+    actionTimeout: 8_000,
+    navigationTimeout: 15_000,
     trace: "off",
     screenshot: "off",
     video: "off",

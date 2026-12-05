@@ -1,4 +1,4 @@
-import type { TrackerTables, TrackerFunctions } from "@/lib/mi-carnet/database";
+import type { Database } from "@/lib/supabase/database.generated";
 import { z } from "zod";
 
 export const ACCOUNT_NOTICE_VERSION = "2026-12-04";
@@ -37,28 +37,7 @@ export function isTrustedOrigin(
   }
 }
 
-export type Profile = {
-  user_id: string;
-  created_at: string;
-  eligibility_attested_at: string;
-  notice_version: string;
-  notice_acknowledged_at: string;
-  deletion_requested_at: string | null;
-};
-export type AccountDatabase = {
-  public: {
-    Tables: TrackerTables & {
-      profiles: {
-        Row: Profile;
-        Insert: Omit<Profile, "created_at" | "deletion_requested_at"> & {
-          created_at?: string;
-          deletion_requested_at?: string | null;
-        };
-        Update: { deletion_requested_at?: string | null };
-        Relationships: [];
-      };
-    };
-    Views: Record<string, never>;
-    Functions: TrackerFunctions;
-  };
-};
+// Generated from the real isolated Supabase migration replay. JSONB documents
+// are narrowed by Zod at the repository/API boundary, not by an unchecked cast.
+export type Profile = Database["public"]["Tables"]["profiles"]["Row"];
+export type AccountDatabase = Database;
