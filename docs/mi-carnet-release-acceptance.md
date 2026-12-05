@@ -2,6 +2,52 @@
 
 No hosted migration, deployment, registration or tracker rollout is authorized. The `codex/mi-carnet-acceptance` branch disables Vercel Git deployments through its branch-specific `vercel.json` rule. CI uses ephemeral runner-local Supabase, synthetic accounts and Mailpit; no production credentials. Temporary test rollout enables only that isolated database/application. Public registration remains false even in these browser tests.
 
+## Active release policy — staged zero-cost rollout, 2026-12-05
+
+This section supersedes the older combined production gates and paid infrastructure proposals below. Implementation is accepted. Additional infrastructure budget is **EUR0**: retain Supabase Free, Vercel Hobby and Resend Free. No new services, recurring expenses, product features or infrastructure abstractions. Reconsider paid options only after at least five genuine users and evidence of value, with separate approval.
+
+**Auth update:** the owner confirms the hosted Email OTP expiry is now saved at **600 seconds**, with eight-digit codes. Exact600-second enforcement has not been independently retested. Retain the observed old-configuration rejection and its previously documented ambiguity; do not relabel it as proof of the new threshold. Successful redemption, SMTP and immediate-resend evidence remain accepted. No new authentication investigation or expiry retest is required for owner-only testing.
+
+### Stage1 — owner-only production testing
+
+Only the existing explicitly approved owner-controlled test identities and synthetic journey data. Existing Auth email addresses and legacy question reports remain real data: preserve their security and recovery. No invitations, genuine-user enrollment or marketing. Both public signup gates stay disabled.
+
+Minimum gates:
+
+1. **Supervised encrypted pre-migration backup and proven restore on the MacBook.** Cover existing reports, relevant Auth data, schema/grants/RLS, migration history and a non-secret configuration inventory. Decrypt and restore into a private isolated compatible environment, compare counts/checksums/constraints and verify read access under intended roles. Verify the archive and decryption key are usable before any hosted write. No production data in CI/artifacts. Current local Docker restrictions mean the actual restore method must be made runnable in a supervised local session; a failed/untested restore is the one genuine recovery blocker. See the migration runbook for approval boundaries.
+2. **Approved migration sequence:** recheck drift; reconcile only legacy001; preview and apply only the two additive migrations; verify reports unchanged, extension/RLS/types and tracker database flag false. Stop on discrepancies. No reset or destructive rollback.
+3. **Approved closed deployment:** deploy the tested implementation with application signup and tracker flags false; verify actual origin, private cache/session handling, anonymous practice and report behavior. Do not merge main or trigger a deployment implicitly.
+4. **Approved owner enablement:** active profiles must exactly match the approved owner test roster. Enable both tracker gates only with explicit approval. Perform a short actual-origin smoke: owner login, synthetic save, other-account/no-profile isolation, export, disposable test-account deletion and phone rendering. Existing CI covers broad concurrency/browser regressions; repeat only a focused check affected by the actual production environment.
+
+Not Stage1 blockers: paid/always-on/off-site backup infrastructure, a new mailbox/DPA for future user requests, automated cleanup, a seven-day snapshot service, a deletion-ledger feature, exact OTP expiry timing or a comprehensive accessibility/device campaign. Existing operational mailbox delivery and WAF evidence suffice for this bounded owner exercise. Manually inspect test-account deletion failures and email usage; stop the exercise if quotas/security fail. At the end, remove synthetic data or keep it explicitly disposable. Before any later risky hosted change, take another supervised backup. A same-Mac copy protects against migration error, not theft/disk loss; no daily recovery SLA is promised.
+
+### Stage2 — restricted pilot, at most five genuine users
+
+Separate approval is required **before accepting their personal data**. Keep public signup disabled; manually enroll only the approved roster and cap it at five genuine users. Before invitation:
+
+- Confirm processor coverage for actual database/hosting/email services and replace the privacy-mailbox processing gap if necessary. Existing consumer Gmail has no DPA and ImprovMX Free coverage is unconfirmed. Reuse the researched Zoho Mail Free EU custom-domain candidate only for this need; obtain actual DPA/eligibility and configure direct delivery after approval. No paid fallback within this budget. Do not claim coverage from marketing copy or merely successful delivery.
+- Establish a zero-cost manual recovery routine on the MacBook: daily while the pilot is active and before changes, encrypted backups with seven-day retention and a protected eight-day minimal deletion record. Prefer a second existing owner-controlled device/location if available; none is currently confirmed. Record successful backup/restore checks and have the owner check backup age at each session. If a day is missed, pause invitations and risky operations, create a verified copy on return and tell participants the actual recovery gap. If the owner cannot sustain this routine, defer enrollment rather than promise24-hour recovery. No automated monitor or always-on runner is required solely for five users.
+- Explain limited-pilot availability and potential loss since the last successful backup. Verify restore/deletion replay before using this routine with real users; manually record completed deletion IDs securely before/when deleting, review failures, and purge expired copies/records. Scheduled automation is optional; the privacy notice must match actual manual operations. Avoid resurrecting deleted users after a restore.
+- Publish the accurate privacy notice/16+ declaration, provide export/deletion/contact, verify origin behavior and use the existing WAF/Auth limits with manual quota review.30 emails/hour does not reserve Resend's100/day capacity; pause invitations if usage threatens access/deletion flows.
+
+This is a candidate zero-cost procedure, not an installed backup system or completed processor assessment. Existing free storage can be considered only after confirming its availability, retention/access controls and applicable processing terms; do not provision another service by default.
+
+### Stage3 — public registration and wider availability
+
+Separate product/release approval after evidence of value. Reassess reliable recovery, operational workload, cleanup, privacy terms, email capacity and distributed/direct-Auth abuse protection for the actual scale. Automate only where manual controls no longer suffice. No public registration is authorized by Stage1 or Stage2 success, and no paid upgrade is automatic at five users.
+
+### Exact owner-only approval sequence
+
+A. Approve a read-only hosted export and **local-only encrypted backup/restore rehearsal** on the MacBook; select a private local destination and owner-held key. This does not authorize hosted writes. Report restore evidence and any local tooling blocker.
+
+B. After restore passes, approve the specified legacy001 history repair and dry-run preview. Confirm the preview contains only the accounts and tracker migrations, then approve their application. Report hosted post-checks with both tracker gates still closed.
+
+C. Approve deployment of the reviewed implementation, closed flags and exact production environment. An approval to deploy does not imply a main merge. Verify public practice/report regression and private route protections.
+
+D. Approve provisioning approved owner profiles and enabling both tracker gates for Stage1. Run the short production smoke and begin using synthetic journeys. Closing flags is the immediate rollback; preserve legacy data and additive tables.
+
+Nothing in this document executes A–D. **Ready to request Stage1 backup/rehearsal approval; not yet ready to mutate or enable hosted production.** Existing CI evidence below is reused; documentation-only edits do not rerun the acceptance suite.
+
 ## Latest final-branch validation
 
 Tested implementation SHA: `1e776b842a31f073e45d6e16836d3f9ba8c877d1`.
@@ -9,7 +55,7 @@ Tested implementation SHA: `1e776b842a31f073e45d6e16836d3f9ba8c877d1`.
 
 This final evidence/option assessment is documentation-only after that tested SHA; no further application, dependency, migration, test or workflow change. No hosted migrations, deployment, paid provisioning, main merge or rollout occurred.
 
-## Current release decision — 2026-12-05, reconciled branch
+## Historical combined release decision — superseded by staged policy
 
 **Not ready to enable controlled production access yet.** Implementation and isolated acceptance pass; the remaining operational gates below are not waived by CI. Earlier dated sections are historical evidence.
 
@@ -27,7 +73,7 @@ Owner supplied rejection at `2026-12-05T18:06:36.850Z`, age 11950s, HTTP403 `otp
 
 The manual probe now refuses verification after successful redemption until a fresh request, and records attempt count. The already-running page uses its old process until restarted. Once the owner confirms the600s setting is saved, use a fresh, otherwise-unused code and submit it only once after 605s; do not request another code elsewhere during that test. No code should be pasted in chat. Immediate 429 proves a restriction exists, not its exact 60-second duration.
 
-### Remaining gates by release decision
+### Historical gates — superseded by staged policy
 
 1. **Controlled rollout blockers:** confirm the600s expiry change is saved and complete the fresh unused-code test; verify privacy processor coverage; choose encrypted backup destination/custodian and prove isolated restore/deletion replay; approve/reconcile/apply hosted migrations and verify resulting types/RLS; deploy closed, then validate actual-origin cookies, export/deletion, a physical phone/accessibility and two-device editing. The approved roster must match every active profile, with zero extras, before enabling either tracker gate. These hosted steps cannot be completed without the explicit approvals below.
 2. **Public-registration blockers (separate decision):** all controlled gates plus activate and monitor scoped unverified-account/deletion cleanup; establish finite direct Supabase email/verification quotas and quota-exhaustion response; complete mailbox retention/processor terms and final public notice. Per-IP WAF alone cannot prevent distributed send-quota exhaustion or calls directly to Supabase. Public signup must stay closed until this is addressed; no automatic opening follows a successful pilot.
@@ -75,7 +121,7 @@ Checked 2026-12-04 via Supabase MCP metadata/catalog queries, without reading us
 
 No destructive compatibility change is needed from these observations. A read-only catalog review is not an applied-production-migration test. Recheck drift, extension schema/version, grants, Auth settings and provider configuration immediately before an approved release. Do not copy production data into CI.
 
-## Controlled rollout procedure (requires explicit approval)
+## Historical combined rollout procedure (use staged approval sequence above)
 
 1. Review the exact release commit, successful acceptance run and artifact digest. Confirm no later code/schema drift; run security/dependency checks. Keep registration and both tracker gates closed. Recheck the announced December framework security release if releasing after it.
 2. Confirm privacy notice/controller/16+ declaration, operational `privacidad@cerofallos.es`, production SMTP delivery and quotas, provider/region/retention details, unverified-account cleanup, backup policy and distributed abuse limits. Mailpit delivery is not evidence for production deliverability.

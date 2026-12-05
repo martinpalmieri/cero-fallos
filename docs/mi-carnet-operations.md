@@ -2,6 +2,18 @@
 
 Status: prepared, not deployed or scheduled on hosted infrastructure. This document does not authorize registration, hosted migrations, deployment, plan upgrades or cleanup of real users.
 
+## Current scope and budget — supersedes older infrastructure proposals
+
+Owner instruction, 2026-12-05: EUR0 additional cost. Supabase Free, Vercel Hobby and Resend Free stay unchanged. Paid runner, storage, email and Pro proposals below are historical research, not pending purchases or release requirements.
+
+Use the [staged release policy](mi-carnet-release-acceptance.md#active-release-policy--staged-zero-cost-rollout-2026-12-05). Stage1 uses approved owner accounts and disposable synthetic journeys: a supervised encrypted MacBook pre-change backup with a successful isolated restore is sufficient for migration-error recovery, despite no always-on machine. The existing production reports/Auth data must be included and protected. Local disk loss remains uncovered by a same-device copy and no daily recovery guarantee is made. Do not execute hosted changes until recoverability is actually demonstrated.
+
+For up to five genuine users, evaluate the manual daily/pre-change encrypted backup routine, seven-day rotation, minimal eight-day deletion record and missed-backup response specified in the staged policy. An existing second owner-controlled copy is preferable but not yet identified. Manual oversight replaces a paid monitor, not the need to verify restore and disclose real recovery limits. No scheduler, new service or paid infrastructure is authorized.
+
+Mailbox delivery has passed. Consumer Gmail/ImprovMX contractual gaps are deferred for owner-only synthetic use but must be resolved before real-user requests/data. Zoho Mail Free is the existing candidate only if needed; Free eligibility and an executed DPA remain unverified. No new research/subscription is required for Stage1.
+
+OTP expiry600s and length8 are now **owner-confirmed saved**. Exact threshold is independently untested; earlier rejection remains old-configuration evidence with the recorded ambiguity. No new timing investigation is an owner-only gate. Existing login/resend/SMTP checks remain accepted.
+
 ## Hosted verification, 2026-12-05
 
 Owner confirms production SMTP delivery of the branded eight-digit email to Gmail inbox. The connected Gmail message independently showed INBOX and SPF/DKIM/DMARC passing, with Resend transport. The connector withholds authentication codes; no attempt is made to recover them through alternate message representations.
@@ -10,7 +22,7 @@ Initial read-only hosted `/auth/v1/settings` showed `disable_signup: false`. The
 
 The local manual probe (`scripts/acceptance/hosted-auth-probe.mjs`) binds only 127.0.0.1, restricts the project and recipient, validates origin/body/OTP, holds sessions only in memory and signs out its own session. It requests with `shouldCreateUser: false`, then attempts one immediate resend to verify provider throttling. Its verification checks `getUser`, not just the presence of a token. Logs contain only outcome/error codes, token age and duration, never credentials, OTPs, emails, IDs or sessions. A successful raw Auth probe does not establish application login: hosted profiles/tracker migrations are still unapplied.
 
-For expiration, confirm the actual hosted expiry (target 600 seconds), request a separate code, leave it unused until after that interval and submit it once. Record `otp_expired`, elapsed seconds and absence of a session. Do not substitute an invalid or already-consumed OTP for an expiration test. Repeat login uses a fresh code. Do not shorten production expiry to speed up tests. Confirm actual resend interval (target at least 60 seconds); the client countdown alone is not enforcement.
+Optional later exact-boundary check, not a Stage1 prerequisite: request a separate code, leave it unused until after the owner-confirmed600-second interval and submit it once. Record `otp_expired`, elapsed seconds and absence of a session. Do not substitute an invalid or already-consumed OTP for an expiration test. Repeat login uses a fresh code. Do not shorten production expiry to speed up tests. Confirm actual resend interval (target at least 60 seconds); the client countdown alone is not enforcement.
 
 ## Retention policy and implementation
 

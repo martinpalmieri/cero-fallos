@@ -8,12 +8,16 @@ Migration history is empty. Public schema contains only `question_reports`; all 
 
 No profiles, licence_journeys, mi_carnet_rollout or colliding mc_*/save_licence_journey functions exist. No custom auth.users triggers were found. pg_jsonschema 0.3.3 is available, not installed. Hosted PostgreSQL 17.11 is the previously verified major used by CI. The new migrations are additive and explicitly restrict grants/RLS; the tracker flag is inserted false. Existing question reports are not modified by either new migration.
 
-## Preconditions
+## Stage1 preconditions — zero additional cost
 
-- Exact release SHA, green final CI, closed production signup/tracker gates, approved test-account roster and verified origin/keys (never include keys in this document).
-- Owner-approved encrypted backup destination, fresh verified backup of legacy public data AND Auth identities, migration history/config manifest, and an isolated restore rehearsal. Supabase Free has no included managed daily backups. Use the existing operations runbook; a schema dump alone is insufficient.
-- Recheck schema/grants/history for drift immediately before the maintenance window. Abort on any discrepancy rather than marking it applied or rebuilding production.
-- Record report row count plus a protected checksum privately before/after; do not put report contents, user identities or dumps in Actions artifacts. Obtain explicit approval for both baseline-history reconciliation and the two new migrations.
+The active [staged approval sequence](mi-carnet-release-acceptance.md#exact-owner-only-approval-sequence) supersedes previous requirements for always-on/off-site services, mailbox replacement and automated retention before owner-only testing.
+
+- Reuse accepted CI at1e776b8; exact release implementation, closed signup/tracker gates, approved owner test roster and secure origin/key handling. Documentation-only changes do not require a suite rerun.
+- Obtain explicit approval for read-only hosted export and supervised local restore first. Use a private encrypted MacBook volume/archive, owner-held key stored separately, no repository/CI/cloud artifacts. Capture existing question_reports and relevant Auth schema/data, roles/grants/RLS, migration history and configuration manifest. Inspect dump coverage; schema-only or public-only exports are insufficient. Inventory any other hosted objects before export rather than assuming scope from an old review.
+- Decrypt the actual archive and restore it into a compatible isolated local environment with outbound mail disabled. Compare protected row counts/checksums, constraints, ownership and access; test that the required decryption material works. Keep personal data and checksums private. This validates baseline recovery, not a repeat of full browser/Auth acceptance. Local Docker was restricted previously: a supervised local runner outside that restriction or compatible native PostgreSQL must be available and validated. Do not use production-data uploads to public CI as a workaround. No successful restore is claimed yet.
+- A same-device encrypted copy is proportionate for migration-error rollback in this owner-only exercise, not disk-loss protection or daily service recovery. Preserve the pre-migration copy through verification; remove private staging/restore copies after use and expire the archive within seven days after successful validation unless an incident requires a documented extension. Obtain a fresh backup before subsequent risky changes. A second existing owner-controlled copy may be used if available; no purchase is required for Stage1.
+- Recheck schema/grants/history for drift immediately before hosted writes. Record protected report counts/checksums before/after. Existing production reports can continue arriving: never restore an old whole database in place and discard later reports. Prefer closing tracker flags/app rollback while retaining additive tables; any data recovery needs separate approval and reconciliation of later writes/deletions.
+- After restore passes, obtain explicit approval for legacy001 baseline repair and dry-run; obtain approval for the exact two-migration preview before application. Stop on mismatch. Backups and migration approval do not authorize deployment or enrollment.
 
 ## Reviewed command sequence
 
