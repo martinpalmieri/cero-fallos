@@ -262,7 +262,7 @@ export const SOURCES: Source[] = [
   },
   {
     label: "DGT: con caravana, remolque o autocaravana",
-    href: "https://www.dgt.es/mueve-con-seguridad/viaja-seguro/en-autocaravana/",
+    href: "https://www.dgt.es/muevete-con-seguridad/viaja-seguro/en-autocaravana/",
     detail:
       "Límites de 750 kg y 4.250 kg, matrícula y seguro del remolque, masa máxima remolcable y velocidades.",
   },
@@ -274,7 +274,7 @@ export const SOURCES: Source[] = [
   },
   {
     label: "DGT: en moto",
-    href: "https://www.dgt.es/muevete-con-seguridad/viaja-seguro/en-moto/",
+    href: "https://www.dgt.es/mueve-con-seguridad/viaja-seguro/en-moto/",
     detail:
       "Equivalencia del permiso B con más de tres años para motocicletas A1 dentro de España.",
   },
