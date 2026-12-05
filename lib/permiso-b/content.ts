@@ -274,7 +274,7 @@ export const SOURCES: Source[] = [
   },
   {
     label: "DGT: en moto",
-    href: "https://www.dgt.es/mueve-con-seguridad/viaja-seguro/en-moto/",
+    href: "https://www.dgt.es/muevete-con-seguridad/viaja-seguro/en-moto/",
     detail:
       "Equivalencia del permiso B con más de tres años para motocicletas A1 dentro de España.",
   },
