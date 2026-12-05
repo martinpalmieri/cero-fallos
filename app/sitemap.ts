@@ -3,7 +3,15 @@ import { GUIDE_SLUGS, getTopicIds } from "@/lib/indexnow/urls";
 import { JUGAR_PUBLIC_LINKS } from "@/lib/features/jugar";
 import { getAllSeoPageConfigs } from "@/lib/seo/permisoBPages";
 import { getStudyPages } from "@/lib/seo/studyPages";
+import { PERMISO_B_ELIGIBILITY_SLUG } from "@/lib/permiso-b/content";
 import { siteConfig, siteContentLastModified } from "@/lib/site";
+
+/**
+ * Page-specific lastmod. /que-se-puede-conducir-con-el-permiso-b has its own
+ * page component and its own verification date, so it should not drag the
+ * global siteContentLastModified forward for every other URL.
+ */
+const permisoBEligibilityLastModified = new Date("2026-12-05T00:00:00.000Z");
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = siteContentLastModified;
@@ -38,12 +46,22 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 0.9,
     },
-    ...getAllSeoPageConfigs().map((page) => ({
-      url: `${siteConfig.url}/${page.slug}`,
-      lastModified,
-      changeFrequency: "weekly" as const,
-      priority: page.sitemapPriority,
-    })),
+    ...getAllSeoPageConfigs()
+      // This slug has its own component and its own entry below, with its own
+      // lastmod; skipping it here keeps the sitemap free of duplicate URLs.
+      .filter((page) => page.slug !== PERMISO_B_ELIGIBILITY_SLUG)
+      .map((page) => ({
+        url: `${siteConfig.url}/${page.slug}`,
+        lastModified,
+        changeFrequency: "weekly" as const,
+        priority: page.sitemapPriority,
+      })),
+    {
+      url: `${siteConfig.url}/${PERMISO_B_ELIGIBILITY_SLUG}`,
+      lastModified: permisoBEligibilityLastModified,
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
     ...getStudyPages().map((page) => ({
       url: `${siteConfig.url}/${page.slug}`,
       lastModified,

@@ -2,6 +2,7 @@ import { getPublishedQuestions } from "@/lib/questions/loadQuestions";
 import { JUGAR_PUBLIC_LINKS } from "@/lib/features/jugar";
 import { getAllSeoPageConfigs } from "@/lib/seo/permisoBPages";
 import { getStudyPages } from "@/lib/seo/studyPages";
+import { PERMISO_B_ELIGIBILITY_SLUG } from "@/lib/permiso-b/content";
 import { siteConfig } from "@/lib/site";
 
 export const GUIDE_SLUGS = [
@@ -24,7 +25,11 @@ export function getIndexableUrls(): string[] {
     `${base}/practice`,
     ...(JUGAR_PUBLIC_LINKS ? [`${base}/jugar`] : []),
     `${base}/test`,
-    ...getAllSeoPageConfigs().map((page) => `${base}/${page.slug}`),
+    ...getAllSeoPageConfigs()
+      // Has its own page component and its own entry below: keep one URL only.
+      .filter((page) => page.slug !== PERMISO_B_ELIGIBILITY_SLUG)
+      .map((page) => `${base}/${page.slug}`),
+    `${base}/${PERMISO_B_ELIGIBILITY_SLUG}`,
     ...getStudyPages().map((page) => `${base}/${page.slug}`),
     `${base}/temas`,
     ...getTopicIds().map((topic) => `${base}/temas/${topic}`),

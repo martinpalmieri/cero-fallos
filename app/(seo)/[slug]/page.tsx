@@ -1,7 +1,12 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { PermisoBEligibilityPage } from "@/components/permiso-b/PermisoBEligibilityPage";
 import { SeoLandingPage } from "@/components/SeoLandingPage";
 import { StudyLandingPage } from "@/components/StudyLandingPage";
+import {
+  buildPermisoBEligibilityMetadata,
+  isPermisoBEligibilitySlug,
+} from "@/lib/permiso-b/metadata";
 import { getPublishedQuestions } from "@/lib/questions/loadQuestions";
 import { selectStudyQuestions } from "@/lib/seo/selectStudyQuestions";
 import {
@@ -25,6 +30,12 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
+
+  // Dedicated reference page: owns its own metadata (title, canonical, OG).
+  if (isPermisoBEligibilitySlug(slug)) {
+    return buildPermisoBEligibilityMetadata();
+  }
+
   const seoConfig = getSeoPageConfig(slug);
   if (seoConfig) return buildSeoPageMetadata(seoConfig);
 
@@ -36,6 +47,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function SeoPermisoBPage({ params }: PageProps) {
   const { slug } = await params;
+
+  if (isPermisoBEligibilitySlug(slug)) {
+    return <PermisoBEligibilityPage />;
+  }
+
   const seoConfig = getSeoPageConfig(slug);
   if (seoConfig) return <SeoLandingPage config={seoConfig} />;
 
