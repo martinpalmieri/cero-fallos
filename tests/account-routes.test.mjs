@@ -220,3 +220,13 @@ test('account handlers reject every undocumented method', () => {
   }
   for (const method of ['POST', 'PUT', 'PATCH', 'DELETE', 'HEAD', 'OPTIONS']) assert.equal(exportRoute[method]().status, 405);
 });
+
+
+test("signup marks only server-provisioned identities for scoped abandoned-account cleanup", async () => {
+  process.env.ACCOUNT_SIGNUP_ENABLED = "true";
+  let created;
+  admin = { auth: { admin: { createUser: async (input) => { created = input; return { error: null }; } } } };
+  client = { auth: { signInWithOtp: async () => ({ error: null }) } };
+  assert.equal((await code.POST(req(valid))).status, 200);
+  assert.deepEqual(created, { email: valid.email, email_confirm: false, app_metadata: { account_source: "mi-carnet" } });
+});

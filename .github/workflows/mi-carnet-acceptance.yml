@@ -38,6 +38,7 @@ jobs:
       - name: Real Auth and RLS integration
         run: |
           node scripts/test-account-rls.mjs
+          node scripts/test-retention.mjs
           node --experimental-strip-types scripts/test-tracker-rls.mjs
       - name: Generate database types
         run: |

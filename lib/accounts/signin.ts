@@ -31,7 +31,11 @@ export async function handleSignIn(request: Request, verify: boolean) {
         if (!admin) return accountError(503);
         // Public GoTrue signup MUST be disabled in Auth configuration. Only this
         // flagged path creates accounts. Existing-email failures stay generic.
-        await admin.auth.admin.createUser({ email, email_confirm: false });
+        await admin.auth.admin.createUser({
+          email,
+          email_confirm: false,
+          app_metadata: { account_source: "mi-carnet" },
+        });
       }
       await client.auth.signInWithOtp({
         email,
