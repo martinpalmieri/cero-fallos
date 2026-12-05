@@ -16,6 +16,8 @@ const origin = 'http://127.0.0.1:3499';
 let busy = false;
 let sentAt = 0;
 let sends = 0;
+let redeemed = false;
+let attempts = 0;
 const evidence = [];
 const record = (event) => { const safe = { at: new Date().toISOString(), ...event }; evidence.push(safe); console.log(JSON.stringify(safe)); return safe; };
 const html = `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Hosted Auth verification</title>
@@ -46,18 +48,23 @@ const server = createServer(async (req, res) => {
       const first = await client().auth.signInWithOtp({ email, options: { shouldCreateUser: false } });
       if (first.error) return reply(400, record({ operation: 'request', status: first.error.status, code: first.error.code }));
       sentAt = Date.now();
+      redeemed = false;
+      attempts = 0;
       const repeat = await client().auth.signInWithOtp({ email, options: { shouldCreateUser: false } });
       return reply(200, record({ operation: 'request_and_immediate_resend', requested: true, repeatStatus: repeat.error?.status ?? 200, repeatCode: repeat.error?.code ?? null, throttlePassed: repeat.error?.status === 429 }));
     }
     if (typeof parsed.token !== 'string' || !/^\d{6,8}$/.test(parsed.token) || !sentAt) return reply(400, { error: 'invalid_input' });
+    if (redeemed) return reply(409, { error: 'already_redeemed_request_a_fresh_code_for_expiration_test' });
+    attempts++;
     const auth = client();
     const ageSeconds = Math.floor((Date.now() - sentAt) / 1000);
     const { data, error } = await auth.auth.verifyOtp({ email, token: parsed.token, type: 'email' });
     parsed.token = '';
-    if (error) return reply(200, record({ operation: 'verify', ageSeconds, authenticated: false, status: error.status, code: error.code }));
+    if (error) return reply(200, record({ operation: 'verify', ageSeconds, attempts, authenticated: false, status: error.status, code: error.code }));
+    redeemed = true;
     try {
       const user = await auth.auth.getUser();
-      return reply(200, record({ operation: 'verify', ageSeconds, authenticated: !!data.session && !user.error && user.data.user?.email === email, jwtLifetimeSeconds: data.session?.expires_in }));
+      return reply(200, record({ operation: 'verify', ageSeconds, attempts, authenticated: !!data.session && !user.error && user.data.user?.email === email, jwtLifetimeSeconds: data.session?.expires_in }));
     } finally {
       const signedOut = await auth.auth.signOut({ scope: 'local' });
       record({ operation: 'test_session_cleanup', passed: !signedOut.error });
