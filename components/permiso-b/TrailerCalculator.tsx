@@ -74,9 +74,9 @@ function buildVerdict(
     case "NOT_B":
       return {
         tone: "border-l-danger",
-        headline: "El permiso B no cubre este coche",
+        headline: "Este vehículo queda fuera de esta calculadora",
         body:
-          "El vehículo tractor pasa de 3.500 kg de MMA. Necesitas el C1 hasta 7.500 kg o el C por encima de esa cifra, y el remolque se añade con la categoría +E correspondiente.",
+          "El vehículo tractor pasa de 3.500 kg de MMA, así que el permiso B no lo cubre. El permiso que necesitas depende de la categoría del vehículo (C1 hasta 7.500 kg, C por encima) y de la MMA del remolque que quieras llevar: no se resuelve con esta calculadora. Confirma el caso con tu autoescuela o con la Jefatura de Tráfico.",
       };
     case "INCOMPLETE":
     default:

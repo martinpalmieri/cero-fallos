@@ -2,10 +2,9 @@
  * Content for /que-se-puede-conducir-con-el-permiso-b.
  *
  * Every figure here comes from the Reglamento General de Conductores
- * (RD 818/2009, consolidated text), the Reglamento General de Vehículos
- * (RD 2822/1998) or the DGT pages listed in SOURCES. The prose lives in the
- * page component; tables, FAQs, examples and sources live here so they stay
- * reviewable in one place.
+ * (RD 818/2009, consolidated text) or from the DGT pages listed in SOURCES.
+ * The prose lives in the page component; tables, FAQs, examples and sources
+ * live here so they stay reviewable in one place.
  */
 
 export const PERMISO_B_ELIGIBILITY_SLUG =
@@ -45,7 +44,7 @@ export const VEHICLES_WITHOUT_TRAILER: VehicleRule[] = [
   },
   {
     vehicle: "Furgoneta o chasis-cabina de más de 3.500 kg",
-    status: "no",
+    status: "conditional",
     limit:
       "Necesitas el C1 (hasta 7.500 kg) o el C, según la masa. Excepción: furgón de mercancías con combustible alternativo, hasta 4.250 kg y sin remolque, con un B de más de dos años.",
   },
@@ -263,7 +262,7 @@ export const SOURCES: Source[] = [
   },
   {
     label: "DGT: con caravana, remolque o autocaravana",
-    href: "https://www.dgt.es/muevete-con-seguridad/viaja-seguro/en-autocaravana/",
+    href: "https://www.dgt.es/mueve-con-seguridad/viaja-seguro/en-autocaravana/",
     detail:
       "Límites de 750 kg y 4.250 kg, matrícula y seguro del remolque, masa máxima remolcable y velocidades.",
   },
@@ -289,7 +288,7 @@ export const SOURCES: Source[] = [
     label: "EUR-Lex: Directiva (UE) 2025/2205",
     href: "https://eur-lex.europa.eu/eli/dir/2025/2205/oj",
     detail:
-      "Norma europea sobre el permiso de conducir. Plazo de transposición: 26 de noviembre de 2028.",
+      "Norma europea sobre el permiso de conducción. Plazo de transposición: 26 de noviembre de 2028.",
   },
 ];
 
@@ -302,7 +301,7 @@ export const MYTHS: Myth[] = [
   {
     claim: "«Con el B puedo remolcar hasta 4.250 kg.»",
     reality:
-      "Los 4.250 kg son la MMA del conjunto, no del remolque. El remolque que cubre el B con código 96 no puede pasar de 3.500 kg, y por encima de 4.250 kg hace falta el B+E.",
+      "Los 4.250 kg son la MMA del conjunto, no del remolque. El código 96 amplía el conjunto hasta 4.250 kg cuando el remolque pasa de 750 kg, siempre dentro de la homologación del vehículo tractor y de sus límites técnicos. El tope de 3.500 kg de remolque es el del B+E, no el del código 96.",
   },
   {
     claim: "«El B me deja conducir cualquier moto de 125 cc.»",
