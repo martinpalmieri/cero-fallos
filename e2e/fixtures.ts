@@ -85,6 +85,10 @@ export async function login(page: Page, email: string) {
     await page.getByLabel("Correo electrónico").fill(email);
     await page.getByLabel("Declaro que tengo 16 años o más.").check();
     await page.getByLabel(/He leído/).check();
+    await expect(page.getByLabel("Correo electrónico")).toHaveValue(email);
+    await expect(page.getByLabel("Declaro que tengo 16 años o más.")).toBeChecked();
+    await expect(page.getByLabel(/He leído/)).toBeChecked();
+    expect(await page.locator("form").evaluate((form) => (form as HTMLFormElement).checkValidity())).toBe(true);
   });
   await requestCode(page, email, "Recibir código", "/api/account/code");
   const code = await test.step("Receive fresh OTP from Mailpit", () =>
@@ -100,6 +104,14 @@ export async function login(page: Page, email: string) {
     await page.getByRole("button", { name: "Verificar y entrar" }).click();
     expect((await response).status()).toBe(200);
     await expect(page).toHaveURL(/\/cuenta$/);
+    await expect(
+      page.getByRole("heading", { name: "Mi cuenta", exact: true }),
+    ).toBeVisible();
+    expect(
+      (
+        await page.request.get("/api/account/export", { timeout: 10_000 })
+      ).status(),
+    ).toBe(200);
   });
 }
 export const test = base.extend<{ account: Account }>({
