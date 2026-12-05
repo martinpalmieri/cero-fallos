@@ -24,7 +24,7 @@ async function createJourney(page: Page) {
     ).toBeVisible();
   });
 }
-const origin = "http://127.0.0.1:3100";
+const origin = "https://127.0.0.1:3443";
 
 test("OTP and responsive tracker entry, totals and keyboard controls", async ({
   page,
@@ -90,7 +90,10 @@ test("Independent OTP sessions, concurrent edits and idempotent retry", async ({
 }) => {
   await login(page, account.email);
   await createJourney(page);
-  const secondary = await browser.newContext({ baseURL: origin });
+  const secondary = await browser.newContext({
+    baseURL: origin,
+    ignoreHTTPSErrors: true,
+  });
   try {
     const laptop = await secondary.newPage();
     await login(laptop, account.email);
@@ -347,7 +350,10 @@ test("Anonymous isolation, logout and return preserve server state without priva
   await createJourney(page);
   await expense(page, "45");
   await test.step("Keep guest browser out of private API and export", async () => {
-    const guest = await browser.newContext({ baseURL: origin });
+    const guest = await browser.newContext({
+      baseURL: origin,
+      ignoreHTTPSErrors: true,
+    });
     try {
       expect((await guest.request.get("/api/account/tracker")).status()).toBe(
         401,

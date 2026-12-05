@@ -9,7 +9,8 @@ export default defineConfig({
   expect: { timeout: 10_000 },
   reporter: "./e2e/safe-reporter.ts",
   use: {
-    baseURL: "http://127.0.0.1:3100",
+    baseURL: "https://127.0.0.1:3443",
+    ignoreHTTPSErrors: true, // Ephemeral local self-signed certificate only.
     actionTimeout: 8_000,
     navigationTimeout: 15_000,
     trace: "off",
@@ -41,8 +42,9 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: "pnpm exec next start -p 3100 -H 127.0.0.1",
-    url: "http://127.0.0.1:3100/api/health",
+    command: "node scripts/acceptance/https-server.mjs",
+    ignoreHTTPSErrors: true,
+    url: "https://127.0.0.1:3443/api/health",
     reuseExistingServer: false,
     timeout: 30_000,
   },

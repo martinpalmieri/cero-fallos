@@ -1,3 +1,5 @@
+> Updated acceptance evidence and rollout gates: [release acceptance](mi-carnet-release-acceptance.md). Earlier local-only blockers below are historical; consult that report for current results.
+
 # Mi carnet — slice 02, revision 2
 
 Local implementation only. No deployment or hosted migrations. Public signup stays disabled. Observatory, contributions, school directory, DGT ingestion and public comparisons are not implemented. Slice 01 identity and consent rules remain intact.

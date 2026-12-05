@@ -104,8 +104,18 @@ export async function login(page: Page, email: string) {
 }
 export const test = base.extend<{ account: Account }>({
   account: [
-    async ({}, runFixture, info) => {
+    async ({ page }, runFixture, info) => {
       let id: string | undefined;
+      const responses: { path: string; status: number }[] = [];
+      page.on("response", (response) => {
+        const path = new URL(response.url()).pathname;
+        if (
+          /^\/api\/account\/(code|verify|tracker|export|delete|delete-code|logout)$/.test(
+            path,
+          )
+        )
+          responses.push({ path, status: response.status() });
+      });
       try {
         const account = await base.step(
           "Provision isolated confirmed test account",
@@ -120,14 +130,12 @@ export const test = base.extend<{ account: Account }>({
             const stamp = new Date().toISOString();
             expect(
               (
-                await admin
-                  .from("profiles")
-                  .insert({
-                    user_id: id,
-                    eligibility_attested_at: stamp,
-                    notice_acknowledged_at: stamp,
-                    notice_version: "test",
-                  })
+                await admin.from("profiles").insert({
+                  user_id: id,
+                  eligibility_attested_at: stamp,
+                  notice_acknowledged_at: stamp,
+                  notice_version: "test",
+                })
               ).error,
             ).toBeNull();
             expect(
@@ -143,6 +151,35 @@ export const test = base.extend<{ account: Account }>({
         );
         await runFixture(account);
       } finally {
+        if (info.status !== info.expectedStatus && !page.isClosed()) {
+          try {
+            const route = new URL(page.url()).pathname;
+            const cookieCount = (await page.context().cookies()).length;
+            const formValidity = await page
+              .locator("form")
+              .evaluateAll((forms) =>
+                forms.map((form) => (form as HTMLFormElement).checkValidity()),
+              );
+            info.annotations.push({
+              type: "safe-diagnostic",
+              description: JSON.stringify({
+                route: [
+                  "/acceder",
+                  "/cuenta",
+                  "/mi-carnet",
+                  "/cuenta/eliminar",
+                ].includes(route)
+                  ? route
+                  : "other",
+                cookieCount,
+                formValidity,
+                responses,
+              }),
+            });
+          } catch {
+            /* Diagnostics must never replace a test failure. */
+          }
+        }
         const results = await Promise.allSettled([
           id
             ? admin.auth.admin.deleteUser(id)

@@ -26,7 +26,9 @@ export default class SafeReporter implements Reporter {
       status: result.status,
       durationMs: result.duration,
       failures: result.errors.map((e) => ({ location: e.location ?? null })),
-      annotations: result.annotations.filter((a) => a.type === "cleanup"),
+      annotations: result.annotations.filter(
+        (a) => a.type === "cleanup" || a.type === "safe-diagnostic",
+      ),
     };
     this.steps.push(row);
     console.log(JSON.stringify(row));

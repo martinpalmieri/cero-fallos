@@ -1,6 +1,8 @@
+> Updated acceptance evidence and rollout gates: [release acceptance](mi-carnet-release-acceptance.md). Earlier local-only blockers below are historical; consult that report for current results.
+
 # Mi carnet — slice 01 deployment and verification
 
-Status: implemented locally, **not approved for public signup or production release**. Tracker, contributions, school catalogue and observatory are not implemented. Baseline: `3d998b7`. Existing anonymous study and reporting behavior remain available.
+Status: implemented locally, **not approved for public signup or production release**. The private tracker is implemented in slice 02; contributions, school catalogue and observatory are not implemented. Baseline: `3d998b7`. Existing anonymous study and reporting behavior remain available.
 
 ## Decisions and scope
 

@@ -1,0 +1,61 @@
+# Mi carnet slices 01–02 release acceptance
+
+No hosted migration, deployment, registration or tracker rollout is authorized. The `codex/mi-carnet-acceptance` branch disables Vercel Git deployments through its branch-specific `vercel.json` rule. CI uses ephemeral runner-local Supabase, synthetic accounts and Mailpit; no production credentials. Temporary test rollout enables only that isolated database/application. Public registration remains false even in these browser tests.
+
+## Real evidence and browser failure investigation
+
+Run 1: https://github.com/martinpalmieri/cero-fallos/actions/runs/47345513679 (`b0449c2`, 2026-12-04).
+
+Passed actual migration replay, pg_jsonschema **0.3.3** enforcement, account and tracker Auth/Data API integration scripts, type generation, lint/unit tests/typecheck/security structure checks, and standard Turbopack build. These checks used real Supabase services, not the earlier substituted PostgreSQL harness.
+
+Browser acceptance failed in all three projects after 120 seconds. Cleanup's context-close exception hid the original operation. A local Chromium reproduction using the source `CodeInput` markup confirmed that `getByLabel('Código del correo', {exact:true})` resolves **zero** elements: the wrapping label also contains the help sentence. The corrected accessible-name prefix resolves exactly one textbox. This locator was the first unbounded browser operation after receiving the OTP. It also existed in deletion. Run 1 did not preserve traces or DOM artifacts, so no additional runtime progress can be inferred from its timeout alone.
+
+Remediation: use the actual accessible textbox name; four independent scenarios per browser with fresh accounts; named steps; 8-second actions, 15-second navigations/mail polling, 5-second mailbox fetches and 8-second admin HTTP calls. Global test timeout remains 120 seconds. Fixture cleanup uses all-settled requests, tolerates already-deleted identities, and reports cleanup failures without replacing an earlier test exception. Browser contexts are best-effort closed even after timeout; final CI stack destruction always runs.
+
+OTP investigation: local Supabase config specifies a **1-second** email minimum frequency, versus the UI's **60-second** resend button countdown. Those are different controls; the production runbook still requires 60-second provider throttling. Tests explicitly read the local setting, await its deadline only when requesting again for the same account, and consume only fresh Mailpit messages. They do not reuse an OTP or copy session cookies between devices. The app deliberately returns generic success for delivery failures; mailbox receipt and verification must therefore both succeed. No arbitrary sleep or weakened provider setting was added. Each browser project starts a fresh app server so independent suites do not exhaust the existing per-process IP limiter; limits themselves are unchanged.
+
+Safe diagnostic artifacts contain allowlisted scenario/step names, duration, status and source locations. No raw exception messages, traces, storage state, request/response bodies, DOM dumps, browser console, credentials or OTPs are uploaded. Only successful synthetic tracker dashboards are screenshotted. The generated schema types are safe to retain. The custom reporter also avoids printing OTP fill arguments to CI logs.
+
+## Database type reconciliation
+
+`lib/supabase/database.generated.ts` is the unmodified CLI output from run 1's real migration replay. Account clients now use this database type directly; JSONB is validated/narrowed with Zod at transport/repository boundaries. Removed the handwritten table/RPC shapes, including incorrect generated-status nullability and missing relationship/default metadata. CI regenerates the same public schema and compares it byte-for-byte before typecheck/build. Database update types describe PostgreSQL's shape; RLS and triggers remain the authorization/immutability boundary.
+
+## Hosted migration compatibility — read-only review
+
+Checked 2026-12-04 via Supabase MCP metadata/catalog queries, without reading user records or changing settings:
+
+- Hosted `cero-fallos` project: PostgreSQL **17.11**, same major as local CI.
+- `pg_jsonschema` **0.3.3** available, not installed. CI installed and exercised that same extension version.
+- Existing schemas `auth`, `extensions`, `public` present; no `profiles`, `licence_journeys`, `mi_carnet_rollout` or conflicting `mc_*` / `save_licence_journey` functions.
+- Existing public table is `question_reports`, with RLS enabled, no public policies, and columns/reason/status constraints matching the checked-in legacy migration.
+- No custom Auth-user triggers. Hosted migration-history list empty. This legacy baseline must be explicitly reconciled during an approved migration operation; do not blindly repair history or assume the existing reports table was created by CLI.
+
+No destructive compatibility change is needed from these observations. A read-only catalog review is not an applied-production-migration test. Recheck drift, extension schema/version, grants, Auth settings and provider configuration immediately before an approved release. Do not copy production data into CI.
+
+## Controlled rollout procedure (requires explicit approval)
+
+1. Review the exact release commit, successful acceptance run and artifact digest. Confirm no later code/schema drift; run security/dependency checks. Keep registration and both tracker gates closed. Recheck the announced December framework security release if releasing after it.
+2. Confirm privacy notice/controller/16+ declaration, operational `privacidad@cerofallos.es`, production SMTP delivery and quotas, provider/region/retention details, unverified-account cleanup, backup policy and distributed abuse limits. Mailpit delivery is not evidence for production deliverability.
+3. Obtain explicit approval for hosted migration application. Take/verify the available backup/recovery point without purchasing or changing plans automatically. Recheck hosted migration history and table definitions. Reconcile the legacy `001_create_question_reports` baseline only after comparing full DDL; do not replay arbitrary older migrations or mark unapplied changes as applied.
+4. Apply only the reviewed additive slices in order. The extension is installed in `extensions`; initial tracker DB flag is false. Verify object ownership, grants, RLS, invoker functions, one-active index, parent cascade and schema constraints. Confirm `question_reports` remains unchanged. Never run `db reset` against hosted.
+5. Obtain explicit deployment approval. Deploy the reviewed app with exact origin and correct public/server keys, `ACCOUNT_SIGNUP_ENABLED=false`, `MI_CARNET_ENABLED=false`; verify private cache headers, anonymous study, account export/delete and public signup disabled in Supabase Auth. Do not reuse CI keys.
+6. Obtain separate controlled tracker-enablement approval. Provision only approved test accounts, then set the application flag and database rollout flag for that environment. Validate with synthetic data on desktop and a physical phone, including two-device edits, export, fresh-code deletion, offline history and account switch. The current flags are environment-wide, not a per-user allowlist: controlled production use assumes only approved active accounts exist. If that assumption is false, add a reviewed allowlist first.
+7. Opening registration requires a further explicit approval after all release prerequisites pass. No community consent/data contribution is enabled by these steps.
+
+## Rollback and recovery
+
+- Disable the DB tracker flag and app tracker flag for the affected environment; keep signup false. Both are needed to close direct Data API access as well as UI/API access.
+- Preserve tables and private rows. Do not drop the migration or replace the aggregate model. Account export/delete must remain available while tracker is closed, including pending deletions.
+- Roll back application code only to a compatible account/lifecycle build. Never roll back past deletion protections while personal records remain.
+- If deletion partially fails, keep the pending-deletion block and retry after identity verification; do not clear the block to restore access. A restored backup requires replay of completed deletions before reopening access.
+- Confirm rollback with fresh and stale sessions, no-store/PWA behavior, anonymous study and report fallback. Record the version and verification results without personal data.
+
+## Data-model boundary
+
+The owner accepts JSONB aggregate storage **only for the private tracker**. Future community contributions and public statistics must have separate structured, consented models. Public aggregation must never query private journeys directly. Nothing in this acceptance work implements slice 03 or that future pipeline.
+
+## Follow-up run and transport correction
+
+Run 47496737521 (`75fb344`) passed all four scenarios on desktop Chromium and 320px Chromium. Each completed in roughly 2–3 seconds; no cleanup errors obscured results. Real database/type/build stages passed again. WebKit failed after successful OTP verification when opening the private tracker; subsequent sign-in requests also failed. These are failed acceptance results, not waived assertions.
+
+A synthetic local WebKit probe confirmed that a `Secure; SameSite=Lax` cookie is rejected over `http://127.0.0.1` and retained over HTTPS. The production app correctly sets Secure cookies. The harness now terminates HTTPS on loopback with an ephemeral self-signed certificate and forwards to the real Next production server. Only the test contexts accept that local self-signed certificate; application cookie security, authentication and assertions remain unchanged. The key/cert live in a temporary directory, are removed at shutdown and are never uploaded. Failure diagnostics now also include allowlisted route/status history, form-validity booleans and cookie count, never cookie values or field contents. The full HTTPS rerun remains the acceptance gate.

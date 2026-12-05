@@ -12,6 +12,9 @@ const admin = createClient(url, adminKey, options);
 const anon = createClient(url, key, options);
 const users = [];
 try {
+  const blockedEmail = `closed-${randomUUID()}@example.test`;
+  assert.ok((await anon.auth.signUp({ email: blockedEmail, password: randomUUID() + randomUUID() })).error, 'direct public signup stays disabled');
+  assert.ok((await anon.auth.signInWithOtp({ email: blockedEmail, options: { shouldCreateUser: true } })).error, 'public OTP cannot bypass signup closure');
   for (let i = 0; i < 3; i++) {
     const email = `rls-${randomUUID()}@example.test`;
     const password = randomUUID() + randomUUID();
