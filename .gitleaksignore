@@ -1,0 +1,3 @@
+# Exact historical false positive: documentation contains the boolean disable_signup=true, not a credential.
+# Keep all rules and all other history/tree findings enabled.
+bac36627e421aa96dfcd687bd048853a16748bef:docs/mi-carnet-release-acceptance.md:generic-api-key:13
