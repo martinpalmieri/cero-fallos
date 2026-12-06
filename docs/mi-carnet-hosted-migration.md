@@ -8,13 +8,27 @@ Migration history is empty. Public schema contains only `question_reports`; all 
 
 No profiles, licence_journeys, mi_carnet_rollout or colliding mc_*/save_licence_journey functions exist. No custom auth.users triggers were found. pg_jsonschema 0.3.3 is available, not installed. Hosted PostgreSQL 17.11 is the previously verified major used by CI. The new migrations are additive and explicitly restrict grants/RLS; the tracker flag is inserted false. Existing question reports are not modified by either new migration.
 
-## Approved rehearsal execution — 2026-12-06
+## Approved rehearsal — PASS, 2026-12-06
 
-Owner approved read-only backup and isolated local restore only. Existing macOS AES-256 encrypted APFS volume creation/mounting and installed PostgreSQL18.6 startup/shutdown passed a disposable local tool check. Hosted inventory remains PostgreSQL17.11; actual production-data restore has not yet run. This native logical restore rehearsal will not start Supabase Auth or send mail.
+Supervised read-only hosted export succeeded with the owner-supplied Supabase Root 2021 CA and `sslmode=verify-full`. Full custom-format database archive and role definitions (without role passwords) remain in the AES-256 APFS image outside Git: `~/Library/Application Support/Cero Fallos Recovery/20261206T065736Z/pre-migration.sparseimage`. Owner holds the passphrase. Decryption was verified by detach/remount, archive checksum comparison, and the owner's subsequent unlock.
 
-Corrected the temporary local intake form: specific safe URI/project/user/host/port/database/password-encoding/passphrase errors; percent decoding exactly once; default5432 accepted; errors persist rather than being overwritten by status polling.18 synthetic parser tests and HTTP rejection checks passed; no database requests were made by those tests. Previously rejected input was not retained, so its exact failing condition cannot be reconstructed. Database authentication/TLS/connection failures are separate from local validation. The restarted loopback-only form awaits secure input; no credentials or passphrases are stored in Git/logs.
+Actual local restore passed for all **28 Auth/public tables**, including question_reports: snapshot-consistent row counts/checksums matched; column types/defaults/nullability/order, table/sequence ownership and ACLs, constraints, functions and RLS matched. Anonymous and authenticated report reads remained denied (zero rows). Comparisons sorted ACL entries, preserved relative column order while normalizing dropped-column ordinal gaps, and used matching `search_path=public` for SQL deparsing. No grants, constraints or assertions were removed.
 
-No production backup/restore success or migration preview is claimed yet. Existing implementation CI is reused; no full-suite rerun. Hosted history repair, migration application, deployment and tracker enablement remain unauthorized.
+Resolved two local restore prerequisites: initialize with Supabase's bootstrap role `supabase_admin` (skip only its duplicate CREATE ROLE in a temporary restore copy), and restore archived Auth schema/schema ACL entries explicitly before schema-filtered objects. Original archives remain unchanged. The prior unmount failure was an open diagnostic file; its handle is now closed before detach.18 existing safe URI-validation tests passed after the TLS/cleanup fix.
+
+Temporary local PostgreSQL was stopped; its data directory, socket and temporary restore inputs/logs were removed inside the encrypted volume. The volume is independently confirmed detached. Sanitized receipt outside the image records PASS; detailed comparisons stay encrypted. This is native PostgreSQL18.6 logical recovery of hosted17.11, **not** a managed Supabase/Auth-runtime or whole-platform restore. Signing keys, provider settings and Storage object files are excluded; configuration limitations are recorded in the archive. Existing real Supabase implementation CI is reused.
+
+### Exact pending migration preview — not executed
+
+Read-only hosted recheck after recovery confirms: migration history absent; profiles/journeys/rollout absent; existing reports RLS enabled with zero policies; pg_jsonschema0.3.3 available and not installed. No hosted writes, deployment or enablement occurred.
+
+1. Approval B: mark only legacy `001` applied, preserving the existing reports table; run the pinned CLI dry-run below. This approval does not apply the two new migrations.
+2. Expected application order after separate approval of the actual CLI preview:
+   - `20261204123906_accounts_profiles.sql` — profiles, restrictive grants and owner RLS. SHA256 `e56a52a4934bd2d03a649c0deac506035c05f47e21f64acae6a012f05ce28a1c`.
+   - `20261204130832_private_licence_tracker_v2.sql` — pg_jsonschema, rollout flag initialized **false**, private journeys, validation/save functions, ownership guards and RLS. SHA256 `d0aafea6c2ab5c14809b762e05edd023fee07b531b048f503dc7c7e0f2c86b0b`.
+3. Stop on any extra migration or baseline drift. Post-check reports unchanged, migration history, extension, generated types, grants/RLS and rollout false. Deployment and owner enablement each remain separate approvals.
+
+This file-level preview is verified against repository SQL and read-only hosted metadata; it is **not** a claimed CLI dry-run. No repair/dry-run has run yet. Backup is migration-error protection on the same Mac, not off-site recovery; preserve newer report writes if recovery is needed. If execution is delayed or baseline changes, refresh the supervised backup before migration.
 
 ## Stage1 preconditions — zero additional cost
 
