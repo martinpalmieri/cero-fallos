@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Analytics } from "@vercel/analytics/next";
+import { PublicAnalytics } from "@/components/accounts/PublicAnalytics";
 import { Inter } from "next/font/google";
 import { AppFooter } from "@/components/AppFooter";
 import { AppHeader } from "@/components/AppHeader";
@@ -107,7 +107,7 @@ export default function RootLayout({
           </div>
           <AppFooter />
         </PostHogProvider>
-        <Analytics />
+        <PublicAnalytics />
       </body>
     </html>
   );

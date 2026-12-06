@@ -7,7 +7,7 @@ import { join } from "node:path";
 const port = 3197;
 const origin = `http://127.0.0.1:${port}`;
 const server = spawn(process.execPath, ["node_modules/next/dist/bin/next", "start", "-p", String(port), "-H", "127.0.0.1"], {
-  env: { ...process.env, NEXT_PUBLIC_POSTHOG_KEY: "", NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN: "", SUPABASE_SERVICE_ROLE_KEY: "", NEXT_PUBLIC_SUPABASE_URL: "" },
+  env: { ...process.env, NEXT_PUBLIC_POSTHOG_KEY: "", NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN: "", SUPABASE_SERVICE_ROLE_KEY: "", NEXT_PUBLIC_SUPABASE_URL: "", MI_CARNET_ENABLED: "false", ACCOUNT_SIGNUP_ENABLED: "false" },
   stdio: ["ignore", "pipe", "pipe"],
 });
 // Consume output without publishing environment or provider diagnostics.
@@ -28,6 +28,14 @@ try {
     assert.equal(response.status, 200, path);
     assert.equal(response.headers.get("x-content-type-options"), "nosniff");
   }
+  for (const path of ["/mi-carnet", "/acceder", "/privacidad"]) {
+    const response = await fetch(origin + path);
+    assert.equal(response.status, 200, path);
+    if (path !== "/privacidad") assert.match(response.headers.get("cache-control"), /no-store/);
+  }
+  const tracker = await fetch(origin + "/api/account/tracker");
+  assert.equal(tracker.status, 404, "tracker rollout remains closed");
+  assert.match(tracker.headers.get("cache-control"), /no-store/);
   assert.equal((await fetch(origin + "/reto/invalid")).status, 404);
   const seed = JSON.parse(readFileSync("data/dgt/combined.seed.json", "utf8"));
   const visible = seed.generatedQuestions.filter(q => ["published", "draft"].includes(q.status));

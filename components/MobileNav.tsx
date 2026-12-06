@@ -7,6 +7,7 @@ import { withoutJugarLink } from "@/lib/features/jugar";
 import { IconChevronRight } from "@/lib/ui/icons";
 
 const primaryLinks = withoutJugarLink([
+  { href: "/mi-carnet", label: "Mi carnet" },
   { href: "/test", label: "Simulacro de examen" },
   { href: "/practice", label: "Práctica rápida" },
   { href: "/temas", label: "Practicar por temas" },

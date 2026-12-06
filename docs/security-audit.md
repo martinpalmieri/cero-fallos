@@ -110,3 +110,101 @@ All were absent in the final full and production audit.
 - `sharp`: `GHSA-f88m-g3jw-g9cj`, `GHSA-rgj7-g3m4-5g8c`, `GHSA-wq5f-xc86-pv6w`
 - `source-map-js`: `GHSA-68fv-2mgg-jv7q`
 - `zod`: `GHSA-mrhx-c7xc-m3w5`
+
+## Mi carnet accounts follow-up — 2026-12-04
+
+Local implementation after `3d998b7`; not deployed. Detailed contracts, evidence, migration sequence, retention proposals and rollback: [accounts runbook](mi-carnet-accounts.md).
+
+Applied `skills/tdd.md`, Supabase skill and AGENTS.md API/rate-limit, production-risk, server/client, analytics and data-access checklists. Checked new credentials boundaries, strict input schemas, origin enforcement, public-write throttles, generic error handling, explicit ownership, missing profiles, immutable audit fields, stale JWT/deletion handling, PWA response caching, client bundle and anonymous study regressions. No changes to question visibility/scoring or report fallback; no personal/free-text analytics, HTML rendering, new question dataset imports or unnecessary storage.
+
+High findings fixed in source: service-worker navigation/RSC caching now excludes accounts and private/no-store responses, old cache version invalidated; SSR refresh cookies preserved with private headers; owner-only profiles with explicit grants and no direct client writes; deletion marks access blocked before provider operations. Privileged initialization/export/delete derive identity from verified Auth, never metadata or submitted UID. Wrong-origin requests fail before Auth/storage. All account analytics suppressed, including PWA event calls.
+
+High release blockers: actual RLS/grant/Auth verification unavailable; no Docker for local replay or Data API adversarial test; SMTP/non-team delivery and direct Supabase signup disablement unverified; incomplete production privacy mailbox/provider/retention review. Keep signup false. The application flag requires Supabase public signup disabled so direct Auth calls cannot bypass it. Unverified accounts created by the controlled admin path need an approved 24-hour cleanup workflow before launch. No production settings modified.
+
+Medium residuals: in-memory limits are per-instance; distributed limits still need verification. Real authenticated multi-tab, account switch, offline/cache upgrade and 360–430 px acceptance are pending. Generic Supabase JWTs outlive logout until token expiry; active-profile RLS additionally blocks pending/deleted accounts. Future tables must reuse active-profile ownership, and export/deletion coverage must expand with each slice. Backup/log retention proposals are not verified settings. No claim of immediate backup deletion.
+
+Low/deferred: account success metrics await a consent-aware analytics gate. Existing Phaser Webpack warnings are unrelated to this slice. Standard Turbopack build blocked by worker port permissions; fallback Webpack production build passes, but normal CI remains required.
+
+Evidence: 40 automated tests, lint, typecheck and structural audit pass. Existing production HTTP regression smoke passes against fallback build; synthetic privileged marker absent in static assets. Gitleaks scanned 55 accessible commits plus current source snapshot with no findings. Full dependency audit and open GitHub security alert checks returned no findings. Hosted table metadata timed out; advisor tool reported hibernation; no automatic infrastructure recovery attempted. Normal build and live integration are explicitly not claimed to pass. No manual key rotation indicated by these checks. Review the announced December 15 Next.js security release before a later public launch.
+
+## Private tracker v2 follow-up — 2026-12-04
+
+Local slice 02; no hosted changes or deployment. Applied repository TDD, Supabase and Postgres skills, plus API/rate-limit, production-risk, server/client, analytics and data-access checklists. Detailed model/limits, evidence and acceptance: [tracker runbook](mi-carnet-tracker.md).
+
+Checked: additive schema and grants, parent ownership/cascade, active-profile RLS, immutable owner, invoker RPC, direct REST rollout gate, strict request and document schemas, bounded input/rate limit, generic errors, cross-device revisions/idempotency, coverage invalidation, no double counting, export across historical journeys, private cache/session boundary and anonymous practice. No changes to question visibility/scoring or report fallback. No private tracker analytics, localStorage, uploads, HTML rendering or new JS dependency.
+
+High fixes in source: DB validation denies mismatched school/payment/service links and summary/detail overlap; atomic updates use row locks and revision checks; DB and app rollout both default closed. Ordinary reads/writes never use service role. Existing lifecycle export explicitly scopes its privileged read to the verified owner on every page and handles the not-yet-migrated installation safely. Auth deletion cascades all embedded records through the profile FK.
+
+High release blockers: real pg_jsonschema + Supabase Auth/Data API migration/RLS tests and generated type reconciliation have not run (Docker unavailable); production authentication/mailbox and original slice 01 prerequisites remain open. Supplemental PostgreSQL tests passed but deliberately stubbed JSON Schema and Auth infrastructure; they are not full Supabase acceptance. No claim that production is ready.
+
+Medium residuals: authenticated phone/laptop, 320px/keyboard/screen-reader, account-switch and PWA/offline acceptance pending; in-memory throttling is per-instance; full owner history rendering may need UI pagination for unusually large accounts. Aggregate documents are bounded to 512 KiB with per-array limits; future public queries require a separately reviewed extraction design. No production recovery, key rotation or settings change was attempted.
+
+Low/deferred: analytics success events await a consent-aware gate. Typed database contract is handwritten pending CLI generation. No observatory or community consent mechanism implemented.
+
+Validation evidence for this slice: 53 tests passed (25 pure/domain + 28 route/lifecycle), `pnpm lint`, `pnpm typecheck`, `pnpm security:audit` and `git diff --check` passed. Full `pnpm audit` returned no known vulnerabilities; Gitleaks scanned the current tracked and untracked source snapshot with no findings. Isolated PostgreSQL checks passed with the limitation above, and the temporary server was stopped. `pnpm build` remains blocked by local Turbopack worker-port EPERM; `pnpm exec next build --webpack` passed with pre-existing Phaser warnings. Production HTTP smoke passed for public study/content routes, question visibility/report fallback, private no-store headers and closed tracker API. Normal CI and authenticated browser acceptance remain required.
+
+## Release acceptance follow-up — 2026-12-05
+
+Applied TDD, Supabase and repository API/server-boundary/production-risk checklists. The [release acceptance report](mi-carnet-release-acceptance.md) supersedes earlier local-environment blockers: real isolated Supabase migrations, pg_jsonschema 0.3.3, Auth/Data API account/tracker RLS scripts, generated types and standard Turbopack build passed in GitHub Actions run 47345513679. Its browser stage failed and is not accepted as a pass. No hosted mutations or deployments occurred; Vercel deployments are disabled only for the acceptance branch.
+
+Fixed the invalid exact OTP-label locator; split browser acceptance into independent synthetic-account scenarios and bounded operations. Cleanup can no longer replace the original test exception. Safe reporter artifacts allow only fixed step/scenario names, timings/status and source locations; no auth/session traces or raw errors. Reconciled the application database client with real CLI-generated types, including nullable generated status and actual relationships; runtime Zod still validates JSONB. CI now detects type drift. Full dependency audit is clean. Remaining production SMTP/privacy/provider controls require separate release approval and evidence; Mailpit cannot establish production delivery.
+
+Read-only hosted catalog review found PostgreSQL 17.11, pg_jsonschema 0.3.3 available but not installed, no new-table/function collisions, and the expected legacy reports table with RLS and no public policies. Empty hosted migration history needs explicit baseline handling, not an automatic repair. Future public contribution/statistics models must be structured and separate from private journeys; no direct private-journey public aggregation is authorized.
+
+
+## Final slices 01–02 automated acceptance — 2026-12-05
+
+The full acceptance run [47524428334](https://github.com/martinpalmieri/cero-fallos/actions/runs/47524428334) and normal security run [47524558158](https://github.com/martinpalmieri/cero-fallos/actions/runs/47524558158) passed at `952527ce9ee610d869405d05124606b10de6aca0`. This supersedes historical database/type/build/browser blockers above: real Supabase migrations and pg_jsonschema, Auth/RLS, type drift comparison, 53 tests, standard Turbopack, all 12 authenticated desktop/mobile scenarios and public HTTP regression checks passed. Secret scans and dependency audits passed; downloaded safe artifacts were separately scanned with no findings.
+
+The WebKit harness now uses isolated HTTPS because production Secure cookies must remain secure. A sign-in hydration race was corrected by disabling the fieldset until React attaches handlers; tests assert retained declarations/email and actual authenticated access. This affects only pre-hydration form interactivity, not auth validation, signup permissions, question visibility/scoring, analytics or environment handling. No arbitrary sleeps, increased global timeout, mocked authentication or weakened assertions were used. Tests retain real provider cooldowns and cleanup cannot mask the primary failure.
+
+No new high/medium security finding remains from these acceptance failures. Existing release prerequisites remain: production SMTP/privacy mailbox, retention/provider/cleanup decisions, distributed abuse protection, physical-device/accessibility and actual-origin validation, approved migration baseline/backup and explicit rollout approvals. No hosted migrations, deployment or registration/tracker enablement occurred. See the [release report and rollback procedure](mi-carnet-release-acceptance.md) for precise evidence and limits.
+
+
+## Hosted OTP and operational controls follow-up — 2026-12-05
+
+**High: hosted direct public signup is enabled.** Read-only Auth settings returned `disable_signup: false`; application registration remains closed. Requested operator disablement and independent readback. No signup probe was sent and no hosted account was created. This finding supersedes any earlier implication that both hosted and app signup gates were confirmed closed.
+
+Eight-digit UI inputs were already supported; CI now exercises eight-digit Mailpit OTPs for real sign-in and deletion. Added a loopback-only manual hosted Auth probe because the email connector withholds codes. SMTP inbox receipt and SPF/DKIM/DMARC were confirmed from message metadata; hosted authentication, actual expiry and throttle proof remain separate checks.
+
+Prepared scoped retention batches and real local Supabase tests. Cleanup is operator-only, row-locked, bounded and not scheduled/applied to hosted data. Newly app-created identities receive a server-owned source marker; user metadata cannot trigger deletion. Supabase confirms Free plan; included managed backups cannot be assumed. No new runtime dependency, public endpoint, schema migration, deployment or platform setting change. Applied TDD/Supabase/security and production-risk checks; question visibility/scoring, analytics and anonymous study are unaffected. See [operational controls](mi-carnet-operations.md) for precise policy, provider evidence and unresolved activation requirements.
+
+
+Hosted readback after owner correction: `disable_signup: true`, anonymous signup false and autoconfirm false. The earlier public-signup finding is resolved by settings readback, not merely by the app flag. Hosted eight-digit authentication succeeded with `getUser` confirmation and successful local-scope test-session signout; immediate resend returned 429. Expiration remains a separate unused-code test. Provider-aware privacy notice revision 2026-12-05 distinguishes documented Free/Hobby retention (24 hours / 1 hour / 30 days), billing confirmation, forwarding retention and unactivated backups/cleanup; no unenforceable blanket seven-day promise. Backup/recovery proposal uses existing owner-controlled storage only and requires a restore/deletion-replay drill before activation. No paid plan or provider was introduced.
+
+
+## Reconciled release acceptance — 2026-12-05
+
+Merged latest main without losing Actions upgrades, Analytics2, guide/calculator or SEO. Applied repository TDD/Supabase and API, rate-limit, server/client, production-risk and privacy checklists. Acceptance47553189912 and Security47553189204 passed on227f644: 69 tests, real migrations/pg_jsonschema/RLS/retention/types, standard build, all12 authenticated browser scenarios and public smoke. No new runtime dependency or app behavior introduced by the operational documentation/probe correction.
+
+High rollout gates remain operational: saved OTP600/resend60/quota readback, recovery proof, hosted migration authorization/verification, privacy processing/receipt and approved enrollment. Direct hosted signup independently remains disabled. The claimed expiration result follows a recorded successful redemption of that probe issuance; it is not independent proof of600s expiry. Probe now disallows further verification after success until a fresh issuance. No OTP/session values are logged.
+
+Distributed edge throttling is now independently observed (request61 and both hostnames429; anonymous study200; spoofed forwarding values ineffective). Exact saved600s/header-logging/environment settings remain owner-confirmed. Direct Supabase and distributed email quota exhaustion remain outside this WAF rule. No duplication or settings change was made. Hosted legacy grants/history reviewed read-only; no private rows read, no migration applied. New runbook requires approved legacy001 baseline repair only after DDL/backup verification, preserves reports, and limits enrollment through approved active profiles. No deployment, main merge, paid upgrade or tracker/public-registration enablement occurred.
+
+Security47553820614 stopped on one generic-api-key false positive: the literal documentation boolean `disable_signup=true` after “Auth readback”. No credential was present. Reworded the current text and added only its exact historical commit/path/rule/line fingerprint to `.gitleaksignore`; no detector, rule or path was disabled. Local all-ref history and tracked-source snapshot scans pass. The normal workflow retains its synthetic secret-detection proof.
+
+Owner dashboard readback resolves the OTP discrepancy: saved3600s, not600s; correction awaits confirmation. Supplied mailbox receipt passes delivery acceptance; billing tiers and finite Auth quotas are now owner-verified.30emails/hour still permits exhaustion of Resend Free100/day, so broader quota protection remains a public-registration gate. Updated draft privacy copy to remove obsolete billing-verification caveat; export/log inventory and processor terms remain pending. No runtime gate changed.
+
+Final tested implementation1e776b8: Acceptance47554345570 and Security47554345389 PASS, all69 tests/all12 browser scenarios and real database/type/build checks. Safe artifacts scanned clean and generated types compared locally. Subsequent changes only record evidence and owner-requested infrastructure options. Confirmed operational gaps: no always-on backup destination/runner or verified restore; consumer Gmail lacks DPA and ImprovMX Free coverage unconfirmed. No service provisioned. OTP600s still awaits owner save confirmation before a fresh expiry test.
+
+
+## Staged zero-cost release policy — 2026-12-05
+
+Documentation-only change applying the Supabase skill and repository production-risk, privacy, API/rate-limit and server/client checklists. No runtime, schema, auth settings, dependency or workflow changes; accepted CI at1e776b8 is reused without rerun. Owner confirms saved600s OTP expiry/eight digits; exact timing is not independently retested and is not an owner-only blocker.
+
+Stage1 is limited to existing approved owner identities and synthetic journey data, signup closed. Supervised encrypted pre-migration backup and actual isolated restore protect existing production reports/Auth before any hosted write; paid/always-on infrastructure, mailbox migration, automation and a new expiry investigation are not required. Same-device disk-loss risk and lack of daily recovery guarantee are explicit. Real-user Stage2 (maximum five) retains processor coverage, accurate privacy notice, proportionate manual backup/deletion-replay and quota oversight requirements. Stage3/public signup remains a separate decision. EUR0 budget excludes the older paid proposals; no purchases, migrations, deployment or tracker enablement occurred.
+
+
+### 2026-12-06 — owner-only encrypted recovery rehearsal
+
+Applied Supabase and repository security/production checklists to temporary local recovery tooling. Strict verify-full TLS with supplied CA; hosted sessions read-only; credentials never persisted; data/logs confined to encrypted image outside Git. Fixed leaked diagnostic handle preventing unmount.18 safe parser tests reused/passed. Real28-table Auth/public restore, protected checksums, ownership/ACL/constraint/function comparisons and baseline RLS passed; local database removed and volume detached. No product/API/env/migration changes or new dependencies. No new high/medium findings from this narrow check. Limit: native18.6 logical restore of hosted17.11, not managed Auth-runtime restoration. Hosted repair/application/deployment/enablement still require separate approval; full CI not rerun for operational/documentation-only work.
+
+
+### 2026-12-06 — approved baseline reconciliation and preview
+
+Exact ten-column legacy schema/constraints/RLS matched001 before repair. Owner-approved pinned CLI repair recorded only001; Session pooler used verify-full TLS and ephemeral password environment. Dry-run with skip-vault exited0, exactly two expected additive migrations. Independent readback confirmed only001 history, onlyquestion_reports public table, unchanged reports RLS/zero policies, and pg_jsonschema absent. No pending application, data rewrite, deployment or enablement; no unexpected destructive operation. Existing implementation/security CI reused; documentation-only update. Next manual action: explicit approval to apply the two reviewed migrations, separate from deployment/enablement.
+
+
+### 2026-12-06 — approved hosted migrations and independent post-checks
+
+Applied only the two owner-approved, hash-checked migrations after exact dry-run, using strict TLS and ephemeral credentials. Supabase and repository production/security checklist applied: expected schema/generated type semantics, five RLS policies, restrictive grants,13 constraints, indexes, invoker/search_path function protections and guard trigger verified. Read-only role/validator checks passed. Report counts/checksums match encrypted verified backup; no report content exposed. Direct signup disabled, database rolloutfalse, no accounts enrolled. Live anonymous routes200, tracker/account UI404 (not deployed). Local helper failed parsing boolean after successful application; no retry or destructive recovery, independent checks completed. No new high/medium finding; Vercel env flag values must be explicitly checked/set during separately approved closed deployment. Existing implementation/security CI reused; no code change or full rerun.

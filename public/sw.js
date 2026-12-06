@@ -1,8 +1,9 @@
-const CACHE_NAME = "cero-fallos-v1";
+const CACHE_NAME = "cero-fallos-v2";
 
 const SHELL_URLS = ["/offline"];
 
 function shouldNeverCache(pathname) {
+  if (["/acceder", "/cuenta", "/mi-carnet"].some((root) => pathname === root || pathname.startsWith(`${root}/`))) return true;
   if (pathname.startsWith("/api/")) return true;
   if (pathname.startsWith("/ingest/")) return true;
   return false;
@@ -53,7 +54,10 @@ self.addEventListener("fetch", (event) => {
   if (url.origin !== self.location.origin) return;
 
   if (shouldNeverCache(url.pathname)) {
-    event.respondWith(fetch(request));
+    event.respondWith(fetch(request).catch(() => {
+      if (request.mode !== "navigate") return Response.error();
+      return new Response('<!doctype html><html lang="es"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Sin conexión · Cero Fallos</title><main><h1>Vuelve a conectarte</h1><p>Para proteger tu cuenta, Mi carnet necesita conexión a internet.</p><a href="/mi-carnet">Reintentar</a></main></html>', { status: 503, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" } });
+    }));
     return;
   }
 
@@ -77,7 +81,7 @@ async function cacheFirst(request) {
 
   try {
     const response = await fetch(request);
-    if (response.ok) {
+    if (response.ok && !/private|no-store/i.test(response.headers.get("cache-control") ?? "")) {
       const cache = await caches.open(CACHE_NAME);
       await cache.put(request, response.clone());
     }
@@ -90,7 +94,7 @@ async function cacheFirst(request) {
 async function networkFirst(request) {
   try {
     const response = await fetch(request);
-    if (response.ok) {
+    if (response.ok && !/private|no-store/i.test(response.headers.get("cache-control") ?? "")) {
       const cache = await caches.open(CACHE_NAME);
       await cache.put(request, response.clone());
     }
@@ -104,7 +108,7 @@ async function networkFirst(request) {
 async function networkFirstNavigation(request) {
   try {
     const response = await fetch(request);
-    if (response.ok) {
+    if (response.ok && !/private|no-store/i.test(response.headers.get("cache-control") ?? "")) {
       const cache = await caches.open(CACHE_NAME);
       await cache.put(request, response.clone());
     }

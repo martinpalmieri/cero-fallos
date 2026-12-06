@@ -8,6 +8,7 @@ import { withoutJugarLink } from "@/lib/features/jugar";
 import { IconCar } from "@/lib/ui/icons";
 
 const navLinks = withoutJugarLink([
+  { href: "/mi-carnet", label: "Mi carnet" },
   { href: "/test", label: "Tests" },
   { href: "/temas", label: "Temas" },
   { href: "/#progreso", label: "Mi progreso" },
