@@ -8,6 +8,14 @@ Migration history is empty. Public schema contains only `question_reports`; all 
 
 No profiles, licence_journeys, mi_carnet_rollout or colliding mc_*/save_licence_journey functions exist. No custom auth.users triggers were found. pg_jsonschema 0.3.3 is available, not installed. Hosted PostgreSQL 17.11 is the previously verified major used by CI. The new migrations are additive and explicitly restrict grants/RLS; the tracker flag is inserted false. Existing question reports are not modified by either new migration.
 
+## Approved rehearsal execution — 2026-12-06
+
+Owner approved read-only backup and isolated local restore only. Existing macOS AES-256 encrypted APFS volume creation/mounting and installed PostgreSQL18.6 startup/shutdown passed a disposable local tool check. Hosted inventory remains PostgreSQL17.11; actual production-data restore has not yet run. This native logical restore rehearsal will not start Supabase Auth or send mail.
+
+Corrected the temporary local intake form: specific safe URI/project/user/host/port/database/password-encoding/passphrase errors; percent decoding exactly once; default5432 accepted; errors persist rather than being overwritten by status polling.18 synthetic parser tests and HTTP rejection checks passed; no database requests were made by those tests. Previously rejected input was not retained, so its exact failing condition cannot be reconstructed. Database authentication/TLS/connection failures are separate from local validation. The restarted loopback-only form awaits secure input; no credentials or passphrases are stored in Git/logs.
+
+No production backup/restore success or migration preview is claimed yet. Existing implementation CI is reused; no full-suite rerun. Hosted history repair, migration application, deployment and tracker enablement remain unauthorized.
+
 ## Stage1 preconditions — zero additional cost
 
 The active [staged approval sequence](mi-carnet-release-acceptance.md#exact-owner-only-approval-sequence) supersedes previous requirements for always-on/off-site services, mailbox replacement and automated retention before owner-only testing.
