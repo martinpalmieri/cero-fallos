@@ -1,10 +1,10 @@
 # Hosted migration execution plan — approval required
 
-Target: reviewed Cero Fallos hosted project `abiogynllijyynitcuqr`. No command below has been executed against hosted. No reset, data rewrite, extension installation or migration-history repair is authorized yet.
+Target: reviewed Cero Fallos hosted project `abiogynllijyynitcuqr`. Owner-approved legacy001 history repair and dry-run completed on2026-12-06. Pending migration application, deployment and tracker enablement are not authorized. No reset or data rewrite is planned.
 
 ## Read-only comparison, 2026-12-05
 
-Migration history is empty. Public schema contains only `question_reports`; all eleven columns, defaults, nullability, primary key and reason/status check constraints match `001_create_question_reports.sql`. RLS is enabled and there are no policies. Existing default grants include broad anon/authenticated privileges, but RLS denies their REST row access. Preserve these legacy structures; any separate privilege reduction requires its own reviewed scope. Do not confuse grants with policies or add a public report policy.
+Migration history is empty. Public schema contains only `question_reports`; all ten columns, defaults, nullability, primary key and reason/status check constraints match `001_create_question_reports.sql`. RLS is enabled and there are no policies. Existing default grants include broad anon/authenticated privileges, but RLS denies their REST row access. Preserve these legacy structures; any separate privilege reduction requires its own reviewed scope. Do not confuse grants with policies or add a public report policy.
 
 No profiles, licence_journeys, mi_carnet_rollout or colliding mc_*/save_licence_journey functions exist. No custom auth.users triggers were found. pg_jsonschema 0.3.3 is available, not installed. Hosted PostgreSQL 17.11 is the previously verified major used by CI. The new migrations are additive and explicitly restrict grants/RLS; the tracker flag is inserted false. Existing question reports are not modified by either new migration.
 
@@ -18,17 +18,21 @@ Resolved two local restore prerequisites: initialize with Supabase's bootstrap r
 
 Temporary local PostgreSQL was stopped; its data directory, socket and temporary restore inputs/logs were removed inside the encrypted volume. The volume is independently confirmed detached. Sanitized receipt outside the image records PASS; detailed comparisons stay encrypted. This is native PostgreSQL18.6 logical recovery of hosted17.11, **not** a managed Supabase/Auth-runtime or whole-platform restore. Signing keys, provider settings and Storage object files are excluded; configuration limitations are recorded in the archive. Existing real Supabase implementation CI is reused.
 
-### Exact pending migration preview — not executed
+### Actual hosted migration preview — PASS, 2026-12-06
 
-Read-only hosted recheck after recovery confirms: migration history absent; profiles/journeys/rollout absent; existing reports RLS enabled with zero policies; pg_jsonschema0.3.3 available and not installed. No hosted writes, deployment or enablement occurred.
+Before repair, rechecked all ten report columns, types, defaults, nullability, primary/check constraints, RLS, policies and triggers against001: matched, no drift. (Earlier documentation incorrectly counted eleven columns; both SQL and hosted contain ten.)
 
-1. Approval B: mark only legacy `001` applied, preserving the existing reports table; run the pinned CLI dry-run below. This approval does not apply the two new migrations.
+Owner-approved `migration repair 001 --status applied` succeeded through the Session pooler with strict TLS, after the project-reference route stopped before writes because IPv6 was unavailable. The password was supplied only through the local secure form/process environment, never command arguments or logs. `db push --dry-run --skip-vault` exited0 and listed exactly the two migrations below. No pending SQL was applied.
+
+Independent hosted readback: history contains **only001 / create_question_reports**; public tables contain **onlyquestion_reports**; reports RLS remains enabled with zero policies; pg_jsonschema remains uninstalled. No profiles, journeys or rollout table exists.
+
+1. Baseline history reconciliation and actual CLI dry-run: **complete**. Do not repeat repair.
 2. Expected application order after separate approval of the actual CLI preview:
    - `20261204123906_accounts_profiles.sql` — profiles, restrictive grants and owner RLS. SHA256 `e56a52a4934bd2d03a649c0deac506035c05f47e21f64acae6a012f05ce28a1c`.
    - `20261204130832_private_licence_tracker_v2.sql` — pg_jsonschema, rollout flag initialized **false**, private journeys, validation/save functions, ownership guards and RLS. SHA256 `d0aafea6c2ab5c14809b762e05edd023fee07b531b048f503dc7c7e0f2c86b0b`.
 3. Stop on any extra migration or baseline drift. Post-check reports unchanged, migration history, extension, generated types, grants/RLS and rollout false. Deployment and owner enablement each remain separate approvals.
 
-This file-level preview is verified against repository SQL and read-only hosted metadata; it is **not** a claimed CLI dry-run. No repair/dry-run has run yet. Backup is migration-error protection on the same Mac, not off-site recovery; preserve newer report writes if recovery is needed. If execution is delayed or baseline changes, refresh the supervised backup before migration.
+This is the actual successful CLI dry-run, corroborated by independent hosted metadata. Migration file hashes remain unchanged. No unexpected pending migration or destructive SQL was identified in the two reviewed additive files. Backup is migration-error protection on the same Mac, not off-site recovery; preserve newer report writes if recovery is needed. If execution is delayed or baseline changes, refresh the supervised backup before migration.
 
 ## Stage1 preconditions — zero additional cost
 
@@ -36,14 +40,14 @@ The active [staged approval sequence](mi-carnet-release-acceptance.md#exact-owne
 
 - Reuse accepted CI at1e776b8; exact release implementation, closed signup/tracker gates, approved owner test roster and secure origin/key handling. Documentation-only changes do not require a suite rerun.
 - Obtain explicit approval for read-only hosted export and supervised local restore first. Use a private encrypted MacBook volume/archive, owner-held key stored separately, no repository/CI/cloud artifacts. Capture existing question_reports and relevant Auth schema/data, roles/grants/RLS, migration history and configuration manifest. Inspect dump coverage; schema-only or public-only exports are insufficient. Inventory any other hosted objects before export rather than assuming scope from an old review.
-- Decrypt the actual archive and restore it into a compatible isolated local environment with outbound mail disabled. Compare protected row counts/checksums, constraints, ownership and access; test that the required decryption material works. Keep personal data and checksums private. This validates baseline recovery, not a repeat of full browser/Auth acceptance. Local Docker was restricted previously: a supervised local runner outside that restriction or compatible native PostgreSQL must be available and validated. Do not use production-data uploads to public CI as a workaround. No successful restore is claimed yet.
+- Decrypt the actual archive and restore it into a compatible isolated local environment with outbound mail disabled. Compare protected row counts/checksums, constraints, ownership and access; test that the required decryption material works. Keep personal data and checksums private. This validates baseline recovery, not a repeat of full browser/Auth acceptance. Local Docker was restricted previously: a supervised local runner outside that restriction or compatible native PostgreSQL must be available and validated. Do not use production-data uploads to public CI as a workaround. The supervised restore above has passed.
 - A same-device encrypted copy is proportionate for migration-error rollback in this owner-only exercise, not disk-loss protection or daily service recovery. Preserve the pre-migration copy through verification; remove private staging/restore copies after use and expire the archive within seven days after successful validation unless an incident requires a documented extension. Obtain a fresh backup before subsequent risky changes. A second existing owner-controlled copy may be used if available; no purchase is required for Stage1.
 - Recheck schema/grants/history for drift immediately before hosted writes. Record protected report counts/checksums before/after. Existing production reports can continue arriving: never restore an old whole database in place and discard later reports. Prefer closing tracker flags/app rollback while retaining additive tables; any data recovery needs separate approval and reconciliation of later writes/deletions.
 - After restore passes, obtain explicit approval for legacy001 baseline repair and dry-run; obtain approval for the exact two-migration preview before application. Stop on mismatch. Backups and migration approval do not authorize deployment or enrollment.
 
 ## Reviewed command sequence
 
-CLI 3.5.0 help was checked: local is default; `--remote=<ref>` selects hosted, and `--skip-vault` prevents incidental Vault changes. The commands below are a reviewable plan, not an instruction to run without approval.
+CLI 3.5.0 help was checked: local is default; `--remote=<ref>` selects hosted, and `--skip-vault` prevents incidental Vault changes. Steps1–2 completed using the Session pooler URI instead of the IPv6 project-reference route. Step3 still requires explicit approval; use the same secure pooler/TLS connection without exposing credentials.
 
 1. Compare complete legacy DDL again. Because the existing table matches and history is empty, the chosen baseline action is to mark **only** version `001` applied, preserving all rows. Do not reapply every historical migration or repair the new versions as applied.
 

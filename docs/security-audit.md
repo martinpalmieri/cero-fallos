@@ -198,3 +198,8 @@ Stage1 is limited to existing approved owner identities and synthetic journey da
 ### 2026-12-06 — owner-only encrypted recovery rehearsal
 
 Applied Supabase and repository security/production checklists to temporary local recovery tooling. Strict verify-full TLS with supplied CA; hosted sessions read-only; credentials never persisted; data/logs confined to encrypted image outside Git. Fixed leaked diagnostic handle preventing unmount.18 safe parser tests reused/passed. Real28-table Auth/public restore, protected checksums, ownership/ACL/constraint/function comparisons and baseline RLS passed; local database removed and volume detached. No product/API/env/migration changes or new dependencies. No new high/medium findings from this narrow check. Limit: native18.6 logical restore of hosted17.11, not managed Auth-runtime restoration. Hosted repair/application/deployment/enablement still require separate approval; full CI not rerun for operational/documentation-only work.
+
+
+### 2026-12-06 — approved baseline reconciliation and preview
+
+Exact ten-column legacy schema/constraints/RLS matched001 before repair. Owner-approved pinned CLI repair recorded only001; Session pooler used verify-full TLS and ephemeral password environment. Dry-run with skip-vault exited0, exactly two expected additive migrations. Independent readback confirmed only001 history, onlyquestion_reports public table, unchanged reports RLS/zero policies, and pg_jsonschema absent. No pending application, data rewrite, deployment or enablement; no unexpected destructive operation. Existing implementation/security CI reused; documentation-only update. Next manual action: explicit approval to apply the two reviewed migrations, separate from deployment/enablement.
