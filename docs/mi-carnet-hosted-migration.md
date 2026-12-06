@@ -1,6 +1,28 @@
 # Hosted migration execution plan — approval required
 
-Target: reviewed Cero Fallos hosted project `abiogynllijyynitcuqr`. Owner-approved legacy001 history repair and dry-run completed on2026-12-06. Pending migration application, deployment and tracker enablement are not authorized. No reset or data rewrite is planned.
+Target: reviewed Cero Fallos hosted project `abiogynllijyynitcuqr`. Owner-approved legacy001 history repair and dry-run completed on2026-12-06. The two reviewed migrations have now been applied with owner approval; deployment and tracker enablement remain unauthorized. No reset or data rewrite is planned.
+
+
+## Approved hosted application — PASS, 2026-12-06
+
+Owner approved only the two reviewed migrations, in order. Secure Session pooler worker checked exact SHA256s, hosted history001/public baseline and a fresh exact two-file dry-run before applying with pinned CLI3.5.0, skip-vault and no seed/roles flags. Independent hosted readback records exactly001,20261204123906,20261204130832. No migration failure or destructive recovery occurred.
+
+The local helper failed **after application** while JSON-parsing PostgreSQL boolean text (`t`); its final result was incomplete. Do not retry application. Corrected the temporary helper to use `to_json`, without rerunning it. Independently completed all checks through the connected read-only database tools; report integrity was rechecked against the owner-unlocked verified backup instead of claiming the unsaved immediate comparison.
+
+Verification:
+- Four expected public tables; pg_jsonschema0.3.3 installed. Generated hosted public types structurally match accepted CI types: differences only formatting, redundant `(string)` parentheses, generator metadata and `ComputedFields: never` omission. Repository types unchanged.
+- RLS enabled on all four tables; exact five new policies, expected grants,13 validated constraints, six indexes and journey guard trigger reviewed against migration SQL. Six new functions are invoker functions with empty search_path, no PUBLIC/anon execute. Ownership/profile/rollout predicates match; authenticated direct profile creation and journey deletion denied.
+- Read-only authenticated-role checks confirm tracker reads closed, rolloutfalse and no visible profiles. Anonymous table/RPC privileges denied. Invalid document and impossible date validators returnfalse. No profiles or journeys were created; no users enrolled.
+- Existing question_reports count and aggregate row checksum exactly match the encrypted pre-migration backup. Detailed comparison remains inside encrypted image; image safely unmounted afterward. Legacy table constraints/grants/RLS preserved.
+- Hosted Auth settings independently report disable_signup=true. Database rolloutfalse. Live `/`, `/test`, `/practice`, `/temas` return200 without authentication; `/api/account/tracker` and `/acceder` return404. No app deployment or environment setting was changed. Existing application feature is unavailable; production env flag values themselves were not read from Vercel this step.
+
+Existing accepted69-test/12-browser/security CI reused. No full rerun, product-code changes, hosted synthetic writes, tracker enablement or deployment.
+
+### Next approval — closed production deployment only
+
+Deploy the accepted implementation from `codex/mi-carnet-acceptance` to the existing Vercel project/cerofallos.es without merging main. Before deployment verify/configure `ACCOUNT_SIGNUP_ENABLED=false`, `MI_CARNET_ENABLED=false`, `ACCOUNT_APP_ORIGIN=https://cerofallos.es`, and correct existing Supabase public/server credentials through secure tooling. Keep direct Auth signup disabled and database rolloutfalse. No new services or paid changes.
+
+After deployment run concise anonymous practice/report-boundary and account/session/cache smoke checks on the actual origin. Stop on failure; app rollback must preserve the additive database structures and reports. Do not create owner profiles or enable either tracker gate in this step; those still require separate approval. This is the deployment proposal, not authorization or an executed deployment.
 
 ## Read-only comparison, 2026-12-05
 

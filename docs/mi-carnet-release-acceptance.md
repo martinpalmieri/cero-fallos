@@ -1,9 +1,12 @@
 # Mi carnet slices 01–02 release acceptance
 
+**2026-12-06 hosted migration gate: PASS.** Both approved migrations applied and independently recorded alongside001. Expected schema/types, grants/RLS/constraints and closed tracker validated; report checksums/count match the verified encrypted backup. Direct signup remains disabled; anonymous production routes return200. No owner enrollment/deployment/enablement. Next approval: closed production deployment with both application flags explicitlyfalse; see [deployment proposal](mi-carnet-hosted-migration.md#next-approval--closed-production-deployment-only). Local post-apply helper boolean-formatting error was resolved through independent checks, without rerunning migrations. Existing CI reused.
+
+
 **2026-12-06 owner-only recovery gate: PASS.** Actual encrypted hosted export and isolated local restore verified all28 Auth/public tables, checksums, structural semantics and baseline RLS. Temporary database removed; backup unmounted. See [exact migration preview and evidence](mi-carnet-hosted-migration.md#approved-rehearsal--pass-2026-12-06). Approval B completed:001 marked applied after exact schema match; hosted CLI dry-run exited0 with exactly the accounts/profiles and private-tracker migrations. Independent readback confirms only001 in history and no new public tables. Pending application, deployment and tracker enablement remain unapproved. No application changes or CI rerun.
 
 
-No hosted migration, deployment, registration or tracker rollout is authorized. The `codex/mi-carnet-acceptance` branch disables Vercel Git deployments through its branch-specific `vercel.json` rule. CI uses ephemeral runner-local Supabase, synthetic accounts and Mailpit; no production credentials. Temporary test rollout enables only that isolated database/application. Public registration remains false even in these browser tests.
+The two hosted migrations were explicitly approved and applied. Deployment, registration and tracker rollout remain unauthorized. The `codex/mi-carnet-acceptance` branch disables Vercel Git deployments through its branch-specific `vercel.json` rule. CI uses ephemeral runner-local Supabase, synthetic accounts and Mailpit; no production credentials. Temporary test rollout enables only that isolated database/application. Public registration remains false even in these browser tests.
 
 ## Active release policy — staged zero-cost rollout, 2026-12-05
 
@@ -49,7 +52,7 @@ C. Approve deployment of the reviewed implementation, closed flags and exact pro
 
 D. Approve provisioning approved owner profiles and enabling both tracker gates for Stage1. Run the short production smoke and begin using synthetic journeys. Closing flags is the immediate rollback; preserve legacy data and additive tables.
 
-Nothing in this document executes A–D. **Stage1 backup/rehearsal and approval B history repair/dry-run passed. Ready to request application of the exact two pending migrations; not authorized to apply, deploy or enable hosted production.** Existing CI evidence below is reused; documentation-only edits do not rerun the acceptance suite.
+Nothing in this document executes A–D. **Stage1 backup/rehearsal and approval B history repair/dry-run passed. Both reviewed migrations are now applied and verified; ready to request closed deployment approval. Deployment and enablement are not yet authorized.** Existing CI evidence below is reused; documentation-only edits do not rerun the acceptance suite.
 
 ## Latest final-branch validation
 
