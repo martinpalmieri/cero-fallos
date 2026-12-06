@@ -14,7 +14,7 @@ export async function getAccountIdentity(readOnly = false) {
     return null;
   return { client, user: data.user };
 }
-export async function getActiveAccount(readOnly = false) {
+export async function getAccountState(readOnly = false) {
   const identity = await getAccountIdentity(readOnly);
   if (!identity) return null;
   const { data, error } = await identity.client
@@ -23,6 +23,11 @@ export async function getActiveAccount(readOnly = false) {
     .eq("user_id", identity.user.id)
     .maybeSingle();
   if (error) throw new Error("Account unavailable");
-  if (!data || data.deletion_requested_at) return null;
-  return { ...identity, profile: data };
+  return { ...identity, profile: data && !data.deletion_requested_at ? data : null };
+}
+
+export async function getActiveAccount(readOnly = false) {
+  const account = await getAccountState(readOnly);
+  if (!account?.profile) return null;
+  return { ...account, profile: account.profile };
 }
