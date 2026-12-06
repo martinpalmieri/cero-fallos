@@ -6,7 +6,7 @@ import {
   AccountShell,
   accountButton,
 } from "@/components/accounts/AccountShell";
-import { getActiveAccount } from "@/lib/accounts/identity";
+import { getAccountState } from "@/lib/accounts/identity";
 import { SessionSync } from "@/components/accounts/SessionSync";
 export const dynamic = "force-dynamic";
 export const metadata = {
@@ -14,8 +14,8 @@ export const metadata = {
   robots: { index: false, follow: false },
 };
 export default async function MiCarnetPage() {
-  const account = await getActiveAccount(true);
-  if (account && (await trackerAvailable(account.client))) {
+  const account = await getAccountState(true);
+  if (account?.profile && (await trackerAvailable(account.client))) {
     return (
       <AccountShell title="Mi carnet">
         <Tracker
@@ -35,10 +35,13 @@ export default async function MiCarnetPage() {
         <>
           <SessionSync />
           <div className="rounded-card border border-border bg-surface p-6">
-            <h2 className="text-xl font-bold">Tu cuenta está lista</h2>
+            <h2 className="text-xl font-bold">
+              {account.profile ? "Tu cuenta está lista" : "Has iniciado sesión"}
+            </h2>
             <p className="mt-3">
-              El seguimiento del carnet llegará en la siguiente etapa. Por ahora
-              puedes gestionar tu cuenta y tu privacidad.
+              {account.profile
+                ? "El seguimiento del carnet todavía no está habilitado. Puedes gestionar tu cuenta y tu privacidad."
+                : "Tu perfil todavía no está activo o tiene una eliminación pendiente. Puedes gestionar tu cuenta, exportar tus datos o completar la eliminación."}
             </p>
           </div>
           <Link href="/cuenta" className={accountButton}>

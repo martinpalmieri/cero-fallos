@@ -394,3 +394,23 @@ button:focus-visible,
   white-space: nowrap;
   border: 0;
 }
+
+/* Keep native disabled semantics, including disabled fieldsets. */
+@layer base {
+  button:enabled,
+  input[type="button"]:enabled,
+  input[type="submit"]:enabled,
+  input[type="reset"]:enabled,
+  [role="button"] {
+    cursor: pointer;
+  }
+
+}
+
+/* Override legacy cursor utilities when a control is disabled. */
+button:disabled,
+input:disabled,
+[role="button"][aria-disabled="true"],
+button[aria-disabled="true"] {
+  cursor: not-allowed;
+}

@@ -208,3 +208,8 @@ Exact ten-column legacy schema/constraints/RLS matched001 before repair. Owner-a
 ### 2026-12-06 — approved hosted migrations and independent post-checks
 
 Applied only the two owner-approved, hash-checked migrations after exact dry-run, using strict TLS and ephemeral credentials. Supabase and repository production/security checklist applied: expected schema/generated type semantics, five RLS policies, restrictive grants,13 constraints, indexes, invoker/search_path function protections and guard trigger verified. Read-only role/validator checks passed. Report counts/checksums match encrypted verified backup; no report content exposed. Direct signup disabled, database rolloutfalse, no accounts enrolled. Live anonymous routes200, tracker/account UI404 (not deployed). Local helper failed parsing boolean after successful application; no retry or destructive recovery, independent checks completed. No new high/medium finding; Vercel env flag values must be explicitly checked/set during separately approved closed deployment. Existing implementation/security CI reused; no code change or full rerun.
+
+
+### 2026-12-06 — owner navigation correction
+
+Applied TDD, Supabase auth checklist and production risk checklist. Verified identity remains distinct from active profile; anonymous/unconfirmed identities and pending-deletion profiles cannot reach tracker data. Export/deletion remain independently authorized by existing handlers. No RLS, grants, APIs, environment handling, analytics, question visibility or SEO behavior changed. Private/no-store response regression passed. Shared cursor CSS changes no click/keyboard behavior. No new dependencies or secrets. No new high/medium findings; production smoke and tracker enablement approval remain outstanding.

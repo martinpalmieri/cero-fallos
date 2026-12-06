@@ -1,5 +1,16 @@
 # Mi carnet slices 01–02 release acceptance
 
+### Owner navigation correction — 2026-12-06
+
+Production merge `370ffa4` was deployed by Vercel. Owner confirmed canonical `ACCOUNT_APP_ORIGIN=https://www.cerofallos.es`, successful production OTP redemption and persistent account sessions. Reuse this evidence; no new OTP/deletion test is required.
+
+The navigation fix preserves verified identity separately from active-profile eligibility. Missing/pending-deletion profiles retain account management, export and deletion access; only active profiles can reach tracker availability checks. Signed-in `/acceder` visits redirect to `/cuenta`. Global button cursors preserve disabled semantics and existing focus styling.
+
+Seven focused regression tests passed (page states, sign-in redirects, eligibility/deletion rejection and private session headers); lint/typecheck passed. Standard local Turbopack build exited 0 with all routes generated, but printed an internal task-GC panic; deployment build remains the clean-build confirmation. Existing real database/RLS and 12-browser acceptance evidence is reused, not replaced by these unit tests.
+
+Owner acknowledged eligibility, control of both approved accounts and privacy notice version 2026-12-05. Hosted inspection found two verified approved accounts, zero profiles and tracker rollout false. Exactly two owner profiles were subsequently provisioned with server timestamps; no external users, account deletion, migration or tracker enablement. Public registration must stay disabled. Post-fix production checks and explicit tracker activation approval remain pending.
+
+
 **2026-12-06 hosted migration gate: PASS.** Both approved migrations applied and independently recorded alongside001. Expected schema/types, grants/RLS/constraints and closed tracker validated; report checksums/count match the verified encrypted backup. Direct signup remains disabled; anonymous production routes return200. No owner enrollment/deployment/enablement. Next approval: closed production deployment with both application flags explicitlyfalse; see [deployment proposal](mi-carnet-hosted-migration.md#next-approval--closed-production-deployment-only). Local post-apply helper boolean-formatting error was resolved through independent checks, without rerunning migrations. Existing CI reused.
 
 
