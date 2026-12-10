@@ -137,10 +137,11 @@ export function AnalyticsConsent() {
           {open ? "Preferencias de analítica" : "Tu privacidad importa"}
         </h2>
         <p className="mt-1 text-[13px] leading-snug text-muted-foreground sm:mt-2 sm:text-sm sm:leading-relaxed">
-          Con tu permiso, usamos cookies y almacenamiento local (PostHog) y la
-          analítica web de Vercel para medir de forma seudónima cómo se usa
-          Cero Fallos y mejorar la experiencia de estudio. Puedes seguir
-          utilizando todas las funciones aunque rechaces la analítica.{" "}
+          Usamos cookies propias y de terceros y tecnologías similares para
+          entender cómo se utiliza Cero Fallos y mejorar la experiencia de
+          estudio. Puedes rechazar la analítica sin perder ninguna
+          funcionalidad y cambiar tus preferencias en cualquier momento desde
+          el pie de página.{" "}
           <Link
             href="/privacidad#analitica"
             className="font-semibold text-foreground underline underline-offset-4"
@@ -152,12 +153,7 @@ export function AnalyticsConsent() {
           <p className="mt-2 text-[13px] leading-snug text-foreground sm:text-sm sm:leading-relaxed" data-testid="analytics-consent-status">
             {statusText(decision, decidedAt, avail)}
           </p>
-        ) : (
-          <p className="mt-2 hidden text-xs leading-relaxed text-muted-foreground sm:block">
-            Puedes cambiar tu elección cuando quieras en «Preferencias de
-            analítica», al pie de la página.
-          </p>
-        )}
+        ) : null}
         <div className="mt-3 grid grid-cols-2 gap-2 sm:mt-4 sm:flex sm:flex-row">
           {avail !== "privacy_signal" ? (
             <>
