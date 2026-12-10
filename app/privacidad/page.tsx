@@ -82,7 +82,10 @@ export default function PrivacyPage() {
           de sesión de Supabase cuando inicias sesión en Mi carnet; en tu
           navegador (almacenamiento local), tu progreso, tus fallos, tus
           reportes de preguntas, tu racha, el estado del aviso de instalación
-          de la app y tu elección sobre la analítica. Estos datos no salen de
+          de la app y tu elección sobre la analítica. Si tu navegador no
+          permite guardar un rechazo de la analítica, lo recordamos con una
+          cookie (<code>cero-fallos-analytics-denied</code>, 12 meses) que
+          solo indica ese rechazo. Estos datos no salen de
           tu dispositivo salvo los de tu cuenta, que se guardan como se explica
           arriba.
         </p>
@@ -93,8 +96,9 @@ export default function PrivacyPage() {
           visitas (dominio de origen y etiquetas de campaña), qué modos de
           estudio y temas se usan, cuántas preguntas se responden, resultados
           y si se completan o abandonan los tests, si se comparte un resultado
-          o se instala la app, el tipo de dispositivo, el navegador y la
-          versión de la web. No enviamos tu correo, tu cuenta, el texto de tus
+          o se instala la app, el tipo de dispositivo, el sistema operativo,
+          el navegador y su idioma, el tamaño de la pantalla y de la ventana,
+          la zona horaria y la versión de la web. No enviamos tu correo, tu cuenta, el texto de tus
           respuestas, textos libres, parámetros de las direcciones ni las
           páginas de Mi carnet y de tu cuenta.
         </p>
@@ -102,7 +106,7 @@ export default function PrivacyPage() {
           Herramientas: PostHog (PostHog Inc., datos almacenados en su nube de
           la UE, en Fráncfort) y Vercel Web Analytics (Vercel Inc.). PostHog
           guarda en tu navegador un identificador aleatorio en una cookie y en
-          el almacenamiento local (nombres que empiezan por{" "}
+          el almacenamiento del navegador (nombres que empiezan por{" "}
           <code>ph_</code>), con una duración máxima de un año. Ese
           identificador no es anónimo: es seudónimo, porque permite relacionar
           las visitas de un mismo navegador, aunque no lo vinculamos a tu
