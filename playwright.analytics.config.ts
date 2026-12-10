@@ -35,6 +35,10 @@ export default defineConfig({
         // instead of relaxing the SDK configuration.
         userAgent:
           "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36",
+        // Full Chromium in new headless mode. The default headless shell
+        // reports a "HeadlessChrome" client-hint brand, which posthog-js's
+        // production bot filter rightly drops.
+        ...(executablePath ? {} : { channel: "chromium" }),
         launchOptions: { executablePath, args: ["--disable-blink-features=AutomationControlled"] },
       },
     },
