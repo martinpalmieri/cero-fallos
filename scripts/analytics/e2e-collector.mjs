@@ -11,6 +11,7 @@ const ALLOWED_ORIGIN = "http://127.0.0.1:3311";
 
 let requests = [];
 let delayMs = 0;
+const MAX_DELAY_MS = 10_000;
 
 function decode(buffer) {
   if (!buffer || buffer.length === 0) return "";
@@ -55,7 +56,9 @@ export function startCollector() {
       if (url.pathname === "/__control/requests") return json(res, 200, requests);
       if (url.pathname === "/__control/reset") {
         requests = [];
-        delayMs = Number(url.searchParams.get("delayMs") || 0);
+        // Bounded test-only delay (0–10 s); anything else means no delay.
+        const requested = Number.parseInt(url.searchParams.get("delayMs") ?? "0", 10);
+        delayMs = Number.isInteger(requested) && requested > 0 ? Math.min(requested, MAX_DELAY_MS) : 0;
         return json(res, 200, { ok: true });
       }
       let body = "";
@@ -65,7 +68,8 @@ export function startCollector() {
         body = "";
       }
       requests.push({ url: url.pathname + url.search, method: req.method, body, receivedAt: Date.now() });
-      if (delayMs > 0) await new Promise((resolve) => setTimeout(resolve, delayMs));
+      const wait = Math.min(Math.max(delayMs, 0), MAX_DELAY_MS);
+      if (wait > 0) await new Promise((resolve) => setTimeout(resolve, wait));
       json(res, 200, { status: 1 });
     });
   });
