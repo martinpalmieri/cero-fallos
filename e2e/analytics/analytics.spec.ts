@@ -624,3 +624,56 @@ test.describe("production transport", () => {
     expect(forbiddenFindings(t)).toEqual([]);
   });
 });
+
+test.describe("server-side opt-ins", () => {
+  // The PostHog project had web vitals, performance, recording, console logs,
+  // heatmaps and autocapture opted in server-side. The local collector answers
+  // any config/flags request with all of them switched on. The client must not
+  // fetch that config, load extension scripts, or emit any of those events.
+  test("remote opt-ins cannot switch on web vitals, performance, recording, heatmaps or autocapture", async ({ page }) => {
+    const t = await interceptAnalytics(page);
+    const pageRequests: string[] = [];
+    page.on("request", (request) => pageRequests.push(request.url()));
+    await page.goto("/test");
+    await waitForEvents(page, t, (x) => x.named("$pageview").length === 1);
+    await answerExamQuestion(page, "A");
+    await page.mouse.click(5, 5);
+    await page.mouse.click(5, 5);
+    await page.mouse.click(5, 5);
+    await page.getByRole("navigation", { name: "Principal" }).getByRole("link", { name: "Temas" }).click();
+    await expect(page).toHaveURL(/\/temas$/);
+    // web-vitals reports LCP/CLS/INP when the page is hidden.
+    await page.evaluate(() => {
+      Object.defineProperty(document, "visibilityState", { value: "hidden", configurable: true });
+      document.dispatchEvent(new Event("visibilitychange"));
+      window.dispatchEvent(new Event("pagehide"));
+    });
+    await page.waitForTimeout(4000);
+    await t.sync();
+
+    const collectorPaths = t.raw.map((r) => new URL(r.url, POSTHOG_HOST).pathname);
+    expect(collectorPaths.length).toBeGreaterThan(0);
+    for (const path of collectorPaths) {
+      expect(path, "only event ingestion reaches the collector").toMatch(/^\/(?:e|i\/v0\/e|batch)\/?$/);
+    }
+    // No SDK extension script (recorder, web-vitals, surveys, toolbar) is
+    // fetched from anywhere, and nothing but the app and the collector is contacted.
+    expect(pageRequests.filter((u) => /posthog-recorder|recorder\.js|web-vitals|surveys|toolbar|\/array\//.test(u))).toEqual([]);
+    expect(pageRequests.filter((u) => !u.startsWith("http://127.0.0.1:3311/") && !u.startsWith(`${POSTHOG_HOST}/`) && !u.startsWith("data:"))).toEqual([]);
+    const forbidden = new Set([
+      "$web_vitals",
+      "$performance_event",
+      "$snapshot",
+      "$autocapture",
+      "$rageclick",
+      "$dead_click",
+      "$heatmap",
+      "$exception",
+      "$pageleave",
+    ]);
+    expect(t.events.filter((e) => forbidden.has(e.event)).map((e) => e.event)).toEqual([]);
+    for (const e of t.events) {
+      expect(Object.keys(e.properties).filter((k) => /web_vitals|\$heatmap|\$session_recording|\$console/.test(k))).toEqual([]);
+    }
+  });
+});

@@ -36,7 +36,18 @@ Related: [dashboard migration and insight definitions](analytics-dashboard.md), 
 
 `autocapture`, `capture_pageview`, `capture_pageleave`, `rageclick`, session recording, performance/web vitals, exception capture, heatmaps, dead clicks, surveys, product tours, conversations, web experiments, feature flags (`advanced_disable_flags`), external dependency loading and scroll properties are all off. `person_profiles: "identified_only"`, and the site never calls `identify`, so events stay anonymous. `mask_personal_data_properties` is on. `posthog.debug()` is no longer called.
 
-These local settings matter because the PostHog project (184321) has remote opt-ins enabled for web vitals, performance, session recording, console logs and heatmaps. Read-only inspection on 2026-12-10 found 5 `$web_vitals` events from `/acceder` and `/mi-carnet` in production (2026-12-06/07), which the privacy notice does not allow. The new client disables these locally and `before_send` drops any unregistered event even if a remote setting re-enables it. **Recommended owner action (not done here):** turn those project-level opt-ins off in PostHog settings.
+These local settings matter because the PostHog project (184321) had remote opt-ins enabled for web vitals, performance, session recording, console logs and heatmaps. Read-only inspection on 2026-12-10 found 5 `$web_vitals` events from `/acceder` and `/mi-carnet` in production (2026-12-06/07), which the privacy notice does not allow.
+
+**Owner-performed project changes (2026-12-10, by the owner in the PostHog UI, not by this branch):** session recording, console log capture, web vitals autocapture, heatmaps, autocapture and the GeoIP transformation were switched off. "Discard client IP data" stays on. The separate backend property `capture_performance_opt_in` had been observed as enabled; the client keeps its explicit override regardless of project settings.
+
+How the client stays safe whatever the project settings say (defence in depth):
+
+1. `advanced_disable_flags: true`: the SDK never requests remote config (`/array/<token>/config`) or flags, so server-side opt-ins never reach the browser.
+2. Explicit local `false` for every opt-in feature. posthog-js gives a boolean client value precedence over the server value (`WebVitalsAutocapture.isEnabled` in `@posthog/browser-common` 0.15.2: `isBoolean(clientConfig) ? clientConfig : enabledServerSide`).
+3. `disable_external_dependency_loading: true`: no recorder, web-vitals, surveys or toolbar script can be loaded.
+4. `before_send` drops any event that is not in the registry.
+
+Browser evidence: the test "remote opt-ins cannot switch on web vitals, performance, recording, heatmaps or autocapture" runs against a collector that answers every config request with all opt-ins on, and asserts that only event ingestion is contacted, no extension script is fetched and no such event is sent. Mutation checks on 2026-12-10 (not committed): with layers 1 and 3 removed and `capture_performance: false` kept, the SDK fetched the opted-in config but loaded no web-vitals script; with `capture_performance` also unset, it fetched `/static/1.457.1/web-vitals-with-attribution.js`. With layer 1 removed alone, the test fails on the `/array/<token>/config` request.
 
 ## 2. Environments and when capture runs
 
@@ -280,7 +291,7 @@ Net: roughly **+11,000 to +13,000 per 90 days** (≈ 4,000/month), i.e. total vo
 ## 12. Known gaps and limitations
 
 - No consent banner. When the gate is approved, the anonymous device id persists in `localStorage`+cookie, as at baseline. That's why the gate defaults to off; see the consent proposal.
-- Remote PostHog opt-ins (recording, web vitals, console logs, heatmaps) remain on in project settings; neutralised client-side, recommended to switch off.
+- The owner switched the PostHog project opt-ins off on 2026-12-10 (§1). `capture_performance_opt_in` was observed enabled earlier; the client override does not depend on it.
 - `study_session_abandoned` has no call site (no confirmed exit UI); abandonment is inferred (§5).
 - `entry_point` is per tab and in memory; a new tab or a reload is `direct`. Topic practice "repeat" reloads.
 - `referral_id` is pseudonymous (derivable from the link).
@@ -296,3 +307,14 @@ Net: roughly **+11,000 to +13,000 per 90 days** (≈ 4,000/month), i.e. total vo
 
 - `pnpm test` covers the registry, sanitiser, environment, gate, lifecycle and docs inventory.
 - `pnpm test:analytics:e2e` builds an isolated `test` build (`.next-analytics-e2e`) with a synthetic key. posthog-js runs with the **production configuration**: request batching, bot filtering and retries, nothing relaxed for tests. It sends over the real network stack to a local collector (`scripts/analytics/e2e-collector.mjs`, `127.0.0.1:3312`), which records every request, including `sendBeacon` unload flushes that Playwright interception cannot see, and can delay responses. The browser presents an ordinary user agent so the SDK's bot filter does not drop it. CI runs this suite in the `analytics-e2e` job of `.github/workflows/security.yml`, with no secrets.
+
+### CI root cause (2026-12-10)
+
+The first CI run of `analytics-e2e` ([run 48559411526, job 149197537283](https://github.com/martinpalmieri/cero-fallos/actions/runs/48559411526/job/149197537283)) failed 18 of 19 tests: no events reached the collector.
+
+- Cause: Playwright 1.65 launches the separate `chromium-headless-shell` build for headless runs unless a channel is set. That build exposes `HeadlessChrome` in `navigator.userAgentData.brands`. posthog-js's production bot filter (`opt_out_useragent_filter: false`, the default) checks those brands as well as the user agent string, so it silently dropped every capture. The test's ordinary `userAgent` override changes the string, not the client-hint brands. Locally the suite used the full Chromium binary, which reports `Chromium`, so it passed.
+- Reproduced locally by pointing the suite at the headless-shell binary: the same tests time out.
+- Fix (`acf14e5`): `channel: "chromium"` in `playwright.analytics.config.ts`, which runs full Chromium in new headless mode. The bot filter and every other SDK setting are unchanged, no test was skipped or relaxed, and `retries` is 0.
+- Result: [run 48560760619](https://github.com/martinpalmieri/cero-fallos/actions/runs/48560760619) `analytics-e2e` 19/19 passed in 3.0 min on the first attempt.
+
+To run the suite locally against a specific browser binary, set `PLAYWRIGHT_CHROMIUM_EXECUTABLE`; it must be a full Chromium build, not the headless shell.

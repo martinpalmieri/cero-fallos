@@ -360,4 +360,4 @@ Suggested new dashboard "Producto v2" with tiles in this order: §1 WAL, §2 org
    This is real production traffic from the owner's device and needs the owner's go-ahead; tag the device into the test-account cohort first.
 3. Run §4–5 after 24 h and check there are no attempts with both completed and abandoned, and none with more than one completion.
 4. Apply §11 dashboard changes.
-5. Recommended separately: switch off project-level session recording, web vitals/performance, console log and heatmap opt-ins.
+5. Project-level session recording, console logs, web vitals, heatmaps, autocapture and the GeoIP transformation: switched off by the owner on 2026-12-10. Keep them off.

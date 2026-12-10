@@ -246,7 +246,8 @@ These changes respond to the owner's review. The production-risk, analytics and 
 - Default-off production collection gate. PostHog and Vercel Web Analytics stay off unless the build has `ANALYTICS_PRODUCTION_COLLECTION=approved`, which is pending approval of a consent policy ([proposal](analytics-consent-proposal.md)). GPC/DNT remain an additional off switch, not consent.
 - Vercel Web Analytics now uses the same environment, host, approval and privacy-signal rules as PostHog.
 - Stricter path and campaign sanitisation. Unknown segments become `:redacted`, campaign values must be short labels, and `utm_medium` must be a known medium. A test checks that every real route is unchanged.
-- The browser suite now uses the production SDK configuration (batching, bot filter) against a local collector. It covers delayed delivery, unload beacons and public/private transitions. CI job `analytics-e2e` was added with no secrets.
+- The browser suite now uses the production SDK configuration (batching, bot filter) against a local collector. It covers delayed delivery, unload beacons and public/private transitions. CI job `analytics-e2e` was added with no secrets. It runs full Chromium (new headless), because the headless-shell build reports a `HeadlessChrome` brand that PostHog's production bot filter drops.
+- The local collector clamps its test-only response delay to 10 s (CodeQL resource-exhaustion alert).
 
 **Read-only historical assessment** ([details](analytics-historical-data.md))
 - 5 private-route events.
@@ -262,6 +263,13 @@ Nothing was deleted. The remediation options above need the owner's decision.
 - Account RLS, retention and tracker RLS scripts: PASS.
 - Generated types: identical.
 - Browser suite: desktop-chromium 4/4 and mobile-320 4/4.
-- mobile-430-webkit was not run locally because WebKit isn't installed in this environment. It is covered by the GitHub "Mi carnet acceptance" workflow, which was dispatched on this branch.
+- mobile-430-webkit was not run locally because WebKit isn't installed in this environment. It is covered by the GitHub "Mi carnet acceptance" workflow, which passed on this branch (run 48559054797 at `593e89d`: 12/12 scenarios across desktop-chromium, mobile-320 and mobile-430-webkit).
 
 No production setting, data, deployment or merge changed.
+
+### 2026-12-10: final verification of PR #22
+
+- **CI root cause.** The first `analytics-e2e` run failed 18/19 because Playwright's default headless shell reports a `HeadlessChrome` client-hint brand, and posthog-js's production bot filter dropped every event. Fixed by running full Chromium (`acf14e5`), with no change to SDK settings, tests, assertions or retries (0). Details: [analytics.md §13](analytics.md).
+- **Owner-performed PostHog changes (2026-12-10).** Session recording, console logs, web vitals, heatmaps, autocapture and GeoIP transformation are off; "Discard client IP data" stays on. This branch made no live change.
+- **`capture_performance: false` verified in a browser.** A new e2e test serves an opted-in remote config; the client fetches no config, loads no extension script and sends no such event. Mutation checks showed that the explicit `false` alone prevents loading web vitals when the server opts in.
+

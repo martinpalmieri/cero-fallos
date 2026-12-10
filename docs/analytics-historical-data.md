@@ -13,7 +13,7 @@ Date: 2026-12-10. PostHog project 184321 (EU). Every query below was read-only (
 | H5 | Query strings in URLs | 14,957 events: mostly H4 click ids and `utm_source`; `session=<epoch ms>` (2,966; the practice retry timestamp); 12 with in-app-browser parameters (`loader_name`, `sec_link_scene`, …) | `$current_url` | Low, apart from H4 |
 | H6 | Page titles | 1,386 | `title` | Low: titles are public page titles, but include challenge result text on `/reto` pages |
 | H7 | Search keywords | 0 | `utm_term`, `ph_keyword` | None found |
-| H8 | Session recordings | 0 sessions | — | None, although the project-level recording opt-in is enabled |
+| H8 | Session recordings | 0 sessions | — | None. The owner switched the project-level recording opt-in off on 2026-12-10 |
 
 Checks that found nothing: person properties with private paths (0) or raw challenge URLs (0); search terms (0); recordings (0).
 
@@ -21,12 +21,12 @@ Checks that found nothing: person properties with private paths (0) or raw chall
 
 - H1: project-level remote config enabled web vitals. The client had no `before_send` filter. Fixed in this branch: events are allowlisted, nothing is sent on private routes, and performance capture is off.
 - H2, H5, H6: raw URLs and titles were sent as-is. Fixed in this branch: sanitised URLs, no titles.
-- H3: PostHog's GeoIP enrichment runs at ingestion. This branch sends `$geoip_disable: true` on every event. The project-level GeoIP transformation is still enabled.
+- H3: PostHog's GeoIP enrichment runs at ingestion. This branch sends `$geoip_disable: true` on every event. The owner switched the project-level GeoIP transformation off on 2026-12-10.
 - H4: click ids came from paid campaign landing URLs. This branch keeps only `"redacted"` as a presence marker.
 
 ## Remediation options (owner decision; none executed)
 
-1. **Stop new collection first.** Merge this branch, then keep the collection gate off until the consent decision ([analytics-consent-proposal.md](analytics-consent-proposal.md)). Independently of the gate, switch off in PostHog project settings: web vitals and performance autocapture, session recording, console log capture, heatmaps, and the GeoIP transformation (Data pipeline). These are live settings and were not changed.
+1. **Stop new collection first.** Merge this branch, then keep the collection gate off until the consent decision ([analytics-consent-proposal.md](analytics-consent-proposal.md)). Independently of the gate, switch off in PostHog project settings: web vitals and performance autocapture, session recording, console log capture, heatmaps, and the GeoIP transformation (Data pipeline). These are live settings; this branch did not change them. **Done by the owner on 2026-12-10** (autocapture too); "Discard client IP data" stays on. Only the historical data remains.
 2. **H1 (5 events): delete.** They're the only events that break the privacy notice. PostHog can only delete by person, or by query through support. For anonymous events, the documented route is to give the distinct id a person profile with a server-side `$set` and then bulk-delete that person with `delete_events: true`. That would delete **all** events from those devices, not only the 5. The narrower route is to ask PostHog support to delete events matching `event = '$web_vitals' AND properties.$pathname IN ('/acceder','/mi-carnet')` in project 184321 (expected match: 5). Source: [PostHog data storage docs](https://posthog.com/docs/privacy/data-storage). Deletions run asynchronously and survive in backups for about two weeks.
 3. **H2 (21 events): delete through support,** using `match($current_url, '/reto/[A-Za-z0-9_%-]{8,}')` (expected 21), or accept them until retention expiry. Even if kept, dashboards from the cutover on use `/reto/:id`.
 4. **H3, H4, H5, H6 (most of the history): don't mass-delete.** Deleting 87k events would remove all historical baselines. Instead:
