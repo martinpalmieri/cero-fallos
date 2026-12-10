@@ -68,7 +68,8 @@ export type CaptureDecision =
         | "hostname"
         | "test_destination"
         | "privacy_signal"
-        | "collection_not_approved";
+        | "collection_not_approved"
+        | "no_consent";
     };
 
 function isPostHogCloudHost(apiHost: string): boolean {
@@ -91,6 +92,25 @@ export function decideCapture(input: {
   apiHost: string;
   privacySignal: boolean;
   /** Production collection gate; ignored outside production. */
+  collectionApproved: boolean;
+  /** A valid, current "granted" choice (lib/analytics/consent.ts). */
+  consent: boolean;
+}): CaptureDecision {
+  const available = decideAvailability(input);
+  if (!available.enabled) return available;
+  return input.consent ? { enabled: true } : { enabled: false, reason: "no_consent" };
+}
+
+/**
+ * Whether this build and browser could collect at all, before asking for
+ * consent. The consent banner is only shown when this is enabled.
+ */
+export function decideAvailability(input: {
+  environment: AnalyticsEnvironment;
+  hostname: string;
+  hasKey: boolean;
+  apiHost: string;
+  privacySignal: boolean;
   collectionApproved: boolean;
 }): CaptureDecision {
   if (!input.hasKey) return { enabled: false, reason: "no_key" };
@@ -128,20 +148,27 @@ export function hasBrowserPrivacySignal(nav: Navigator | undefined): boolean {
 }
 
 /**
- * Vercel Web Analytics follows the same environment, hostname, privacy-signal
- * and approval rules as PostHog. It has no "test" mode here: it only ever
- * loads on approved production builds served from the production host.
+ * Vercel Web Analytics follows the same environment, hostname, privacy-signal,
+ * approval and consent rules as PostHog. In production it only loads on
+ * approved builds served from the production host. In `test` builds it loads
+ * on loopback hosts only, so the browser suite can observe its requests
+ * (Playwright intercepts them; nothing reaches Vercel).
  */
 export function decideWebAnalytics(input: {
   environment: AnalyticsEnvironment;
   hostname: string;
   privacySignal: boolean;
   collectionApproved: boolean;
+  consent: boolean;
 }): boolean {
+  if (!input.consent || input.privacySignal) return false;
+  const hostname = input.hostname.toLowerCase();
+  if (input.environment === "test") {
+    return (TEST_HOSTNAMES as readonly string[]).includes(hostname);
+  }
   return (
     input.environment === "production" &&
     input.collectionApproved &&
-    !input.privacySignal &&
-    (PRODUCTION_HOSTNAMES as readonly string[]).includes(input.hostname.toLowerCase())
+    (PRODUCTION_HOSTNAMES as readonly string[]).includes(hostname)
   );
 }

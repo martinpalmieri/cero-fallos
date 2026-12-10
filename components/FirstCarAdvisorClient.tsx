@@ -1,6 +1,7 @@
 "use client";
 
-import { useCallback, useState } from "react";
+import { useCallback, useRef, useState } from "react";
+import { beginAttemptScope, isAttemptCollectable } from "@/lib/analytics/client";
 import {
   AVOID_HINTS,
   BUYING_CHECKLIST,
@@ -28,7 +29,12 @@ export function FirstCarAdvisorClient() {
 
   const currentQuestion = QUIZ_QUESTIONS[questionIndex];
 
+  // Consent scope of the current quiz run: its completion is sent only if
+  // the run started in the consent period that is still current.
+  const quizScopeRef = useRef<string | null>(null);
+
   const startQuiz = useCallback(() => {
+    quizScopeRef.current = beginAttemptScope();
     trackFirstCarQuizStarted();
     setStep("questions");
     setQuestionIndex(0);
@@ -53,7 +59,7 @@ export function FirstCarAdvisorClient() {
       const recommended = getRecommendedProfiles(fullAnswers);
       setResults(recommended);
       setStep("results");
-      trackFirstCarQuizCompleted({
+      if (isAttemptCollectable(quizScopeRef.current ?? undefined)) trackFirstCarQuizCompleted({
         budget: fullAnswers.budget,
         useCase: fullAnswers.useCase,
         confidence: fullAnswers.confidence,

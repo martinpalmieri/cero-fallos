@@ -3,14 +3,21 @@
  *
  * - Payloads are built from the registry allowlist at the moment the action
  *   happens (properties and the page URL are snapshotted then).
- * - Events that happen before the SDK is initialised wait in a small
- *   in-memory queue (no storage) and are flushed in order once it is ready.
- *   Stale events expire, and the queue is cleared on private routes and when
- *   capture is disabled.
+ * - Nothing is captured, queued or stored without a valid analytics consent
+ *   (lib/analytics/consent.ts). Events from before consent are dropped, never
+ *   replayed.
+ * - With consent, events that happen before the SDK is initialised wait in a
+ *   small in-memory queue (no storage) and are flushed in order once it is
+ *   ready. Stale events expire, and the queue is cleared on private routes,
+ *   when capture is disabled and when consent is withdrawn.
+ * - Withdrawal stops the SDK, discards its unsent batches and removes
+ *   analytics storage.
  * - Nothing here may throw into product code.
  */
 import posthog from "posthog-js";
 import { isAccountPath } from "@/lib/accounts/paths";
+import { clearAnalyticsStorage, currentConsentPeriod, hasAnalyticsConsent } from "@/lib/analytics/consent";
+import { createOpaqueId } from "@/lib/analytics/ids";
 import {
   analyticsDebug,
   appVersion,
@@ -45,7 +52,14 @@ type Pending = {
   occurredAt: number;
 };
 
-type Status = "pending" | "ready" | "disabled";
+/**
+ * pending: not initialised yet (no consent yet, or a private route).
+ * ready: SDK initialised and capturing.
+ * withdrawn: SDK initialised, then consent was withdrawn; capture is stopped
+ *   until consent is given again.
+ * disabled: this build or browser never collects.
+ */
+type Status = "pending" | "ready" | "withdrawn" | "disabled";
 
 export const MAX_QUEUE_LENGTH = 50;
 export const MAX_QUEUE_AGE_MS = 30_000;
@@ -130,12 +144,65 @@ function flushQueue(): void {
   for (const item of items) send(item);
 }
 
+/*
+ * Attempt scopes. A study attempt, tool attempt or game run records the
+ * consent period it started in. Its events (anything carrying its
+ * `attempt_id` or `tool_attempt_id`) are sent only while that same period
+ * is still current: an attempt that started before consent, or that lived
+ * through a withdrawal, expiry or re-acceptance, never sends attempt data,
+ * not even its completion. The study itself is not affected.
+ */
+const attemptPeriods = new Map<string, number | null>();
+const MAX_TRACKED_ATTEMPTS = 500;
+
+/** Registers an attempt (once) and returns its id. */
+export function beginAttemptScope(id: string = createOpaqueId()): string {
+  try {
+    if (!attemptPeriods.has(id)) {
+      if (attemptPeriods.size >= MAX_TRACKED_ATTEMPTS) {
+        const oldest = attemptPeriods.keys().next().value;
+        if (oldest !== undefined) attemptPeriods.delete(oldest);
+      }
+      attemptPeriods.set(id, isBrowser() ? currentConsentPeriod() : null);
+    }
+  } catch {
+    attemptPeriods.set(id, null);
+  }
+  return id;
+}
+
+/** True only if the attempt started in the consent period that is current now. */
+export function isAttemptCollectable(id: string | undefined): boolean {
+  if (!id) return false;
+  const period = attemptPeriods.get(id);
+  if (period === undefined || period === null) return false;
+  try {
+    return period === currentConsentPeriod();
+  } catch {
+    return false;
+  }
+}
+
+function attemptIdOf(input: AnalyticsInput | undefined): string | undefined {
+  const id = input?.attempt_id ?? input?.tool_attempt_id;
+  return typeof id === "string" ? id : undefined;
+}
+
 /** Records one event. Safe to call anywhere; never throws. */
 export function captureEvent(name: AnalyticsEventName, input?: AnalyticsInput): void {
   try {
     if (!isBrowser()) return;
     if (isAccountPath(currentPathname())) return;
     if (status === "disabled" && !analyticsDebug) return;
+    // No consent: drop, never queue. Checked per event, so expiry and changes
+    // in other tabs apply immediately.
+    if (!hasAnalyticsConsent()) {
+      if (status === "ready") stopAnalytics();
+      return;
+    }
+    // Attempt data only from attempts that began in the current consent period.
+    const attemptId = attemptIdOf(input);
+    if (attemptId !== undefined && !isAttemptCollectable(attemptId)) return;
 
     const spec: EventSpec = EVENT_REGISTRY[name];
     const merged = spec.v2 ? { ...commonProperties(), ...input } : { ...input };
@@ -155,7 +222,7 @@ export function captureEvent(name: AnalyticsEventName, input?: AnalyticsInput): 
     };
     debugLog(name, item.properties);
 
-    if (status === "disabled") return;
+    if (status === "disabled" || status === "withdrawn") return;
     if (status === "ready") {
       send(item);
       return;
@@ -170,6 +237,8 @@ export function captureEvent(name: AnalyticsEventName, input?: AnalyticsInput): 
 /** PostHog `before_send` hook. Exported for tests. */
 export function beforeSend<T extends SendableEvent>(event: T | null): T | null {
   try {
+    // Last line of defence: nothing leaves without current consent.
+    if (status !== "ready" || !hasAnalyticsConsent()) return null;
     return sanitizeOutgoingEvent(event, {
       currentPathname: currentPathname(),
       extraHosts: isBrowser() ? [window.location.hostname.toLowerCase()] : [],
@@ -187,6 +256,7 @@ function resolveDecision(): CaptureDecision {
     apiHost: posthogHost,
     privacySignal: hasBrowserPrivacySignal(window.navigator),
     collectionApproved: productionCollectionApproved,
+    consent: hasAnalyticsConsent(),
   });
 }
 
@@ -196,12 +266,22 @@ function resolveDecision(): CaptureDecision {
  */
 export function initAnalytics(): void {
   try {
-    if (!isBrowser() || status !== "pending") return;
+    if (!isBrowser()) return;
+    if (status === "withdrawn") {
+      resumeAfterConsent();
+      return;
+    }
+    if (status !== "pending") return;
     if (isAccountPath(currentPathname())) {
       queue.length = 0;
       return;
     }
     const decision = resolveDecision();
+    if (!decision.enabled && decision.reason === "no_consent") {
+      // Stay pending: the visitor may still accept on this page.
+      queue.length = 0;
+      return;
+    }
     if (!decision.enabled || !posthogKey) {
       status = "disabled";
       disabledReason = decision.enabled ? "no_key" : decision.reason;
@@ -246,6 +326,67 @@ export function initAnalytics(): void {
   }
 }
 
+type SdkSwitch = { __loaded: boolean; _handle_unload?: () => void };
+
+/**
+ * Makes the SDK drop everything it has not sent yet. posthog-js has no public
+ * API for this. Its dispatcher sends nothing while `__loaded` is false, and
+ * `_handle_unload` (the SDK's own pagehide handler) pushes the pending batch
+ * and retries through that dispatcher at once, so they are dropped rather
+ * than sent by the next 3 s flush or unload beacon. Both names are unmangled
+ * in the bundle of the pinned version (1.457.1); the browser suite checks the
+ * behaviour ("pending batches cannot send after withdrawal").
+ */
+function dropUnsent(): void {
+  const sdk = posthog as unknown as SdkSwitch;
+  sdk.__loaded = false;
+  try {
+    sdk._handle_unload?.();
+  } catch {
+    // Nothing can be dispatched while __loaded is false.
+  }
+}
+
+/**
+ * Consent withdrawn (here or in another tab), expired or replaced by a GPC/DNT
+ * signal: stop capturing at once, discard unsent events, forget the
+ * pseudonymous id and remove analytics storage.
+ */
+export function stopAnalytics(): void {
+  try {
+    queue.length = 0;
+    if (status === "ready") {
+      status = "withdrawn";
+      try {
+        // Stop writing storage, then replace the ids in memory only, so a
+        // later acceptance is not linked to the earlier one.
+        posthog.set_config({ disable_persistence: true });
+        posthog.reset(true);
+      } catch {
+        // Capture is already blocked by status and before_send.
+      }
+      dropUnsent();
+    }
+  } catch {
+    // Never break the product.
+  }
+  clearAnalyticsStorage();
+}
+
+/** Acceptance after a withdrawal on the same page. */
+function resumeAfterConsent(): void {
+  try {
+    if (isAccountPath(currentPathname())) return;
+    const decision = resolveDecision();
+    if (!decision.enabled) return;
+    (posthog as unknown as SdkSwitch).__loaded = true;
+    posthog.set_config({ disable_persistence: false });
+    status = "ready";
+  } catch {
+    status = "withdrawn";
+  }
+}
+
 /** Called on every client-side route change. */
 export function onAnalyticsRouteChange(pathname: string): void {
   if (isAccountPath(pathname)) queue.length = 0;
@@ -258,6 +399,7 @@ export function getAnalyticsStatus(): { status: Status; reason: string | null; q
 
 /** Test-only reset. */
 export function resetAnalyticsForTests(): void {
+  attemptPeriods.clear();
   status = "pending";
   disabledReason = null;
   queue.length = 0;

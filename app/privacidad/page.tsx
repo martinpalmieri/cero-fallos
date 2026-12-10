@@ -1,14 +1,17 @@
 import { AccountShell } from "@/components/accounts/AccountShell";
 export const metadata = {
-  title: "Privacidad de Mi carnet",
+  title: "Privacidad y cookies",
   alternates: { canonical: "/privacidad" },
 };
 export default function PrivacyPage() {
   return (
-    <AccountShell title="Privacidad de Mi carnet">
+    <AccountShell title="Privacidad y cookies">
       <p>
-        Versión: 5 de diciembre de 2026. Las altas públicas siguen desactivadas
-        hasta completar la verificación de privacidad, seguridad y recuperación.
+        Este aviso cubre Mi carnet y la analítica de la web. Mi carnet: versión
+        del 5 de diciembre de 2026; las altas públicas siguen desactivadas
+        hasta completar la verificación de privacidad, seguridad y
+        recuperación. Analítica y cookies: versión del 10 de diciembre de 2026
+        (<a className="underline" href="#analitica">ver abajo</a>).
       </p>
       <section className="space-y-3">
         <h2 className="text-xl font-bold">Responsable y contacto</h2>
@@ -59,8 +62,76 @@ export default function PrivacyPage() {
           Las cookies de sesión son necesarias para acceder. No enviamos tu
           correo, identificador de cuenta ni códigos a las herramientas de
           analítica. Las páginas de cuenta no envían eventos de analítica ni
-          utilizan grabación de sesiones. El resto de la web utiliza PostHog y
-          Vercel para medir su uso; sus datos no se vinculan a tu cuenta.
+          utilizan grabación de sesiones, aunque hayas aceptado la analítica.
+          En el resto de la web, PostHog y Vercel solo miden el uso si lo
+          aceptas (ver «Analítica y cookies»); esos datos no se vinculan a tu
+          cuenta.
+        </p>
+      </section>
+      <section id="analitica" className="scroll-mt-24 space-y-3">
+        <h2 className="text-xl font-bold">Analítica y cookies</h2>
+        <p>
+          Versión del 10 de diciembre de 2026. Todas las funciones de estudio
+          (tests, simulacros, temas, repaso de fallos, instalación como app y
+          Mi carnet) funcionan igual tanto si aceptas la analítica como si la
+          rechazas.
+        </p>
+        <h3 className="text-lg font-bold">Lo que usamos sin pedirte permiso</h3>
+        <p>
+          Solo almacenamiento necesario para el servicio que pides: las cookies
+          de sesión de Supabase cuando inicias sesión en Mi carnet; en tu
+          navegador (almacenamiento local), tu progreso, tus fallos, tus
+          reportes de preguntas, tu racha, el estado del aviso de instalación
+          de la app y tu elección sobre la analítica. Estos datos no salen de
+          tu dispositivo salvo los de tu cuenta, que se guardan como se explica
+          arriba.
+        </p>
+        <h3 className="text-lg font-bold">Analítica, solo con tu permiso</h3>
+        <p>
+          Si aceptas, medimos cómo se usa la web para mejorar la experiencia de
+          estudio: qué páginas públicas se visitan, de dónde llegan las
+          visitas (dominio de origen y etiquetas de campaña), qué modos de
+          estudio y temas se usan, cuántas preguntas se responden, resultados
+          y si se completan o abandonan los tests, si se comparte un resultado
+          o se instala la app, el tipo de dispositivo, el navegador y la
+          versión de la web. No enviamos tu correo, tu cuenta, el texto de tus
+          respuestas, textos libres, parámetros de las direcciones ni las
+          páginas de Mi carnet y de tu cuenta.
+        </p>
+        <p>
+          Herramientas: PostHog (PostHog Inc., datos almacenados en su nube de
+          la UE, en Fráncfort) y Vercel Web Analytics (Vercel Inc.). PostHog
+          guarda en tu navegador un identificador aleatorio en una cookie y en
+          el almacenamiento local (nombres que empiezan por{" "}
+          <code>ph_</code>), con una duración máxima de un año. Ese
+          identificador no es anónimo: es seudónimo, porque permite relacionar
+          las visitas de un mismo navegador, aunque no lo vinculamos a tu
+          nombre, a tu correo ni a tu cuenta. PostHog recibe tu dirección IP al
+          enviar los datos; lo tenemos configurado para descartarla y no
+          calcular tu ubicación. Vercel Web Analytics no usa cookies; según
+          Vercel, identifica las visitas con un resumen (hash) de la petición
+          que se descarta a las 24 horas y guarda datos agregados, incluida una
+          ubicación aproximada.
+        </p>
+        <p>
+          La base jurídica es tu consentimiento. Guardamos los eventos de
+          PostHog hasta 12 meses, el plazo de nuestro plan actual. Vercel
+          muestra los datos durante un mes en nuestro plan, aunque indica que
+          puede conservarlos más tiempo. Tu elección se recuerda 12 meses y
+          volvemos a preguntarte antes si cambiamos este apartado. La revisión
+          de los contratos de estos proveedores y de las garantías para
+          transferencias internacionales está pendiente.
+        </p>
+        <h3 className="text-lg font-bold">Cambiar o retirar tu elección</h3>
+        <p>
+          Usa «Preferencias de analítica», al pie de cada página. Si retiras el
+          permiso, dejamos de medir en ese momento, descartamos los datos
+          pendientes de envío y borramos de tu navegador las cookies y datos de
+          analítica. Lo ya enviado se conserva hasta el plazo indicado. Como no lo
+          vinculamos a tu identidad, normalmente no podremos localizarlo, pero
+          puedes escribirnos al contacto de privacidad. Si tu navegador envía la señal Global
+          Privacy Control o Do Not Track, no usamos analítica aunque antes
+          hayas aceptado.
         </p>
       </section>
       <section className="space-y-3">

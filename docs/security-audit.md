@@ -273,3 +273,23 @@ No production setting, data, deployment or merge changed.
 - **Owner-performed PostHog changes (2026-12-10).** Session recording, console logs, web vitals, heatmaps, autocapture and GeoIP transformation are off; "Discard client IP data" stays on. This branch made no live change.
 - **`capture_performance: false` verified in a browser.** A new e2e test serves an opted-in remote config; the client fetches no config, loads no extension script and sends no such event. Mutation checks showed that the explicit `false` alone prevents loading web vitals when the server opts in.
 
+### 2026-12-10: analytics consent (Option A)
+
+**Checked areas:** analytics payloads and storage, env handling (master gate unchanged), client bundle (one small client component), privacy notice. No API route, Supabase schema, RLS, auth, rollout flag or dependency change.
+
+**What changed:** opt-in consent banner and footer "Preferencias de analítica"; PostHog and Vercel Web Analytics both require the master gate **and** a valid consent; GPC/DNT override consent; no capture, queue, SDK init or analytics storage before consent; withdrawal stops both providers, discards unsent PostHog batches and removes analytics storage (including identifiers from earlier site versions); private routes never load analytics. Details and the release checklist: [analytics-consent.md](analytics-consent.md).
+
+**Findings:**
+- Medium (fixed): before this change, a production build with the gate approved would store a PostHog identifier without consent.
+- Medium (fixed): the PWA "launched" de-duplication flag was written to `sessionStorage` for analytics without consent.
+- Low (accepted, monitored): discarding unsent PostHog events relies on two unmangled SDK internals; covered by browser test 7, re-run on SDK upgrades.
+- Low (deferred, owner): legal review items in [analytics-consent.md](analytics-consent.md) §8.
+
+Review follow-up (same day):
+- Medium (fixed): an exam started before consent sent its full answer map and aggregates on completion after acceptance. Attempt-level events now require the attempt to start and finish within one uninterrupted consent period, across all study modes and challenges.
+- Medium (fixed): consent expiring on an open page only took effect at the next event; a timer now stops collection and discards the pending batch at the expiry moment.
+- Medium (fixed): a withdrawal that could not be saved left the stored acceptance in place for the next visit. The decision now applies in the page at once, then the stored record is removed, then an essential refusal cookie is set as a last resort.
+- Verification: browser tests 3b, 6b and 9b, unit tests in `tests/analytics-lifecycle.test.mjs`; each safeguard was removed once and its test failed.
+
+**Manual actions:** none required for safety; collection remains off until the owner sets `ANALYTICS_PRODUCTION_COLLECTION=approved`.
+

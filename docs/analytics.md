@@ -5,9 +5,9 @@ Baseline commit audited: `3ff23556956b7ec62ec77a809ccabbdabb5c60cb`.
 
 This document is the source of truth for what the public site sends to PostHog, when, and what it means. The machine-readable contract is `lib/analytics/registry.ts`; every payload is validated against it at runtime. `tests/analytics-docs.test.mjs` fails if an event in the registry is missing from this file.
 
-Related: [dashboard migration and insight definitions](analytics-dashboard.md), [consent and persistence proposal](analytics-consent-proposal.md), [historical data assessment](analytics-historical-data.md), [Mi Carnet measurement proposal](analytics-mi-carnet-proposal.md), [security audit entry](security-audit.md).
+Related: [consent implementation](analytics-consent.md), [dashboard migration and insight definitions](analytics-dashboard.md), [consent and persistence proposal](analytics-consent-proposal.md), [historical data assessment](analytics-historical-data.md), [Mi Carnet measurement proposal](analytics-mi-carnet-proposal.md), [security audit entry](security-audit.md).
 
-> **Production collection is disabled by default.** A production build sends nothing to PostHog or Vercel Web Analytics unless it was built with `ANALYTICS_PRODUCTION_COLLECTION=approved`. That approval waits for the consent and persistence decision in [analytics-consent-proposal.md](analytics-consent-proposal.md). GPC/DNT support is not a substitute for consent.
+> **Collection needs two things.** A production build sends nothing to PostHog or Vercel Web Analytics unless it was built with `ANALYTICS_PRODUCTION_COLLECTION=approved` (master gate) **and** the visitor accepted analytics in the consent banner ([analytics-consent.md](analytics-consent.md)). GPC/DNT override an acceptance; they are not a substitute for consent.
 
 ## 1. Architecture
 
@@ -62,9 +62,11 @@ Browser evidence: the test "remote opt-ins cannot switch on web vitals, performa
 
 `NODE_ENV` is never used for this decision. If production is ever built without `VERCEL_ENV=production`, capture fails closed (nothing is sent) — this is checked in the deployment checklist.
 
+Consent: on top of the rules in this table, every capture needs a valid analytics consent (`lib/analytics/consent.ts`); events before consent are dropped, not queued. See [analytics-consent.md](analytics-consent.md).
+
 Production collection gate: `next.config.ts` maps the server-side `ANALYTICS_PRODUCTION_COLLECTION` to `NEXT_PUBLIC_ANALYTICS_COLLECTION`. Only the exact value `approved` opens it, and a `NEXT_PUBLIC_` value set elsewhere is overwritten. With the gate closed, `posthog.init` is never called (so no cookie or `localStorage` id is written), queued events are discarded, and the Vercel script is not rendered. Debug status reason: `collection_not_approved`. Tests: `tests/analytics-gate.test.mjs` and `tests/analytics-privacy.test.mjs`.
 
-Vercel Web Analytics follows the same decision (`decideWebAnalytics`): production build, approved gate, production host, no GPC/DNT. It is never loaded in preview, development or test builds, and its `beforeSend` drops private routes and strips query strings, fragments and challenge tokens.
+Vercel Web Analytics follows the same decision (`decideWebAnalytics`): production build, approved gate, production host, no GPC/DNT, valid consent. It is never loaded in preview or development builds; `test` builds load it on loopback only so the browser suite can observe it (requests intercepted). It is not rendered on private routes, and its `beforeSend` drops private routes and strips query strings, fragments and challenge tokens.
 
 Browser privacy signals: when Global Privacy Control (`navigator.globalPrivacyControl === true`) or Do Not Track (`"1"`/`"yes"`) is set, PostHog is not initialised and nothing is sent. This reduces measured volume from the cutover; dashboards must not compare absolute counts across the cutover without accounting for it.
 
@@ -86,7 +88,7 @@ Never sent: emails, auth codes, Supabase user ids, journey/entry ids, documents,
 | Click ids (`gclid`, `fbclid`, `msclkid`, …) | Value replaced with `"redacted"`: presence is kept for paid-traffic classification, identifier is not. |
 | Other `$` SDK properties | Explicit allowlist (`SDK_ALLOWED_KEYS` in `sanitize.ts`): browser/OS/device type, screen/viewport, language, timezone, SDK version, session/window/pageview ids, `$search_engine`, `$process_person_profile`. Everything else is dropped, including `$title`, `$prev_pageview_*`, `$geoip_*`, `$session_entry_ph_keyword` and anything a future SDK version adds. |
 | IP / GeoIP | Project has `anonymize_ips: true`; every event also sets `$geoip_disable: true`, so no city, postcode or coordinates are derived (this also removes country). |
-| Persistence | posthog-js uses `localStorage+cookie` for the anonymous device id, as before. **Known gap:** the site has no consent banner; whether anonymous analytics storage needs consent is a legal decision for the owner, not resolved here. |
+| Persistence | posthog-js uses `localStorage+cookie` for its pseudonymous device id, **only after the visitor accepts** analytics. Before a choice, after rejection or withdrawal, and with GPC/DNT, nothing is stored and earlier `ph_*` identifiers are removed ([analytics-consent.md](analytics-consent.md)). |
 
 The browser suite caught one leak during this work: posthog-js derives `$session_entry_ph_keyword` from the search referrer's query (`q=`). The SDK property handling was changed from a denylist to the allowlist above.
 
@@ -290,7 +292,8 @@ Net: roughly **+11,000 to +13,000 per 90 days** (≈ 4,000/month), i.e. total vo
 
 ## 12. Known gaps and limitations
 
-- No consent banner. When the gate is approved, the anonymous device id persists in `localStorage`+cookie, as at baseline. That's why the gate defaults to off; see the consent proposal.
+- Measured audience is consenting, non-GPC/DNT visitors only. Absolute counts cannot be compared across the consent cutover; publish the consent rate with any metric.
+- Discarding unsent events on withdrawal uses two unmangled posthog-js internals (`__loaded`, `_handle_unload`); re-run the consent browser suite on every posthog-js upgrade ([analytics-consent.md](analytics-consent.md) §4).
 - The owner switched the PostHog project opt-ins off on 2026-12-10 (§1). `capture_performance_opt_in` was observed enabled earlier; the client override does not depend on it.
 - `study_session_abandoned` has no call site (no confirmed exit UI); abandonment is inferred (§5).
 - `entry_point` is per tab and in memory; a new tab or a reload is `direct`. Topic practice "repeat" reloads.
@@ -300,6 +303,7 @@ Net: roughly **+11,000 to +13,000 per 90 days** (≈ 4,000/month), i.e. total vo
 - If a production build lacks `VERCEL_ENV=production` or `ANALYTICS_PRODUCTION_COLLECTION=approved`, capture is off (fails closed). Merging this branch therefore stops production analytics until the owner sets the variable.
 - Unload beacons are best-effort in every browser. The browser suite checks their content deterministically by firing the SDK's `pagehide` path; real unload delivery is not guaranteed.
 - Production's `NEXT_PUBLIC_POSTHOG_HOST` must stay a PostHog cloud host (default `https://eu.i.posthog.com`). Evidence that it currently is: none of the 7,241 production events in the last 30 days carry `$lib_custom_api_host`, which posthog-js sets for non-PostHog hosts such as `/ingest`. If it is switched to the same-origin `/ingest` rewrite, `sendBeacon`/XHR requests are same-origin, so the browser sends the **full page URL, including query string, as `Referer`** to our own server, and the rewrite may forward it to PostHog. Body sanitisation cannot remove a header. Treat a switch to `/ingest` as a privacy change needing its own review (for example a `Referrer-Policy: no-referrer` header on `/ingest`). posthog-js `fetch` sets `referrerPolicy: 'strict-origin'` (origin only).
+- Attempt metrics cover only attempts that started and finished within one uninterrupted consent period ([analytics-consent.md](analytics-consent.md) §3). Attempts begun before acceptance, or spanning a withdrawal or expiry, are absent entirely (not partially counted), so completion rates are computed on attempts started after consent.
 - Driving game events are legacy and not part of the attempt model (route hidden from navigation).
 - Historical data before the cutover contains raw `/reto/` tokens in `$current_url` (≈21 events), query strings (e.g. 46 `$pageview`), titles and GeoIP fields. Not modified here (no live changes allowed); deleting or restricting them is an owner decision.
 
