@@ -350,7 +350,8 @@ Suggested new dashboard "Producto v2" with tiles in this order: §1 WAL, §2 org
 
 ## 12. Cutover and verification (after an approved deployment)
 
-1. Record the deployment instant (UTC) as `CUTOVER_UTC` in the dashboard text tile.
+0. Collection is off by default. The cutover is the first production deployment built with `ANALYTICS_PRODUCTION_COLLECTION=approved`, which requires an approved consent and persistence policy first ([analytics-consent-proposal.md](analytics-consent-proposal.md)). Deploying this branch without it produces **no** analytics, so expect a gap in all series between that deployment and the approved one.
+1. Record the instant (UTC) when approved collection goes live as `CUTOVER_UTC` in the dashboard text tile.
 2. In PostHog "Activity" / live events, with an ordinary browser on `www.cerofallos.es`, check:
    - a `$pageview` has `schema_version = 2`, `environment = production`, `$current_url` without query string, no `$title`, no `$geoip_*`;
    - one `/test` run yields `study_session_opened`, `study_session_activated`, one `study_answer_finalized` per answered question, `study_session_completed`, `exam_summary_viewed`, all with the same `attempt_id`;

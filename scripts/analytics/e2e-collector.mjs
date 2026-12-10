@@ -1,0 +1,74 @@
+// Local stand-in for the PostHog ingestion host used by the analytics
+// browser tests. It receives every request the SDK makes, including the
+// sendBeacon / keepalive requests sent while a page unloads (Playwright's
+// request interception cannot see those). Bound to 127.0.0.1 only; it stores
+// synthetic events in memory and never forwards anything.
+import { createServer } from "node:http";
+import { gunzipSync } from "node:zlib";
+
+const PORT = Number(process.env.ANALYTICS_E2E_COLLECTOR_PORT || 3312);
+const ALLOWED_ORIGIN = "http://127.0.0.1:3311";
+
+let requests = [];
+let delayMs = 0;
+
+function decode(buffer) {
+  if (!buffer || buffer.length === 0) return "";
+  if (buffer[0] === 0x1f && buffer[1] === 0x8b) return gunzipSync(buffer).toString("utf8");
+  const text = buffer.toString("utf8");
+  if (text.startsWith("data=")) {
+    const value = decodeURIComponent(text.slice(5));
+    try {
+      return Buffer.from(value, "base64").toString("utf8");
+    } catch {
+      return value;
+    }
+  }
+  return text;
+}
+
+function cors(res) {
+  res.setHeader("Access-Control-Allow-Origin", ALLOWED_ORIGIN);
+  res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
+  res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+  res.setHeader("Vary", "Origin");
+}
+
+function json(res, status, value) {
+  res.writeHead(status, { "Content-Type": "application/json" });
+  res.end(JSON.stringify(value));
+}
+
+export function startCollector() {
+  const server = createServer((req, res) => {
+    const chunks = [];
+    req.on("data", (chunk) => chunks.push(chunk));
+    req.on("end", async () => {
+      cors(res);
+      const url = new URL(req.url ?? "/", `http://127.0.0.1:${PORT}`);
+      if (req.method === "OPTIONS") {
+        res.writeHead(204);
+        res.end();
+        return;
+      }
+      // Control endpoints for the tests.
+      if (url.pathname === "/__control/requests") return json(res, 200, requests);
+      if (url.pathname === "/__control/reset") {
+        requests = [];
+        delayMs = Number(url.searchParams.get("delayMs") || 0);
+        return json(res, 200, { ok: true });
+      }
+      let body = "";
+      try {
+        body = decode(Buffer.concat(chunks));
+      } catch {
+        body = "";
+      }
+      requests.push({ url: url.pathname + url.search, method: req.method, body, receivedAt: Date.now() });
+      if (delayMs > 0) await new Promise((resolve) => setTimeout(resolve, delayMs));
+      json(res, 200, { status: 1 });
+    });
+  });
+  server.listen(PORT, "127.0.0.1");
+  return server;
+}

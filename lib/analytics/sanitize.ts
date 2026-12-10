@@ -27,7 +27,30 @@ const RAW_CHALLENGE_PATTERN = /\/reto\/(?!:id(?=$|[/?#"\\\s]))[^/?#"\\\s]+/i;
 
 /** Campaign parameters kept when their value is short and simple. */
 export const CAMPAIGN_KEYS = ["utm_source", "utm_medium", "utm_campaign"] as const;
-const CAMPAIGN_VALUE = /^[A-Za-z0-9._+-]{1,64}$/;
+/**
+ * Campaign values are kept only when they look like a short label
+ * (`google`, `newsletter`, `chatgpt.com`, `spring_2027`), compared in
+ * lowercase. Anything with `@`, `+`, `%`, spaces, long digit runs or
+ * token-like strings is dropped, so a mis-tagged link cannot carry an
+ * email, phone number or identifier.
+ */
+const CAMPAIGN_VALUE = /^[a-z0-9][a-z0-9._-]{0,39}$/;
+/** utm_medium must be one of the mediums PostHog's channel rules understand. */
+const CAMPAIGN_MEDIUMS = new Set([
+  "affiliate", "app", "audio", "banner", "cpc", "cpm", "cpv", "display", "email", "influencer",
+  "mail", "newsletter", "organic", "paid", "paid_social", "paidsearch", "partner", "ppc",
+  "push", "qr", "referral", "retargeting", "sms", "social", "social_media", "video",
+]);
+
+export function sanitizeCampaignValue(key: string, value: unknown): string | undefined {
+  if (typeof value !== "string") return undefined;
+  const normalized = value.trim().toLowerCase();
+  if (!CAMPAIGN_VALUE.test(normalized)) return undefined;
+  if (/\d{5,}/.test(normalized)) return undefined;
+  if (normalized.split(/[._-]/).some((part) => part.length >= 16 && /\d/.test(part))) return undefined;
+  if (key === "utm_medium" && !CAMPAIGN_MEDIUMS.has(normalized)) return undefined;
+  return normalized;
+}
 
 /**
  * Advertising click identifiers are unique per click. Only their presence is
@@ -82,8 +105,39 @@ export function normalizePublicPath(pathname: string): string | null {
     path = path.replace(/^\/reto\/[^/]+/i, "/reto/:id");
   }
   if (path.length > 1 && path.endsWith("/")) path = path.replace(/\/+$/, "");
-  if (path.length > 200) path = path.slice(0, 200);
-  return path || "/";
+  return sanitizePathSegments(path);
+}
+
+/** Placeholder for a path segment that does not look like a public route slug. */
+export const REDACTED_SEGMENT = ":redacted";
+const MAX_PATH_DEPTH = 3;
+/** Lowercase hyphenated slug, as used by every public route and SEO page. */
+const SAFE_SEGMENT = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
+/**
+ * Unknown paths (404s, mistyped or crafted links) can carry anything: an
+ * email, a phone number, an id or a token. Every segment must look like a
+ * public route slug; anything else becomes `:redacted`, and paths deeper
+ * than any public route are cut. Known placeholders (`:id`) are kept.
+ */
+function sanitizeSegment(segment: string): string {
+  if (segment === ":id" || segment === REDACTED_SEGMENT) return segment;
+  if (segment.length > 60 || !SAFE_SEGMENT.test(segment)) return REDACTED_SEGMENT;
+  // Long digit runs (phone numbers, ids) and long letter+digit runs without
+  // hyphens (hashes, tokens) are not slugs.
+  if (/\d{5,}/.test(segment)) return REDACTED_SEGMENT;
+  if (segment.split("-").some((part) => part.length >= 12 && /\d/.test(part) && /[a-z]/.test(part))) {
+    return REDACTED_SEGMENT;
+  }
+  return segment;
+}
+
+function sanitizePathSegments(path: string): string {
+  const segments = path.split("/").filter((segment) => segment.length > 0);
+  if (segments.length === 0) return "/";
+  const kept = segments.slice(0, MAX_PATH_DEPTH).map(sanitizeSegment);
+  if (segments.length > MAX_PATH_DEPTH) kept.push(REDACTED_SEGMENT);
+  return `/${kept.join("/")}`;
 }
 
 /** Bounded route label for event properties such as `target` or `page`. */
@@ -164,7 +218,7 @@ export function sanitizeSdkProperty(
 
   // Campaign and click identifiers (event, $initial_ and $session_entry_ variants).
   if ((CAMPAIGN_KEYS as readonly string[]).includes(base)) {
-    return typeof value === "string" && CAMPAIGN_VALUE.test(value) ? value : undefined;
+    return sanitizeCampaignValue(base, value);
   }
   if ((CLICK_ID_KEYS as readonly string[]).includes(base)) {
     return value === null || value === undefined || value === "" ? undefined : REDACTED_CLICK_ID;

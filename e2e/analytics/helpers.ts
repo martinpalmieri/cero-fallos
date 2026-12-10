@@ -1,7 +1,7 @@
-import type { Page, Request } from "@playwright/test";
-import { gunzipSync } from "node:zlib";
+import type { Page } from "@playwright/test";
 
-export const POSTHOG_HOST = "https://posthog-e2e.invalid";
+/** Local collector started by scripts/analytics/e2e-server.mjs. */
+export const POSTHOG_HOST = "http://127.0.0.1:3312";
 
 export type CapturedEvent = {
   event: string;
@@ -17,25 +17,13 @@ export type Transport = {
   raw: { url: string; body: string }[];
   /** Every request the page made to any analytics host. */
   analyticsRequests: string[];
+  /** Number of events in each PostHog request, in arrival order. */
+  requestSizes: number[];
   named(name: string): CapturedEvent[];
   props(name: string): Record<string, unknown>[];
+  /** Pulls everything the collector has received so far. */
+  sync(): Promise<void>;
 };
-
-function decodeBody(request: Request): string {
-  const buffer = request.postDataBuffer();
-  if (!buffer || buffer.length === 0) return "";
-  if (buffer[0] === 0x1f && buffer[1] === 0x8b) return gunzipSync(buffer).toString("utf8");
-  const text = buffer.toString("utf8");
-  if (text.startsWith("data=")) {
-    const value = decodeURIComponent(text.slice(5));
-    try {
-      return Buffer.from(value, "base64").toString("utf8");
-    } catch {
-      return value;
-    }
-  }
-  return text;
-}
 
 function parseEvents(body: string): CapturedEvent[] {
   if (!body) return [];
@@ -55,30 +43,50 @@ function parseEvents(body: string): CapturedEvent[] {
   }
 }
 
+export type InterceptOptions = {
+  /** Holds every collector response this long, like a slow mobile network. */
+  delayMs?: number;
+};
+
+type CollectorRequest = { url: string; body: string };
+
 /**
- * Intercepts the PostHog transport (the real SDK runs in the page) and
- * Vercel Analytics, so no test traffic leaves the machine.
+ * Connects a test to the local PostHog stand-in (scripts/analytics/
+ * e2e-collector.mjs). The real SDK in the page sends over the real network
+ * stack, so batched fetches and unload beacons are all observed. Vercel
+ * Analytics requests are intercepted (and should never happen in test builds).
  */
-export async function interceptAnalytics(page: Page): Promise<Transport> {
+export async function interceptAnalytics(page: Page, options: InterceptOptions = {}): Promise<Transport> {
+  // Let any unload beacon from the previous test land before resetting.
+  await new Promise((resolve) => setTimeout(resolve, 250));
+  await fetch(`${POSTHOG_HOST}/__control/reset?delayMs=${options.delayMs ?? 0}`, { method: "POST" });
   const transport: Transport = {
     events: [],
     raw: [],
     analyticsRequests: [],
+    requestSizes: [],
     named(name) {
       return transport.events.filter((event) => event.event === name);
     },
     props(name) {
       return transport.named(name).map((event) => event.properties);
     },
+    async sync() {
+      const response = await fetch(`${POSTHOG_HOST}/__control/requests`);
+      const requests = (await response.json()) as CollectorRequest[];
+      for (const request of requests.slice(transport.raw.length)) {
+        const events = parseEvents(request.body);
+        transport.raw.push({ url: request.url, body: request.body });
+        transport.analyticsRequests.push(`${POSTHOG_HOST}${request.url}`);
+        transport.requestSizes.push(events.length);
+        transport.events.push(...events);
+      }
+    },
   };
-  await page.route(`${POSTHOG_HOST}/**`, async (route) => {
-    const request = route.request();
-    const body = decodeBody(request);
-    transport.analyticsRequests.push(request.url());
-    transport.raw.push({ url: request.url(), body });
-    transport.events.push(...parseEvents(body));
-    await route.fulfill({ status: 200, contentType: "application/json", body: '{"status":1}' });
-  });
+  const timer = setInterval(() => {
+    transport.sync().catch(() => {});
+  }, 100);
+  page.on("close", () => clearInterval(timer));
   await page.route("**/_vercel/insights/**", async (route) => {
     transport.analyticsRequests.push(route.request().url());
     await route.fulfill({ status: 204, body: "" });
@@ -101,6 +109,7 @@ export async function waitForEvents(
 ): Promise<void> {
   const deadline = Date.now() + timeout;
   while (Date.now() < deadline) {
+    await transport.sync();
     if (predicate(transport)) return;
     await page.waitForTimeout(100);
   }

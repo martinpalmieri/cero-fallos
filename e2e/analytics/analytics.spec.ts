@@ -3,6 +3,7 @@ import {
   forbiddenFindings,
   interceptAnalytics,
   waitForEvents,
+  POSTHOG_HOST,
   type Transport,
 } from "./helpers";
 
@@ -333,7 +334,7 @@ test.describe("pwa", () => {
     await dispatchInstallPrompt(page, "accepted");
     await page.getByRole("button", { name: "Instalar" }).click();
     await waitForEvents(page, t, (x) => x.named("pwa_install_prompt_accepted").length === 1);
-    await page.waitForTimeout(500);
+    await page.waitForTimeout(3500);
     expect(t.named("pwa_install_confirmed")).toHaveLength(0);
     expect(t.named("pwa_install_prompt_shown")).toHaveLength(1);
     expect(t.named("pwa_install_cta_clicked")).toHaveLength(1);
@@ -346,7 +347,7 @@ test.describe("pwa", () => {
       window.dispatchEvent(new Event("appinstalled"));
     });
     await waitForEvents(page, t, (x) => x.named("pwa_install_confirmed").length === 1);
-    await page.waitForTimeout(500);
+    await page.waitForTimeout(3500);
     expect(t.named("pwa_install_confirmed")).toHaveLength(1);
   });
 
@@ -389,7 +390,7 @@ test.describe("pwa", () => {
     await plain.addInitScript(() => localStorage.setItem("cero-fallos:exam-completed", "1"));
     await plain.goto("/test");
     await submitExam(plain);
-    await plain.waitForTimeout(500);
+    await plain.waitForTimeout(3500);
     expect(t2.named("pwa_install_prompt_shown")).toHaveLength(0);
     await plain.close();
   });
@@ -426,7 +427,10 @@ test.describe("acquisition and tools", () => {
     await expect(page).toHaveURL(/\/temas$/);
     await page.getByRole("navigation", { name: "Principal" }).getByRole("link", { name: "Mi carnet" }).click();
     await expect(page).toHaveURL(/\/mi-carnet$/);
-    await page.waitForTimeout(500);
+    await waitForEvents(page, t, (x) => x.named("navigation_clicked").length >= 1, 15_000);
+    // Longer than the SDK's 3 s batch interval, so a wrongly tracked click would have arrived.
+    await page.waitForTimeout(4000);
+    await t.sync();
     expect(t.props("navigation_clicked")).toEqual([
       expect.objectContaining({ source: "header", placement: "primary", target: "/temas" }),
     ]);
@@ -439,14 +443,18 @@ test.describe("acquisition and tools", () => {
     const car = page.locator("#mma-coche");
     const trailer = page.locator("#mma-remolque");
     await car.fill("abc");
-    await page.waitForTimeout(2000);
+    await waitForEvents(page, t, (x) => x.named("tool_started").length === 1, 15_000);
+    // Settle time (1.5 s) plus the batch interval (3 s).
+    await page.waitForTimeout(5000);
+    await t.sync();
     expect(t.named("tool_started")).toHaveLength(1);
     expect(t.named("tool_completed")).toHaveLength(0);
     await car.fill("1987");
     await trailer.pressSequentially("743", { delay: 50 });
-    await waitForEvents(page, t, (x) => x.named("tool_completed").length === 1);
+    await waitForEvents(page, t, (x) => x.named("tool_completed").length === 1, 15_000);
     await trailer.fill("741");
-    await page.waitForTimeout(2000);
+    await page.waitForTimeout(5000);
+    await t.sync();
     expect(t.named("tool_completed")).toHaveLength(1);
     const started = t.props("tool_started")[0];
     const completed = t.props("tool_completed")[0];
@@ -468,7 +476,8 @@ test.describe("privacy boundary", () => {
       await page.goto(path);
       await page.waitForTimeout(800);
     }
-    expect(t.analyticsRequests.filter((u) => u.includes("posthog"))).toEqual([]);
+    await t.sync();
+    expect(t.analyticsRequests).toEqual([]);
 
     await page.goto("/test");
     await waitForEvents(page, t, (x) => x.named("$pageview").length === 1);
@@ -520,12 +529,12 @@ test.describe("privacy boundary", () => {
     const t = await interceptAnalytics(gpc);
     await gpc.goto("/test");
     await answerExamQuestion(gpc, "A");
-    await gpc.waitForTimeout(800);
+    await gpc.waitForTimeout(3500);
     expect(t.events).toHaveLength(0);
     await gpc.close();
 
     const blocked = await browser.newPage();
-    await blocked.route("https://posthog-e2e.invalid/**", (route) => route.abort("failed"));
+    await blocked.route(`${POSTHOG_HOST}/**`, (route) => route.abort("failed"));
     const errors: string[] = [];
     blocked.on("pageerror", (error) => errors.push(error.name));
     await blocked.goto("/test");
@@ -537,3 +546,81 @@ test.describe("privacy boundary", () => {
   });
 });
 
+
+test.describe("production transport", () => {
+  // The SDK runs with the production configuration: request batching
+  // (3 s flush), bot filtering on, retries on. Responses are delayed to
+  // emulate a slow network while the user moves between public and private
+  // routes.
+  test("batched delivery keeps every event once, in order, with the URL it was captured on", async ({ page }) => {
+    const t = await interceptAnalytics(page, { delayMs: 1500 });
+    await page.goto("/practice");
+    for (let i = 0; i < 3; i += 1) {
+      await page.locator("#practice-answer-A").click();
+      const next = page.getByRole("button", { name: /Siguiente pregunta|Ver resultado/ });
+      await next.click();
+    }
+    await waitForEvents(page, t, (x) => x.named("practice_answered").length === 3, 20_000);
+    expect(Math.max(...t.requestSizes), "events are sent in batches").toBeGreaterThan(1);
+    const insertIds = t.events.map((e) => String(e.properties.$insert_id));
+    expect(new Set(insertIds).size, "no duplicates").toBe(insertIds.length);
+    const indexes = t.props("practice_answered").map((p) => p.index);
+    expect(indexes).toEqual([...indexes].sort((a, b) => Number(a) - Number(b)));
+    for (const e of t.events) expect(e.properties.$pathname).toBe("/practice");
+  });
+
+  test("events still in flight when the user opens a private route keep their public URL; nothing is captured there", async ({ page }) => {
+    const t = await interceptAnalytics(page, { delayMs: 2000 });
+    await page.goto("/test");
+    await answerExamQuestion(page, "A");
+    // Leave before the 3 s batch flush, by client-side navigation.
+    await page.getByRole("navigation", { name: "Principal" }).getByRole("link", { name: "Mi carnet" }).click();
+    await expect(page).toHaveURL(/\/mi-carnet$/);
+    await page.waitForTimeout(6000);
+    // Captured on /test before the transition: delivered, with /test context.
+    expect(t.named("exam_answered").length).toBe(1);
+    expect(t.named("study_session_activated").length).toBe(1);
+    for (const e of t.events) {
+      expect(e.properties.$pathname).toBe("/test");
+      expect(String(e.properties.$current_url)).toMatch(/\/test$/);
+    }
+    expect(t.events.some((e) => e.event === "$pageview" && e.properties.$pathname !== "/test")).toBe(false);
+    expect(forbiddenFindings(t)).toEqual([]);
+  });
+
+  test("a full page load of a private route while a batch is pending sends only public context", async ({ page }) => {
+    const t = await interceptAnalytics(page, { delayMs: 2000 });
+    await page.goto("/test");
+    await answerExamQuestion(page, "A");
+    // posthog-js flushes its pending batch with sendBeacon on pagehide. Fire
+    // the SDK's unload path first so delivery is observed deterministically
+    // (real unload beacons are best-effort in every browser), then load the
+    // private route.
+    await page.evaluate(() => window.dispatchEvent(new Event("pagehide")));
+    await waitForEvents(page, t, (x) => x.named("exam_answered").length === 1, 10_000);
+    await page.goto("/acceder");
+    await page.waitForTimeout(5000);
+    await t.sync();
+    expect(t.named("$pageview")).toHaveLength(1);
+    for (const e of t.events) expect(e.properties.$pathname).toBe("/test");
+    expect(forbiddenFindings(t)).toEqual([]);
+  });
+
+  test("starting on a private route and moving to public ones never leaks the private entry", async ({ page }) => {
+    const t = await interceptAnalytics(page, { delayMs: 1000 });
+    await page.goto("/acceder");
+    await page.waitForTimeout(1500);
+    expect(t.events).toEqual([]);
+    await page.getByRole("navigation", { name: "Principal" }).getByRole("link", { name: "Tests" }).click();
+    await expect(page).toHaveURL(/\/test$/);
+    await page.getByRole("navigation", { name: "Principal" }).getByRole("link", { name: "Temas" }).click();
+    await waitForEvents(page, t, (x) => x.named("$pageview").length >= 2, 20_000);
+    expect(t.props("$pageview").map((p) => p.$pathname)).toEqual(["/test", "/temas"]);
+    for (const e of t.events) {
+      for (const [key, value] of Object.entries(e.properties)) {
+        expect(`${key}=${String(value)}`).not.toMatch(/acceder|cuenta|mi-carnet/);
+      }
+    }
+    expect(forbiddenFindings(t)).toEqual([]);
+  });
+});

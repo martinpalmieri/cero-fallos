@@ -12,7 +12,7 @@ import {
   REDACTED_CLICK_ID,
 } from "../lib/analytics/sanitize.ts";
 import { validateEventProperties, EVENT_REGISTRY, RETIRED_EVENTS } from "../lib/analytics/registry.ts";
-import { decideCapture, hasBrowserPrivacySignal, parseEnvironment } from "../lib/analytics/env.ts";
+import { decideCapture, decideWebAnalytics, hasBrowserPrivacySignal, parseCollectionApproval, parseEnvironment } from "../lib/analytics/env.ts";
 
 const TOKEN = Buffer.from(JSON.stringify({ v: 1, ids: Array.from({ length: 10 }, (_, i) => `q${i}`), wrong: 2, seconds: 100 })).toString("base64url");
 const SITE = "https://www.cerofallos.es";
@@ -196,7 +196,7 @@ test("route labels keep public paths and static anchors only", () => {
 });
 
 test("capture runs only for production on the production host, or test on loopback to a non-PostHog destination", () => {
-  const base = { hasKey: true, apiHost: "https://eu.i.posthog.com", privacySignal: false };
+  const base = { hasKey: true, apiHost: "https://eu.i.posthog.com", privacySignal: false, collectionApproved: true };
   assert.deepEqual(decideCapture({ ...base, environment: "production", hostname: "www.cerofallos.es" }), { enabled: true });
   assert.equal(decideCapture({ ...base, environment: "production", hostname: "cero-fallos-git-x.vercel.app" }).enabled, false);
   assert.equal(decideCapture({ ...base, environment: "production", hostname: "localhost" }).enabled, false);
@@ -213,4 +213,89 @@ test("capture runs only for production on the production host, or test on loopba
   assert.equal(hasBrowserPrivacySignal({ globalPrivacyControl: true }), true);
   assert.equal(hasBrowserPrivacySignal({ doNotTrack: "1" }), true);
   assert.equal(hasBrowserPrivacySignal({ doNotTrack: "unspecified" }), false);
+});
+
+test("production collection is off unless explicitly approved; privacy signals are not a substitute", () => {
+  const prod = { hasKey: true, apiHost: "https://eu.i.posthog.com", environment: "production", hostname: "www.cerofallos.es" };
+  assert.deepEqual(decideCapture({ ...prod, privacySignal: false, collectionApproved: false }), { enabled: false, reason: "collection_not_approved" });
+  assert.deepEqual(decideCapture({ ...prod, privacySignal: false, collectionApproved: true }), { enabled: true });
+  assert.equal(decideCapture({ ...prod, privacySignal: true, collectionApproved: true }).enabled, false);
+  // The gate is a strict opt-in value, never a truthy guess.
+  for (const raw of [undefined, "", "true", "1", "yes", "enabled", "APPROVED", " approved"]) {
+    assert.equal(parseCollectionApproval(raw), false, String(raw));
+  }
+  assert.equal(parseCollectionApproval("approved"), true);
+});
+
+test("Vercel Web Analytics follows the same environment, host, approval and privacy-signal rules", () => {
+  const ok = { environment: "production", hostname: "www.cerofallos.es", privacySignal: false, collectionApproved: true };
+  assert.equal(decideWebAnalytics(ok), true);
+  assert.equal(decideWebAnalytics({ ...ok, collectionApproved: false }), false);
+  assert.equal(decideWebAnalytics({ ...ok, privacySignal: true }), false);
+  assert.equal(decideWebAnalytics({ ...ok, environment: "preview" }), false);
+  assert.equal(decideWebAnalytics({ ...ok, environment: "test", hostname: "127.0.0.1" }), false);
+  assert.equal(decideWebAnalytics({ ...ok, hostname: "cero-fallos-git-x.vercel.app" }), false);
+});
+
+test("every real public route survives path sanitisation unchanged", async () => {
+  const { SEO_PAGE_SLUGS } = await import("../lib/seo/permisoBPages.ts");
+  const { getStudyPageSlugs } = await import("../lib/seo/studyPages.ts");
+  const { readFileSync, readdirSync, statSync } = await import("node:fs");
+  const topics = JSON.parse(readFileSync(new URL("../data/dgt/topics.json", import.meta.url), "utf8"));
+  // Static page routes from the app directory (route groups removed, dynamic segments skipped).
+  const staticRoutes = [];
+  const walk = (dir, prefix) => {
+    for (const name of readdirSync(dir)) {
+      const full = `${dir}/${name}`;
+      if (!statSync(full).isDirectory()) {
+        if (name === "page.tsx") staticRoutes.push(prefix || "/");
+        continue;
+      }
+      if (name.startsWith("[") || name.startsWith("_") || name === "api") continue;
+      walk(full, name.startsWith("(") ? prefix : `${prefix}/${name}`);
+    }
+  };
+  walk(new URL("../app", import.meta.url).pathname, "");
+  const publicRoutes = staticRoutes.filter((route) => normalizePublicPath(route) !== null || /acceder|cuenta|mi-carnet/.test(route));
+  const expectedSame = [
+    ...publicRoutes.filter((route) => !/acceder|cuenta|mi-carnet/.test(route)),
+    ...SEO_PAGE_SLUGS.map((slug) => `/${slug}`),
+    ...getStudyPageSlugs().map((slug) => `/${slug}`),
+    ...topics.map((topic) => `/temas/${topic.id}`),
+    "/reto/:id",
+    "/reto/:id/opengraph-image",
+  ];
+  assert.ok(expectedSame.length > 40, `route inventory looks too small: ${expectedSame.length}`);
+  const changed = expectedSame.filter((route) => normalizePublicPath(route) !== route);
+  assert.deepEqual(changed, []);
+});
+
+test("unknown paths cannot carry emails, numbers, ids or tokens", () => {
+  const cases = {
+    "/fake.person@example.test": "/:redacted",
+    "/fake.person%40example.test": "/:redacted",
+    "/temas/600123456": "/temas/:redacted",
+    "/usuario/8f14e45f-ceea-467a-9575-8d1c2b3a4c5d": "/usuario/:redacted",
+    "/a1b2c3d4e5f6a7b8c9d0": "/:redacted",
+    "/Juan Perez": "/:redacted",
+    "/Test": "/:redacted",
+    "/a/b/c/d/e": "/a/b/c/:redacted",
+    "/test-senales/": "/test-senales",
+  };
+  for (const [input, expected] of Object.entries(cases)) {
+    assert.equal(normalizePublicPath(input), expected, input);
+  }
+  assert.equal(sanitizeUrl(`${SITE}/fake.person@example.test?x=1`), `${SITE}/:redacted`);
+});
+
+test("campaign values must be short labels; utm_medium must be a known medium", () => {
+  assert.equal(sanitizeSdkProperty("utm_source", "Google"), "google");
+  assert.equal(sanitizeSdkProperty("utm_source", "chatgpt.com"), "chatgpt.com");
+  assert.equal(sanitizeSdkProperty("utm_campaign", "spring_2027"), "spring_2027");
+  assert.equal(sanitizeSdkProperty("utm_medium", "cpc"), "cpc");
+  assert.equal(sanitizeSdkProperty("utm_medium", "juan"), undefined);
+  for (const value of ["fake.person@example.test", "fake+tag", "600123456", "a1b2c3d4e5f6a7b8c9d0", "two words", "x".repeat(41), "%40"]) {
+    assert.equal(sanitizeSdkProperty("utm_campaign", value), undefined, value);
+    assert.equal(sanitizeSdkProperty("$initial_utm_source", value), undefined, value);
+  }
 });

@@ -237,3 +237,31 @@ Low / deferred (owner decisions, nothing changed live):
 Verification (local, synthetic data only): `pnpm lint`, `pnpm typecheck`, `pnpm test` (101/101), `pnpm build`, `pnpm security:audit`, `node scripts/security-smoke.mjs`, `pnpm test:analytics:e2e` (15/15; real SDK in a production build, transport intercepted at a non-routable host). Existing Mi Carnet browser suite needs a disposable local Supabase and was not run here. No push to `main`, no deployment, no PostHog/Vercel setting or dashboard change, no production traffic.
 
 Manual actions required: none for keys (no secret involved; PostHog ingestion token is public by design). Before deployment: confirm production builds with `VERCEL_ENV=production`, otherwise capture is off (fails closed).
+
+### 2026-12-10 — review follow-ups on PR #22
+
+These changes respond to the owner's review. The production-risk, analytics and privacy checklists and `skills/tdd.md` were applied.
+
+**Changes**
+- Default-off production collection gate. PostHog and Vercel Web Analytics stay off unless the build has `ANALYTICS_PRODUCTION_COLLECTION=approved`, which is pending approval of a consent policy ([proposal](analytics-consent-proposal.md)). GPC/DNT remain an additional off switch, not consent.
+- Vercel Web Analytics now uses the same environment, host, approval and privacy-signal rules as PostHog.
+- Stricter path and campaign sanitisation. Unknown segments become `:redacted`, campaign values must be short labels, and `utm_medium` must be a known medium. A test checks that every real route is unchanged.
+- The browser suite now uses the production SDK configuration (batching, bot filter) against a local collector. It covers delayed delivery, unload beacons and public/private transitions. CI job `analytics-e2e` was added with no secrets.
+
+**Read-only historical assessment** ([details](analytics-historical-data.md))
+- 5 private-route events.
+- 21 raw challenge URLs.
+- GeoIP city, postcode or coordinates on almost every event (87,361 of 87,364).
+- 40,808 events with ad click ids.
+- 0 search terms and 0 recordings.
+
+Nothing was deleted. The remediation options above need the owner's decision.
+
+**Mi Carnet regression (disposable local Supabase via Docker, no hosted access)**
+- Migrations replayed; pg_jsonschema 0.3.3 is present.
+- Account RLS, retention and tracker RLS scripts: PASS.
+- Generated types: identical.
+- Browser suite: desktop-chromium 4/4 and mobile-320 4/4.
+- mobile-430-webkit was not run locally because WebKit isn't installed in this environment. It is covered by the GitHub "Mi carnet acceptance" workflow, which was dispatched on this branch.
+
+No production setting, data, deployment or merge changed.

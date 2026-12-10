@@ -35,6 +35,8 @@ function go(path) {
 process.env.NEXT_PUBLIC_ANALYTICS_ENV = "production";
 process.env.NEXT_PUBLIC_POSTHOG_KEY = "phc_synthetic_test_key";
 process.env.NEXT_PUBLIC_APP_VERSION = "abc123def456";
+// Simulates an approved production build (see the separate gate test).
+process.env.NEXT_PUBLIC_ANALYTICS_COLLECTION = "approved";
 
 const client = await import("../lib/analytics/client.ts");
 const { StudyAttempt } = await import("../lib/analytics/studyAttempt.ts");

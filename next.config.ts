@@ -26,6 +26,11 @@ const nextConfig: NextConfig = {
   env: {
     NEXT_PUBLIC_ANALYTICS_ENV: analyticsEnvironment(),
     NEXT_PUBLIC_APP_VERSION: appVersion,
+    // Production collection gate: off unless explicitly approved for this
+    // build (see docs/analytics-consent-proposal.md). Only the server-side
+    // variable can turn it on; a NEXT_PUBLIC_ value set elsewhere is ignored.
+    NEXT_PUBLIC_ANALYTICS_COLLECTION:
+      process.env.ANALYTICS_PRODUCTION_COLLECTION === "approved" ? "approved" : "disabled",
   },
   async headers() {
     return [{ source: "/:path*", headers: [

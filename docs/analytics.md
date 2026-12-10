@@ -5,7 +5,9 @@ Baseline commit audited: `3ff23556956b7ec62ec77a809ccabbdabb5c60cb`.
 
 This document is the source of truth for what the public site sends to PostHog, when, and what it means. The machine-readable contract is `lib/analytics/registry.ts`; every payload is validated against it at runtime. `tests/analytics-docs.test.mjs` fails if an event in the registry is missing from this file.
 
-Related: [dashboard migration and insight definitions](analytics-dashboard.md), [Mi Carnet measurement proposal](analytics-mi-carnet-proposal.md), [security audit entry](security-audit.md).
+Related: [dashboard migration and insight definitions](analytics-dashboard.md), [consent and persistence proposal](analytics-consent-proposal.md), [historical data assessment](analytics-historical-data.md), [Mi Carnet measurement proposal](analytics-mi-carnet-proposal.md), [security audit entry](security-audit.md).
+
+> **Production collection is disabled by default.** A production build sends nothing to PostHog or Vercel Web Analytics unless it was built with `ANALYTICS_PRODUCTION_COLLECTION=approved`. That approval waits for the consent and persistence decision in [analytics-consent-proposal.md](analytics-consent-proposal.md). GPC/DNT support is not a substitute for consent.
 
 ## 1. Architecture
 
@@ -20,7 +22,7 @@ Related: [dashboard migration and insight definitions](analytics-dashboard.md), 
 | Entry attribution | `lib/analytics/entryContext.ts` | In-memory `entry_point` hand-off between a tracked control and the attempt it starts. |
 | Referral id | `lib/analytics/referral.ts` | Derives a non-reversible `referral_id` from a challenge token. |
 | Provider | `components/PostHogProvider.tsx` | Route changes, one `$pageview` per public path, lazy init. |
-| Vercel Web Analytics | `components/accounts/PublicAnalytics.tsx` | Same URL normalisation for Vercel (`/reto/:id`, no query/fragment). |
+| Vercel Web Analytics | `components/accounts/PublicAnalytics.tsx` | Loaded only when `decideWebAnalytics()` allows it (same gate, environment, host and GPC/DNT rules as PostHog); same URL normalisation. |
 
 ### Send pipeline
 
@@ -42,12 +44,16 @@ These local settings matter because the PostHog project (184321) has remote opt-
 
 | Build | Value | Capture |
 | --- | --- | --- |
-| Vercel production (`VERCEL_ENV=production`) | `production` | Only on `www.cerofallos.es`. |
+| Vercel production (`VERCEL_ENV=production`) | `production` | Only with `ANALYTICS_PRODUCTION_COLLECTION=approved` at build time **and** on `www.cerofallos.es`. Default: off. |
 | Vercel preview (`VERCEL_ENV=preview`) | `preview` | Never. (At baseline previews could send to the production project.) |
 | Local / CI build with `ANALYTICS_E2E=1` and no `VERCEL_ENV` | `test` | Only on `127.0.0.1`/`localhost`, and never to a `*.posthog.com` host or a relative `/ingest` host (which proxies to production). |
 | Anything else (`next dev`, plain `next build`) | `development` | Never. |
 
 `NODE_ENV` is never used for this decision. If production is ever built without `VERCEL_ENV=production`, capture fails closed (nothing is sent) — this is checked in the deployment checklist.
+
+Production collection gate: `next.config.ts` maps the server-side `ANALYTICS_PRODUCTION_COLLECTION` to `NEXT_PUBLIC_ANALYTICS_COLLECTION`. Only the exact value `approved` opens it, and a `NEXT_PUBLIC_` value set elsewhere is overwritten. With the gate closed, `posthog.init` is never called (so no cookie or `localStorage` id is written), queued events are discarded, and the Vercel script is not rendered. Debug status reason: `collection_not_approved`. Tests: `tests/analytics-gate.test.mjs` and `tests/analytics-privacy.test.mjs`.
+
+Vercel Web Analytics follows the same decision (`decideWebAnalytics`): production build, approved gate, production host, no GPC/DNT. It is never loaded in preview, development or test builds, and its `beforeSend` drops private routes and strips query strings, fragments and challenge tokens.
 
 Browser privacy signals: when Global Privacy Control (`navigator.globalPrivacyControl === true`) or Do Not Track (`"1"`/`"yes"`) is set, PostHog is not initialised and nothing is sent. This reduces measured volume from the cutover; dashboards must not compare absolute counts across the cutover without accounting for it.
 
@@ -63,7 +69,8 @@ Never sent: emails, auth codes, Supabase user ids, journey/entry ids, documents,
 | `/reto/<token>` | Rewritten to `/reto/:id` everywhere (PostHog and Vercel). Correlation uses `referral_id` (below). |
 | `$current_url`, `$pathname`, `$session_entry_url`, `$session_entry_pathname`, `$host` | Same-site URLs only, query and fragment removed. |
 | `$referrer`, `$session_entry_referrer` | External referrers reduced to origin (`https://www.google.com/`), so organic search classification still works. Same-site referrers sanitised like URLs; private ones dropped. |
-| `utm_source`, `utm_medium`, `utm_campaign` (+ `$initial_`/`$session_entry_` variants) | Kept only if they match `^[A-Za-z0-9._+-]{1,64}$`. |
+| `utm_source`, `utm_medium`, `utm_campaign` (+ `$initial_`/`$session_entry_` variants) | Lower-cased and kept only if they are short labels: `^[a-z0-9][a-z0-9._-]{0,39}$`, no run of 5+ digits, no 16+ character part containing digits. Values with `@`, `+`, `%` or spaces are dropped. `utm_medium` must also be a known medium (`cpc`, `email`, `social`, `organic`, … — `CAMPAIGN_MEDIUMS`). |
+| Unknown path segments | Every path segment must be a lowercase hyphenated slug (≤60 chars, no run of 5+ digits, no 12+ character letter+digit run). Anything else becomes `:redacted`, and paths deeper than 3 segments end in `:redacted`. For example `/fake.person@example.test` → `/:redacted` and `/temas/600123456` → `/temas/:redacted`. A test checks that every real route (app directory, SEO and study slugs, topics) is unchanged. |
 | `utm_term`, `utm_content`, `utm_id`, `mc_eid` | Dropped (free text). |
 | Click ids (`gclid`, `fbclid`, `msclkid`, …) | Value replaced with `"redacted"`: presence is kept for paid-traffic classification, identifier is not. |
 | Other `$` SDK properties | Explicit allowlist (`SDK_ALLOWED_KEYS` in `sanitize.ts`): browser/OS/device type, screen/viewport, language, timezone, SDK version, session/window/pageview ids, `$search_engine`, `$process_person_profile`. Everything else is dropped, including `$title`, `$prev_pageview_*`, `$geoip_*`, `$session_entry_ph_keyword` and anything a future SDK version adds. |
@@ -272,14 +279,20 @@ Net: roughly **+11,000 to +13,000 per 90 days** (≈ 4,000/month), i.e. total vo
 
 ## 12. Known gaps and limitations
 
-- No consent banner; anonymous device id persists in `localStorage`+cookie (unchanged from baseline). Owner decision.
+- No consent banner. When the gate is approved, the anonymous device id persists in `localStorage`+cookie, as at baseline. That's why the gate defaults to off; see the consent proposal.
 - Remote PostHog opt-ins (recording, web vitals, console logs, heatmaps) remain on in project settings; neutralised client-side, recommended to switch off.
 - `study_session_abandoned` has no call site (no confirmed exit UI); abandonment is inferred (§5).
 - `entry_point` is per tab and in memory; a new tab or a reload is `direct`. Topic practice "repeat" reloads.
 - `referral_id` is pseudonymous (derivable from the link).
 - Learners are devices: one person on two devices counts twice; clearing storage creates a new learner.
 - iOS installs cannot be confirmed; measure iOS adoption with `pwa_launched` (standalone).
-- If a production build lacks `VERCEL_ENV=production`, capture is off (fails closed).
+- If a production build lacks `VERCEL_ENV=production` or `ANALYTICS_PRODUCTION_COLLECTION=approved`, capture is off (fails closed). Merging this branch therefore stops production analytics until the owner sets the variable.
+- Unload beacons are best-effort in every browser. The browser suite checks their content deterministically by firing the SDK's `pagehide` path; real unload delivery is not guaranteed.
 - Production's `NEXT_PUBLIC_POSTHOG_HOST` must stay a PostHog cloud host (default `https://eu.i.posthog.com`). Evidence that it currently is: none of the 7,241 production events in the last 30 days carry `$lib_custom_api_host`, which posthog-js sets for non-PostHog hosts such as `/ingest`. If it is switched to the same-origin `/ingest` rewrite, `sendBeacon`/XHR requests are same-origin, so the browser sends the **full page URL, including query string, as `Referer`** to our own server, and the rewrite may forward it to PostHog. Body sanitisation cannot remove a header. Treat a switch to `/ingest` as a privacy change needing its own review (for example a `Referrer-Policy: no-referrer` header on `/ingest`). posthog-js `fetch` sets `referrerPolicy: 'strict-origin'` (origin only).
 - Driving game events are legacy and not part of the attempt model (route hidden from navigation).
 - Historical data before the cutover contains raw `/reto/` tokens in `$current_url` (≈21 events), query strings (e.g. 46 `$pageview`), titles and GeoIP fields. Not modified here (no live changes allowed); deleting or restricting them is an owner decision.
+
+## 13. Test harness
+
+- `pnpm test` covers the registry, sanitiser, environment, gate, lifecycle and docs inventory.
+- `pnpm test:analytics:e2e` builds an isolated `test` build (`.next-analytics-e2e`) with a synthetic key. posthog-js runs with the **production configuration**: request batching, bot filtering and retries, nothing relaxed for tests. It sends over the real network stack to a local collector (`scripts/analytics/e2e-collector.mjs`, `127.0.0.1:3312`), which records every request, including `sendBeacon` unload flushes that Playwright interception cannot see, and can delay responses. The browser presents an ordinary user agent so the SDK's bot filter does not drop it. CI runs this suite in the `analytics-e2e` job of `.github/workflows/security.yml`, with no secrets.

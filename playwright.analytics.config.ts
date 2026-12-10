@@ -30,7 +30,12 @@ export default defineConfig({
       use: {
         browserName: "chromium",
         viewport: { width: 1280, height: 900 },
-        launchOptions: { executablePath },
+        // posthog-js drops bot traffic (HeadlessChrome UA, navigator.webdriver)
+        // exactly as in production, so the tests present an ordinary browser
+        // instead of relaxing the SDK configuration.
+        userAgent:
+          "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36",
+        launchOptions: { executablePath, args: ["--disable-blink-features=AutomationControlled"] },
       },
     },
   ],

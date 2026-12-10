@@ -18,6 +18,7 @@ import {
   decideCapture,
   hasBrowserPrivacySignal,
   posthogHost,
+  productionCollectionApproved,
   posthogKey,
   type CaptureDecision,
 } from "@/lib/analytics/env";
@@ -185,6 +186,7 @@ function resolveDecision(): CaptureDecision {
     hasKey: Boolean(posthogKey),
     apiHost: posthogHost,
     privacySignal: hasBrowserPrivacySignal(window.navigator),
+    collectionApproved: productionCollectionApproved,
   });
 }
 
@@ -230,8 +232,8 @@ export function initAnalytics(): void {
       disableDeviceModel: true,
       mask_personal_data_properties: true,
       person_profiles: "identified_only",
-      opt_out_useragent_filter: buildEnvironment === "test",
-      request_batching: buildEnvironment !== "test",
+      // Identical in every environment: the browser tests exercise the
+      // production batching, retry and bot-filter behaviour.
       before_send: (event) => beforeSend(event),
     });
     status = posthog.__loaded ? "ready" : "disabled";

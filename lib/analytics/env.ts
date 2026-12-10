@@ -44,6 +44,20 @@ export const posthogHost: string =
 
 export const analyticsDebug = process.env.NEXT_PUBLIC_ANALYTICS_DEBUG === "true";
 
+/**
+ * Production collection gate. Disabled unless the build was made with
+ * `ANALYTICS_PRODUCTION_COLLECTION=approved` (mapped in next.config.ts).
+ * It stays disabled until the owner approves a consent and persistence
+ * policy (docs/analytics-consent-proposal.md). Browser privacy signals are
+ * honoured in addition to, not instead of, this gate.
+ */
+export function parseCollectionApproval(raw: string | undefined): boolean {
+  return raw === "approved";
+}
+export const productionCollectionApproved: boolean = parseCollectionApproval(
+  process.env.NEXT_PUBLIC_ANALYTICS_COLLECTION,
+);
+
 export type CaptureDecision =
   | { enabled: true }
   | {
@@ -53,7 +67,8 @@ export type CaptureDecision =
         | "environment"
         | "hostname"
         | "test_destination"
-        | "privacy_signal";
+        | "privacy_signal"
+        | "collection_not_approved";
     };
 
 function isPostHogCloudHost(apiHost: string): boolean {
@@ -75,11 +90,14 @@ export function decideCapture(input: {
   hasKey: boolean;
   apiHost: string;
   privacySignal: boolean;
+  /** Production collection gate; ignored outside production. */
+  collectionApproved: boolean;
 }): CaptureDecision {
   if (!input.hasKey) return { enabled: false, reason: "no_key" };
   if (input.privacySignal) return { enabled: false, reason: "privacy_signal" };
   const hostname = input.hostname.toLowerCase();
   if (input.environment === "production") {
+    if (!input.collectionApproved) return { enabled: false, reason: "collection_not_approved" };
     return (PRODUCTION_HOSTNAMES as readonly string[]).includes(hostname)
       ? { enabled: true }
       : { enabled: false, reason: "hostname" };
@@ -107,4 +125,23 @@ export function hasBrowserPrivacySignal(nav: Navigator | undefined): boolean {
   if (withSignals.globalPrivacyControl === true) return true;
   const dnt = nav.doNotTrack ?? withSignals.msDoNotTrack;
   return dnt === "1" || dnt === "yes";
+}
+
+/**
+ * Vercel Web Analytics follows the same environment, hostname, privacy-signal
+ * and approval rules as PostHog. It has no "test" mode here: it only ever
+ * loads on approved production builds served from the production host.
+ */
+export function decideWebAnalytics(input: {
+  environment: AnalyticsEnvironment;
+  hostname: string;
+  privacySignal: boolean;
+  collectionApproved: boolean;
+}): boolean {
+  return (
+    input.environment === "production" &&
+    input.collectionApproved &&
+    !input.privacySignal &&
+    (PRODUCTION_HOSTNAMES as readonly string[]).includes(input.hostname.toLowerCase())
+  );
 }

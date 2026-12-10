@@ -1,8 +1,10 @@
 // Builds and serves an isolated "test" analytics build for the browser
-// tests in e2e/analytics. The PostHog destination is a non-routable host
-// that Playwright intercepts; no request can reach a real PostHog project.
+// tests in e2e/analytics. The PostHog destination is a local collector on
+// 127.0.0.1:3312 (e2e-collector.mjs); no request can reach a real PostHog
+// project, and decideCapture refuses PostHog hosts for test builds.
 import { spawn, spawnSync } from "node:child_process";
 import { readFileSync, writeFileSync } from "node:fs";
+import { startCollector } from "./e2e-collector.mjs";
 
 const env = {
   ...process.env,
@@ -11,7 +13,7 @@ const env = {
   NEXT_TELEMETRY_DISABLED: "1",
   NEXT_PUBLIC_POSTHOG_KEY: "phc_synthetic_e2e_key",
   NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN: "",
-  NEXT_PUBLIC_POSTHOG_HOST: "https://posthog-e2e.invalid",
+  NEXT_PUBLIC_POSTHOG_HOST: "http://127.0.0.1:3312",
   NEXT_PUBLIC_ANALYTICS_DEBUG: "false",
   NEXT_PUBLIC_SUPABASE_URL: "",
   SUPABASE_SERVICE_ROLE_KEY: "",
@@ -32,6 +34,7 @@ if (process.env.ANALYTICS_E2E_SKIP_BUILD !== "1") {
   if (build.status !== 0) process.exit(build.status ?? 1);
 }
 
+const collector = startCollector();
 const server = spawn(
   process.execPath,
   ["node_modules/next/dist/bin/next", "start", "-p", "3311", "-H", "127.0.0.1"],
@@ -40,4 +43,7 @@ const server = spawn(
 for (const signal of ["SIGINT", "SIGTERM"]) {
   process.on(signal, () => server.kill(signal));
 }
-server.on("exit", (code) => process.exit(code ?? 0));
+server.on("exit", (code) => {
+  collector.close();
+  process.exit(code ?? 0);
+});
