@@ -8,7 +8,7 @@ import {
 } from "@/lib/analytics/events";
 import { ensureDeferredInstallPromptListener } from "@/lib/pwa/deferredPrompt";
 import { recordVisit } from "@/lib/pwa/installPromptState";
-import { getPwaDisplayMode } from "@/lib/pwa/platform";
+import { getPwaDisplayMode, getPwaPlatform } from "@/lib/pwa/platform";
 
 const PWA_LAUNCHED_KEY = "cero-fallos:pwa-launched-tracked";
 
@@ -53,9 +53,12 @@ function isStandaloneSession(): boolean {
 }
 
 function trackPwaLaunchedOnce(): void {
-  if (typeof sessionStorage === "undefined") return;
-  if (sessionStorage.getItem(PWA_LAUNCHED_KEY)) return;
-
-  sessionStorage.setItem(PWA_LAUNCHED_KEY, "1");
-  trackPwaLaunched({ displayMode: getPwaDisplayMode() });
+  try {
+    if (typeof sessionStorage === "undefined") return;
+    if (sessionStorage.getItem(PWA_LAUNCHED_KEY)) return;
+    sessionStorage.setItem(PWA_LAUNCHED_KEY, "1");
+  } catch {
+    return;
+  }
+  trackPwaLaunched({ displayMode: getPwaDisplayMode(), platform: getPwaPlatform() });
 }

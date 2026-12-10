@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
+import { recordNavigationClick } from "@/lib/analytics/navigation";
 import { withoutJugarLink } from "@/lib/features/jugar";
 import { IconChevronRight } from "@/lib/ui/icons";
 
@@ -58,7 +59,10 @@ export function MobileNav() {
     };
   }, [open]);
 
-  function renderLink(link: { href: string; label: string }) {
+  function renderLink(
+    link: { href: string; label: string },
+    placement: "primary" | "secondary",
+  ) {
     const isActive = isActivePath(pathname, link.href);
     return (
       <li key={link.href}>
@@ -68,7 +72,10 @@ export function MobileNav() {
           className={`flex min-h-12 items-center justify-between gap-3 rounded-control px-3 text-base font-semibold transition-colors hover:bg-muted focus-visible:outline-offset-[-2px] ${focusRingClass} ${
             isActive ? "bg-primary-soft text-foreground" : "text-foreground"
           }`}
-          onClick={() => setOpen(false)}
+          onClick={() => {
+            recordNavigationClick({ source: "mobile_menu", placement, href: link.href });
+            setOpen(false);
+          }}
         >
           {link.label}
           <IconChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" />
@@ -115,9 +122,9 @@ export function MobileNav() {
           className="fixed inset-x-0 top-16 z-50 max-h-[calc(100svh-4rem)] overflow-y-auto border-b border-border bg-background px-4 pb-5 pt-3 shadow-raised"
           aria-label="Principal"
         >
-          <ul className="flex flex-col gap-0.5">{primaryLinks.map(renderLink)}</ul>
+          <ul className="flex flex-col gap-0.5">{primaryLinks.map((link) => renderLink(link, "primary"))}</ul>
           <ul className="mt-3 flex flex-col gap-0.5 border-t border-border pt-3">
-            {moreLinks.map(renderLink)}
+            {moreLinks.map((link) => renderLink(link, "secondary"))}
           </ul>
         </nav>
       ) : null}

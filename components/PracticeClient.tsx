@@ -23,6 +23,8 @@ import {
   trackPracticeSummaryViewed,
   type PracticeSummaryCta,
 } from "@/lib/analytics/events";
+import { resolveEntryPoint, setPendingEntry } from "@/lib/analytics/entryContext";
+import { StudyAttempt } from "@/lib/analytics/studyAttempt";
 import { getWeakTopics } from "@/lib/practice/sessionSummary";
 import { recordAnswer } from "@/lib/progress/localProgress";
 import { recordPracticeDay } from "@/lib/progress/streak";
@@ -42,6 +44,14 @@ type PracticeAnswer = {
 };
 
 type PracticeStatus = "in_progress" | "finished";
+
+const SUMMARY_CTA_HREF: Record<PracticeSummaryCta, string | null> = {
+  review_mistakes: "/mistakes",
+  new_practice: "/practice",
+  exam: "/test",
+  topics: "/temas",
+  share: null,
+};
 
 type PracticeClientProps = {
   questions: readonly Question[];
@@ -68,14 +78,28 @@ export function PracticeClient({
   const nextButtonRef = useRef<HTMLButtonElement | null>(null);
   const questionTopRef = useRef<HTMLDivElement | null>(null);
   const previousIndexRef = useRef(currentIndex);
-  const startedTrackedRef = useRef(false);
   const completedTrackedRef = useRef(false);
   const summaryViewedRef = useRef(false);
+  const attemptRef = useRef<StudyAttempt | null>(null);
+
+  // One attempt per mounted session; "Practicar otra vez" remounts (new key).
+  function getAttempt(): StudyAttempt {
+    if (!attemptRef.current) {
+      attemptRef.current = new StudyAttempt({
+        studyMode: "practice",
+        entryPoint: resolveEntryPoint(window.location.pathname),
+        total: questionCount,
+      });
+    }
+    return attemptRef.current;
+  }
 
   useEffect(() => {
-    if (startedTrackedRef.current) return;
-    startedTrackedRef.current = true;
-    trackPracticeStarted({ total: questionCount });
+    const attempt = getAttempt();
+    if (!attempt.open()) return;
+    trackPracticeStarted({ total: questionCount, ...attempt.context });
+    // getAttempt only reads props captured at mount.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [questionCount]);
 
   const currentQuestion = questions[currentIndex];
@@ -117,12 +141,21 @@ export function PracticeClient({
         : Math.round((correctCount / questionCount) * 100);
 
     completedTrackedRef.current = true;
+    const attempt = getAttempt();
+    attempt.complete({
+      answeredCount: answers.length,
+      correctCount,
+      finishReason: "submitted",
+    });
     trackPracticeCompleted({
       total: questionCount,
       correct: correctCount,
       wrong: wrongCount,
       percentage,
+      ...attempt.context,
     });
+    // getAttempt only reads props captured at mount.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [status, answers, questionCount]);
 
   useEffect(() => {
@@ -143,7 +176,10 @@ export function PracticeClient({
       total: questionCount,
       weakTopicCount: getWeakTopics(sessionAnswers).length,
       completed: true,
+      ...getAttempt().context,
     });
+    // getAttempt only reads props captured at mount.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [status, answers, questionCount]);
 
   function selectAnswer(answerId: AnswerId) {
@@ -162,12 +198,22 @@ export function PracticeClient({
       },
     ]);
 
+    // Immediate feedback: the first accepted answer is final.
+    const attempt = getAttempt();
+    attempt.activate(currentQuestion.id);
+    attempt.finalizeAnswer({
+      questionId: currentQuestion.id,
+      topic: currentQuestion.topic,
+      questionIndex: currentIndex,
+      isCorrect,
+    });
     trackPracticeAnswered({
       questionId: currentQuestion.id,
       topic: currentQuestion.topic,
       isCorrect,
       index: currentIndex,
       total: questionCount,
+      ...attempt.context,
     });
 
     recordAnswer({
@@ -199,7 +245,10 @@ export function PracticeClient({
       correct: correctCount,
       wrong: wrongCount,
       total: questionCount,
+      ...getAttempt().context,
     });
+    const href = SUMMARY_CTA_HREF[cta];
+    if (href) setPendingEntry("summary", href);
   }
 
   function handleNewPractice() {

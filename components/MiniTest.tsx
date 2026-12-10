@@ -10,6 +10,7 @@ import {
   trackSeoMiniTestStarted,
   type SeoLandingPageType,
 } from "@/lib/analytics/events";
+import { StudyAttempt } from "@/lib/analytics/studyAttempt";
 import { recordAnswer } from "@/lib/progress/localProgress";
 import { recordPracticeDay } from "@/lib/progress/streak";
 import type { Question } from "@/lib/questions/schema";
@@ -43,6 +44,43 @@ export function MiniTest({
   const completedRef = useRef(false);
   const topRef = useRef<HTMLDivElement>(null);
   const skipScrollRef = useRef(true);
+  const attemptRef = useRef<StudyAttempt | null>(null);
+
+  // The mini-test is part of an SEO landing page, so that page is its entry.
+  function getAttempt(): StudyAttempt {
+    if (!attemptRef.current) {
+      attemptRef.current = new StudyAttempt({
+        studyMode: "mini_test",
+        entryPoint: "seo",
+        total: questions.length,
+        topic,
+      });
+    }
+    return attemptRef.current;
+  }
+
+  // "Opened" means the mini-test was actually on screen, not that the
+  // landing page loaded. Without IntersectionObserver it opens on the first
+  // answer instead.
+  useEffect(() => {
+    const node = topRef.current;
+    if (!node || questions.length === 0 || typeof IntersectionObserver === "undefined") {
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          getAttempt().open();
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.4 },
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+    // getAttempt only reads props captured at mount.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [questions.length]);
 
   useEffect(() => {
     if (skipScrollRef.current) {
@@ -59,11 +97,20 @@ export function MiniTest({
 
   function selectAnswer(answerId: AnswerId) {
     if (!question || selected) return;
+    const attempt = getAttempt();
+    const isCorrect = answerId === question.correctAnswerId;
+    attempt.activate(question.id);
+    attempt.finalizeAnswer({
+      questionId: question.id,
+      topic: question.topic,
+      questionIndex: index,
+      isCorrect,
+    });
     if (!startedRef.current) {
       startedRef.current = true;
-      trackSeoMiniTestStarted(analytics);
+      // Legacy meaning kept: first answer in the mini-test.
+      trackSeoMiniTestStarted({ ...analytics, attempt_id: attempt.id });
     }
-    const isCorrect = answerId === question.correctAnswerId;
     setSelected(answerId);
     if (isCorrect) setCorrectCount((count) => count + 1);
     recordAnswer({
@@ -79,10 +126,17 @@ export function MiniTest({
     if (index >= questions.length - 1) {
       if (!completedRef.current) {
         completedRef.current = true;
+        const attempt = getAttempt();
+        attempt.complete({
+          answeredCount: questions.length,
+          correctCount,
+          finishReason: "submitted",
+        });
         trackSeoMiniTestCompleted({
           ...analytics,
           total: questions.length,
           correct: correctCount,
+          attempt_id: attempt.id,
         });
       }
       setFinished(true);

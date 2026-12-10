@@ -36,6 +36,9 @@ import {
   trackMistakesReviewStarted,
   type MistakesCta,
 } from "@/lib/analytics/events";
+import { resolveEntryPoint, setPendingEntry } from "@/lib/analytics/entryContext";
+import type { EntryPoint } from "@/lib/analytics/registry";
+import { StudyAttempt } from "@/lib/analytics/studyAttempt";
 import {
   buildPendingQuestionList,
   computeMistakeSummary,
@@ -201,6 +204,7 @@ export function MistakesClient() {
 
   const openedTrackedRef = useRef(false);
   const reviewCompletedTrackedRef = useRef(false);
+  const attemptRef = useRef<StudyAttempt | null>(null);
 
   useEffect(() => {
     if (!hydrated || openedTrackedRef.current) return;
@@ -215,7 +219,7 @@ export function MistakesClient() {
   }, [hydrated, summary, summaryWithTopics, fetchedQuestions]);
 
   const startReview = useCallback(
-    (cta?: MistakesCta) => {
+    (cta?: MistakesCta, entryPoint?: EntryPoint) => {
       if (!fetchedQuestions || pendingIds.length === 0) return;
 
       const queue = buildReviewQuestions(fetchedQuestions, progress);
@@ -228,9 +232,18 @@ export function MistakesClient() {
         });
       }
 
+      // Every review run is a new attempt.
+      const attempt = new StudyAttempt({
+        studyMode: "mistakes",
+        entryPoint: entryPoint ?? resolveEntryPoint(window.location.pathname),
+        total: queue.length,
+      });
+      attemptRef.current = attempt;
+      attempt.open();
       trackMistakesReviewStarted({
         pendingCount: queue.length,
         topicCount: summaryWithTopics.topicCount,
+        ...attempt.context,
       });
 
       reviewCompletedTrackedRef.current = false;
@@ -301,11 +314,22 @@ export function MistakesClient() {
     recordPracticeDay();
 
     const pendingCountAfter = countPendingMistakes(getProgressSnapshot());
+    const attempt = attemptRef.current;
+    if (attempt) {
+      attempt.activate(currentQuestion.id);
+      attempt.finalizeAnswer({
+        questionId: currentQuestion.id,
+        topic: currentQuestion.topic,
+        questionIndex: currentIndex,
+        isCorrect,
+      });
+    }
     trackMistakesReviewAnswered({
       questionId: currentQuestion.id,
       topicId: currentQuestion.topic,
       wasCorrect: isCorrect,
       pendingCountAfter,
+      ...attempt?.context,
     });
   }
 
@@ -315,10 +339,17 @@ export function MistakesClient() {
 
     if (!reviewCompletedTrackedRef.current) {
       reviewCompletedTrackedRef.current = true;
+      const attempt = attemptRef.current;
+      attempt?.complete({
+        answeredCount: answers.length,
+        correctCount: corrected,
+        finishReason: "submitted",
+      });
       trackMistakesReviewCompleted({
         reviewed: answers.length,
         corrected,
         stillPending,
+        ...attempt?.context,
       });
     }
 
@@ -336,15 +367,16 @@ export function MistakesClient() {
     setCurrentIndex((index) => index + 1);
   }
 
-  function handleCtaClick(cta: MistakesCta) {
+  function handleCtaClick(cta: MistakesCta, href?: string) {
     trackMistakesCtaClicked({
       cta,
       pendingCount: countPendingMistakes(getProgressSnapshot()),
     });
+    if (href && viewMode === "review_summary") setPendingEntry("summary", href);
   }
 
   function handleRetryPending() {
-    startReview();
+    startReview(undefined, "summary");
   }
 
   function handleResetProgress() {

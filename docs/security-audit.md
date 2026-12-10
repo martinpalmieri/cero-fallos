@@ -213,3 +213,27 @@ Applied only the two owner-approved, hash-checked migrations after exact dry-run
 ### 2026-12-06 — owner navigation correction
 
 Applied TDD, Supabase auth checklist and production risk checklist. Verified identity remains distinct from active profile; anonymous/unconfirmed identities and pending-deletion profiles cannot reach tracker data. Export/deletion remain independently authorized by existing handlers. No RLS, grants, APIs, environment handling, analytics, question visibility or SEO behavior changed. Private/no-store response regression passed. Shared cursor CSS changes no click/keyboard behavior. No new dependencies or secrets. No new high/medium findings; production smoke and tracker enablement approval remain outstanding.
+
+
+## Analytics instrumentation v2 (Feedback #007) — 2026-12-10
+
+Applied AGENTS.md analytics rules, security review and production-risk checklists, `skills/tdd.md` (privacy/lifecycle tests first, then browser acceptance). Detail: [analytics.md](analytics.md), [dashboard spec](analytics-dashboard.md), [Mi Carnet proposal](analytics-mi-carnet-proposal.md).
+
+Checked: every analytics call site; posthog-js 1.457.1 init options and `before_send`; Vercel Web Analytics `beforeSend`; URL, referrer, campaign and SDK property handling; private routes (`/acceder`, `/cuenta`, `/mi-carnet`, `/api/account`); challenge tokens; environment/hostname gating; GPC/DNT; client bundle (only `NEXT_PUBLIC_*` used); no new dependency, API route, schema, auth, RLS or rollout change. Read-only PostHog inspection of project settings, events and dashboards.
+
+High (fixed in source, not yet deployed):
+- `$web_vitals` reached production from `/acceder` and `/mi-carnet` (5 events, 2026-12-06/07) because project-level remote opt-ins enable web vitals/performance; the privacy notice excludes private routes. Fixed: performance, exceptions, heatmaps, dead clicks, surveys, flags and remote dependency loading disabled locally; `before_send` drops every unregistered event and anything sent while on a private route.
+- Raw challenge tokens in `$current_url`/`$pathname` (≈21 historical events) and in Vercel page views. Fixed: `/reto/:id` everywhere; correlation via a truncated SHA-256 `referral_id`.
+
+Medium (fixed): query strings and fragments in URLs (46 `$pageview`, 127 `practice_answered`…), page titles, `$prev_pageview_*`, GeoIP city/postcode/coordinates, search keyword (`$session_entry_ph_keyword`, found by the new browser suite), free-text `utm_term`/`utm_content`, raw click ids. Fixed by an SDK property allowlist, origin-only external referrers, bounded campaign values, click-id presence only, `$geoip_disable`. Preview builds could send to the production project; now only production builds on `www.cerofallos.es` send. Runtime allowlist validation of every custom property (types, enums, bounds); invalid payloads dropped without logging values.
+
+Low / deferred (owner decisions, nothing changed live):
+- PostHog project opt-ins for session recording, web vitals/performance, console logs and heatmaps remain enabled in project settings; neutralised client-side, recommended to turn off.
+- No consent banner; anonymous device id persisted in localStorage+cookie as before.
+- Historical events containing tokens, query strings, titles and GeoIP remain in PostHog; deletion is an owner decision.
+- `referral_id` is pseudonymous (derivable from the link).
+- If `NEXT_PUBLIC_POSTHOG_HOST` is ever switched to the same-origin `/ingest` proxy, browsers send the full page URL as `Referer` on beacon/XHR requests; needs its own review.
+
+Verification (local, synthetic data only): `pnpm lint`, `pnpm typecheck`, `pnpm test` (101/101), `pnpm build`, `pnpm security:audit`, `node scripts/security-smoke.mjs`, `pnpm test:analytics:e2e` (15/15; real SDK in a production build, transport intercepted at a non-routable host). Existing Mi Carnet browser suite needs a disposable local Supabase and was not run here. No push to `main`, no deployment, no PostHog/Vercel setting or dashboard change, no production traffic.
+
+Manual actions required: none for keys (no secret involved; PostHog ingestion token is public by design). Before deployment: confirm production builds with `VERCEL_ENV=production`, otherwise capture is off (fails closed).

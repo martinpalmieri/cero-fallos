@@ -1,42 +1,30 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import posthog from "posthog-js";
-import { useEffect } from "react";
+import { useLayoutEffect } from "react";
 import { isAccountPath } from "@/lib/accounts/paths";
-import { trackPageView } from "@/lib/analytics/events";
-
-const posthogKey =
-  process.env.NEXT_PUBLIC_POSTHOG_KEY ??
-  process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN;
+import { initAnalytics, onAnalyticsRouteChange } from "@/lib/analytics/client";
+import { noteRouteChange } from "@/lib/analytics/entryContext";
+import { notePrivateRoute, trackPageView } from "@/lib/analytics/events";
 
 export function PostHogProvider({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
 
-  useEffect(() => {
-    if (!posthogKey || posthog.__loaded || isAccountPath(pathname)) return;
-
-    const host =
-      process.env.NEXT_PUBLIC_POSTHOG_HOST ?? "https://eu.i.posthog.com";
-
-    posthog.init(posthogKey, {
-      api_host: host,
-      autocapture: false,
-      capture_pageview: false,
-      capture_pageleave: false,
-      disable_session_recording: true,
-      persistence: "localStorage+cookie",
-      loaded: (posthogInstance) => {
-        if (process.env.NEXT_PUBLIC_ANALYTICS_DEBUG === "true") {
-          posthogInstance.debug();
-        }
-      },
-    });
-  }, [pathname]);
-
-  useEffect(() => {
-    if (!pathname || isAccountPath(pathname)) return;
-    trackPageView({ pathname });
+  // Layout effect: runs before child passive effects, so the pageview and the
+  // route context are recorded before any study event of the new page.
+  useLayoutEffect(() => {
+    // Check the actual browser path as well as the router path.
+    const actualPath = window.location.pathname;
+    const routePath = pathname || actualPath;
+    onAnalyticsRouteChange(routePath);
+    if (isAccountPath(routePath) || isAccountPath(actualPath)) {
+      notePrivateRoute();
+      return;
+    }
+    noteRouteChange(routePath);
+    // Record the pageview first so queued events keep their order.
+    trackPageView({ pathname: routePath });
+    initAnalytics();
   }, [pathname]);
 
   return <>{children}</>;

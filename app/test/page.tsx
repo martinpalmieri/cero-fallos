@@ -44,5 +44,12 @@ export default function TestPage() {
     );
   }
 
-  return <ExamClient questions={questions} />;
+  // A new question set is a new exam: remount so "Hacer otro simulacro"
+  // starts a fresh attempt instead of reusing the finished state.
+  return (
+    <ExamClient
+      key={questions.map((question) => question.id).join(",")}
+      questions={questions}
+    />
+  );
 }

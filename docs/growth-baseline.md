@@ -47,6 +47,8 @@ The install prompt waits for a second visit, a finished simulacro, or saved mist
 
 ## Events
 
+> **Superseded for analytics semantics** by [analytics.md](analytics.md) (contract v2, Feedback #007). In particular `pwa_install_prompt_available`, `pwa_install_prompt_clicked`, `pwa_installed` and `pwa_install_completed` are retired: the last two recorded browser-prompt *acceptance*, not confirmed installs. The text below is kept as the historical record.
+
 Existing product events stay. These were added:
 
 ```txt

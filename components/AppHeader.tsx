@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { BrandMark } from "@/components/brand/BrandMark";
 import { MobileNav } from "@/components/MobileNav";
+import { recordNavigationClick } from "@/lib/analytics/navigation";
 import { withoutJugarLink } from "@/lib/features/jugar";
 import { IconCar } from "@/lib/ui/icons";
 
@@ -46,6 +47,13 @@ export function AppHeader() {
                 <Link
                   key={link.href}
                   href={link.href}
+                  onClick={() =>
+                    recordNavigationClick({
+                      source: "header",
+                      placement: "primary",
+                      href: link.href,
+                    })
+                  }
                   aria-current={isActive ? "page" : undefined}
                   className={`relative inline-flex items-center px-3 text-sm font-semibold transition-colors after:absolute after:inset-x-3 after:-bottom-px after:h-[3px] after:rounded-full ${focusRingClass} ${
                     isActive
@@ -63,6 +71,13 @@ export function AppHeader() {
         <div className="flex items-center gap-2">
           <Link
             href="/permiso-b"
+            onClick={() =>
+              recordNavigationClick({
+                source: "header",
+                placement: "secondary",
+                href: "/permiso-b",
+              })
+            }
             aria-current={pathname === "/permiso-b" ? "page" : undefined}
             className={`hidden h-10 items-center gap-2 rounded-control border border-border-strong bg-surface px-3 text-sm font-semibold text-foreground transition-colors hover:border-foreground md:inline-flex ${focusRingClass}`}
           >

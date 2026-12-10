@@ -56,3 +56,4 @@ supabase/.temp/
 /test-results/
 /playwright-report/
 /acceptance-artifacts/
+/.next-analytics-e2e/

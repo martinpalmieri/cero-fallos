@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { TrackedLink } from "@/components/analytics/TrackedLink";
 import { ExamFactsCard } from "@/components/home/ExamFactsCard";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Eyebrow } from "@/components/ui/Eyebrow";
@@ -26,7 +26,13 @@ export function HomeHero() {
           </p>
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-start">
-            <ButtonLink href="/test" size="lg" fullWidth className="sm:w-auto">
+            <ButtonLink
+              href="/test"
+              size="lg"
+              fullWidth
+              className="sm:w-auto"
+              track={{ kind: "home_cta", section: "hero" }}
+            >
               <IconPlay className="h-5 w-5" />
               Empezar simulacro
             </ButtonLink>
@@ -36,6 +42,7 @@ export function HomeHero() {
               variant="secondary"
               fullWidth
               className="sm:w-auto"
+              track={{ kind: "home_cta", section: "hero" }}
             >
               <IconList className="h-5 w-5" />
               Practicar por temas
@@ -44,9 +51,13 @@ export function HomeHero() {
 
           <p className="mt-5 text-sm leading-relaxed text-muted-foreground">
             ¿Poco tiempo?{" "}
-            <Link href="/practice" className={textLinkClass}>
+            <TrackedLink
+              href="/practice"
+              className={textLinkClass}
+              track={{ kind: "home_cta", section: "hero" }}
+            >
               Haz 10 preguntas rápidas
-            </Link>{" "}
+            </TrackedLink>{" "}
             con la corrección al momento.
           </p>
         </div>

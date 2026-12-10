@@ -1,10 +1,12 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { createOpaqueId } from "@/lib/analytics/ids";
 import {
+  trackShareCancelled,
   trackShareClicked,
   trackShareCompleted,
-  trackShareCopied,
+  trackShareFailed,
   type ShareAnalyticsContext,
   type ShareSource,
   type ShareTarget,
@@ -24,6 +26,12 @@ type ShareButtonProps = {
   variant?: "primary" | "secondary";
   /** Override default share/copy label */
   label?: string;
+  /**
+   * Called when the user starts a share action, before the share flow. It
+   * may return extra analytics context read at click time (for example the
+   * attempt id).
+   */
+  onShareClick?: () => ShareAnalyticsContext | void;
 };
 
 type ShareState = "idle" | "shared" | "copied" | "error";
@@ -45,6 +53,7 @@ export function ShareButton({
   analytics,
   variant = "primary",
   label: labelOverride,
+  onShareClick,
 }: ShareButtonProps) {
   const [state, setState] = useState<ShareState>("idle");
   const resetTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -67,63 +76,75 @@ export function ShareButton({
     }, FEEDBACK_MS);
   }
 
-  async function copyToClipboard(): Promise<boolean> {
+  async function copyToClipboard(): Promise<"copied" | "unavailable"> {
     if (
       typeof navigator === "undefined" ||
       !navigator.clipboard ||
       typeof navigator.clipboard.writeText !== "function"
     ) {
-      return false;
+      return "unavailable";
     }
     const payload = shareText.includes(shareUrl)
       ? shareText
       : `${shareText}\n${shareUrl}`;
     await navigator.clipboard.writeText(payload);
-    return true;
+    return "copied";
   }
 
+  /**
+   * Exactly one terminal event per share action: completed, cancelled or
+   * failed. A failed native share falls back to the clipboard first.
+   */
   async function handleShare() {
-    trackShareClicked({ source, target, ...analytics });
+    const extra = onShareClick?.() ?? undefined;
+    const base = {
+      source,
+      target,
+      ...analytics,
+      ...extra,
+      share_attempt_id: createOpaqueId(),
+    };
+    trackShareClicked(base);
 
+    let failure: "native_share_failed" | null = null;
     if (nativeShare) {
       try {
         await navigator.share({
           text: shareText,
           url: shareUrl,
         });
-        trackShareCompleted({
-          source,
-          target,
-          method: "native_share",
-          ...analytics,
-        });
+        trackShareCompleted({ ...base, method: "native_share" });
         setState("shared");
         scheduleReset();
         return;
       } catch (error) {
         if (error instanceof DOMException && error.name === "AbortError") {
+          trackShareCancelled({ ...base, method: "native_share" });
           return;
         }
+        failure = "native_share_failed";
       }
     }
 
     try {
       const copied = await copyToClipboard();
-      if (!copied) {
+      if (copied === "unavailable") {
+        trackShareFailed({
+          ...base,
+          failure_category: failure ?? "clipboard_unavailable",
+        });
         setState("error");
         scheduleReset();
         return;
       }
-      trackShareCopied({ source, target, ...analytics });
-      trackShareCompleted({
-        source,
-        target,
-        method: "copy",
-        ...analytics,
-      });
+      trackShareCompleted({ ...base, method: "copy" });
       setState("copied");
       scheduleReset();
     } catch {
+      trackShareFailed({
+        ...base,
+        failure_category: failure ?? "clipboard_rejected",
+      });
       setState("error");
       scheduleReset();
     }

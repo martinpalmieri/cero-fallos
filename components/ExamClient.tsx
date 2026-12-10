@@ -16,14 +16,22 @@ import {
   secondaryControlClass,
 } from "@/lib/ui/buttonClasses";
 import { cardClass } from "@/lib/ui/layout";
+import { setPendingEntry } from "@/lib/analytics/entryContext";
 import {
+  trackChallengeAvailable,
   trackChallengeCreated,
   trackChallengeTestCompleted,
   trackChallengeTestStarted,
   trackExamAnswered,
   trackExamCompleted,
   trackExamStarted,
+  trackExamSummaryCtaClicked,
+  trackExamSummaryViewed,
 } from "@/lib/analytics/events";
+import { deriveReferralId } from "@/lib/analytics/referral";
+import type { ExamSummaryCta } from "@/lib/analytics/registry";
+import { StudyAttempt } from "@/lib/analytics/studyAttempt";
+import { resolveEntryPoint } from "@/lib/analytics/entryContext";
 import {
   buildExamShareText,
   challengeComparisonLine,
@@ -51,7 +59,11 @@ type ExamStatus = "in_progress" | "finished";
 type ExamChallengeContext = {
   challengerWrong: number;
   challengerSeconds: number;
+  /** Opaque referral id derived server-side from the valid challenge token. */
+  referralId?: string;
 };
+
+type FinishReason = "submitted" | "timeout";
 
 type ExamClientProps = {
   questions: readonly Question[];
@@ -90,17 +102,42 @@ export function ExamClient({ questions, challenge }: ExamClientProps) {
     null,
   );
   const recordedRef = useRef(false);
-  const startedTrackedRef = useRef(false);
   const completedTrackedRef = useRef(false);
+  const summaryViewedRef = useRef(false);
+  const finishReasonRef = useRef<FinishReason | null>(null);
+  const attemptRef = useRef<StudyAttempt | null>(null);
+  const [originReferralId, setOriginReferralId] = useState<string | null>(null);
+
+  // One attempt per mounted exam. A new exam remounts this component.
+  function getAttempt(): StudyAttempt {
+    if (!attemptRef.current) {
+      attemptRef.current = new StudyAttempt({
+        studyMode: challenge ? "challenge" : "exam",
+        entryPoint: challenge
+          ? "referral"
+          : resolveEntryPoint(window.location.pathname),
+        total: questionCount,
+        referralId: challenge?.referralId,
+      });
+    }
+    return attemptRef.current;
+  }
 
   useEffect(() => {
-    if (startedTrackedRef.current) return;
-    startedTrackedRef.current = true;
+    const attempt = getAttempt();
+    if (!attempt.open()) return;
     if (challenge) {
-      trackChallengeTestStarted({ total: questionCount });
+      trackChallengeTestStarted({
+        total: questionCount,
+        referral_id: challenge.referralId,
+        attempt_id: attempt.id,
+        entry_point: attempt.entryPoint,
+      });
       return;
     }
-    trackExamStarted({ total: questionCount });
+    trackExamStarted({ total: questionCount, ...attempt.context });
+    // getAttempt only reads props captured at mount.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [challenge, questionCount]);
 
   useEffect(() => {
@@ -131,6 +168,8 @@ export function ExamClient({ questions, challenge }: ExamClientProps) {
         setConfirmOpen(true);
         return;
       }
+
+      if (finishReasonRef.current === null) finishReasonRef.current = "submitted";
 
       if (transitionTimeoutRef.current) {
         clearTimeout(transitionTimeoutRef.current);
@@ -169,6 +208,7 @@ export function ExamClient({ questions, challenge }: ExamClientProps) {
       setSecondsLeft((prev) => {
         if (prev <= 1) {
           window.clearInterval(intervalId);
+          if (finishReasonRef.current === null) finishReasonRef.current = "timeout";
           markExamCompleted();
           setSecondsUsed(EXAM_TIME_SECONDS);
           setStatus("finished");
@@ -207,17 +247,59 @@ export function ExamClient({ questions, challenge }: ExamClientProps) {
         : Math.round((correctCount / questionCount) * 100);
 
     completedTrackedRef.current = true;
+    const attempt = getAttempt();
+    const finishReason: FinishReason = finishReasonRef.current ?? "submitted";
+
+    // Canonical outcomes come from the final answer map, not selections.
+    questions.forEach((question, index) => {
+      const selected = answers[question.id];
+      if (!selected) return;
+      attempt.finalizeAnswer({
+        questionId: question.id,
+        topic: question.topic,
+        questionIndex: index,
+        isCorrect: selected === question.correctAnswerId,
+      });
+    });
+    const summary = attempt.complete({
+      answeredCount,
+      correctCount,
+      finishReason,
+      durationSeconds: secondsUsed,
+      passed,
+    });
+    const completion = summary
+      ? {
+          duration_seconds: summary.duration_seconds,
+          answered_count: summary.answered_count,
+          incorrect_answer_count: summary.incorrect_answer_count,
+          unanswered_count: summary.unanswered_count,
+          finish_reason: summary.finish_reason,
+        }
+      : {};
+
     const shareToken = encodeChallenge({
       questionIds: questions.map((question) => question.id),
       wrong: wrongCount,
       seconds: secondsUsed,
     });
+    const origin = challenge ? "challenge" : "exam";
     if (shareToken) {
+      // Legacy meaning: a challenge link became available, not a share.
       trackChallengeCreated({
         total: questionCount,
         wrong: wrongCount,
         passed,
-        origin: challenge ? "challenge" : "exam",
+        origin,
+      });
+      void deriveReferralId(shareToken).then((referralId) => {
+        trackChallengeAvailable({
+          attempt_id: attempt.id,
+          origin,
+          referral_id: referralId ?? undefined,
+          total: questionCount,
+        });
+        if (referralId) setOriginReferralId(referralId);
       });
     }
     if (challenge) {
@@ -226,6 +308,10 @@ export function ExamClient({ questions, challenge }: ExamClientProps) {
         wrong: wrongCount,
         passed,
         beat_challenge: wrongCount < challenge.challengerWrong,
+        referral_id: challenge.referralId,
+        attempt_id: attempt.id,
+        correct: correctCount,
+        ...completion,
       });
       return;
     }
@@ -236,8 +322,14 @@ export function ExamClient({ questions, challenge }: ExamClientProps) {
       unanswered: unansweredCount,
       percentage,
       passed,
+      ...attempt.context,
+      ...completion,
     });
+    // getAttempt only reads props captured at mount.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
+    answers,
+    answeredCount,
     challenge,
     status,
     secondsUsed,
@@ -249,8 +341,35 @@ export function ExamClient({ questions, challenge }: ExamClientProps) {
     questions,
   ]);
 
+  useEffect(() => {
+    if (status !== "finished" || secondsUsed === null || summaryViewedRef.current) {
+      return;
+    }
+    summaryViewedRef.current = true;
+    trackExamSummaryViewed({
+      ...getAttempt().context,
+      total: questionCount,
+      wrong: wrongCount,
+      passed,
+      referral_id: challenge?.referralId,
+    });
+    // getAttempt only reads props captured at mount.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [status, secondsUsed, questionCount, wrongCount, passed]);
+
+  function handleSummaryCta(cta: ExamSummaryCta, href?: string) {
+    trackExamSummaryCtaClicked({
+      ...getAttempt().context,
+      cta,
+      referral_id: challenge?.referralId,
+    });
+    if (href) setPendingEntry("summary", href);
+  }
+
   function selectAnswer(questionId: string, answerId: "A" | "B" | "C") {
     if (isAnswering || status !== "in_progress") return;
+
+    const previousSelection = answers[questionId];
 
     if (transitionTimeoutRef.current) {
       clearTimeout(transitionTimeoutRef.current);
@@ -263,11 +382,16 @@ export function ExamClient({ questions, challenge }: ExamClientProps) {
     const questionIndex = questions.findIndex((q) => q.id === questionId);
     const question = questions[questionIndex];
     if (question) {
+      const attempt = getAttempt();
+      attempt.activate(question.id);
       trackExamAnswered({
         questionId: question.id,
         topic: question.topic,
         index: questionIndex,
         total: questionCount,
+        ...attempt.context,
+        is_answer_change: previousSelection !== undefined,
+        is_selection_correct: answerId === question.correctAnswerId,
       });
     }
     const isLastQuestion = questionIndex === questionCount - 1;
@@ -350,6 +474,11 @@ export function ExamClient({ questions, challenge }: ExamClientProps) {
                 total: questionCount,
                 wrong: wrongCount,
                 passed,
+                referral_id: originReferralId ?? undefined,
+              }}
+              onShareClick={() => {
+                handleSummaryCta("share");
+                return { attempt_id: getAttempt().id };
               }}
             />
           </div>
@@ -358,6 +487,7 @@ export function ExamClient({ questions, challenge }: ExamClientProps) {
             {errors.length > 0 ? (
               <Link
                 href="/mistakes"
+                onClick={() => handleSummaryCta("review_mistakes", "/mistakes")}
                 className={`${primaryButtonBaseClass} w-full sm:w-auto`}
               >
                 {passed
@@ -367,6 +497,7 @@ export function ExamClient({ questions, challenge }: ExamClientProps) {
             ) : null}
             <Link
               href="/test"
+              onClick={() => handleSummaryCta("retry", "/test")}
               className={`${secondaryControlClass} w-full sm:w-auto`}
             >
               Hacer otro simulacro
@@ -374,6 +505,7 @@ export function ExamClient({ questions, challenge }: ExamClientProps) {
             {!passed ? (
               <Link
                 href="/temas"
+                onClick={() => handleSummaryCta("topics", "/temas")}
                 className={`${secondaryControlClass} w-full sm:w-auto`}
               >
                 Practicar temas débiles

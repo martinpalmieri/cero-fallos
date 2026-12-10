@@ -17,12 +17,15 @@ type ChallengeExperienceProps = {
   questions: readonly Question[];
   challengerWrong: number;
   challengerSeconds: number;
+  /** Opaque, server-derived referral id; never the raw token. */
+  referralId?: string;
 };
 
 export function ChallengeExperience({
   questions,
   challengerWrong,
   challengerSeconds,
+  referralId,
 }: ChallengeExperienceProps) {
   const [started, setStarted] = useState(false);
   const trackedRef = useRef(false);
@@ -34,14 +37,15 @@ export function ChallengeExperience({
     trackChallengeLandingViewed({
       total: questions.length,
       challenger_wrong: challengerWrong,
+      referral_id: referralId,
     });
-  }, [challengerWrong, questions.length]);
+  }, [challengerWrong, questions.length, referralId]);
 
   if (started) {
     return (
       <ExamClient
         questions={questions}
-        challenge={{ challengerWrong, challengerSeconds }}
+        challenge={{ challengerWrong, challengerSeconds, referralId }}
       />
     );
   }

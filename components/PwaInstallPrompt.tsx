@@ -2,13 +2,11 @@
 
 import { useEffect, useRef, useState } from "react";
 import {
-  trackPwaInstallCompleted,
   trackPwaInstallCtaClicked,
-  trackPwaInstallPromptAvailable,
-  trackPwaInstallPromptClicked,
+  trackPwaInstallInstructionsViewed,
+  trackPwaInstallPromptAccepted,
   trackPwaInstallPromptDismissed,
   trackPwaInstallPromptShown,
-  trackPwaInstalled,
   type PwaInstallMode,
   type PwaInstallPromptSource,
 } from "@/lib/analytics/events";
@@ -60,7 +58,7 @@ export function PwaInstallPrompt({ source }: PwaInstallPromptProps) {
     mode: "native_prompt",
   });
   const shownTrackedRef = useRef(false);
-  const installTrackedRef = useRef(false);
+  const choiceTrackedRef = useRef(false);
 
   useEffect(() => {
     ensureDeferredInstallPromptListener();
@@ -81,14 +79,14 @@ export function PwaInstallPrompt({ source }: PwaInstallPromptProps) {
       platform: getPwaPlatform(),
       mode: promptState.mode,
     };
-    trackPwaInstallPromptAvailable(payload);
     trackPwaInstallPromptShown(payload);
+    // On iOS the visible prompt is the manual instructions. This is not an
+    // installation signal; iOS never confirms installs to the page.
+    if (promptState.mode === "ios_hint") trackPwaInstallInstructionsViewed(payload);
 
+    // Installation confirmation is recorded by the global `appinstalled`
+    // listener (lib/pwa/deferredPrompt.ts); here it only hides the prompt.
     function handleAppInstalled() {
-      if (installTrackedRef.current) return;
-      installTrackedRef.current = true;
-      trackPwaInstalled({ platform: getPwaPlatform() });
-      trackPwaInstallCompleted({ platform: getPwaPlatform() });
       setPromptState((current) => ({ visible: false, mode: current.mode }));
       clearDeferredInstallPrompt();
     }
@@ -104,26 +102,24 @@ export function PwaInstallPrompt({ source }: PwaInstallPromptProps) {
   const platform = getPwaPlatform();
   const { mode } = promptState;
 
-  function trackInstallOnce() {
-    if (installTrackedRef.current) return;
-    installTrackedRef.current = true;
-    trackPwaInstalled({ platform });
-    trackPwaInstallCompleted({ platform });
-  }
-
-  function handleDismiss() {
+  function hide() {
     dismissInstallPrompt();
-    trackPwaInstallPromptDismissed({ source, platform, mode });
     setPromptState({ visible: false, mode });
     clearDeferredInstallPrompt();
   }
 
+  function handleDismiss() {
+    trackPwaInstallPromptDismissed({ source, platform, mode, dismissal_type: "in_app" });
+    hide();
+  }
+
   async function handleInstall() {
-    trackPwaInstallPromptClicked({ source, platform, mode });
     trackPwaInstallCtaClicked({ source, platform, mode });
 
     if (mode === "ios_hint") {
-      handleDismiss();
+      // "Entendido" acknowledges the instructions: same UI result as before,
+      // but it is not recorded as a dismissal.
+      hide();
       return;
     }
 
@@ -131,17 +127,32 @@ export function PwaInstallPrompt({ source }: PwaInstallPromptProps) {
       getDeferredInstallPrompt();
     if (!deferredPrompt) return;
 
-    await deferredPrompt.prompt();
-    const choice = await deferredPrompt.userChoice;
-    clearDeferredInstallPrompt();
-
-    if (choice.outcome === "accepted") {
-      trackInstallOnce();
+    let outcome: "accepted" | "dismissed";
+    try {
+      await deferredPrompt.prompt();
+      outcome = (await deferredPrompt.userChoice).outcome;
+    } catch {
+      // Unsupported or already-used prompt: no install signal.
+      clearDeferredInstallPrompt();
       setPromptState({ visible: false, mode });
       return;
     }
+    clearDeferredInstallPrompt();
 
-    handleDismiss();
+    if (!choiceTrackedRef.current) {
+      choiceTrackedRef.current = true;
+      if (outcome === "accepted") {
+        trackPwaInstallPromptAccepted({ source, platform, mode });
+      } else {
+        trackPwaInstallPromptDismissed({ source, platform, mode, dismissal_type: "browser" });
+      }
+    }
+
+    if (outcome === "accepted") {
+      setPromptState({ visible: false, mode });
+      return;
+    }
+    hide();
   }
 
   const isIosHint = mode === "ios_hint";

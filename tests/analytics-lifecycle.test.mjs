@@ -1,0 +1,241 @@
+// Capture lifecycle: readiness queue, attempt lifecycle, entry attribution,
+// referral ids. The PostHog SDK is replaced by an in-memory fake.
+import { test, mock, beforeEach } from "node:test";
+import assert from "node:assert/strict";
+
+const sent = [];
+const fakePosthog = {
+  __loaded: false,
+  initCalls: 0,
+  config: null,
+  throwOnCapture: false,
+  init(key, config) {
+    this.initCalls += 1;
+    this.config = config;
+    this.__loaded = true;
+  },
+  capture(name, properties) {
+    if (this.throwOnCapture) throw new Error("synthetic SDK failure");
+    sent.push({ name, properties });
+  },
+};
+mock.module("posthog-js", { defaultExport: fakePosthog });
+
+const location = { pathname: "/", href: "https://www.cerofallos.es/", hostname: "www.cerofallos.es" };
+globalThis.window = {
+  location,
+  navigator: {},
+  matchMedia: (query) => ({ matches: query === "(display-mode: browser)" }),
+};
+function go(path) {
+  location.pathname = path.split("?")[0];
+  location.href = `https://www.cerofallos.es${path}`;
+}
+
+process.env.NEXT_PUBLIC_ANALYTICS_ENV = "production";
+process.env.NEXT_PUBLIC_POSTHOG_KEY = "phc_synthetic_test_key";
+process.env.NEXT_PUBLIC_APP_VERSION = "abc123def456";
+
+const client = await import("../lib/analytics/client.ts");
+const { StudyAttempt } = await import("../lib/analytics/studyAttempt.ts");
+const entry = await import("../lib/analytics/entryContext.ts");
+const events = await import("../lib/analytics/events.ts");
+const { deriveReferralId, canonicalChallengeToken } = await import("../lib/analytics/referral.ts");
+const { encodeChallenge } = await import("../lib/challenges/token.ts");
+
+beforeEach(() => {
+  sent.length = 0;
+  fakePosthog.__loaded = false;
+  fakePosthog.throwOnCapture = false;
+  client.resetAnalyticsForTests();
+  entry.resetEntryContextForTests();
+  events.resetPageviewsForTests();
+  go("/");
+});
+
+const names = () => sent.map((e) => e.name);
+
+test("events before SDK init are queued in order with the URL of the moment they happened", () => {
+  go("/test");
+  events.trackPageView({ pathname: "/test" });
+  client.captureEvent("exam_started", { total: 30 });
+  go("/temas");
+  client.initAnalytics();
+  assert.deepEqual(names(), ["$pageview", "exam_started"]);
+  assert.equal(sent[1].properties.$pathname, "/test");
+  assert.equal(sent[1].properties.$current_url, "https://www.cerofallos.es/test");
+  assert.equal(sent[1].properties.schema_version, 2);
+  assert.equal(sent[1].properties.app_version, "abc123def456");
+  assert.equal(sent[1].properties.environment, "production");
+  assert.equal(sent[1].properties.display_mode, "browser");
+  assert.equal(sent[1].properties.$geoip_disable, true);
+  assert.equal(fakePosthog.config.autocapture, false);
+  assert.equal(fakePosthog.config.capture_performance, false);
+  assert.equal(fakePosthog.config.capture_exceptions, false);
+  assert.equal(fakePosthog.config.disable_session_recording, true);
+  assert.equal(fakePosthog.config.advanced_disable_flags, true);
+  assert.equal(fakePosthog.config.disable_external_dependency_loading, true);
+  assert.equal(typeof fakePosthog.config.before_send, "function");
+});
+
+test("the queue expires stale events, is bounded, and is cleared on private routes", () => {
+  const realNow = Date.now;
+  let now = 1_000_000;
+  Date.now = () => now;
+  try {
+    client.captureEvent("exam_started", { total: 30 });
+    now += client.MAX_QUEUE_AGE_MS + 1;
+    client.captureEvent("practice_started", { total: 10 });
+    for (let i = 0; i < client.MAX_QUEUE_LENGTH + 5; i += 1) client.captureEvent("service_worker_registered");
+    assert.equal(client.getAnalyticsStatus().queued, client.MAX_QUEUE_LENGTH);
+    client.onAnalyticsRouteChange("/cuenta");
+    assert.equal(client.getAnalyticsStatus().queued, 0);
+  } finally {
+    Date.now = realNow;
+  }
+});
+
+test("no capture or init on private routes; later public navigation can still start analytics", () => {
+  go("/mi-carnet");
+  client.captureEvent("exam_started", { total: 30 });
+  events.trackPageView({ pathname: "/mi-carnet" });
+  client.initAnalytics();
+  assert.equal(fakePosthog.__loaded, false);
+  assert.equal(client.getAnalyticsStatus().queued, 0);
+  go("/test");
+  client.initAnalytics();
+  assert.equal(client.getAnalyticsStatus().status, "ready");
+  go("/cuenta");
+  client.captureEvent("exam_started", { total: 30 });
+  assert.equal(sent.length, 0);
+});
+
+test("SDK failures never reach product code", () => {
+  client.initAnalytics();
+  fakePosthog.throwOnCapture = true;
+  assert.doesNotThrow(() => client.captureEvent("exam_started", { total: 30 }));
+  assert.doesNotThrow(() => client.captureEvent("not_registered", { total: 30 }));
+});
+
+test("disabled capture (wrong host) sends nothing and keeps nothing", () => {
+  location.hostname = "cero-fallos-preview.vercel.app";
+  try {
+    client.captureEvent("exam_started", { total: 30 });
+    client.initAnalytics();
+    assert.equal(client.getAnalyticsStatus().status, "disabled");
+    assert.equal(client.getAnalyticsStatus().queued, 0);
+    client.captureEvent("exam_started", { total: 30 });
+    assert.equal(sent.length, 0);
+    assert.equal(fakePosthog.__loaded, false);
+  } finally {
+    location.hostname = "www.cerofallos.es";
+  }
+});
+
+test("one pageview per public path change; same-path retries do not add pageviews", () => {
+  client.initAnalytics();
+  events.trackPageView({ pathname: "/practice" });
+  events.trackPageView({ pathname: "/practice" });
+  events.trackPageView({ pathname: "/practice/" });
+  events.trackPageView({ pathname: "/test" });
+  events.trackPageView({ pathname: "/mi-carnet" });
+  events.notePrivateRoute();
+  events.trackPageView({ pathname: "/test" });
+  assert.deepEqual(names(), ["$pageview", "$pageview", "$pageview"]);
+});
+
+test("three consecutive exams yield three attempt ids, each with one open, activation and completion", () => {
+  client.initAnalytics();
+  const ids = new Set();
+  for (let run = 0; run < 3; run += 1) {
+    const attempt = new StudyAttempt({ studyMode: "exam", entryPoint: "direct", total: 30 });
+    ids.add(attempt.id);
+    // Strict Mode / re-render / double click repetitions:
+    attempt.open(); attempt.open();
+    attempt.activate("q1"); attempt.activate("q1"); attempt.activate("q2");
+    attempt.finalizeAnswer({ questionId: "q1", topic: "senales", questionIndex: 0, isCorrect: true });
+    attempt.finalizeAnswer({ questionId: "q1", topic: "senales", questionIndex: 0, isCorrect: false });
+    attempt.complete({ answeredCount: 1, correctCount: 1, finishReason: "submitted", durationSeconds: 90 });
+    attempt.complete({ answeredCount: 1, correctCount: 1, finishReason: "timeout" });
+    assert.equal(attempt.abandon({ answeredCount: 1, reason: "exit" }), false);
+  }
+  assert.equal(ids.size, 3);
+  const count = (name) => sent.filter((e) => e.name === name).length;
+  assert.equal(count("study_session_opened"), 3);
+  assert.equal(count("study_session_activated"), 3);
+  assert.equal(count("study_answer_finalized"), 3);
+  assert.equal(count("study_session_completed"), 3);
+  assert.equal(count("study_session_abandoned"), 0);
+  assert.equal(new Set(sent.map((e) => e.properties.attempt_id)).size, 3);
+});
+
+test("completion aggregates reconcile, including zero-answer timeouts", () => {
+  client.initAnalytics();
+  const timeout = new StudyAttempt({ studyMode: "exam", entryPoint: "unknown", total: 30 });
+  timeout.open();
+  const summary = timeout.complete({ answeredCount: 0, correctCount: 0, finishReason: "timeout", durationSeconds: 1800, passed: false });
+  assert.deepEqual(summary, {
+    total: 30, answered_count: 0, correct_count: 0, incorrect_answer_count: 0,
+    unanswered_count: 30, duration_seconds: 1800, finish_reason: "timeout",
+  });
+  const partial = new StudyAttempt({ studyMode: "challenge", entryPoint: "referral", total: 30, referralId: "0123456789abcdef0123456789abcdef" });
+  const s = partial.complete({ answeredCount: 20, correctCount: 17, finishReason: "submitted", durationSeconds: 600, passed: false });
+  assert.equal(s.answered_count, s.correct_count + s.incorrect_answer_count);
+  assert.equal(s.total, s.answered_count + s.unanswered_count);
+  const completed = sent.filter((e) => e.name === "study_session_completed");
+  assert.equal(completed.length, 2);
+  assert.equal(completed[1].properties.referral_id, "0123456789abcdef0123456789abcdef");
+  assert.equal(completed[1].properties.study_mode, "challenge");
+  // Practice has no pass criterion: passed is never invented.
+  const practice = new StudyAttempt({ studyMode: "practice", entryPoint: "home", total: 10 });
+  practice.complete({ answeredCount: 10, correctCount: 9, finishReason: "submitted" });
+  assert.equal("passed" in sent.at(-1).properties, false);
+});
+
+test("abandonment only after open, only once, and never after completion", () => {
+  client.initAnalytics();
+  const unopened = new StudyAttempt({ studyMode: "exam", entryPoint: "home", total: 30 });
+  assert.equal(unopened.abandon({ answeredCount: 0, reason: "exit" }), false);
+  const a = new StudyAttempt({ studyMode: "exam", entryPoint: "home", total: 30 });
+  a.open();
+  assert.equal(a.abandon({ answeredCount: 3, reason: "restart" }), true);
+  assert.equal(a.abandon({ answeredCount: 3, reason: "restart" }), false);
+  assert.equal(a.complete({ answeredCount: 3, correctCount: 3, finishReason: "submitted" }), null);
+  assert.equal(a.finalizeAnswer({ questionId: "q9", topic: "senales", questionIndex: 8, isCorrect: true }), false);
+  assert.deepEqual(names().filter((n) => n.startsWith("study_session")), ["study_session_opened", "study_session_abandoned"]);
+});
+
+test("entry point follows the initiating control and is not guessed", () => {
+  go("/");
+  entry.noteRouteChange("/");
+  assert.equal(entry.resolveEntryPoint("/"), "direct");
+  entry.setPendingEntry("home", "/test");
+  go("/test");
+  assert.equal(entry.resolveEntryPoint("/test"), "home");
+  entry.noteRouteChange("/test");
+  // Same-route retry from a summary CTA.
+  entry.setPendingEntry("summary", "/test");
+  assert.equal(entry.resolveEntryPoint("/test"), "summary");
+  // Navigation without a tracked control is unknown, not seo/direct.
+  go("/practice");
+  assert.equal(entry.resolveEntryPoint("/practice"), "unknown");
+  entry.noteRouteChange("/practice");
+  // Pending entries for another path are ignored.
+  entry.setPendingEntry("seo", "/temas/senales");
+  assert.equal(entry.resolveEntryPoint("/practice"), "unknown");
+  assert.equal(entry.resolveEntryPoint("/practice", "referral"), "referral");
+});
+
+test("referral id: same for origin and recipient, canonical, opaque, and never from invalid tokens", async () => {
+  const ids = Array.from({ length: 30 }, (_, i) => `synthetic_q${i}`);
+  const token = encodeChallenge({ questionIds: ids, wrong: 2, seconds: 600 });
+  const origin = await deriveReferralId(token);
+  assert.match(origin, /^[0-9a-f]{32}$/);
+  assert.equal(await deriveReferralId(encodeURIComponent(token)), origin);
+  assert.equal(await deriveReferralId(` ${token} `), origin);
+  assert.notEqual(await deriveReferralId(encodeChallenge({ questionIds: ids, wrong: 3, seconds: 600 })), origin);
+  assert.equal(await deriveReferralId("not-a-token"), null);
+  assert.equal(await deriveReferralId(origin), null, "a referral id is not a usable challenge token");
+  assert.equal(canonicalChallengeToken(origin), null);
+  assert.equal(token.includes(origin), false);
+});

@@ -1,6 +1,8 @@
 import { defineConfig } from "@playwright/test";
 export default defineConfig({
   testDir: "./e2e",
+  // The analytics browser suite has its own build and config (pnpm test:analytics:e2e).
+  testIgnore: ["analytics/**"],
   fullyParallel: false,
   workers: 1,
   retries: 0,

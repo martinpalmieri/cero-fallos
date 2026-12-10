@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { setPendingEntry } from "@/lib/analytics/entryContext";
 import {
   trackSeoCtaClicked,
   trackSeoToFullTestClicked,
@@ -35,6 +36,7 @@ export function SeoTrackedLink({
       href={href}
       className={className}
       onClick={() => {
+        setPendingEntry("seo", href);
         trackSeoCtaClicked({
           page,
           target: href,
