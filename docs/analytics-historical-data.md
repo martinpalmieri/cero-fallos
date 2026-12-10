@@ -2,6 +2,8 @@
 
 Date: 2026-12-10. PostHog project 184321 (EU). Every query below was read-only (HogQL via the PostHog API). **Nothing was deleted or changed.** Counts cover the project's whole history: 87,364 events from 1,655 devices since 2026-05-21, with 2 person profiles. The proposal needs the owner's decision.
 
+**Re-checked 2026-12-10 at production activation:** counts unchanged; no event after 13:01 UTC; additionally 0 e-mail addresses or auth parameters in URLs, 0 `$ip`, 0 person profiles with e-mail (both profiles still carry `$geoip_*`; one is marked internal). Still nothing deleted; options 2–4 below remain the owner's decision.
+
 ## Findings
 
 | # | Data | Events | Fields | Sensitivity |

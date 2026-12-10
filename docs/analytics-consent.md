@@ -1,6 +1,6 @@
 # Analytics consent (Option A, implemented)
 
-Status: implemented on the consent branch, which is based on the analytics v2 branch (PR #22). This describes what the code does. It is **not legal advice, not a legal approval and not a claim of compliance**; the open review items are listed in §8. Production collection still needs the owner's master gate (§2).
+Status: merged (PRs #22 and #23) and **live in production since 2026-12-10 20:28 UTC** (§10). This describes what the code does. It is **not legal advice, not a legal approval and not a claim of compliance**; the open review items are listed in §8. Production collection still needs the owner's master gate (§2).
 
 Related: [analytics.md](analytics.md), [proposal](analytics-consent-proposal.md), [security audit](security-audit.md), public notice: `/privacidad#analitica` (`app/privacidad/page.tsx`).
 
@@ -121,7 +121,7 @@ Mutation checks (run locally, not committed), each made the named test fail: rem
 
 ## 9. Release checklist (owner)
 
-Nothing below has been done; each step is the owner's.
+Each step is the owner's. Status on 2026-12-10 is in §10.
 
 1. Review and merge PR #22 (analytics v2) first, then this PR (it is based on #22's branch). Merging #22 alone keeps production collection off.
 2. Legal review of §8 and the `/privacidad#analitica` text; adjust wording and bump `CONSENT_POLICY_VERSION` if the text changes after release.
@@ -133,3 +133,43 @@ Nothing below has been done; each step is the owner's.
 8. After the production deploy, in a private window on `https://www.cerofallos.es`: before answering the banner, DevTools → Network shows no requests to `eu.i.posthog.com` or `/_vercel/insights`, and Application shows no `ph_` cookie; after "Aceptar analítica" events appear in PostHog *Activity* within a minute; after withdrawing in "Preferencias de analítica" no further requests and the `ph_` cookie is gone.
 9. Publish the consent rate alongside dashboard numbers: all metrics now cover consenting, non-GPC/DNT visitors only and cannot be compared in absolute terms with data before the cutover.
 10. To roll back collection without a code change: remove `ANALYTICS_PRODUCTION_COLLECTION` (or set any other value) and redeploy.
+
+## 10. Production activation and validation (2026-12-10)
+
+**Activation date: 2026-12-10.** `ANALYTICS_PRODUCTION_COLLECTION` was created for **Production only** at 20:28:00 UTC, and production deployment `dpl_4cHWJFuou3fNa6do8DzPW4Bmm7sR` (commit `b58a8a0`, PR #23 merge) was built at 20:28:47 UTC and serves `www.cerofallos.es`. The deployed client bundle was read through the Vercel API: the collection gate is compiled in as on, `environment` is `production`, `app_version` is `b58a8a05f133`, the hostname allowlist is `www.cerofallos.es` and the PostHog host is `https://eu.i.posthog.com`. Preview builds are unaffected (the variable is not set for Preview, and previews never collect in code).
+
+| Checklist step (§9) | Status |
+| --- | --- |
+| 1. Merge #22 then #23 | Done |
+| 2. Legal review of §8 | Open, owner's decision; not a blocker for collection the owner has approved |
+| 3. PostHog retention | Kept at 12 months on Free (unchanged; matches the notice) |
+| 4. Vercel plan and Web Analytics | Plan still not readable through the API; the notice assumes Hobby (1-month window). Owner to confirm in the dashboard |
+| 5. PostHog project settings | Re-read 2026-12-10: recording, console logs, web vitals, heatmaps and autocapture off; `anonymize_ips` on. `capture_performance_opt_in` is still on at project level; the client ignores it (no remote config is fetched, `capture_performance: false`, covered by browser test "remote opt-ins…") |
+| 6. Preview check | Covered by code and unit tests (previews never collect) |
+| 7. Set the variable and redeploy | Done 2026-12-10 20:28 UTC |
+| 8. Manual check on `www.cerofallos.es` | Pending: needs a real browser (steps below) |
+| 9. Publish consent rate with metrics | Ongoing |
+| 10. Rollback | Remove the variable and redeploy |
+
+### What was verified, and how
+
+- **Notice vs implementation** (`/privacidad#analitica`). Three factual omissions were fixed; nothing else changed and `CONSENT_POLICY_VERSION` stays `2026-12-10` (no production acceptance had produced events before the fix, and the purposes, tools, retention and rights are unchanged):
+  1. The data list now names everything the SDK allowlist sends (`lib/analytics/sanitize.ts`): operating system, browser language, screen and window size and timezone, besides device type, browser and app version.
+  2. The essential-storage paragraph now mentions the refusal cookie `cero-fallos-analytics-denied` (§3), which is a cookie set without consent and was missing.
+  3. PostHog storage is described as "the browser's storage" rather than only `localStorage`, because the SDK also uses session storage (cleared on withdrawal like the rest).
+- **Acceptance, rejection, withdrawal; nothing before consent; no retrospective capture.** Browser suite on the merged code, real posthog-js against the local collector: 34/34 (tests 1–12, 3b, 6b, 9b in §7). The production bundle contains the same consent checks (`decideCapture` → `no_consent`, attempt periods).
+- **v2 schema.** Every registry event carries `schema_version: 2`, `app_version`, `environment` and `display_mode` (`lib/analytics/client.ts`), `before_send` drops unregistered events, and both are present in the production bundle. In PostHog, no event has arrived since 13:01 UTC on 2026-12-10 (the last pre-v2 client); the first consented production events have not been seen yet, so the schema of real production events is checked in the manual step below.
+- **Test traffic.** Automated tests cannot reach the production project: `test` builds only send to loopback and refuse PostHog cloud hosts and the `/ingest` proxy; preview and development builds never collect; every event carries `environment`. Only manual checks on the production site land in the production project. The project's "internal and test users" filter is a cohort on the person property `$internal_or_test_user`, which v2 can no longer match (no person profiles, no `identify`), so manual checks must be excluded by device id (below).
+- **Historical data.** Re-run of the read-only queries in [analytics-historical-data.md](analytics-historical-data.md) on 2026-12-10: unchanged (87,364 events, none after 13:01 UTC). Additionally checked: no e-mail addresses or auth parameters (`code`, `token`, `access_token`, `token_hash`, `email`) in URLs; no `$ip`; no e-mail person properties. Nothing was deleted.
+
+### Manual production check (owner, about 5 minutes)
+
+In a new private window of a desktop browser **without** GPC/DNT (GPC on correctly blocks everything):
+
+1. Open DevTools → Network, filter `posthog|insights`. Load `https://www.cerofallos.es/`. Expect the banner and **zero** matching requests; Application → Cookies and Local storage show no `ph_` keys.
+2. Start a test and answer two questions, still without answering the banner. Expect zero requests.
+3. Click "Aceptar analítica". Expect `ph_phc_…_posthog` in cookies and local storage. In the console run `JSON.parse(localStorage.getItem(Object.keys(localStorage).find(k => k.startsWith("ph_")))).distinct_id` and write the id down. Navigate to `/temas` and start and finish a new practice. Expect POSTs to `eu.i.posthog.com/e/` (or `/i/v0/e/`) and `/_vercel/insights/view`. The test from step 2 must send no `exam_*` events.
+4. In PostHog → Activity, filter by that distinct id: events appear within a minute, each with `schema_version = 2`, `environment = production`, `app_version = b58a8a05f133`, `$geoip_disable = true`, a `$current_url` without query string, and no `$geoip_*` properties.
+5. Footer → "Preferencias de analítica" → "Rechazar analítica". Expect no further requests while navigating, and no `ph_` cookie or storage key.
+6. Reload: no banner, no requests. Close the window.
+7. Exclude the check from metrics: PostHog → Project settings → "Filter out internal and test users" → add the event filter `distinct_id` *is not* `<id from step 3>` (keep the existing cohort filter).
