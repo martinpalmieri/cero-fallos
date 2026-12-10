@@ -28,6 +28,7 @@ import {
   trackExamSummaryCtaClicked,
   trackExamSummaryViewed,
 } from "@/lib/analytics/events";
+import { isAttemptCollectable } from "@/lib/analytics/client";
 import { deriveReferralId } from "@/lib/analytics/referral";
 import type { ExamSummaryCta } from "@/lib/analytics/registry";
 import { StudyAttempt } from "@/lib/analytics/studyAttempt";
@@ -286,12 +287,15 @@ export function ExamClient({ questions, challenge }: ExamClientProps) {
     const origin = challenge ? "challenge" : "exam";
     if (shareToken) {
       // Legacy meaning: a challenge link became available, not a share.
-      trackChallengeCreated({
-        total: questionCount,
-        wrong: wrongCount,
-        passed,
-        origin,
-      });
+      // It has no attempt_id, so the attempt's consent scope is checked here.
+      if (isAttemptCollectable(attempt.id)) {
+        trackChallengeCreated({
+          total: questionCount,
+          wrong: wrongCount,
+          passed,
+          origin,
+        });
+      }
       void deriveReferralId(shareToken).then((referralId) => {
         trackChallengeAvailable({
           attempt_id: attempt.id,

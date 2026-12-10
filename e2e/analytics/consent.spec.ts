@@ -113,18 +113,60 @@ test.describe("analytics consent", () => {
     expect(t.vercelScriptLoads, "Vercel script loads after acceptance").toBe(1);
     expect(t.vercelViews, "the page viewed before consent is not reported").toEqual([]);
 
-    await answer(page, "B"); // after consent
+    // The exam began before consent, so its later answers stay silent too.
+    await answer(page, "B");
     await page.getByRole("navigation", { name: "Principal" }).getByRole("link", { name: "Temas" }).click();
-    await waitForEvents(page, t, (x) => x.named("$pageview").length === 1 && x.named("exam_answered").length === 1);
+    await waitForEvents(page, t, (x) => x.named("$pageview").length === 1);
     await settle(page, t);
-    const names = t.events.map((e) => e.event);
-    expect(names).not.toContain("study_session_opened");
-    expect(names).not.toContain("exam_started");
-    expect(names).not.toContain("study_session_activated");
-    expect(t.named("exam_answered")).toHaveLength(1);
+    expect(t.events.filter((e) => "attempt_id" in e.properties)).toEqual([]);
     expect(t.props("$pageview").map((p) => p.$pathname)).toEqual(["/temas"]);
     expect(t.vercelViews.map((v) => new URL(v.url).pathname)).toEqual(["/temas"]);
     expect(analyticsKeys(await storage(page)).some((k) => k.startsWith("ph_"))).toBe(true);
+  });
+
+  test("3b. an exam started without consent sends no attempt data after acceptance; the next exam is complete", async ({ page }) => {
+    const t = await interceptAnalytics(page, { consent: "none" });
+    await page.goto("/test");
+    await expect(page.getByRole("button", { name: "Terminar simulacro" })).toBeVisible();
+    for (const option of ["A", "B", "C"] as const) await answer(page, option);
+    await accept(page).click();
+    await expect(banner(page)).toBeHidden();
+    await answer(page, "A"); // after consent, same exam
+    await page.getByRole("button", { name: "Terminar simulacro" }).click();
+    const confirm = page.getByRole("button", { name: "Entregar igualmente" });
+    if (await confirm.isVisible()) await confirm.click();
+    await expect(page.getByRole("heading", { name: "Errores para repasar" })).toBeVisible();
+    await page.evaluate(() => window.dispatchEvent(new Event("pagehide")));
+    await settle(page, t);
+    // Nothing about the first exam: no lifecycle, answers, aggregates or challenge.
+    const firstExamEvents = t.events.filter(
+      (e) => "attempt_id" in e.properties || /^(exam_|study_|challenge_)/.test(e.event),
+    );
+    expect(firstExamEvents.map((e) => e.event)).toEqual([]);
+
+    // A new exam, started with consent: complete lifecycle for one attempt.
+    await page.getByRole("link", { name: "Hacer otro simulacro" }).click();
+    await expect(page.getByRole("button", { name: "Terminar simulacro" })).toBeVisible();
+    await answer(page, "A");
+    await answer(page, "B");
+    await page.getByRole("button", { name: "Terminar simulacro" }).click();
+    const confirm2 = page.getByRole("button", { name: "Entregar igualmente" });
+    if (await confirm2.isVisible()) await confirm2.click();
+    await expect(page.getByRole("heading", { name: "Errores para repasar" })).toBeVisible();
+    await waitForEvents(page, t, (x) => x.named("study_session_completed").length === 1 && x.named("challenge_available").length === 1, 20_000);
+    await settle(page, t);
+    const ids = new Set(t.events.map((e) => e.properties.attempt_id).filter(Boolean));
+    expect(ids.size, "one attempt only").toBe(1);
+    const [id] = [...ids];
+    const count = (name: string) => t.props(name).filter((p) => p.attempt_id === id).length;
+    for (const name of ["study_session_opened", "study_session_activated", "study_session_completed", "exam_started", "exam_completed", "exam_summary_viewed", "challenge_available"]) {
+      expect(count(name), name).toBe(1);
+    }
+    expect(count("study_answer_finalized")).toBeGreaterThanOrEqual(2);
+    expect(count("exam_answered")).toBe(2);
+    expect(t.named("challenge_created"), "only the second exam's challenge").toHaveLength(1);
+    const completed = t.props("study_session_completed")[0];
+    expect(completed.answered_count).toBe(2);
   });
 
   test("5. acceptance persists across reloads and navigation with a stable pseudonymous id", async ({ page }) => {
@@ -197,11 +239,15 @@ test.describe("analytics consent", () => {
     await settle(page, t, 6000);
     expect(t.named("exam_answered"), "the pending answer was discarded").toHaveLength(0);
     expect(t.events.length).toBe(delivered);
-    // Control: with consent, the same steps deliver the answer.
+    // Control: after re-accepting, new activity is delivered again, but the exam that
+    // lived through the withdrawal stays silent (its attempt began in an earlier
+    // consent period).
     await openPreferences(page);
     await accept(page).click();
     await answer(page, "B");
-    await waitForEvents(page, t, (x) => x.named("exam_answered").length === 1);
+    await page.getByRole("navigation", { name: "Principal" }).getByRole("link", { name: "Temas" }).click();
+    await waitForEvents(page, t, (x) => x.props("$pageview").some((p) => p.$pathname === "/temas"));
+    expect(t.named("exam_answered"), "no retrospective attempt data").toHaveLength(0);
   });
 
   test("8. consent changes propagate across tabs", async ({ context }) => {
@@ -296,6 +342,71 @@ test.describe("analytics consent", () => {
     await settle(page, t);
     for (const e of t.events) expect(String(e.properties.$pathname)).toBe("/test");
     expect(t.vercelViews.map((v) => new URL(v.url).pathname)).toEqual(["/test"]);
+  });
+
+  test("9b. consent expiring on an open page drops the pending batch and stops later navigation", async ({ page }) => {
+    const t = await interceptAnalytics(page, { consent: "none" });
+    const expiresInMs = 12_000;
+    const decidedAt = new Date(Date.now() - CONSENT_MAX_AGE_MS + expiresInMs).toISOString();
+    const expiresAt = Date.parse(decidedAt) + CONSENT_MAX_AGE_MS;
+    await presetConsent(page, consentRecord("granted", { decidedAt }));
+    await page.goto("/test");
+    await waitForEvents(page, t, (x) => x.named("$pageview").length === 1);
+    expect(t.vercelViews.length).toBe(1);
+    // Answer about 1.5 s before expiry: the event waits in the SDK's 3 s batch.
+    await page.waitForTimeout(Math.max(0, expiresAt - Date.now() - 1500));
+    await answer(page, "A");
+    await page.waitForTimeout(Math.max(0, expiresAt - Date.now()) + 4500);
+    await t.sync();
+    expect(t.named("exam_answered"), "pending answer dropped at expiry").toHaveLength(0);
+    await expect(banner(page)).toBeVisible();
+    expect(analyticsKeys(await storage(page))).toEqual([]);
+    const before = t.events.length;
+    await page.getByRole("navigation", { name: "Principal" }).getByRole("link", { name: "Temas" }).click();
+    await expect(page).toHaveURL(/\/temas$/);
+    await page.evaluate(() => window.dispatchEvent(new Event("pagehide")));
+    await settle(page, t);
+    expect(t.events.length).toBe(before);
+    expect(t.vercelViews.length).toBe(1);
+  });
+
+  test("6b. withdrawal fails closed when the choice cannot be saved, also after a reload", async ({ page }) => {
+    const t = await interceptAnalytics(page);
+    await page.goto("/test");
+    await waitForEvents(page, t, (x) => x.named("$pageview").length === 1);
+    // Storage refuses every write or removal of the consent record.
+    await page.evaluate((key) => {
+      const setItem = Storage.prototype.setItem;
+      const removeItem = Storage.prototype.removeItem;
+      Storage.prototype.setItem = function (k: string, v: string) {
+        if (k === key) throw new DOMException("blocked", "QuotaExceededError");
+        return setItem.call(this, k, v);
+      };
+      Storage.prototype.removeItem = function (k: string) {
+        if (k === key) throw new DOMException("blocked", "SecurityError");
+        return removeItem.call(this, k);
+      };
+    }, CONSENT_STORAGE_KEY);
+    await openPreferences(page);
+    await reject(page).click();
+    const stored = JSON.parse((await storage(page)).local[CONSENT_STORAGE_KEY]) as { decision: string };
+    expect(stored.decision, "the old acceptance could not be overwritten").toBe("granted");
+    await settle(page, t, 3500);
+    const count = t.events.length;
+    await answer(page, "A");
+    await page.getByRole("navigation", { name: "Principal" }).getByRole("link", { name: "Temas" }).click();
+    await page.evaluate(() => window.dispatchEvent(new Event("pagehide")));
+    await settle(page, t);
+    expect(t.events.length, "nothing after withdrawal").toBe(count);
+    // Reload: the stored record still says "granted", but the refusal holds.
+    await page.reload();
+    await expect(banner(page)).toBeHidden();
+    await page.getByRole("navigation", { name: "Principal" }).getByRole("link", { name: "Tests" }).click();
+    await answer(page, "A");
+    await settle(page, t);
+    expect(t.events.length, "nothing after reload").toBe(count);
+    await openPreferences(page);
+    await expect(page.getByTestId("analytics-consent-status")).toContainText("Rechazaste la analítica");
   });
 
   test("12. study works the same after rejection and after withdrawal", async ({ page }) => {

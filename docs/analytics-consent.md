@@ -34,9 +34,16 @@ Unit tests: `tests/analytics-privacy.test.mjs`, `tests/analytics-gate.test.mjs` 
 | `cero-fallos:analytics-consent` | `{"decision":"granted"\|"denied","policyVersion":"2026-12-10","decidedAt":"<ISO time>"}` | Remember the choice and prove when and for which notice it was given |
 
 - **Fails closed.** Missing, malformed, unknown decision, other `policyVersion`, older than 12 months (`CONSENT_MAX_AGE_MS`), or dated more than 5 minutes in the future → treated as "no decision": nothing is collected and the banner shows again.
-- **Expiry.** 12 months for both accept and reject, inside the AEPD guide's 24-month good-practice maximum. Checked on every event, so a record that expires while a page is open stops collection at the next event.
+- **Expiry.** 12 months for both accept and reject, inside the AEPD guide's 24-month good-practice maximum. Checked on every event. While a page is open, a timer fires at the expiry moment and announces the change, so collection stops exactly then: the provider runs the withdrawal path (unsent batch discarded, analytics storage removed, Vercel reports dropped) and the banner shows again, without waiting for the next event or navigation. Events captured while consent was still valid but not yet sent are discarded too (fail closed).
+- **Saving can fail** (storage full, blocked or throwing). The decision made on the page always takes effect in that page at once. For a rejection or withdrawal that cannot be written, the stored record is removed instead; if that fails too, an essential refusal cookie `cero-fallos-analytics-denied=1` (12 months, `SameSite=Lax`, `Secure` on https) is set and wins over any stored acceptance on later visits. A later acceptance that is saved clears it. Analytics storage is removed in every case.
 - **Policy changes.** Bump `CONSENT_POLICY_VERSION` (and the date in `/privacidad`) when the analytics notice changes materially; every earlier choice lapses.
 - **Tabs.** Changes are announced in the same tab (custom event) and reach other tabs through the browser's `storage` event; `PostHogProvider` and the Vercel component react immediately.
+
+### Attempt-level analytics and consent periods
+
+Complete attempt data (exam, challenge, topic or mistakes practice, trailer calculator, first-car quiz, driving game) is collected only for attempts that **started and finished within one uninterrupted period of valid consent**. Each acceptance in a page starts a new period (in memory); rejection, withdrawal, expiry, GPC/DNT or a change from another tab ends it. Every attempt id is registered with the period it started in (`beginAttemptScope` in `lib/analytics/client.ts`), and every event carrying `attempt_id` or `tool_attempt_id` is dropped unless that period is still the current one. Call sites with no id (challenge creation, quiz and game completion) check `isAttemptCollectable` first.
+
+So an exam started before consent, or one that lives through a withdrawal and re-acceptance, sends no answers, completion or aggregates (such as `answered_count`) at any point, not even when it finishes under valid consent. The visitor's study session itself is never interrupted or reset; only analytics is skipped. The next attempt started after acceptance is collected in full. Page views and other non-attempt events resume immediately after acceptance.
 
 ## 4. What happens at each step
 
@@ -53,7 +60,7 @@ posthog-js has no public API for discarding unsent events. The implementation re
 
 ## 5. Essential storage (no consent needed, never removed by withdrawal)
 
-Supabase auth session cookies (`sb-*`, only when signing in to Mi carnet); `cero-fallos:question-progress:v1`, `cero-fallos:streak:v1`, `cero-fallos:question-reports:v1` (study progress, mistakes, local reports); `cero-fallos:visit-count`, `cero-fallos:visit-counted`, `cero-fallos:exam-completed`, `cero-fallos:pwa-install-dismissed-at` (when to offer installing the app); the consent record. Whether each of these is "strictly necessary" under LSSI art. 22.2 is part of the legal review (§8); they stay on the device and are not sent to analytics.
+Supabase auth session cookies (`sb-*`, only when signing in to Mi carnet); `cero-fallos:question-progress:v1`, `cero-fallos:streak:v1`, `cero-fallos:question-reports:v1` (study progress, mistakes, local reports); `cero-fallos:visit-count`, `cero-fallos:visit-counted`, `cero-fallos:exam-completed`, `cero-fallos:pwa-install-dismissed-at` (when to offer installing the app); the consent record; the refusal cookie `cero-fallos-analytics-denied` (only when a rejection could not be saved, §3). Whether each of these is "strictly necessary" under LSSI art. 22.2 is part of the legal review (§8); they stay on the device and are not sent to analytics.
 
 ## 6. Processing description (for the notice and the records of processing)
 
@@ -86,12 +93,12 @@ Supabase auth session cookies (`sb-*`, only when signing in to Mi carnet); `cero
 | 1 | First visit: zero requests, no identifiers | 1 |
 | 2 | Rejection: zero collection | 2 |
 | 3 | Acceptance: only later eligible events | 3–4 |
-| 4 | Pre-consent events never replayed | 3–4 |
+| 4 | Pre-consent events never replayed | 3–4; 3b (exam started without consent, answered, consent accepted, exam finished: no attempt data at all; the next exam sends its full lifecycle once) |
 | 5 | Persistence across refreshes and navigation | 5 |
-| 6 | Withdrawal stops both providers, clears analytics storage | 6 |
-| 7 | Pending batches cannot send after withdrawal | 7 (includes a control that the same step delivers with consent) |
+| 6 | Withdrawal stops both providers, clears analytics storage | 6; 6b (saving the withdrawal fails: nothing is sent on the page or after a reload, and the panel shows the rejection) |
+| 7 | Pending batches cannot send after withdrawal | 7 (control: after re-accepting, page views flow again, while the exam that lived through the withdrawal stays silent) |
 | 8 | Changes propagate across tabs | 8 |
-| 9 | Expired/outdated consent fails closed | 9 (also removes an old `ph_` cookie and storage entry) |
+| 9 | Expired/outdated consent fails closed | 9 (also removes an old `ph_` cookie and storage entry); 9b (consent expiring on an open page: the batch pending at expiry is never delivered, the banner shows, storage is cleared, later navigation and unload send nothing) |
 | 10 | GPC and DNT override acceptance | 10 |
 | 11 | Private routes excluded | 11, and `analytics.spec.ts` privacy tests |
 | 12 | Study unaffected | 12 (exam, mistakes, practice, privacy page), and the Mi carnet acceptance workflow |

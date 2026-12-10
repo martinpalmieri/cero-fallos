@@ -17,6 +17,7 @@ import {
   type DomButtonState,
   type PositionedDomButton,
 } from "@/lib/game/domButton";
+import { beginAttemptScope, isAttemptCollectable } from "@/lib/analytics/client";
 import { layoutDomButtons } from "@/lib/game/domButtonLayout";
 import {
   applyGameDisplayScale,
@@ -106,8 +107,12 @@ export default function DrivingPhaserGame({ questions }: DrivingPhaserGameProps)
   );
 
   const buildAnalytics = useCallback((): GameAnalyticsCallbacks => {
+    // Consent scope of the current run: answers and the result are sent only
+    // if the run started in the consent period that is still current.
+    let runScope: string | null = null;
     return {
       onStarted: (args) => {
+        runScope = beginAttemptScope();
         trackDrivingGameStarted({
           version: args.version,
           questionCount: args.questionCount,
@@ -117,6 +122,7 @@ export default function DrivingPhaserGame({ questions }: DrivingPhaserGameProps)
         });
       },
       onAnswered: (args) => {
+        if (!isAttemptCollectable(runScope ?? undefined)) return;
         trackDrivingGameAnswered({
           version: args.version,
           questionId: args.questionId,
@@ -129,6 +135,7 @@ export default function DrivingPhaserGame({ questions }: DrivingPhaserGameProps)
         });
       },
       onCompleted: (args) => {
+        if (!isAttemptCollectable(runScope ?? undefined)) return;
         trackDrivingGameCompleted({
           version: args.version,
           result: args.result,

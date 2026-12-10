@@ -285,5 +285,11 @@ No production setting, data, deployment or merge changed.
 - Low (accepted, monitored): discarding unsent PostHog events relies on two unmangled SDK internals; covered by browser test 7, re-run on SDK upgrades.
 - Low (deferred, owner): legal review items in [analytics-consent.md](analytics-consent.md) §8.
 
+Review follow-up (same day):
+- Medium (fixed): an exam started before consent sent its full answer map and aggregates on completion after acceptance. Attempt-level events now require the attempt to start and finish within one uninterrupted consent period, across all study modes and challenges.
+- Medium (fixed): consent expiring on an open page only took effect at the next event; a timer now stops collection and discards the pending batch at the expiry moment.
+- Medium (fixed): a withdrawal that could not be saved left the stored acceptance in place for the next visit. The decision now applies in the page at once, then the stored record is removed, then an essential refusal cookie is set as a last resort.
+- Verification: browser tests 3b, 6b and 9b, unit tests in `tests/analytics-lifecycle.test.mjs`; each safeguard was removed once and its test failed.
+
 **Manual actions:** none required for safety; collection remains off until the owner sets `ANALYTICS_PRODUCTION_COLLECTION=approved`.
 

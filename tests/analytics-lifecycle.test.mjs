@@ -69,6 +69,7 @@ const { encodeChallenge } = await import("../lib/challenges/token.ts");
 
 beforeEach(() => {
   // Most lifecycle tests run with a valid, current acceptance.
+  consent.resetConsentForTests();
   localStorage.clear();
   localStorage.setItem(consent.CONSENT_STORAGE_KEY, grantedRecord(consent.CONSENT_POLICY_VERSION));
   sent.length = 0;
@@ -296,6 +297,7 @@ test("rejection, expiry and outdated notice versions all fail closed", () => {
     "{",
   ]) {
     client.resetAnalyticsForTests();
+    consent.resetConsentForTests();
     sent.length = 0;
     localStorage.clear();
     localStorage.setItem(consent.CONSENT_STORAGE_KEY, raw);
@@ -335,4 +337,133 @@ test("withdrawal stops capture at once, empties the queue, refuses pending sends
   assert.deepEqual(fakePosthog.setConfigCalls.at(-1), { disable_persistence: false });
   client.captureEvent("exam_answered", { question_index: 2 });
   assert.equal(sent.length, 2);
+});
+
+test("an attempt that started before consent never sends attempt data; the next attempt is complete", () => {
+  localStorage.clear();
+  go("/test");
+  const early = new StudyAttempt({ studyMode: "exam", entryPoint: "direct", total: 30 });
+  early.open();
+  early.activate("q1");
+  early.finalizeAnswer({ questionId: "q1", topic: "senales", questionIndex: 0, isCorrect: true });
+  consent.setConsent("granted");
+  client.initAnalytics();
+  // Same attempt after acceptance: answers, completion and attempt-linked events stay silent.
+  early.finalizeAnswer({ questionId: "q2", topic: "senales", questionIndex: 1, isCorrect: false });
+  early.complete({ answeredCount: 2, correctCount: 1, finishReason: "submitted", passed: false });
+  client.captureEvent("exam_completed", { total: 30, correct: 1, wrong: 1, passed: false, ...early.context });
+  client.captureEvent("challenge_available", { attempt_id: early.id, origin: "exam", total: 30 });
+  assert.equal(client.isAttemptCollectable(early.id), false);
+  assert.deepEqual(names(), []);
+  // Events without an attempt still flow.
+  client.captureEvent("service_worker_registered");
+  assert.deepEqual(names(), ["service_worker_registered"]);
+  // A new attempt in the consent period: full lifecycle.
+  const next = new StudyAttempt({ studyMode: "exam", entryPoint: "direct", total: 30 });
+  next.open();
+  next.activate("q3");
+  next.finalizeAnswer({ questionId: "q3", topic: "senales", questionIndex: 0, isCorrect: true });
+  next.complete({ answeredCount: 1, correctCount: 1, finishReason: "submitted", passed: false });
+  assert.deepEqual(names().slice(1), ["study_session_opened", "study_session_activated", "study_answer_finalized", "study_session_completed"]);
+  assert.ok(sent.slice(1).every((e) => e.properties.attempt_id === next.id));
+});
+
+test("an attempt that lives through a withdrawal and re-acceptance does not send its completion", () => {
+  client.initAnalytics();
+  const attempt = new StudyAttempt({ studyMode: "practice", entryPoint: "direct", total: 10 });
+  attempt.open();
+  assert.deepEqual(names(), ["study_session_opened"]);
+  consent.setConsent("denied");
+  client.stopAnalytics();
+  consent.setConsent("granted");
+  client.initAnalytics();
+  attempt.complete({ answeredCount: 3, correctCount: 2, finishReason: "submitted" });
+  assert.deepEqual(names(), ["study_session_opened"]);
+  // Tool attempts follow the same rule.
+  const tool = client.beginAttemptScope();
+  client.captureEvent("tool_started", { tool_id: "trailer_eligibility", entry_point: "direct", tool_attempt_id: tool });
+  assert.equal(names().at(-1), "tool_started");
+  client.captureEvent("tool_completed", { tool_id: "trailer_eligibility", tool_attempt_id: "unregistered-id-123456", duration_seconds: 3 });
+  assert.equal(names().at(-1), "tool_started");
+});
+
+test("expiry while a page is open ends the consent period", () => {
+  const realNow = Date.now;
+  let now = Date.parse("2027-06-01T00:00:00Z");
+  Date.now = () => now;
+  try {
+    localStorage.setItem(consent.CONSENT_STORAGE_KEY, grantedRecord(consent.CONSENT_POLICY_VERSION, new Date(now - consent.CONSENT_MAX_AGE_MS + 60_000).toISOString()));
+    client.initAnalytics();
+    const attempt = new StudyAttempt({ studyMode: "exam", entryPoint: "direct", total: 30 });
+    attempt.open();
+    assert.equal(sent.length, 1);
+    now += 61_000; // the acceptance is now older than 12 months
+    attempt.complete({ answeredCount: 1, correctCount: 1, finishReason: "submitted" });
+    client.captureEvent("service_worker_registered");
+    assert.equal(sent.length, 1);
+    assert.equal(client.getAnalyticsStatus().status, "withdrawn");
+    assert.equal(consent.currentConsentPeriod(), null);
+  } finally {
+    Date.now = realNow;
+  }
+});
+
+test("withdrawal fails closed when the choice cannot be saved", () => {
+  const cookies = new Map();
+  globalThis.document = {
+    get cookie() {
+      return [...cookies].map(([k, v]) => `${k}=${v}`).join("; ");
+    },
+    set cookie(value) {
+      const [pair, ...attrs] = String(value).split(";");
+      const [name, v] = pair.split("=");
+      if (attrs.some((a) => /max-age=0|expires=Thu, 01 Jan 1970/i.test(a))) cookies.delete(name.trim());
+      else cookies.set(name.trim(), v);
+    },
+  };
+  const realSet = localStorage.setItem;
+  const realRemove = localStorage.removeItem;
+  try {
+    client.initAnalytics();
+    // 1. Writing fails, removing works: the old acceptance is removed.
+    localStorage.setItem = () => {
+      throw new Error("QuotaExceededError");
+    };
+    consent.setConsent("denied");
+    client.stopAnalytics();
+    assert.equal(consent.hasAnalyticsConsent(), false);
+    assert.equal(localStorage.getItem(consent.CONSENT_STORAGE_KEY), null);
+    consent.resetConsentForTests(); // simulates a reload
+    assert.equal(consent.hasAnalyticsConsent(), false);
+
+    // 2. Writing and removing both fail: the refusal cookie keeps it closed after a reload.
+    localStorage.setItem = realSet;
+    localStorage.setItem(consent.CONSENT_STORAGE_KEY, grantedRecord(consent.CONSENT_POLICY_VERSION));
+    localStorage.setItem = () => {
+      throw new Error("blocked");
+    };
+    localStorage.removeItem = () => {
+      throw new Error("blocked");
+    };
+    consent.setConsent("denied");
+    assert.equal(consent.hasAnalyticsConsent(), false);
+    assert.ok(cookies.has(consent.CONSENT_DENIED_COOKIE));
+    consent.resetConsentForTests(); // reload: the stored record still says "granted"
+    assert.equal(localStorage.getItem(consent.CONSENT_STORAGE_KEY) !== null, true);
+    assert.equal(consent.hasAnalyticsConsent(), false);
+    client.captureEvent("service_worker_registered");
+    assert.equal(sent.filter((e) => e.name === "service_worker_registered").length, 0);
+
+    // A later acceptance that is saved clears the refusal cookie.
+    localStorage.setItem = realSet;
+    localStorage.removeItem = realRemove;
+    consent.setConsent("granted");
+    assert.equal(cookies.has(consent.CONSENT_DENIED_COOKIE), false);
+    consent.resetConsentForTests();
+    assert.equal(consent.hasAnalyticsConsent(), true);
+  } finally {
+    localStorage.setItem = realSet;
+    localStorage.removeItem = realRemove;
+    delete globalThis.document;
+  }
 });

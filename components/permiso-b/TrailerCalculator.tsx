@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { resolveEntryPoint } from "@/lib/analytics/entryContext";
+import { beginAttemptScope } from "@/lib/analytics/client";
 import { createOpaqueId } from "@/lib/analytics/ids";
 import { trackToolCompleted, trackToolStarted } from "@/lib/analytics/events";
 import {
@@ -141,7 +142,8 @@ export function TrailerCalculator() {
 
   function noteInteraction() {
     if (toolAttemptRef.current) return;
-    const attempt: ToolAttempt = { id: createOpaqueId(), startedAt: Date.now(), completed: false };
+    // Registered in the current consent period (see lib/analytics/client.ts).
+    const attempt: ToolAttempt = { id: beginAttemptScope(createOpaqueId()), startedAt: Date.now(), completed: false };
     toolAttemptRef.current = attempt;
     trackToolStarted({
       tool_id: "trailer_eligibility",

@@ -5,8 +5,12 @@
  * re-renders, effect re-execution and double clicks cannot emit a lifecycle
  * event twice for the same attempt. A retry or new test must create a new
  * instance (and therefore a new `attempt_id`).
+ *
+ * Every event carries `attempt_id`, so the client sends them only if the
+ * attempt started in the consent period that is still current. An attempt
+ * begun before consent stays silent to the end; the next one is complete.
  */
-import { captureEvent } from "@/lib/analytics/client";
+import { beginAttemptScope, captureEvent } from "@/lib/analytics/client";
 import { createOpaqueId } from "@/lib/analytics/ids";
 import type { EntryPoint, StudyMode } from "@/lib/analytics/registry";
 
@@ -72,7 +76,8 @@ export class StudyAttempt {
   private readonly finalized = new Set<string>();
 
   constructor(options: StudyAttemptOptions, id: string = createOpaqueId()) {
-    this.id = id;
+    // Records the consent period the attempt starts in (see client.ts).
+    this.id = beginAttemptScope(id);
     this.studyMode = options.studyMode;
     this.entryPoint = options.entryPoint;
     this.total = clampCount(options.total, 100);

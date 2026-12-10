@@ -16,7 +16,8 @@
  */
 import posthog from "posthog-js";
 import { isAccountPath } from "@/lib/accounts/paths";
-import { clearAnalyticsStorage, hasAnalyticsConsent } from "@/lib/analytics/consent";
+import { clearAnalyticsStorage, currentConsentPeriod, hasAnalyticsConsent } from "@/lib/analytics/consent";
+import { createOpaqueId } from "@/lib/analytics/ids";
 import {
   analyticsDebug,
   appVersion,
@@ -143,6 +144,50 @@ function flushQueue(): void {
   for (const item of items) send(item);
 }
 
+/*
+ * Attempt scopes. A study attempt, tool attempt or game run records the
+ * consent period it started in. Its events (anything carrying its
+ * `attempt_id` or `tool_attempt_id`) are sent only while that same period
+ * is still current: an attempt that started before consent, or that lived
+ * through a withdrawal, expiry or re-acceptance, never sends attempt data,
+ * not even its completion. The study itself is not affected.
+ */
+const attemptPeriods = new Map<string, number | null>();
+const MAX_TRACKED_ATTEMPTS = 500;
+
+/** Registers an attempt (once) and returns its id. */
+export function beginAttemptScope(id: string = createOpaqueId()): string {
+  try {
+    if (!attemptPeriods.has(id)) {
+      if (attemptPeriods.size >= MAX_TRACKED_ATTEMPTS) {
+        const oldest = attemptPeriods.keys().next().value;
+        if (oldest !== undefined) attemptPeriods.delete(oldest);
+      }
+      attemptPeriods.set(id, isBrowser() ? currentConsentPeriod() : null);
+    }
+  } catch {
+    attemptPeriods.set(id, null);
+  }
+  return id;
+}
+
+/** True only if the attempt started in the consent period that is current now. */
+export function isAttemptCollectable(id: string | undefined): boolean {
+  if (!id) return false;
+  const period = attemptPeriods.get(id);
+  if (period === undefined || period === null) return false;
+  try {
+    return period === currentConsentPeriod();
+  } catch {
+    return false;
+  }
+}
+
+function attemptIdOf(input: AnalyticsInput | undefined): string | undefined {
+  const id = input?.attempt_id ?? input?.tool_attempt_id;
+  return typeof id === "string" ? id : undefined;
+}
+
 /** Records one event. Safe to call anywhere; never throws. */
 export function captureEvent(name: AnalyticsEventName, input?: AnalyticsInput): void {
   try {
@@ -155,6 +200,9 @@ export function captureEvent(name: AnalyticsEventName, input?: AnalyticsInput): 
       if (status === "ready") stopAnalytics();
       return;
     }
+    // Attempt data only from attempts that began in the current consent period.
+    const attemptId = attemptIdOf(input);
+    if (attemptId !== undefined && !isAttemptCollectable(attemptId)) return;
 
     const spec: EventSpec = EVENT_REGISTRY[name];
     const merged = spec.v2 ? { ...commonProperties(), ...input } : { ...input };
@@ -351,6 +399,7 @@ export function getAnalyticsStatus(): { status: Status; reason: string | null; q
 
 /** Test-only reset. */
 export function resetAnalyticsForTests(): void {
+  attemptPeriods.clear();
   status = "pending";
   disabledReason = null;
   queue.length = 0;
