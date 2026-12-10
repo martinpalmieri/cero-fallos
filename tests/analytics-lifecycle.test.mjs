@@ -408,6 +408,30 @@ test("expiry while a page is open ends the consent period", () => {
   }
 });
 
+test("an acceptance made on the open page also expires on that page", () => {
+  localStorage.clear();
+  const announced = [];
+  const realDispatch = window.dispatchEvent;
+  window.dispatchEvent = (event) => {
+    announced.push(event.type);
+    return true;
+  };
+  mock.timers.enable({ apis: ["setTimeout", "Date"], now: Date.parse("2027-06-01T00:00:00Z") });
+  try {
+    consent.setConsent("granted");
+    assert.equal(consent.hasAnalyticsConsent(), true);
+    const before = announced.length;
+    mock.timers.tick(consent.CONSENT_MAX_AGE_MS - 1000);
+    assert.equal(announced.length, before, "no announcement before the expiry moment");
+    mock.timers.tick(2000);
+    assert.equal(announced.length, before + 1, "the expiry is announced at the expiry moment");
+    assert.equal(consent.hasAnalyticsConsent(), false);
+  } finally {
+    mock.timers.reset();
+    window.dispatchEvent = realDispatch;
+  }
+});
+
 test("withdrawal fails closed when the choice cannot be saved", () => {
   const cookies = new Map();
   globalThis.document = {

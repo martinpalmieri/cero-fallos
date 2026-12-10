@@ -89,19 +89,23 @@ function setDeniedCookie(on: boolean): void {
 
 export function readConsent(now: number = Date.now()): ConsentRecord | null {
   ensureListeners();
-  if (pageDecision) return parseConsentRecord(JSON.stringify(pageDecision), now);
+  if (pageDecision) return withExpiry(parseConsentRecord(JSON.stringify(pageDecision), now), now);
   if (hasDeniedCookie()) {
     return { decision: "denied", policyVersion: CONSENT_POLICY_VERSION, decidedAt: new Date(now).toISOString() };
   }
   const store = storage();
   if (!store) return null;
   try {
-    const record = parseConsentRecord(store.getItem(CONSENT_STORAGE_KEY), now);
-    if (record?.decision === "granted") scheduleExpiry(record, now);
-    return record;
+    return withExpiry(parseConsentRecord(store.getItem(CONSENT_STORAGE_KEY), now), now);
   } catch {
     return null;
   }
+}
+
+// Every valid acceptance, stored or decided on this page, gets an expiry timer.
+function withExpiry(record: ConsentRecord | null, now: number): ConsentRecord | null {
+  if (record?.decision === "granted") scheduleExpiry(record, now);
+  return record;
 }
 
 export function hasAnalyticsConsent(now: number = Date.now()): boolean {
