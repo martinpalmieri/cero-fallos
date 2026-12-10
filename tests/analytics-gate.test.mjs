@@ -18,10 +18,19 @@ const fakePosthog = {
 };
 mock.module("posthog-js", { defaultExport: fakePosthog });
 
+import { createStorage, grantedRecord } from "./support/fake-browser-storage.mjs";
+const { CONSENT_POLICY_VERSION, CONSENT_STORAGE_KEY } = await import("../lib/analytics/consent.ts");
+// A valid acceptance does not open a closed gate.
 globalThis.window = {
   location: { pathname: "/test", href: "https://www.cerofallos.es/test", hostname: "www.cerofallos.es" },
   navigator: {},
+  localStorage: createStorage({ [CONSENT_STORAGE_KEY]: grantedRecord(CONSENT_POLICY_VERSION) }),
   matchMedia: () => ({ matches: false }),
+  addEventListener() {},
+  removeEventListener() {},
+  dispatchEvent() {
+    return true;
+  },
 };
 process.env.NEXT_PUBLIC_ANALYTICS_ENV = "production";
 process.env.NEXT_PUBLIC_POSTHOG_KEY = "phc_synthetic_test_key";
@@ -31,7 +40,7 @@ process.env.NEXT_PUBLIC_ANALYTICS_COLLECTION = "true";
 const client = await import("../lib/analytics/client.ts");
 const events = await import("../lib/analytics/events.ts");
 
-test("unapproved production build: no init, no queue, no capture", () => {
+test("unapproved production build: no init, no queue, no capture, even with consent", () => {
   events.trackPageView({ pathname: "/test" });
   client.captureEvent("exam_started", { total: 30 });
   client.initAnalytics();

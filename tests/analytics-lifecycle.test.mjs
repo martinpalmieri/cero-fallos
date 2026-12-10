@@ -18,14 +18,35 @@ const fakePosthog = {
     if (this.throwOnCapture) throw new Error("synthetic SDK failure");
     sent.push({ name, properties });
   },
+  setConfigCalls: [],
+  resets: 0,
+  set_config(config) {
+    this.setConfigCalls.push(config);
+  },
+  reset() {
+    this.resets += 1;
+  },
+  unloads: 0,
+  _handle_unload() {
+    this.unloads += 1;
+  },
 };
 mock.module("posthog-js", { defaultExport: fakePosthog });
 
 const location = { pathname: "/", href: "https://www.cerofallos.es/", hostname: "www.cerofallos.es" };
+import { createStorage, grantedRecord } from "./support/fake-browser-storage.mjs";
+const localStorage = createStorage();
 globalThis.window = {
   location,
   navigator: {},
+  localStorage,
+  sessionStorage: createStorage(),
   matchMedia: (query) => ({ matches: query === "(display-mode: browser)" }),
+  addEventListener() {},
+  removeEventListener() {},
+  dispatchEvent() {
+    return true;
+  },
 };
 function go(path) {
   location.pathname = path.split("?")[0];
@@ -39,6 +60,7 @@ process.env.NEXT_PUBLIC_APP_VERSION = "abc123def456";
 process.env.NEXT_PUBLIC_ANALYTICS_COLLECTION = "approved";
 
 const client = await import("../lib/analytics/client.ts");
+const consent = await import("../lib/analytics/consent.ts");
 const { StudyAttempt } = await import("../lib/analytics/studyAttempt.ts");
 const entry = await import("../lib/analytics/entryContext.ts");
 const events = await import("../lib/analytics/events.ts");
@@ -46,6 +68,9 @@ const { deriveReferralId, canonicalChallengeToken } = await import("../lib/analy
 const { encodeChallenge } = await import("../lib/challenges/token.ts");
 
 beforeEach(() => {
+  // Most lifecycle tests run with a valid, current acceptance.
+  localStorage.clear();
+  localStorage.setItem(consent.CONSENT_STORAGE_KEY, grantedRecord(consent.CONSENT_POLICY_VERSION));
   sent.length = 0;
   fakePosthog.__loaded = false;
   fakePosthog.throwOnCapture = false;
@@ -84,6 +109,7 @@ test("the queue expires stale events, is bounded, and is cleared on private rout
   const realNow = Date.now;
   let now = 1_000_000;
   Date.now = () => now;
+  localStorage.setItem(consent.CONSENT_STORAGE_KEY, grantedRecord(consent.CONSENT_POLICY_VERSION, new Date(now).toISOString()));
   try {
     client.captureEvent("exam_started", { total: 30 });
     now += client.MAX_QUEUE_AGE_MS + 1;
@@ -240,4 +266,73 @@ test("referral id: same for origin and recipient, canonical, opaque, and never f
   assert.equal(await deriveReferralId(origin), null, "a referral id is not a usable challenge token");
   assert.equal(canonicalChallengeToken(origin), null);
   assert.equal(token.includes(origin), false);
+});
+
+test("without consent nothing is captured, queued or initialised; earlier events are never replayed", () => {
+  localStorage.clear();
+  go("/test");
+  events.trackPageView({ pathname: "/test" });
+  client.captureEvent("exam_started", { total: 30 });
+  client.initAnalytics();
+  assert.equal(fakePosthog.__loaded, false);
+  assert.deepEqual(client.getAnalyticsStatus(), { status: "pending", reason: null, queued: 0 });
+  // Acceptance: only later events are sent.
+  consent.setConsent("granted");
+  client.initAnalytics();
+  assert.equal(client.getAnalyticsStatus().status, "ready");
+  assert.deepEqual(names(), []);
+  client.captureEvent("exam_answered", { question_index: 1 });
+  assert.deepEqual(names(), ["exam_answered"]);
+});
+
+test("rejection, expiry and outdated notice versions all fail closed", () => {
+  for (const raw of [
+    JSON.stringify({ decision: "denied", policyVersion: consent.CONSENT_POLICY_VERSION, decidedAt: new Date().toISOString() }),
+    JSON.stringify({ decision: "granted", policyVersion: "2020-01-01", decidedAt: new Date().toISOString() }),
+    JSON.stringify({ decision: "granted", policyVersion: consent.CONSENT_POLICY_VERSION, decidedAt: new Date(Date.now() - consent.CONSENT_MAX_AGE_MS - 1000).toISOString() }),
+    JSON.stringify({ decision: "granted", policyVersion: consent.CONSENT_POLICY_VERSION, decidedAt: new Date(Date.now() + 86_400_000).toISOString() }),
+    JSON.stringify({ decision: "yes", policyVersion: consent.CONSENT_POLICY_VERSION, decidedAt: new Date().toISOString() }),
+    "granted",
+    "{",
+  ]) {
+    client.resetAnalyticsForTests();
+    sent.length = 0;
+    localStorage.clear();
+    localStorage.setItem(consent.CONSENT_STORAGE_KEY, raw);
+    assert.equal(consent.hasAnalyticsConsent(), false, raw);
+    client.captureEvent("exam_started", { total: 30 });
+    client.initAnalytics();
+    assert.equal(client.getAnalyticsStatus().queued, 0, raw);
+    assert.equal(sent.length, 0, raw);
+  }
+});
+
+test("withdrawal stops capture at once, empties the queue, refuses pending sends and forgets the id", () => {
+  client.initAnalytics();
+  client.captureEvent("exam_started", { total: 30 });
+  assert.equal(sent.length, 1);
+  localStorage.setItem("ph_phc_synthetic_test_key_posthog", "{}");
+  localStorage.setItem("cero-fallos:question-progress:v1", "{}");
+  consent.setConsent("denied");
+  client.stopAnalytics();
+  assert.equal(client.getAnalyticsStatus().status, "withdrawn");
+  assert.equal(fakePosthog.resets, 1);
+  assert.deepEqual(fakePosthog.setConfigCalls.at(-1), { disable_persistence: true });
+  // The dispatcher is switched off before pending batches are pushed through it.
+  assert.equal(fakePosthog.__loaded, false);
+  assert.equal(fakePosthog.unloads, 1);
+  // An event the SDK still holds is refused by before_send.
+  assert.equal(client.beforeSend({ event: "exam_answered", properties: {} }), null);
+  client.captureEvent("exam_answered", { question_index: 1 });
+  assert.equal(sent.length, 1);
+  assert.equal(localStorage.getItem("ph_phc_synthetic_test_key_posthog"), null);
+  assert.equal(localStorage.getItem("cero-fallos:question-progress:v1"), "{}");
+  // Accepting again resumes for later events only.
+  consent.setConsent("granted");
+  client.initAnalytics();
+  assert.equal(client.getAnalyticsStatus().status, "ready");
+  assert.equal(fakePosthog.__loaded, true);
+  assert.deepEqual(fakePosthog.setConfigCalls.at(-1), { disable_persistence: false });
+  client.captureEvent("exam_answered", { question_index: 2 });
+  assert.equal(sent.length, 2);
 });

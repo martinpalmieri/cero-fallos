@@ -6,6 +6,7 @@ import {
   trackServiceWorkerRegistered,
   trackServiceWorkerRegistrationFailed,
 } from "@/lib/analytics/events";
+import { hasAnalyticsConsent } from "@/lib/analytics/consent";
 import { ensureDeferredInstallPromptListener } from "@/lib/pwa/deferredPrompt";
 import { recordVisit } from "@/lib/pwa/installPromptState";
 import { getPwaDisplayMode, getPwaPlatform } from "@/lib/pwa/platform";
@@ -53,6 +54,9 @@ function isStandaloneSession(): boolean {
 }
 
 function trackPwaLaunchedOnce(): void {
+  // This session flag exists only to de-duplicate an analytics event, so it
+  // is not written without analytics consent.
+  if (!hasAnalyticsConsent()) return;
   try {
     if (typeof sessionStorage === "undefined") return;
     if (sessionStorage.getItem(PWA_LAUNCHED_KEY)) return;

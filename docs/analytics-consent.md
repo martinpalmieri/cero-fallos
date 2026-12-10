@@ -1,0 +1,128 @@
+# Analytics consent (Option A, implemented)
+
+Status: implemented on the consent branch, which is based on the analytics v2 branch (PR #22). This describes what the code does. It is **not legal advice, not a legal approval and not a claim of compliance**; the open review items are listed in §8. Production collection still needs the owner's master gate (§2).
+
+Related: [analytics.md](analytics.md), [proposal](analytics-consent-proposal.md), [security audit](security-audit.md), public notice: `/privacidad#analitica` (`app/privacidad/page.tsx`).
+
+## 1. What the visitor sees
+
+- **Banner** (`components/analytics/AnalyticsConsent.tsx`), in Spanish, sticky at the bottom of the viewport, not modal. It never takes focus and never blocks the page; all study features work without answering it.
+  - Title "Tu privacidad importa". Text: with permission, cookies and local storage (PostHog) and Vercel's web analytics are used to measure, pseudonymously, how Cero Fallos is used and to improve the study experience; every feature keeps working if analytics is rejected. Link "Privacidad y cookies" → `/privacidad#analitica`.
+  - Buttons "Aceptar analítica" and "Rechazar analítica": same component, same style and size (the site's secondary outline button), same order on every screen. No pre-selected option, no "accept by scrolling", no close-to-accept.
+  - Shown automatically only when this build could collect (§2), no valid choice exists, no GPC/DNT signal is present, and the page is not a private route.
+- **Footer control** "Preferencias de analítica" (`components/AppFooter.tsx`) on every page that has the footer (all except the full-screen `/jugar`). It opens the same panel, focused on its heading, with the current state ("Aceptaste/Rechazaste la analítica el …", "Todavía no has elegido", or the GPC/DNT notice) and both buttons. Focus returns to the footer control when it closes. A "Privacidad y cookies" footer link was added next to it.
+- **Copy review.** The suggested copy was kept, with two changes for accuracy: it names the tools and says "seudónima" (PostHog uses a persistent random id, so the data is pseudonymous, not anonymous), and the "you can change it later" hint points to the footer control. Claims that would be untrue were avoided: the site does not say analytics is anonymous, does not promise deletion of already-sent data, and does not say anything is legally approved.
+
+## 2. Rules (all must hold to collect)
+
+`decideCapture` (PostHog) and `decideWebAnalytics` (Vercel) in `lib/analytics/env.ts`:
+
+1. Master gate: production builds need `ANALYTICS_PRODUCTION_COLLECTION=approved` (unchanged from PR #22). Previews and development never collect.
+2. Production hostname `www.cerofallos.es` (test builds: loopback only, never a PostHog cloud host).
+3. No GPC / DNT signal, checked on every decision, **independently of and overriding** a stored acceptance.
+4. A valid consent record with decision `granted`.
+5. Not a private route (`/acceder`, `/cuenta`, `/mi-carnet`, `/api/account`), even after acceptance. The Vercel component is not rendered there at all.
+
+Unit tests: `tests/analytics-privacy.test.mjs`, `tests/analytics-gate.test.mjs` (closed gate + valid acceptance = nothing), `tests/analytics-lifecycle.test.mjs`.
+
+## 3. Consent record
+
+`lib/analytics/consent.ts`, one `localStorage` entry, written only when the visitor clicks a button:
+
+| Key | Value | Purpose |
+| --- | --- | --- |
+| `cero-fallos:analytics-consent` | `{"decision":"granted"\|"denied","policyVersion":"2026-12-10","decidedAt":"<ISO time>"}` | Remember the choice and prove when and for which notice it was given |
+
+- **Fails closed.** Missing, malformed, unknown decision, other `policyVersion`, older than 12 months (`CONSENT_MAX_AGE_MS`), or dated more than 5 minutes in the future → treated as "no decision": nothing is collected and the banner shows again.
+- **Expiry.** 12 months for both accept and reject, inside the AEPD guide's 24-month good-practice maximum. Checked on every event, so a record that expires while a page is open stops collection at the next event.
+- **Policy changes.** Bump `CONSENT_POLICY_VERSION` (and the date in `/privacidad`) when the analytics notice changes materially; every earlier choice lapses.
+- **Tabs.** Changes are announced in the same tab (custom event) and reach other tabs through the browser's `storage` event; `PostHogProvider` and the Vercel component react immediately.
+
+## 4. What happens at each step
+
+| Moment | PostHog | Vercel Web Analytics | Storage |
+| --- | --- | --- | --- |
+| No choice / rejected / expired / outdated | Not initialised. Events are dropped at the call site, **never queued**. | Script not requested. | Analytics keys from earlier visits or site versions (`ph_*`, `__ph_*`, `posthog*` cookies and storage, and our `cero-fallos:pwa-launched-tracked` session flag) are removed on load. |
+| Accept | `posthog.init` runs. Only events **after** the click are captured. The page view of the page on which the visitor accepted is not sent (it happened before consent). | Script loads; its first report for the current page is dropped for the same reason; later navigations are reported. | PostHog writes its `ph_<token>_posthog` cookie and `localStorage` entry. |
+| Later visits (valid acceptance) | Normal capture with the same pseudonymous id. | Normal. | Unchanged. |
+| Withdraw (here or in another tab) | Status `withdrawn`: capture stops at once; persistence disabled; `reset(true)` replaces the ids in memory; the SDK's dispatcher is switched off (`__loaded = false`) and its own unload handler pushes the pending batch and retries into that switched-off dispatcher, so neither the 3 s flush nor the unload beacon can send them. `before_send` also refuses everything without consent. | Script cannot be unloaded; its `beforeSend` re-checks consent and drops every later report; the component unmounts. | Analytics cookies (all domain variants) and `localStorage`/`sessionStorage` keys removed. Essential keys untouched. |
+| Accept again on the same page | Resumes with the new in-memory id (not linked to the earlier one), persistence back on. | Resumes for later navigations. | New identifier written. |
+| GPC / DNT present | As "no choice", whatever is stored. The panel explains why and offers no "accept" button. | Same. | Analytics keys removed. |
+
+posthog-js has no public API for discarding unsent events. The implementation relies on `__loaded` and `_handle_unload`, which are unmangled in the pinned 1.457.1 bundle. Browser test 7 proves the behaviour; re-run it on every posthog-js upgrade.
+
+## 5. Essential storage (no consent needed, never removed by withdrawal)
+
+Supabase auth session cookies (`sb-*`, only when signing in to Mi carnet); `cero-fallos:question-progress:v1`, `cero-fallos:streak:v1`, `cero-fallos:question-reports:v1` (study progress, mistakes, local reports); `cero-fallos:visit-count`, `cero-fallos:visit-counted`, `cero-fallos:exam-completed`, `cero-fallos:pwa-install-dismissed-at` (when to offer installing the app); the consent record. Whether each of these is "strictly necessary" under LSSI art. 22.2 is part of the legal review (§8); they stay on the device and are not sent to analytics.
+
+## 6. Processing description (for the notice and the records of processing)
+
+| | PostHog | Vercel Web Analytics |
+| --- | --- | --- |
+| Provider | PostHog Inc. (project 184321, EU Cloud: AWS `eu-central-1`, Frankfurt; PostHog says some processing, e.g. Cloudflare routing and support access, can happen outside the EU) | Vercel Inc. |
+| Purpose | Product analytics: which public pages and study modes are used, study attempt outcomes, acquisition source, sharing, PWA adoption | Aggregate page views |
+| Data sent | Normalised public path (no query strings, fragments or challenge tokens), referrer domain, allowlisted campaign labels, registry events and their allowlisted properties (`docs/analytics.md` §10), browser/OS/device type, screen size, timezone, app version, random device/session ids | Normalised public path, referrer, device OS, browser, device type; Vercel derives an approximate location |
+| Not sent | Email, account id, auth codes, answer text, free text, raw errors, private routes, titles | Same |
+| Device storage | Cookie and `localStorage` `ph_<token>_posthog` (random id, session id, SDK state), up to 365 days (`cookie_expiration` default) | None. Vercel says it identifies visits by a hash of the request that is discarded after 24 h |
+| IP | Received with each request; project set to discard client IP; `$geoip_disable` sent on every event and the owner switched the GeoIP transformation off (2026-12-10) | Received by Vercel; used for the daily hash and approximate location |
+| Identifiability | **Pseudonymous**, not anonymous: the random id links visits from one browser. Never linked to a Supabase account or identified (`person_profiles: "identified_only"`, no `identify` call) | Vercel describes it as anonymous and aggregated; we do not make that claim ourselves |
+| Retention | Events: **12 months** (verified read-only on 2026-12-10: Free plan, `plan_retention_months = 12`, no project override, first deletion pass scheduled 2027-04-03) | Reporting window: **1 month** on Hobby; Vercel states it may keep data longer |
+| Legal basis (proposed) | Consent (LSSI art. 22.2; GDPR art. 6.1.a) | Consent (same rule applied by choice; see §8) |
+| Withdrawal | Footer control; effect as in §4 | Same |
+
+**Retention options and pricing** (checked 2026-12-10, read-only):
+
+- PostHog organisation is on the **Free** plan (`billing_plan: free`): 1,000,000 events/month included (current usage ≈ 6,000/month), events kept 1 year. PostHog's docs say customisable retention is not available on Free; the API reports a 1–12 month range for this plan, so a shorter period may or may not be selectable: check *Organization settings → Data retention* before relying on it. Shorter retention is documented for paid plans; pay-as-you-go has no fixed fee and the current volume would stay inside the free allowance, but it means adding billing details, so it is the owner's decision. Not changed here.
+- Vercel Web Analytics: Hobby includes 50,000 events/month with a 1-month reporting window; Pro has 12 months ($0.03 per 1,000 events); no retention setting is offered. The team's plan was not readable through the API; confirm it is Hobby.
+- Sources: [PostHog events retention](https://posthog.com/docs/data/events-retention), [PostHog pricing](https://posthog.com/pricing), [PostHog EU](https://posthog.com/eu), [Vercel Web Analytics pricing](https://vercel.com/docs/analytics/limits-and-pricing), [Vercel Web Analytics privacy](https://vercel.com/docs/analytics/privacy-policy), [AEPD cookie guide press note](https://www.aepd.es/es/prensa-y-comunicacion/notas-de-prensa/la-aepd-presenta-junto-la-industria-una-guia-sobre-el-uso-de).
+
+## 7. Tests
+
+- Unit (`pnpm test`): decisions, gate + consent, record parsing/expiry/version, which keys are analytics keys, no queue/replay before consent, rejection/expiry fail closed, withdrawal stops and resumes.
+- Browser (`pnpm test:analytics:e2e`, `e2e/analytics/consent.spec.ts`): real posthog-js against the local collector; the browser's own requests for Vercel's script and page views. One test per acceptance criterion:
+
+| # | Criterion | Test |
+| --- | --- | --- |
+| 1 | First visit: zero requests, no identifiers | 1 |
+| 2 | Rejection: zero collection | 2 |
+| 3 | Acceptance: only later eligible events | 3–4 |
+| 4 | Pre-consent events never replayed | 3–4 |
+| 5 | Persistence across refreshes and navigation | 5 |
+| 6 | Withdrawal stops both providers, clears analytics storage | 6 |
+| 7 | Pending batches cannot send after withdrawal | 7 (includes a control that the same step delivers with consent) |
+| 8 | Changes propagate across tabs | 8 |
+| 9 | Expired/outdated consent fails closed | 9 (also removes an old `ph_` cookie and storage entry) |
+| 10 | GPC and DNT override acceptance | 10 |
+| 11 | Private routes excluded | 11, and `analytics.spec.ts` privacy tests |
+| 12 | Study unaffected | 12 (exam, mistakes, practice, privacy page), and the Mi carnet acceptance workflow |
+| 13 | Closed gate + consent = nothing | `tests/analytics-gate.test.mjs` (the browser suite runs a `test` build, which has no production gate) |
+| 14 | Real browser network behaviour for both providers | all of the above |
+
+Vercel's real `script.js` is served only by Vercel's edge (not in the npm package, and not reachable from CI), so the browser suite serves a small stand-in that implements the documented `window.va` queue contract (`beforeSend`, one request per kept page view). What the tests check is our side: whether the script is requested at all, and what our `beforeSend` lets through. Whether Vercel's own script behaves as documented is not tested here.
+
+Mutation checks (run locally, not committed), each made the named test fail: removing the per-event consent check (test 3–4); removing the skip of the pre-consent Vercel view (test 3–4); removing the dispatcher switch-off on withdrawal (test 7).
+
+## 8. Open items for legal review (not resolved by this implementation)
+
+- Whether the banner text, the notice and this record of choices meet LSSI art. 22.2 and the AEPD cookie guide in full, including the layered-information expectations.
+- Whether Vercel Web Analytics needs consent at all (it is cookieless but processes IP and user agent); it is gated on consent here as the conservative choice.
+- DPA/contract review and international-transfer safeguards for PostHog Inc. and Vercel Inc. (the existing notice already says this is pending).
+- Whether 12-month PostHog retention is proportionate, or a paid plan with shorter retention is needed.
+- Whether the essential storage list (§5) is complete and all of it is strictly necessary.
+- Whether the account notice version (`ACCOUNT_NOTICE_VERSION = 2026-12-05`, used by Mi carnet sign-up) must change because `/privacidad` changed. It was **not** changed, because authentication and account data are out of scope; the account sections' content is unchanged apart from one sentence now saying analytics needs consent.
+- Whether 12 months is the right re-ask interval for rejections.
+
+## 9. Release checklist (owner)
+
+Nothing below has been done; each step is the owner's.
+
+1. Review and merge PR #22 (analytics v2) first, then this PR (it is based on #22's branch). Merging #22 alone keeps production collection off.
+2. Legal review of §8 and the `/privacidad#analitica` text; adjust wording and bump `CONSENT_POLICY_VERSION` if the text changes after release.
+3. Decide PostHog retention (keep 12 months on Free, or change plan); update §6 and the notice if it changes.
+4. Confirm the Vercel plan (Hobby: 1-month window) and that Web Analytics is enabled for the project.
+5. Confirm PostHog project settings stay as set on 2026-12-10 (recording, console logs, web vitals, heatmaps, autocapture and GeoIP off; discard client IP on).
+6. Deploy to a preview and check: the banner never shows there (previews never collect), the footer control opens the panel, `/privacidad#analitica` renders.
+7. When ready to collect: in Vercel *Project → Settings → Environment Variables*, set `ANALYTICS_PRODUCTION_COLLECTION=approved` for **Production** only, and redeploy (it is read at build time).
+8. After the production deploy, in a private window on `https://www.cerofallos.es`: before answering the banner, DevTools → Network shows no requests to `eu.i.posthog.com` or `/_vercel/insights`, and Application shows no `ph_` cookie; after "Aceptar analítica" events appear in PostHog *Activity* within a minute; after withdrawing in "Preferencias de analítica" no further requests and the `ph_` cookie is gone.
+9. Publish the consent rate alongside dashboard numbers: all metrics now cover consenting, non-GPC/DNT visitors only and cannot be compared in absolute terms with data before the cutover.
+10. To roll back collection without a code change: remove `ANALYTICS_PRODUCTION_COLLECTION` (or set any other value) and redeploy.

@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { PublicAnalytics } from "@/components/accounts/PublicAnalytics";
 import { Inter } from "next/font/google";
 import { AppFooter } from "@/components/AppFooter";
+import { AnalyticsConsent } from "@/components/analytics/AnalyticsConsent";
 import { AppHeader } from "@/components/AppHeader";
 import { PostHogProvider } from "@/components/PostHogProvider";
 import { PwaRegister } from "@/components/PwaRegister";
@@ -106,6 +107,7 @@ export default function RootLayout({
             {children}
           </div>
           <AppFooter />
+          <AnalyticsConsent />
         </PostHogProvider>
         <PublicAnalytics />
       </body>

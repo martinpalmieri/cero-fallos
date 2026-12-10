@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { BrandMark } from "@/components/brand/BrandMark";
+import { openConsentPreferences } from "@/lib/analytics/consent";
 import { siteConfig } from "@/lib/site";
 import { withoutJugarLink } from "@/lib/features/jugar";
 
@@ -94,7 +95,22 @@ export function AppFooter() {
       </div>
 
       <div className="border-t border-border">
-        <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6 lg:px-8">
+        <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-6 sm:px-6 lg:px-8">
+          <p className="flex flex-wrap gap-x-4 text-xs leading-6">
+            <Link
+              href="/privacidad"
+              className={`inline-flex min-h-11 items-center rounded-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline ${focusRingClass}`}
+            >
+              Privacidad y cookies
+            </Link>
+            <button
+              type="button"
+              onClick={openConsentPreferences}
+              className={`inline-flex min-h-11 cursor-pointer items-center rounded-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline ${focusRingClass}`}
+            >
+              Preferencias de analítica
+            </button>
+          </p>
           <p className="text-xs leading-6 text-muted-foreground">
             © {year} {siteConfig.name}. Cero Fallos no está afiliado a la DGT ni
             a ninguna autoescuela. Las preguntas están redactadas para practicar

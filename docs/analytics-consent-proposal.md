@@ -1,6 +1,6 @@
-# Analytics consent and persistence — proposal (not implemented)
+# Analytics consent and persistence — proposal
 
-Status: proposal for owner and legal review. It is not legal advice and not an approval. Until a policy is approved, **production collection is disabled** by the gate described below.
+Status: **Option A approved by the owner on 2026-12-10 and implemented** in the consent PR; see [analytics-consent.md](analytics-consent.md) for what was built (it differs from the sketch below in details: the record key is `cero-fallos:analytics-consent`, choices last 12 months, and withdrawal does not use `opt_out_capturing()`, which would itself write to storage). The text below is kept as the original proposal. It is not legal advice and not an approval.
 
 ## Current state (this branch)
 

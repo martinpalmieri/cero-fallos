@@ -12,7 +12,7 @@ import {
   REDACTED_CLICK_ID,
 } from "../lib/analytics/sanitize.ts";
 import { validateEventProperties, EVENT_REGISTRY, RETIRED_EVENTS } from "../lib/analytics/registry.ts";
-import { decideCapture, decideWebAnalytics, hasBrowserPrivacySignal, parseCollectionApproval, parseEnvironment } from "../lib/analytics/env.ts";
+import { decideAvailability, decideCapture, decideWebAnalytics, hasBrowserPrivacySignal, parseCollectionApproval, parseEnvironment } from "../lib/analytics/env.ts";
 
 const TOKEN = Buffer.from(JSON.stringify({ v: 1, ids: Array.from({ length: 10 }, (_, i) => `q${i}`), wrong: 2, seconds: 100 })).toString("base64url");
 const SITE = "https://www.cerofallos.es";
@@ -196,7 +196,7 @@ test("route labels keep public paths and static anchors only", () => {
 });
 
 test("capture runs only for production on the production host, or test on loopback to a non-PostHog destination", () => {
-  const base = { hasKey: true, apiHost: "https://eu.i.posthog.com", privacySignal: false, collectionApproved: true };
+  const base = { hasKey: true, apiHost: "https://eu.i.posthog.com", privacySignal: false, collectionApproved: true, consent: true };
   assert.deepEqual(decideCapture({ ...base, environment: "production", hostname: "www.cerofallos.es" }), { enabled: true });
   assert.equal(decideCapture({ ...base, environment: "production", hostname: "cero-fallos-git-x.vercel.app" }).enabled, false);
   assert.equal(decideCapture({ ...base, environment: "production", hostname: "localhost" }).enabled, false);
@@ -216,7 +216,7 @@ test("capture runs only for production on the production host, or test on loopba
 });
 
 test("production collection is off unless explicitly approved; privacy signals are not a substitute", () => {
-  const prod = { hasKey: true, apiHost: "https://eu.i.posthog.com", environment: "production", hostname: "www.cerofallos.es" };
+  const prod = { hasKey: true, apiHost: "https://eu.i.posthog.com", environment: "production", hostname: "www.cerofallos.es", consent: true };
   assert.deepEqual(decideCapture({ ...prod, privacySignal: false, collectionApproved: false }), { enabled: false, reason: "collection_not_approved" });
   assert.deepEqual(decideCapture({ ...prod, privacySignal: false, collectionApproved: true }), { enabled: true });
   assert.equal(decideCapture({ ...prod, privacySignal: true, collectionApproved: true }).enabled, false);
@@ -227,13 +227,50 @@ test("production collection is off unless explicitly approved; privacy signals a
   assert.equal(parseCollectionApproval("approved"), true);
 });
 
-test("Vercel Web Analytics follows the same environment, host, approval and privacy-signal rules", () => {
-  const ok = { environment: "production", hostname: "www.cerofallos.es", privacySignal: false, collectionApproved: true };
+test("collection needs both the master gate and a valid consent; GPC/DNT override consent", () => {
+  const prod = { hasKey: true, apiHost: "https://eu.i.posthog.com", environment: "production", hostname: "www.cerofallos.es", privacySignal: false };
+  assert.deepEqual(decideCapture({ ...prod, collectionApproved: true, consent: false }), { enabled: false, reason: "no_consent" });
+  assert.deepEqual(decideCapture({ ...prod, collectionApproved: false, consent: true }), { enabled: false, reason: "collection_not_approved" });
+  assert.deepEqual(decideCapture({ ...prod, collectionApproved: true, consent: true, privacySignal: true }), { enabled: false, reason: "privacy_signal" });
+  assert.deepEqual(decideAvailability({ ...prod, collectionApproved: true }), { enabled: true });
+  const web = { environment: "production", hostname: "www.cerofallos.es", privacySignal: false, collectionApproved: true };
+  assert.equal(decideWebAnalytics({ ...web, consent: false }), false);
+  assert.equal(decideWebAnalytics({ ...web, consent: true, collectionApproved: false }), false);
+  assert.equal(decideWebAnalytics({ ...web, consent: true, privacySignal: true }), false);
+});
+
+test("consent records: strict parsing, version and expiry", async () => {
+  const { parseConsentRecord, CONSENT_POLICY_VERSION, CONSENT_MAX_AGE_MS, isAnalyticsStorageKey } = await import("../lib/analytics/consent.ts");
+  const now = Date.parse("2027-01-01T00:00:00Z");
+  const rec = (o) => JSON.stringify({ decision: "granted", policyVersion: CONSENT_POLICY_VERSION, decidedAt: "2026-12-31T00:00:00Z", ...o });
+  assert.equal(parseConsentRecord(rec({}), now)?.decision, "granted");
+  assert.equal(parseConsentRecord(rec({ decision: "denied" }), now)?.decision, "denied");
+  assert.equal(parseConsentRecord(rec({ policyVersion: "old" }), now), null);
+  assert.equal(parseConsentRecord(rec({ decidedAt: new Date(now - CONSENT_MAX_AGE_MS - 1).toISOString() }), now), null);
+  assert.equal(parseConsentRecord(rec({ decidedAt: "2027-02-01T00:00:00Z" }), now), null);
+  assert.equal(parseConsentRecord(rec({ decidedAt: "not a date" }), now), null);
+  assert.equal(parseConsentRecord(rec({ decision: true }), now), null);
+  assert.equal(parseConsentRecord("[]", now), null);
+  assert.equal(parseConsentRecord(null, now), null);
+  // Only analytics keys are ever removed.
+  for (const key of ["ph_phc_x_posthog", "__ph_opt_in_out_phc_x", "ph_phc_x_window_id", "cero-fallos:pwa-launched-tracked"]) {
+    assert.equal(isAnalyticsStorageKey(key), true, key);
+  }
+  for (const key of ["sb-abc-auth-token", "cero-fallos:question-progress:v1", "cero-fallos:streak:v1", "cero-fallos:question-reports:v1", "cero-fallos:visit-count", "cero-fallos:exam-completed", "cero-fallos:pwa-install-dismissed-at", "cero-fallos:analytics-consent", "phone"]) {
+    assert.equal(isAnalyticsStorageKey(key), false, key);
+  }
+});
+
+test("Vercel Web Analytics follows the same environment, host, approval, consent and privacy-signal rules", () => {
+  const ok = { environment: "production", hostname: "www.cerofallos.es", privacySignal: false, collectionApproved: true, consent: true };
   assert.equal(decideWebAnalytics(ok), true);
   assert.equal(decideWebAnalytics({ ...ok, collectionApproved: false }), false);
   assert.equal(decideWebAnalytics({ ...ok, privacySignal: true }), false);
   assert.equal(decideWebAnalytics({ ...ok, environment: "preview" }), false);
-  assert.equal(decideWebAnalytics({ ...ok, environment: "test", hostname: "127.0.0.1" }), false);
+  // Test builds load it on loopback only (requests are intercepted by the browser suite).
+  assert.equal(decideWebAnalytics({ ...ok, environment: "test", hostname: "127.0.0.1" }), true);
+  assert.equal(decideWebAnalytics({ ...ok, environment: "test", hostname: "www.cerofallos.es" }), false);
+  assert.equal(decideWebAnalytics({ ...ok, environment: "development", hostname: "localhost" }), false);
   assert.equal(decideWebAnalytics({ ...ok, hostname: "cero-fallos-git-x.vercel.app" }), false);
 });
 
