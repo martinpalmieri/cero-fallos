@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { TrackedLink } from "@/components/analytics/TrackedLink";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { TopicCard } from "@/components/ui/TopicCard";
 import type { PublishedTopicRow } from "@/lib/questions/topicRows";
@@ -40,6 +40,7 @@ export function TopicsPreview({ topics }: TopicsPreviewProps) {
                 topicId={topic.id}
                 label={topic.label}
                 count={topic.count}
+                track={{ kind: "topic", topic: topic.id, entryPoint: "home" }}
               />
             </li>
           ))}
@@ -59,12 +60,13 @@ export function TopicsPreview({ topics }: TopicsPreviewProps) {
             <ul className="mt-2 flex flex-wrap gap-x-5">
               {rest.map((topic) => (
                 <li key={topic.id}>
-                  <Link
+                  <TrackedLink
                     href={`/temas/${topic.id}`}
+                    track={{ kind: "topic", topic: topic.id, entryPoint: "home" }}
                     className="inline-flex min-h-10 items-center text-sm text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
                   >
                     {topic.label}
-                  </Link>
+                  </TrackedLink>
                 </li>
               ))}
             </ul>

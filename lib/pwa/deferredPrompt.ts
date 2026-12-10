@@ -3,8 +3,12 @@ export type BeforeInstallPromptEvent = Event & {
   userChoice: Promise<{ outcome: "accepted" | "dismissed" }>;
 };
 
+import { trackPwaInstallConfirmed } from "@/lib/analytics/events";
+import { getPwaPlatform } from "@/lib/pwa/platform";
+
 let deferredPrompt: BeforeInstallPromptEvent | null = null;
 let listenerAttached = false;
+let installConfirmedTracked = false;
 const listeners = new Set<() => void>();
 
 function notifyInstallPromptListeners(): void {
@@ -37,8 +41,14 @@ export function ensureDeferredInstallPromptListener(): void {
     notifyInstallPromptListeners();
   });
 
+  // Global listener, independent of any prompt component: the browser's
+  // `appinstalled` is the only confirmed installation signal.
   window.addEventListener("appinstalled", () => {
     deferredPrompt = null;
+    if (!installConfirmedTracked) {
+      installConfirmedTracked = true;
+      trackPwaInstallConfirmed({ platform: getPwaPlatform() });
+    }
     notifyInstallPromptListeners();
   });
 }

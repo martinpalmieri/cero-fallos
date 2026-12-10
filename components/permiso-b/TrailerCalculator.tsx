@@ -1,6 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { resolveEntryPoint } from "@/lib/analytics/entryContext";
+import { createOpaqueId } from "@/lib/analytics/ids";
+import { trackToolCompleted, trackToolStarted } from "@/lib/analytics/events";
 import {
   evaluateTrailerEligibility,
   formatKg,
@@ -18,6 +21,11 @@ const fieldErrorClass =
 const labelClass = "block text-sm font-bold text-foreground";
 const helpClass = "mt-1 block text-xs leading-relaxed text-muted-foreground";
 const errorClass = "mt-1 block text-xs font-semibold leading-relaxed text-foreground";
+
+/** A valid result must stay unchanged this long before it counts. */
+const TOOL_RESULT_SETTLE_MS = 1500;
+
+type ToolAttempt = { id: string; startedAt: number; completed: boolean };
 
 type Verdict = {
   tone: string;
@@ -128,7 +136,39 @@ export function TrailerCalculator() {
     .filter(Boolean)
     .join(" ");
 
+  // Tool analytics: no input values or weights are ever sent.
+  const toolAttemptRef = useRef<ToolAttempt | null>(null);
+
+  function noteInteraction() {
+    if (toolAttemptRef.current) return;
+    const attempt: ToolAttempt = { id: createOpaqueId(), startedAt: Date.now(), completed: false };
+    toolAttemptRef.current = attempt;
+    trackToolStarted({
+      tool_id: "trailer_eligibility",
+      entry_point: resolveEntryPoint(window.location.pathname),
+      tool_attempt_id: attempt.id,
+    });
+  }
+
+  useEffect(() => {
+    const attempt = toolAttemptRef.current;
+    if (!isComplete || !attempt || attempt.completed) return;
+    // Fires once per attempt after a valid result settles, not per keystroke.
+    const timer = window.setTimeout(() => {
+      if (attempt.completed || toolAttemptRef.current !== attempt) return;
+      attempt.completed = true;
+      trackToolCompleted({
+        tool_id: "trailer_eligibility",
+        tool_attempt_id: attempt.id,
+        duration_seconds: Math.round((Date.now() - attempt.startedAt) / 1000),
+      });
+    }, TOOL_RESULT_SETTLE_MS);
+    return () => window.clearTimeout(timer);
+  }, [isComplete, result.level, carMma, trailerMma, hasCode96, hasBe]);
+
   const reset = () => {
+    // A new tool attempt starts only on the next interaction.
+    toolAttemptRef.current = null;
     setCarMma("");
     setTrailerMma("");
     setHasCode96(false);
@@ -172,7 +212,10 @@ export function TrailerCalculator() {
             pattern="[0-9]*"
             autoComplete="off"
             value={carMma}
-            onChange={(event) => setCarMma(event.target.value)}
+            onChange={(event) => {
+              noteInteraction();
+              setCarMma(event.target.value);
+            }}
             placeholder="Ej. 2200"
             aria-describedby={carDescribedBy}
             aria-invalid={carInvalid || undefined}
@@ -201,7 +244,10 @@ export function TrailerCalculator() {
             pattern="[0-9]*"
             autoComplete="off"
             value={trailerMma}
-            onChange={(event) => setTrailerMma(event.target.value)}
+            onChange={(event) => {
+              noteInteraction();
+              setTrailerMma(event.target.value);
+            }}
             placeholder="Ej. 1300"
             aria-describedby={trailerDescribedBy}
             aria-invalid={trailerInvalid || undefined}
@@ -227,7 +273,10 @@ export function TrailerCalculator() {
             <input
               type="checkbox"
               checked={hasCode96}
-              onChange={(event) => setHasCode96(event.target.checked)}
+              onChange={(event) => {
+                noteInteraction();
+                setHasCode96(event.target.checked);
+              }}
               className="h-4 w-4 shrink-0 accent-foreground"
             />
             Código 96 anotado en el permiso
@@ -236,7 +285,10 @@ export function TrailerCalculator() {
             <input
               type="checkbox"
               checked={hasBe}
-              onChange={(event) => setHasBe(event.target.checked)}
+              onChange={(event) => {
+                noteInteraction();
+                setHasBe(event.target.checked);
+              }}
               className="h-4 w-4 shrink-0 accent-foreground"
             />
             Permiso B+E

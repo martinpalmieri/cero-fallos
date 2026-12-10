@@ -22,6 +22,7 @@ export function PracticeModes() {
             <PracticeModeCard
               featured
               href="/test"
+              track={{ kind: "study_mode", studyMode: "exam", entryPoint: "home" }}
               icon={<ModeIcon mode="exam" className="h-6 w-6" />}
               title="Simulacro de examen"
               description="30 preguntas en 30 minutos y la corrección al final, como en el examen de la DGT."
@@ -32,6 +33,7 @@ export function PracticeModes() {
           <li>
             <PracticeModeCard
               href="/practice"
+              track={{ kind: "study_mode", studyMode: "practice", entryPoint: "home" }}
               icon={<ModeIcon mode="practice" className="h-6 w-6" />}
               title="Práctica rápida"
               description="10 preguntas al azar con la respuesta y la explicación justo después de contestar."
@@ -42,6 +44,7 @@ export function PracticeModes() {
           <li>
             <PracticeModeCard
               href="/mistakes"
+              track={{ kind: "study_mode", studyMode: "mistakes", entryPoint: "home" }}
               icon={<ModeIcon mode="mistakes" className="h-6 w-6" />}
               title="Repasar errores"
               description="Vuelve a las preguntas que has fallado hasta que dejes de fallarlas."

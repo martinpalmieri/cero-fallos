@@ -83,6 +83,7 @@ export default function TopicsIndexPage() {
                       description={row.description}
                       count={row.count}
                       labelAs="h3"
+                      track={{ kind: "topic", topic: row.id, entryPoint: "navigation" }}
                     />
                   </li>
                 ))}

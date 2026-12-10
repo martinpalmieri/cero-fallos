@@ -12,6 +12,7 @@
     "questions:audit": "node scripts/audit-question-coverage.mjs",
     "questions:validate": "node scripts/validate-questions.mjs",
     "security:audit": "node scripts/audit-security.mjs",
+    "test:analytics:e2e": "playwright test -c playwright.analytics.config.ts",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

@@ -20,6 +20,8 @@ import {
   trackTopicPracticeCompleted,
   trackTopicPracticeStarted,
 } from "@/lib/analytics/events";
+import { resolveEntryPoint } from "@/lib/analytics/entryContext";
+import { StudyAttempt } from "@/lib/analytics/studyAttempt";
 import { recordAnswer } from "@/lib/progress/localProgress";
 import { recordPracticeDay } from "@/lib/progress/streak";
 import type { Question } from "@/lib/questions/schema";
@@ -62,13 +64,28 @@ export function TopicPracticeClient({
   const nextButtonRef = useRef<HTMLButtonElement | null>(null);
   const questionTopRef = useRef<HTMLDivElement | null>(null);
   const previousIndexRef = useRef(currentIndex);
-  const startedTrackedRef = useRef(false);
   const completedTrackedRef = useRef(false);
+  const attemptRef = useRef<StudyAttempt | null>(null);
+
+  // One attempt per page load; "Practicar este tema otra vez" reloads.
+  function getAttempt(): StudyAttempt {
+    if (!attemptRef.current) {
+      attemptRef.current = new StudyAttempt({
+        studyMode: "topic",
+        entryPoint: resolveEntryPoint(window.location.pathname),
+        total: questionCount,
+        topic,
+      });
+    }
+    return attemptRef.current;
+  }
 
   useEffect(() => {
-    if (startedTrackedRef.current) return;
-    startedTrackedRef.current = true;
-    trackTopicPracticeStarted({ topic, total: questionCount });
+    const attempt = getAttempt();
+    if (!attempt.open()) return;
+    trackTopicPracticeStarted({ topic, total: questionCount, ...attempt.context });
+    // getAttempt only reads props captured at mount.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [topic, questionCount]);
 
   const answerByQuestionId = useMemo(() => {
@@ -118,13 +135,22 @@ export function TopicPracticeClient({
         : Math.round((correctCount / questionCount) * 100);
 
     completedTrackedRef.current = true;
+    const attempt = getAttempt();
+    attempt.complete({
+      answeredCount: answers.length,
+      correctCount,
+      finishReason: "submitted",
+    });
     trackTopicPracticeCompleted({
       topic,
       total: questionCount,
       correct: correctCount,
       wrong: wrongCount,
       percentage,
+      ...attempt.context,
     });
+    // getAttempt only reads props captured at mount.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [status, answers, questionCount, topic]);
 
   function selectAnswer(answerId: AnswerId) {
@@ -142,12 +168,21 @@ export function TopicPracticeClient({
       },
     ]);
 
+    const attempt = getAttempt();
+    attempt.activate(currentQuestion.id);
+    attempt.finalizeAnswer({
+      questionId: currentQuestion.id,
+      topic: currentQuestion.topic,
+      questionIndex: currentIndex,
+      isCorrect,
+    });
     trackTopicPracticeAnswered({
       questionId: currentQuestion.id,
       topic: currentQuestion.topic,
       isCorrect,
       index: currentIndex,
       total: questionCount,
+      ...attempt.context,
     });
 
     recordAnswer({

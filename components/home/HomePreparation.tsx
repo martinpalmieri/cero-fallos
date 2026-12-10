@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { TrackedLink } from "@/components/analytics/TrackedLink";
 import { useSyncExternalStore } from "react";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Eyebrow } from "@/components/ui/Eyebrow";
@@ -161,8 +161,9 @@ export function HomePreparation({ questions }: HomePreparationProps) {
                 <ul className="flex flex-wrap gap-2">
                   {summary.weakTopics.map((weak) => (
                     <li key={weak.topic}>
-                      <Link
+                      <TrackedLink
                         href={`/temas/${weak.topic}`}
+                        track={{ kind: "recommendation", recommendationType: "weak_topic" }}
                         className="inline-flex min-h-11 items-center gap-2 rounded-control border border-border bg-background px-4 text-sm font-semibold text-foreground transition-colors hover:border-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
                       >
                         <span
@@ -173,7 +174,7 @@ export function HomePreparation({ questions }: HomePreparationProps) {
                         <span className="stat-number font-medium text-muted-foreground">
                           {weak.accuracy}% aciertos
                         </span>
-                      </Link>
+                      </TrackedLink>
                     </li>
                   ))}
                 </ul>
@@ -191,11 +192,18 @@ export function HomePreparation({ questions }: HomePreparationProps) {
               </span>
             </p>
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-              <ButtonLink href={recommendation.ctaHref}>
+              <ButtonLink
+                href={recommendation.ctaHref}
+                track={{ kind: "recommendation", recommendationType: "daily_primary" }}
+              >
                 {recommendation.ctaLabel}
               </ButtonLink>
               {secondaryAction ? (
-                <ButtonLink href={secondaryAction.href} variant="secondary">
+                <ButtonLink
+                  href={secondaryAction.href}
+                  variant="secondary"
+                  track={{ kind: "recommendation", recommendationType: "daily_secondary" }}
+                >
                   {secondaryAction.label}
                 </ButtonLink>
               ) : null}

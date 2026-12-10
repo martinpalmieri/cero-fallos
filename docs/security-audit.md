@@ -213,3 +213,63 @@ Applied only the two owner-approved, hash-checked migrations after exact dry-run
 ### 2026-12-06 — owner navigation correction
 
 Applied TDD, Supabase auth checklist and production risk checklist. Verified identity remains distinct from active profile; anonymous/unconfirmed identities and pending-deletion profiles cannot reach tracker data. Export/deletion remain independently authorized by existing handlers. No RLS, grants, APIs, environment handling, analytics, question visibility or SEO behavior changed. Private/no-store response regression passed. Shared cursor CSS changes no click/keyboard behavior. No new dependencies or secrets. No new high/medium findings; production smoke and tracker enablement approval remain outstanding.
+
+
+## Analytics instrumentation v2 (Feedback #007) — 2026-12-10
+
+Applied AGENTS.md analytics rules, security review and production-risk checklists, `skills/tdd.md` (privacy/lifecycle tests first, then browser acceptance). Detail: [analytics.md](analytics.md), [dashboard spec](analytics-dashboard.md), [Mi Carnet proposal](analytics-mi-carnet-proposal.md).
+
+Checked: every analytics call site; posthog-js 1.457.1 init options and `before_send`; Vercel Web Analytics `beforeSend`; URL, referrer, campaign and SDK property handling; private routes (`/acceder`, `/cuenta`, `/mi-carnet`, `/api/account`); challenge tokens; environment/hostname gating; GPC/DNT; client bundle (only `NEXT_PUBLIC_*` used); no new dependency, API route, schema, auth, RLS or rollout change. Read-only PostHog inspection of project settings, events and dashboards.
+
+High (fixed in source, not yet deployed):
+- `$web_vitals` reached production from `/acceder` and `/mi-carnet` (5 events, 2026-12-06/07) because project-level remote opt-ins enable web vitals/performance; the privacy notice excludes private routes. Fixed: performance, exceptions, heatmaps, dead clicks, surveys, flags and remote dependency loading disabled locally; `before_send` drops every unregistered event and anything sent while on a private route.
+- Raw challenge tokens in `$current_url`/`$pathname` (≈21 historical events) and in Vercel page views. Fixed: `/reto/:id` everywhere; correlation via a truncated SHA-256 `referral_id`.
+
+Medium (fixed): query strings and fragments in URLs (46 `$pageview`, 127 `practice_answered`…), page titles, `$prev_pageview_*`, GeoIP city/postcode/coordinates, search keyword (`$session_entry_ph_keyword`, found by the new browser suite), free-text `utm_term`/`utm_content`, raw click ids. Fixed by an SDK property allowlist, origin-only external referrers, bounded campaign values, click-id presence only, `$geoip_disable`. Preview builds could send to the production project; now only production builds on `www.cerofallos.es` send. Runtime allowlist validation of every custom property (types, enums, bounds); invalid payloads dropped without logging values.
+
+Low / deferred (owner decisions, nothing changed live):
+- PostHog project opt-ins for session recording, web vitals/performance, console logs and heatmaps remain enabled in project settings; neutralised client-side, recommended to turn off.
+- No consent banner; anonymous device id persisted in localStorage+cookie as before.
+- Historical events containing tokens, query strings, titles and GeoIP remain in PostHog; deletion is an owner decision.
+- `referral_id` is pseudonymous (derivable from the link).
+- If `NEXT_PUBLIC_POSTHOG_HOST` is ever switched to the same-origin `/ingest` proxy, browsers send the full page URL as `Referer` on beacon/XHR requests; needs its own review.
+
+Verification (local, synthetic data only): `pnpm lint`, `pnpm typecheck`, `pnpm test` (101/101), `pnpm build`, `pnpm security:audit`, `node scripts/security-smoke.mjs`, `pnpm test:analytics:e2e` (15/15; real SDK in a production build, transport intercepted at a non-routable host). Existing Mi Carnet browser suite needs a disposable local Supabase and was not run here. No push to `main`, no deployment, no PostHog/Vercel setting or dashboard change, no production traffic.
+
+Manual actions required: none for keys (no secret involved; PostHog ingestion token is public by design). Before deployment: confirm production builds with `VERCEL_ENV=production`, otherwise capture is off (fails closed).
+
+### 2026-12-10 — review follow-ups on PR #22
+
+These changes respond to the owner's review. The production-risk, analytics and privacy checklists and `skills/tdd.md` were applied.
+
+**Changes**
+- Default-off production collection gate. PostHog and Vercel Web Analytics stay off unless the build has `ANALYTICS_PRODUCTION_COLLECTION=approved`, which is pending approval of a consent policy ([proposal](analytics-consent-proposal.md)). GPC/DNT remain an additional off switch, not consent.
+- Vercel Web Analytics now uses the same environment, host, approval and privacy-signal rules as PostHog.
+- Stricter path and campaign sanitisation. Unknown segments become `:redacted`, campaign values must be short labels, and `utm_medium` must be a known medium. A test checks that every real route is unchanged.
+- The browser suite now uses the production SDK configuration (batching, bot filter) against a local collector. It covers delayed delivery, unload beacons and public/private transitions. CI job `analytics-e2e` was added with no secrets. It runs full Chromium (new headless), because the headless-shell build reports a `HeadlessChrome` brand that PostHog's production bot filter drops.
+- The local collector clamps its test-only response delay to 10 s (CodeQL resource-exhaustion alert).
+
+**Read-only historical assessment** ([details](analytics-historical-data.md))
+- 5 private-route events.
+- 21 raw challenge URLs.
+- GeoIP city, postcode or coordinates on almost every event (87,361 of 87,364).
+- 40,808 events with ad click ids.
+- 0 search terms and 0 recordings.
+
+Nothing was deleted. The remediation options above need the owner's decision.
+
+**Mi Carnet regression (disposable local Supabase via Docker, no hosted access)**
+- Migrations replayed; pg_jsonschema 0.3.3 is present.
+- Account RLS, retention and tracker RLS scripts: PASS.
+- Generated types: identical.
+- Browser suite: desktop-chromium 4/4 and mobile-320 4/4.
+- mobile-430-webkit was not run locally because WebKit isn't installed in this environment. It is covered by the GitHub "Mi carnet acceptance" workflow, which passed on this branch (run 48559054797 at `593e89d`: 12/12 scenarios across desktop-chromium, mobile-320 and mobile-430-webkit).
+
+No production setting, data, deployment or merge changed.
+
+### 2026-12-10: final verification of PR #22
+
+- **CI root cause.** The first `analytics-e2e` run failed 18/19 because Playwright's default headless shell reports a `HeadlessChrome` client-hint brand, and posthog-js's production bot filter dropped every event. Fixed by running full Chromium (`acf14e5`), with no change to SDK settings, tests, assertions or retries (0). Details: [analytics.md §13](analytics.md).
+- **Owner-performed PostHog changes (2026-12-10).** Session recording, console logs, web vitals, heatmaps, autocapture and GeoIP transformation are off; "Discard client IP data" stays on. This branch made no live change.
+- **`capture_performance: false` verified in a browser.** A new e2e test serves an opted-in remote config; the client fetches no config, loads no extension script and sends no such event. Mutation checks showed that the explicit `false` alone prevents loading web vitals when the server opts in.
+

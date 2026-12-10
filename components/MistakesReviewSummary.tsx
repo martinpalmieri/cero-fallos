@@ -10,7 +10,7 @@ import type { MistakesCta } from "@/lib/analytics/events";
 type MistakesReviewSummaryProps = {
   corrected: number;
   stillPending: number;
-  onCtaClick: (cta: MistakesCta) => void;
+  onCtaClick: (cta: MistakesCta, href?: string) => void;
   onRetryPending: () => void;
 };
 
@@ -53,14 +53,14 @@ export function MistakesReviewSummary({
           <>
             <Link
               href="/test"
-              onClick={() => onCtaClick("exam")}
+              onClick={() => onCtaClick("exam", "/test")}
               className={`${primaryButtonBaseClass} w-full`}
             >
               Hacer simulacro
             </Link>
             <Link
               href="/practice"
-              onClick={() => onCtaClick("practice")}
+              onClick={() => onCtaClick("practice", "/practice")}
               className={secondaryButtonClass}
             >
               Seguir practicando
@@ -80,14 +80,14 @@ export function MistakesReviewSummary({
             </button>
             <Link
               href="/temas"
-              onClick={() => onCtaClick("topics")}
+              onClick={() => onCtaClick("topics", "/temas")}
               className={secondaryButtonClass}
             >
               Practicar por temas
             </Link>
             <Link
               href="/test"
-              onClick={() => onCtaClick("exam")}
+              onClick={() => onCtaClick("exam", "/test")}
               className={secondaryButtonClass}
             >
               Hacer simulacro

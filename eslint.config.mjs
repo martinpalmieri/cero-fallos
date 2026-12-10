@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Isolated build used by the analytics browser tests (pnpm test:analytics:e2e).
+    ".next-analytics-e2e/**",
   ]),
 ]);
 

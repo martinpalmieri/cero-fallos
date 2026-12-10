@@ -26,6 +26,7 @@ export function FinalCta() {
             <ButtonLink
               href="/test"
               size="lg"
+              track={{ kind: "home_cta", section: "final_cta" }}
               className="shrink-0 focus-visible:outline-white!"
             >
               <IconPlay className="h-5 w-5" />

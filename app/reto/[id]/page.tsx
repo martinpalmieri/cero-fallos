@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ChallengeExperience } from "@/components/ChallengeExperience";
+import { deriveReferralId } from "@/lib/analytics/referral";
 import { decodeChallenge } from "@/lib/challenges/token";
 import { resolveChallengeQuestions } from "@/lib/challenges/resolveChallenge";
 import {
@@ -61,8 +62,11 @@ export default async function ChallengePage({ params }: PageProps) {
     );
   }
 
+  const referralId = await deriveReferralId(id);
+
   return (
     <ChallengeExperience
+      referralId={referralId ?? undefined}
       questions={questions}
       challengerWrong={challenge.wrong}
       challengerSeconds={challenge.seconds}
