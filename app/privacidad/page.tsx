@@ -42,6 +42,16 @@ export default function PrivacyPage() {
           alumnos. Puedes corregirlos, exportarlos y eliminarlos con tu cuenta.
         </p>
         <p>
+          Si reportas un error en una pregunta, enviamos el reporte a nuestra
+          base de datos en Supabase (París, eu-west-3) para revisarlo y
+          corregir la pregunta: el identificador de la pregunta, el motivo, el
+          comentario opcional que escribas, la página desde la que lo envías
+          (sin parámetros) y el identificador del navegador (user agent). Usamos
+          tu dirección IP solo de forma temporal para limitar envíos abusivos y
+          no la guardamos con el reporte. El reporte no se vincula a tu cuenta.
+          No incluyas datos personales en el comentario.
+        </p>
+        <p>
           Las cuentas son para personas de 16 años o más. Pedimos una
           declaración, sin fecha de nacimiento ni documentos de identidad.
           Puedes usar los tests y el contenido educativo sin cuenta.
@@ -86,8 +96,8 @@ export default function PrivacyPage() {
           permite guardar un rechazo de la analítica, lo recordamos con una
           cookie (<code>cero-fallos-analytics-denied</code>, 12 meses) que
           solo indica ese rechazo. Estos datos no salen de
-          tu dispositivo salvo los de tu cuenta, que se guardan como se explica
-          arriba.
+          tu dispositivo salvo los de tu cuenta y los reportes de preguntas que
+          envíes, que se guardan como se explica arriba.
         </p>
         <h3 className="text-lg font-bold">Analítica, solo con tu permiso</h3>
         <p>
