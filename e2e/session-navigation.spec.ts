@@ -148,6 +148,7 @@ test("Sign-out in another tab, revocation from another device and local sign-out
     await login(phone, account.email);
 
     await test.step("Cerrar sesión ends only this browser", async () => {
+      await phone.goto("/cuenta");
       await phone.getByRole("button", { name: "Cerrar sesión", exact: true }).click();
       await expect(phone).toHaveURL(/\/acceder$/);
       expect((await phone.request.get("/api/account/export")).status()).toBe(401);

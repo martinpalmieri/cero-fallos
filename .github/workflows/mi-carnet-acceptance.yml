@@ -57,7 +57,11 @@ jobs:
           pnpm exec playwright install --with-deps chromium webkit
           result=0
           for project in desktop-chromium mobile-320 mobile-430-webkit; do
-            ACCEPTANCE_PROJECT="$project" pnpm exec playwright test --project="$project" || result=1
+            # Each shard starts its own app process so independent OTP suites
+            # can run without sharing the app's per-IP rate limit.
+            for shard in 1 2; do
+              ACCEPTANCE_PROJECT="$project-$shard" pnpm exec playwright test --project="$project" --shard="$shard/2" || result=1
+            done
           done
           exit "$result"
       - name: Public regression smoke
