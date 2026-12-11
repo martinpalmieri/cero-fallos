@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { buttonClass } from "@/lib/ui/buttonClasses";
+import { accountButton } from "./AccountShell";
 import { notifyAccountChange } from "./SessionSync";
 import { send } from "./formHelpers";
 
@@ -10,11 +10,14 @@ const labels = {
 } as const;
 
 export function LogoutButton({
-  scope,
-  className = buttonClass({ variant: "secondary", fullWidth: true }),
+  scope = "global",
+  className = accountButton,
 }: {
-  /** local: only this browser. global: every device with this account. */
-  scope: "local" | "global";
+  /**
+   * local: only this browser. global (default, and the behaviour before
+   * scopes existed): every device with this account.
+   */
+  scope?: "local" | "global";
   className?: string;
 }) {
   const [error, setError] = useState("");

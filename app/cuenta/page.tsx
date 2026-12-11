@@ -81,7 +81,10 @@ export default async function AccountPage() {
             dispositivo que no es tuyo, en todos a la vez.
           </p>
           <div className="grid gap-3 sm:grid-cols-2">
-            <LogoutButton scope="local" />
+            <LogoutButton
+              scope="local"
+              className={buttonClass({ variant: "secondary", fullWidth: true })}
+            />
             <LogoutButton
               scope="global"
               className={buttonClass({ variant: "ghost", fullWidth: true })}

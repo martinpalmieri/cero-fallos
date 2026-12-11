@@ -20,6 +20,19 @@ async function sameDocument(page: Page) {
       true,
   );
 }
+/** What Safari does when a page leaves for and returns from the back/forward cache. */
+async function leaveToHistoryCache(page: Page) {
+  await page.evaluate(() =>
+    window.dispatchEvent(new PageTransitionEvent("pagehide", { persisted: true })),
+  );
+}
+async function restoreFromHistoryCache(page: Page) {
+  await page.evaluate(() =>
+    window.dispatchEvent(new PageTransitionEvent("pageshow", { persisted: true })),
+  );
+}
+const documentHidden = (page: Page) =>
+  page.evaluate(() => getComputedStyle(document.documentElement).visibility === "hidden");
 /** What a phone does when the person comes back from another app. */
 async function returnToTab(page: Page) {
   await page.evaluate(() =>
@@ -91,7 +104,7 @@ test("Moving between Mi cuenta and Mi carnet and returning to the tab never relo
     expect(await sameDocument(page)).toBe(true);
   });
 
-  await test.step("Typed, unsaved input is never revalidated away", async () => {
+  await test.step("Typed, unsaved input defers the check until the form is discarded", async () => {
     await dialog(page).getByLabel("¿Cuánto pagaste?").fill("12,50");
     await page.waitForTimeout(5_100);
     const before = refreshes.length;
@@ -99,6 +112,25 @@ test("Moving between Mi cuenta and Mi carnet and returning to the tab never relo
     await page.waitForTimeout(1_000);
     expect(refreshes.length).toBe(before);
     await expect(dialog(page).getByLabel("¿Cuánto pagaste?")).toHaveValue(/12[,.]50?/);
+    await page.keyboard.press("Escape");
+    await page.getByRole("button", { name: "Descartar cambios" }).click();
+    await expect(dialog(page)).toHaveCount(0);
+    // The deferred check runs at once, without waiting for another tab return.
+    await expect.poll(() => refreshes.length).toBeGreaterThan(before);
+    expect(await sameDocument(page)).toBe(true);
+    expect(loads).toEqual([]);
+  });
+
+  await test.step("A back/forward-cache restore is hidden until checked, even with unsaved input, and keeps it", async () => {
+    await quick(page, "Gasto");
+    await dialog(page).getByLabel("¿Cuánto pagaste?").fill("8");
+    await leaveToHistoryCache(page);
+    expect(await documentHidden(page)).toBe(true);
+    const before = refreshes.length;
+    await restoreFromHistoryCache(page);
+    await expect.poll(() => refreshes.length).toBeGreaterThan(before);
+    await expect.poll(() => documentHidden(page)).toBe(false);
+    await expect(dialog(page).getByLabel("¿Cuánto pagaste?")).toHaveValue("8");
     expect(await sameDocument(page)).toBe(true);
     expect(loads).toEqual([]);
   });
@@ -128,9 +160,13 @@ test("Sign-out in another tab, revocation from another device and local sign-out
     // Sign-in requests are limited per IP (10 per 10 min), shared with the
     // rest of the suite: this test signs in three times only.
     await login(phone, account.email);
+    await createJourney(phone);
     await test.step("All-device sign-out from another tab: this browser's tabs leave at once, another device on return", async () => {
       await page.goto("/mi-carnet");
-      await phone.goto("/cuenta");
+      await phone.goto("/mi-carnet");
+      await quick(phone, "Gasto");
+      await dialog(phone).getByLabel("¿Cuánto pagaste?").fill("30");
+      await leaveToHistoryCache(phone);
       const second = await context.newPage();
       await second.goto("/cuenta");
       await second
@@ -141,10 +177,16 @@ test("Sign-out in another tab, revocation from another device and local sign-out
       await expect(page).toHaveURL(/\/acceder$/);
       expect((await page.request.get("/api/account/export")).status()).toBe(401);
       await second.close();
-      // Other device: its session was revoked; coming back to the tab checks it.
-      await returnToTab(phone);
+      // Other device, restored from history with unsaved input: its session
+      // was revoked, so the private tracker goes, unsaved input or not.
+      await restoreFromHistoryCache(phone);
+      await expect(phone.getByRole("link", { name: "Acceder a mi cuenta" })).toBeVisible();
+      await expect(phone.locator("[data-mi-carnet]")).toHaveCount(0);
+      await expect(phone.getByText("Vélez-Málaga")).toHaveCount(0);
+      expect(await documentHidden(phone)).toBe(false);
+      // Opening Mi cuenta again on that device goes to sign-in.
+      await phone.goto("/cuenta");
       await expect(phone).toHaveURL(/\/acceder$/);
-      await expect(phone.getByText(account.email)).toHaveCount(0);
     });
   } finally {
     await other.close().catch(() => {});
