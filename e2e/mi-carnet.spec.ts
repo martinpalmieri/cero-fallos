@@ -12,6 +12,7 @@ import {
   keyboard,
   expectUsableSheet,
   sheetGeometry,
+  reportsTouch,
 } from "./sheet-helpers";
 import { emptyJourney, unknownDate } from "../lib/mi-carnet/schema";
 import { randomUUID } from "node:crypto";
@@ -156,7 +157,7 @@ test("OTP and responsive tracker entry, totals and keyboard controls", async ({
     ).toBeVisible();
     // Desktop: the amount is focused so it can be typed straight away.
     // Touch screens: no automatic keyboard over the form.
-    if (info.project.use.hasTouch)
+    if (await reportsTouch(page))
       await expect(dialog(page).getByLabel("¿Cuánto pagaste?")).not.toBeFocused();
     else
       await expect(dialog(page).getByLabel("¿Cuánto pagaste?")).toBeFocused();
@@ -201,7 +202,7 @@ test("Every sheet fits the screen, scrolls and survives the on-screen keyboard",
       await quick(page, kind);
       const before = (await sheetGeometry(page)).pageScrollY;
       await expectUsableSheet(page, `Añadir ${kind}`);
-      if (touch)
+      if (await reportsTouch(page))
         expect(
           await page.evaluate(() =>
             document.activeElement?.matches("input, textarea, select"),

@@ -138,7 +138,12 @@ export async function expectUsableSheet(page: Page, label: string) {
       ...body.querySelectorAll<HTMLElement>(
         "button, input:not(.sr-only), select, textarea, summary, label:has(> input.sr-only)",
       ),
-    ].filter((el) => el.getClientRects().length > 0);
+    ].filter(
+      (el) =>
+        el.getClientRects().length > 0 &&
+        // Content of a closed <details> keeps a box in Chromium but is hidden.
+        !el.closest("details:not([open]) > :not(summary)"),
+    );
     const missed: unknown[] = [];
     for (const el of controls) {
       el.scrollIntoView({ block: "nearest" });
@@ -161,4 +166,14 @@ export async function expectUsableSheet(page: Page, label: string) {
   if (unreachable.length) report("unreachable", unreachable);
   expect(unreachable, `${label}: controls that cannot be reached`).toEqual([]);
   return g;
+}
+
+/** Whether the browser itself reports a touch screen (iOS Safari does;
+ *  Playwright's Linux WebKit does not, even with `hasTouch`). */
+export function reportsTouch(page: Page) {
+  return page.evaluate(
+    () =>
+      matchMedia("(hover: none), (pointer: coarse), (any-pointer: coarse)")
+        .matches || navigator.maxTouchPoints > 0,
+  );
 }
