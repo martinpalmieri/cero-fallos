@@ -419,3 +419,31 @@ input:disabled,
 button[aria-disabled="true"] {
   cursor: not-allowed;
 }
+
+/* Mi carnet sheets and horizontal chip rows. On phones the tracker has a
+   fixed bottom navigation, so the page leaves room for it below the footer. */
+@media (max-width: 767px) {
+  body:has([data-mi-carnet-nav]) {
+    padding-bottom: calc(4rem + env(safe-area-inset-bottom));
+  }
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+@keyframes sheet-in {
+  from {
+    transform: translateY(24px);
+    opacity: 0;
+  }
+}
+.sheet-in {
+  animation: sheet-in 180ms ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sheet-in {
+    animation: none;
+  }
+}

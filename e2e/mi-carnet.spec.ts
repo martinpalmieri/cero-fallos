@@ -1,27 +1,41 @@
 import { test, expect, login, admin, requestCode, codeFor } from "./fixtures";
-import { save, expense, current } from "./tracker-helpers";
+import {
+  save,
+  expense,
+  current,
+  quick,
+  dialog,
+  isSave,
+} from "./tracker-helpers";
 import { emptyJourney, unknownDate } from "../lib/mi-carnet/schema";
 import { randomUUID } from "node:crypto";
 import { mkdir } from "node:fs/promises";
 import type { Page } from "@playwright/test";
 async function createJourney(page: Page) {
-  await test.step("Create an ongoing por-libre journey through UI", async () => {
+  await test.step("Create an ongoing por-libre journey through guided onboarding", async () => {
     await page.goto("/mi-carnet");
-    await page.getByRole("button", { name: "Empezar mi recorrido" }).click();
-    await page.locator("[name=mode]").selectOption("independent");
-    await page.locator("[name=municipality]").fill("Málaga sintética");
-    const response = page.waitForResponse(
-      (r) =>
-        new URL(r.url()).pathname === "/api/account/tracker" &&
-        r.request().method() === "POST",
-    );
+    await page.getByText("Estoy empezando", { exact: true }).click();
+    await page.getByRole("button", { name: "Continuar", exact: true }).click();
+    await page.getByText("Por libre", { exact: true }).click();
+    await page.getByRole("button", { name: "Continuar", exact: true }).click();
+    await page.getByRole("combobox", { name: /Municipio/ }).fill("velez-mal");
+    await page.getByRole("option", { name: /Vélez-Málaga/ }).click();
+    await page.getByRole("button", { name: "Continuar", exact: true }).click();
+    // Optional start date: left unknown.
+    await page.getByRole("button", { name: "Continuar", exact: true }).click();
+    const response = page.waitForResponse(isSave);
     await page
-      .getByRole("button", { name: "Crear recorrido", exact: true })
+      .getByRole("button", { name: "Crear mi recorrido", exact: true })
       .click();
     expect((await response).status()).toBe(200);
     await expect(
-      page.getByRole("button", { name: "Añadir gasto", exact: true }),
+      page.getByRole("region", { name: "Anotar rápido" }),
     ).toBeVisible();
+    const row = await current(page);
+    expect(row.document.mode).toBe("independent");
+    expect(row.document.municipality).toBe("Vélez-Málaga");
+    expect(row.document.province).toBe("Málaga");
+    expect(row.document.started).toEqual({ value: null, precision: "unknown" });
   });
 }
 const origin = "https://127.0.0.1:3443";
@@ -34,32 +48,58 @@ test("OTP and responsive tracker entry, totals and keyboard controls", async ({
   await createJourney(page);
   await test.step("Record pack, unknown-duration classes and refund", async () => {
     await expense(page, "450");
-    await page
-      .getByRole("button", { name: "Añadir práctica", exact: true })
+    await quick(page, "Clase");
+    await dialog(page)
+      .getByRole("button", { name: /Varias clases a la vez/ })
       .click();
-    await page.locator("[name=count]").fill("10");
-    await page.locator("[name=estimated]").check();
+    await dialog(page).getByLabel("¿Cuántas clases?").fill("10");
+    await dialog(page).getByText("No lo sé", { exact: true }).last().click();
+    // The pack is only suggested: leaving the question unanswered links nothing.
+    await expect(
+      dialog(page).getByRole("button", { name: "Sí, descontar del pack" }),
+    ).toBeVisible();
     await save(page);
     await expect(
-      page.getByText("Duración desconocida", { exact: true }),
+      page.getByText("Duración desconocida", { exact: true }).first(),
     ).toBeVisible();
     await expense(page, "50", true);
   });
   await test.step("Record failed and passed attempts without duplicate charges", async () => {
-    for (const result of ["fail", "pass"]) {
-      await page
-        .getByRole("button", { name: "Registrar examen", exact: true })
+    for (const result of ["No apto", "Apto"]) {
+      await quick(page, "Examen");
+      await dialog(page).getByText("Práctico", { exact: true }).click();
+      await dialog(page)
+        .getByText("Ya me he examinado", { exact: true })
         .click();
-      await page.locator("[name=kind]").selectOption("practical");
-      await page.locator("[name=status]").selectOption("completed");
-      await page.locator("[name=result]").selectOption(result);
+      await dialog(page).getByText(result, { exact: true }).click();
       await save(page);
     }
     const row = await current(page);
     expect(row.document.payments).toHaveLength(2);
     expect(row.document.exams).toHaveLength(2);
+    expect(row.document.exams.map((e: { result: string }) => e.result)).toEqual(
+      ["fail", "pass"],
+    );
     expect(row.document.lessons[0].count).toBe(10);
-    await expect(page.getByText(/400,00/).first()).toBeVisible();
+    expect(row.document.lessons[0].estimated).toBe(true);
+    expect(row.document.lessons[0].minutes_per_lesson).toBe(null);
+    expect(row.document.lessons[0].payment_id).toBe(null);
+    await expect(page.getByText(/^400\s?€$/).first()).toBeVisible();
+  });
+  await test.step("Sections live in ?vista= and Back returns to Resumen", async () => {
+    await page
+      .getByRole("navigation", { name: "Secciones de Mi carnet" })
+      .getByRole("button", { name: "Gastos", exact: true })
+      .locator("visible=true")
+      .first()
+      .click();
+    await expect(page).toHaveURL(/\?vista=gastos$/);
+    await page.reload();
+    await expect(
+      page.getByRole("heading", { name: "En qué te lo has gastado" }),
+    ).toBeVisible();
+    await page.goBack();
+    await expect(page).toHaveURL(/\/mi-carnet$/);
   });
   await test.step("Check responsive width, keyboard and safe dashboard screenshot", async () => {
     expect(
@@ -67,14 +107,19 @@ test("OTP and responsive tracker entry, totals and keyboard controls", async ({
         () => document.documentElement.scrollWidth <= window.innerWidth,
       ),
     ).toBe(true);
+    await page.goto("/mi-carnet");
     await page
-      .getByRole("button", { name: "Añadir gasto", exact: true })
+      .getByRole("region", { name: "Anotar rápido" })
+      .getByRole("button", { name: "Gasto", exact: true })
       .focus();
     await page.keyboard.press("Enter");
     await expect(
-      page.getByRole("heading", { name: "Gasto", exact: true }),
+      page.getByRole("heading", { name: "Añadir gasto", exact: true }),
     ).toBeVisible();
-    await page.getByRole("button", { name: "Cancelar", exact: true }).click();
+    // The amount is focused so it can be typed straight away.
+    await expect(dialog(page).getByLabel("¿Cuánto pagaste?")).toBeFocused();
+    await page.keyboard.press("Escape");
+    await expect(dialog(page)).toHaveCount(0);
     await mkdir("acceptance-artifacts", { recursive: true });
     await page.screenshot({
       path: `acceptance-artifacts/${info.project.name}-dashboard.png`,
@@ -99,30 +144,33 @@ test("Independent OTP sessions, concurrent edits and idempotent retry", async ({
     await login(laptop, account.email);
     await test.step("Open a stale edit on a separately authenticated device", async () => {
       await laptop.goto("/mi-carnet");
-      await laptop
-        .getByRole("button", { name: "Añadir gasto", exact: true })
-        .click();
-      await laptop.locator("[name=amount_cents]").fill("100");
-      await laptop.locator("[name=precision]").selectOption("exact");
+      await quick(laptop, "Gasto");
+      await dialog(laptop).getByLabel("¿Cuánto pagaste?").fill("100");
+      await dialog(laptop).getByText("Matrícula", { exact: true }).click();
       await expense(page, "450");
     });
     await test.step("Reject stale save and retain input until explicit reload", async () => {
-      const response = laptop.waitForResponse(
-        (r) =>
-          new URL(r.url()).pathname === "/api/account/tracker" &&
-          r.request().method() === "POST",
-      );
-      await laptop
+      const response = laptop.waitForResponse(isSave);
+      await dialog(laptop)
         .getByRole("button", { name: "Guardar", exact: true })
         .click();
       expect((await response).status()).toBe(409);
-      await expect(laptop.locator("[name=amount_cents]")).toHaveValue("100");
-      laptop.once("dialog", (d) => d.accept());
+      const reload = laptop.getByRole("button", {
+        name: "Cargar versión guardada",
+      });
+      await expect(reload).toBeVisible();
+      await laptop.getByRole("button", { name: "Seguir aquí" }).click();
+      await expect(
+        laptop.locator("dialog[open]").getByLabel("¿Cuánto pagaste?"),
+      ).toHaveValue("100");
+      await dialog(laptop)
+        .getByRole("button", { name: "Guardar", exact: true })
+        .click();
       await laptop
-        .getByRole("button", { name: "Recargar versión guardada" })
+        .getByRole("button", { name: "Cargar versión guardada" })
         .click();
       await expect(
-        laptop.getByRole("button", { name: "Añadir gasto", exact: true }),
+        laptop.getByRole("region", { name: "Anotar rápido" }),
       ).toBeVisible();
       expect((await current(laptop)).document.payments).toHaveLength(1);
     });
@@ -369,7 +417,7 @@ test("Anonymous isolation, logout and return preserve server state without priva
   await test.step("Exclude tracker from local storage and service-worker caches", async () => {
     expect(
       await page.evaluate(() =>
-        Object.values(localStorage).some((v) => v.includes("Málaga sintética")),
+        Object.values(localStorage).some((v) => v.includes("Vélez-Málaga")),
       ),
     ).toBe(false);
     expect(
@@ -394,6 +442,6 @@ test("Anonymous isolation, logout and return preserve server state without priva
   await test.step("Fresh OTP login restores only this account server history", async () => {
     await page.goto("/mi-carnet");
     expect((await current(page)).document.payments).toHaveLength(1);
-    await expect(page.getByText(/45,00/).first()).toBeVisible();
+    await expect(page.getByText(/^45\s?€$/).first()).toBeVisible();
   });
 });
