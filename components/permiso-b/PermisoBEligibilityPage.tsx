@@ -6,6 +6,7 @@ import { SeoBreadcrumbs } from "@/components/SeoBreadcrumbs";
 import { SeoTrackedLink } from "@/components/SeoTrackedLink";
 import { TrailerEligibilitySection } from "@/components/permiso-b/TrailerEligibilitySection";
 import { VehicleEligibilityTables } from "@/components/permiso-b/VehicleEligibilityTables";
+import { ExternalLink } from "@/components/ui/ExternalLink";
 import { getSeoRelatedLinks } from "@/lib/seo/internalLinks";
 import {
   CONTENT_VERIFIED_AT,
@@ -468,14 +469,12 @@ export function PermisoBEligibilityPage() {
             <ul className="flex flex-col gap-4">
               {SOURCES.map((source) => (
                 <li key={source.href} className="flex flex-col gap-1">
-                  <a
+                  <ExternalLink
                     href={source.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
                     className="font-semibold text-foreground underline decoration-primary decoration-2 underline-offset-4 hover:decoration-foreground"
                   >
                     {source.label}
-                  </a>
+                  </ExternalLink>
                   <span className="text-sm leading-relaxed text-muted-foreground">
                     {source.detail}
                   </span>

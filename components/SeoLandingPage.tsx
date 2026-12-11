@@ -2,6 +2,7 @@ import { GuideExamFacts } from "@/components/guide/GuideExamFacts";
 import { InternalLinksSection } from "@/components/InternalLinksSection";
 import { SeoBreadcrumbs } from "@/components/SeoBreadcrumbs";
 import { SeoTrackedLink } from "@/components/SeoTrackedLink";
+import { ExternalLink } from "@/components/ui/ExternalLink";
 import { getSeoRelatedLinks } from "@/lib/seo/internalLinks";
 import type { SeoPageConfig } from "@/lib/seo/permisoBPages";
 import { getTopicLabel, getTopics } from "@/lib/questions/topics";
@@ -221,13 +222,7 @@ export function SeoLandingPage({ config }: SeoLandingPageProps) {
               <ul>
                 {config.officialSources.map((source) => (
                   <li key={source.href}>
-                    <a
-                      href={source.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      {source.label}
-                    </a>
+                    <ExternalLink href={source.href}>{source.label}</ExternalLink>
                   </li>
                 ))}
               </ul>

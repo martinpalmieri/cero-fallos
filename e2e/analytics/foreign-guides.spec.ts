@@ -185,33 +185,27 @@ test.describe("foreign licence guides", () => {
     }
   });
 
-  test("official CTA click sends fixed ids only and keeps the official URL unchanged", async ({ page }) => {
+  test("official CTA opens a new tab and sends only the consented source ids", async ({ page }) => {
     const t = await interceptAnalytics(page);
-    // Never reach the real official site from tests.
-    const visited: string[] = [];
-    await page.context().route(/^https:\/\/[a-z0-9.-]+\.(gob\.es|dgt\.es|gov\.ua)\//, async (route) => {
-      visited.push(route.request().url());
-      await route.fulfill({ status: 200, contentType: "text/html", body: "<!doctype html><title>stub</title>" });
-    });
     await page.goto("/carnet-extranjero/cita-canje");
     await waitForEvents(page, t, (x) => x.named("seo_landing_viewed").length === 1);
-    const cta = page.getByRole("link", { name: "Portal de citas" }).first();
+    const cta = page.getByRole("link", { name: /Portal de citas.*se abre en una pestaña nueva/ }).first();
     const href = await cta.getAttribute("href");
+    if (!href) throw new Error("Missing official procedure URL");
     expect(href).not.toContain("?");
-    // The page's own click handler runs first (React listens at the root);
-    // this window listener then cancels the navigation so the page stays to
-    // observe delivery. Real unload beacons are best-effort in every browser
-    // (see analytics.spec.ts), so the SDK's pagehide flush is fired explicitly.
-    await page.evaluate(() =>
-      window.addEventListener("click", (event) => {
-        const link = (event.target as Element | null)?.closest?.("a");
-        if (link && link.getAttribute("href") === link.href && /^https:/.test(link.href)) event.preventDefault();
-      }),
-    );
+    // Intercept the popup's first request before it reaches the official site.
+    await page.context().route(href, async (route) => {
+      expect(route.request().headers().referer).toBeUndefined();
+      await route.fulfill({ status: 200, contentType: "text/html", body: "<!doctype html><title>stub</title>" });
+    });
+    const opened = page.context().waitForEvent("page");
     await cta.click();
+    const popup = await opened;
+    await expect(popup).toHaveURL(href);
+    await expect(popup).toHaveTitle("stub");
+    expect(await popup.evaluate(() => window.opener === null)).toBe(true);
+    await popup.close();
     await expect(page).toHaveURL(/\/carnet-extranjero\/cita-canje$/);
-    expect(await cta.getAttribute("href"), "destination unchanged by the click").toBe(href);
-    await page.evaluate(() => window.dispatchEvent(new Event("pagehide")));
     await waitForEvents(page, t, (x) => x.named("foreign_guide_official_link_clicked").length === 1, 15_000);
     const props = t.props("foreign_guide_official_link_clicked")[0];
     expect(props).toEqual(
@@ -221,6 +215,6 @@ test.describe("foreign licence guides", () => {
       (k) => !["guide_id", "locale", "source_id", ...BASE_KEYS].includes(k),
     );
     expect(extra).toEqual([]);
-    expect(JSON.stringify(props)).not.toContain(String(href));
+    expect(JSON.stringify(props)).not.toContain(href);
   });
 });
