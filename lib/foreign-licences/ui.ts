@@ -76,7 +76,7 @@ export const GUIDE_UI: Record<GuideLocale, GuideUiStrings> = {
     sourceSingular: "المصدر",
     sourcePlural: "المصادر",
     breadcrumbLabel: "مسار التنقل",
-    openGraphLocale: "ar_AR",
+    openGraphLocale: "ar_MA",
   },
 };
 
@@ -91,12 +91,12 @@ export const GUIDE_DIR: Record<GuideLocale, "ltr" | "rtl"> = {
 export const HUB_STATUS_LABELS: Record<"es" | "en", Record<Exclude<ExchangeStatus, "general">, string>> = {
   es: {
     eu: "Válido mientras esté en vigor",
-    agreement: "Canje sin examen",
+    agreement: "Permiso B: canje sin examen",
     suspended: "Canje suspendido",
   },
   en: {
     eu: "Recognised while valid",
-    agreement: "Exchange without a test",
+    agreement: "Category B: exchange without a test",
     suspended: "Exchange suspended",
   },
 };

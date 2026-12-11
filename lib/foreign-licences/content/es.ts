@@ -121,7 +121,7 @@ export const ES_EDITIONS: Record<GuideId, GuideEdition> = {
       {
         kind: "p",
         text: [
-          "El canje permite obtener un permiso español equivalente cuando existe una vía de intercambio aplicable a tu caso. Para coche y moto, los convenios ordinarios suelen permitir hacerlo sin un nuevo examen. Comprueba los requisitos de tu país: no todos los permisos extranjeros pueden canjearse.",
+          "El canje permite obtener un permiso español equivalente cuando existe una vía de intercambio aplicable a tu caso. Para el permiso de coche (B), los convenios ordinarios suelen permitir hacerlo sin un nuevo examen. Comprueba los requisitos de tu país: no todos los permisos extranjeros pueden canjearse.",
         ],
       },
     ],
@@ -213,7 +213,7 @@ export const ES_EDITIONS: Record<GuideId, GuideEdition> = {
     title: "Carnet de conducir ucraniano en España: protección temporal y canje",
     shortLabel: "Ucrania",
     description:
-      "Con protección temporal puedes conducir con tu permiso ucraniano mientras esa protección se aplique a tu caso. Cómo es el canje por un carnet español.",
+      "Si tu permiso ucraniano está reconocido como válido y tienes protección temporal, puedes usarlo mientras esa protección se aplique a tu caso. Cuándo y cómo canjearlo.",
     answer: [
       {
         kind: "p",
@@ -280,7 +280,7 @@ export const ES_EDITIONS: Record<GuideId, GuideEdition> = {
     title: "Canjear el carnet de conducir marroquí en España",
     shortLabel: "Marruecos",
     description:
-      "Existe convenio de canje con Marruecos: el permiso de coche se canjea sin examen tras la verificación previa del permiso por Marruecos. Pasos, documentos y tasa.",
+      "Existe convenio de canje con Marruecos: si tu permiso cumple los requisitos, puedes canjearlo por el permiso B sin examen, tras la verificación previa de Marruecos.",
     answer: [
       {
         kind: "p",
@@ -432,7 +432,7 @@ export const ES_EDITIONS: Record<GuideId, GuideEdition> = {
     title: "Carnet de conducir británico en España: validez y canje",
     shortLabel: "Reino Unido",
     description:
-      "Con el acuerdo de 2023, los residentes pueden canjear el permiso británico sin examen. Código de comprobación DVLA o DVA y permisos caducados.",
+      "Con el acuerdo de 2023, los residentes que cumplan los requisitos pueden canjear el permiso británico sin examen. Código de comprobación DVLA o DVA y permisos caducados.",
     answer: [
       {
         kind: "p",

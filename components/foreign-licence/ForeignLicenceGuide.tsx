@@ -170,7 +170,9 @@ function OfficialSources({ edition }: { edition: GuideEdition }) {
 /**
  * Shared layout for every foreign licence guide in every language. Server
  * rendered, no client JavaScript. The page language and direction are set
- * on <main>: the root layout, header and footer stay Spanish.
+ * on <main>: the root layout, header and footer stay Spanish (header and
+ * footer carry lang="es"). <html lang> remains "es"; see
+ * docs/foreign-licence-guides.md, "Future accessibility work".
  */
 export function ForeignLicenceGuide({
   guide,

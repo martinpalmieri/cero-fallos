@@ -119,7 +119,7 @@ export const EN_EDITIONS: Record<GuideId, GuideEdition> = {
       {
         kind: "p",
         text: [
-          "An exchange gives you an equivalent Spanish licence when an applicable exchange route exists and you meet its conditions. Ordinary agreements usually allow car and motorcycle exchanges without another driving test. Check the rules for the issuing country: not every foreign licence is exchangeable.",
+          "An exchange gives you an equivalent Spanish licence when an applicable exchange route exists and you meet its conditions. Ordinary agreements usually allow a car licence (category B) to be exchanged without another driving test. Check the rules for the issuing country: not every foreign licence is exchangeable.",
         ],
       },
     ],
@@ -211,7 +211,7 @@ export const EN_EDITIONS: Record<GuideId, GuideEdition> = {
     title: "Ukrainian driving licence in Spain: temporary protection and exchange",
     shortLabel: "Ukraine",
     description:
-      "With temporary protection, a Ukrainian licence can be used while that protection applies to you. How exchanging it for a Spanish licence works.",
+      "If your Ukrainian licence is recognised as valid and you have temporary protection, it can be used while that protection applies to you. When and how to exchange it.",
     answer: [
       {
         kind: "p",
@@ -278,7 +278,7 @@ export const EN_EDITIONS: Record<GuideId, GuideEdition> = {
     title: "Exchanging a Moroccan driving licence in Spain",
     shortLabel: "Morocco",
     description:
-      "Spain and Morocco have an exchange agreement: a car licence is exchanged without a test after Morocco verifies it. Steps, documents and fee.",
+      "Spain and Morocco have an exchange agreement: if your licence meets the requirements, it can be exchanged for a category B licence without a test, after Morocco verifies it.",
     answer: [
       {
         kind: "p",
@@ -316,7 +316,7 @@ export const EN_EDITIONS: Record<GuideId, GuideEdition> = {
     title: "Exchanging an Argentine driving licence in Spain",
     shortLabel: "Argentina",
     description:
-      "An Argentine licence can be exchanged without a test if you meet the agreement's conditions. You need the apostilled certificate of validity, authenticity and seniority.",
+      "An Argentine licence can be exchanged without a test if you meet the agreement's conditions. You need the apostilled certificate of validity, authenticity and driving licence history.",
     answer: [
       {
         kind: "p",

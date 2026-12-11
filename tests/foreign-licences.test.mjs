@@ -149,3 +149,14 @@ test("rendered pages never show internal source ids and always show sources and 
     assert.equal((html.match(/<h1/g) ?? []).length, 1, "one H1");
   }
 });
+
+test("category B scope, hub labels and Arabic Open Graph locale", async () => {
+  const { HUB_STATUS_LABELS } = await import("../lib/foreign-licences/ui.ts");
+  assert.equal(HUB_STATUS_LABELS.es.agreement, "Permiso B: canje sin examen");
+  assert.equal(HUB_STATUS_LABELS.en.agreement, "Category B: exchange without a test");
+  assert.equal(buildGuideMetadata("morocco", "ar").openGraph.locale, "ar_MA");
+  for (const locale of ["es", "en"]) {
+    assert.doesNotMatch(editionPlainText(requireEdition("exchange", locale)), /\bmoto|motorcycle/i);
+  }
+  assert.doesNotMatch(requireEdition("argentina", "en").description, /seniority/);
+});
