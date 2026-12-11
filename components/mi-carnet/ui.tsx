@@ -4,6 +4,7 @@ import { buttonClass } from "@/lib/ui/buttonClasses";
 import type { EvidenceDate } from "@/lib/mi-carnet/schema";
 import { Icon } from "./icons";
 import { addDays, fmtDate } from "@/lib/mi-carnet/format";
+import { parseEuroInput } from "@/lib/mi-carnet/amount";
 import {
   isKnownMunicipality,
   isKnownProvince,
@@ -25,24 +26,111 @@ export const input =
 const focus =
   "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground";
 
-/* ───────────────────────── Modal primitives ───────────────────────── */
+/* ───────────────────────── Modal primitives ─────────────────────────
+
+   Why the sheets are built this way (production iPhone bug, feedback #008):
+
+   1. The <dialog> used to be the panel itself: `height: fit-content` (UA
+      default) wrapping a column flexbox whose body was `flex: 1 1 0%`. Safari
+      sizes such a container from the children's *flex basis*, i.e. 0, so the
+      sheet collapsed to its header and footer. Now the <dialog> is a
+      transparent frame with an explicit height, and the panel inside is sized
+      by its content (`flex: 0 1 auto`) and capped by that frame, so short
+      sheets fit their content and long ones scroll inside the body.
+   2. iOS keeps `position: fixed` attached to the layout viewport, which does
+      not shrink for the on-screen keyboard. On phones and touch tablets the frame follows
+      `window.visualViewport` (offset and height), so the panel, its fields
+      and the Guardar/Cancelar footer always sit above the keyboard, and
+      everything returns to full height when the keyboard closes.
+   3. The page behind a modal does not scroll (`html.modal-open`, counted so
+      nested dialogs release it only when the last one closes).
+   4. Touch devices never get automatic focus in a text field: a sheet that
+      opened the keyboard by itself hid the form it belonged to. */
+
+const touchOnly = () =>
+  typeof window !== "undefined" &&
+  window.matchMedia?.("(hover: none), (pointer: coarse)").matches;
+
+let openModals = 0;
+function lockPage() {
+  openModals += 1;
+  document.documentElement.classList.add("modal-open");
+}
+function unlockPage() {
+  openModals = Math.max(0, openModals - 1);
+  if (openModals === 0) document.documentElement.classList.remove("modal-open");
+}
+
+/** Keeps a full-screen modal frame inside the visible part of the screen. */
+function followVisualViewport(d: HTMLDialogElement) {
+  const vv = window.visualViewport;
+  if (!vv) return () => {};
+  // Phones and touch tablets get an on-screen keyboard; desktop pinch-zoom
+  // also moves the visual viewport, and there the dialog stays as it was.
+  const phone = window.matchMedia("(max-width: 639px)");
+  const touch = window.matchMedia("(hover: none), (pointer: coarse)");
+  let frame = 0;
+  const apply = () => {
+    frame = 0;
+    if (!phone.matches && !touch.matches) {
+      d.style.removeProperty("top");
+      d.style.removeProperty("height");
+      return;
+    }
+    d.style.top = `${Math.max(0, vv.offsetTop)}px`;
+    d.style.height = `${vv.height}px`;
+    // Keep the focused field in view once the keyboard has resized things.
+    const active = document.activeElement;
+    if (
+      active instanceof HTMLElement &&
+      d.contains(active) &&
+      active.matches("input, textarea, select, [contenteditable]")
+    )
+      active.scrollIntoView({ block: "nearest" });
+  };
+  const schedule = () => {
+    if (!frame) frame = requestAnimationFrame(apply);
+  };
+  apply();
+  vv.addEventListener("resize", schedule);
+  vv.addEventListener("scroll", schedule);
+  phone.addEventListener("change", schedule);
+  touch.addEventListener("change", schedule);
+  return () => {
+    if (frame) cancelAnimationFrame(frame);
+    vv.removeEventListener("resize", schedule);
+    vv.removeEventListener("scroll", schedule);
+    phone.removeEventListener("change", schedule);
+    touch.removeEventListener("change", schedule);
+    d.style.removeProperty("top");
+    d.style.removeProperty("height");
+  };
+}
 
 function useModal(open: boolean, onCancel: () => void) {
   const ref = useRef<HTMLDialogElement>(null);
   const opener = useRef<Element | null>(null);
   useEffect(() => {
     const d = ref.current;
-    if (!d) return;
-    if (open && !d.open) {
+    if (!d || !open) return;
+    if (!d.open) {
       opener.current = document.activeElement;
       d.showModal();
-      // Fast entry: forms can mark their first field to receive focus once the dialog is open.
-      d.querySelector<HTMLElement>("[data-autofocus]")?.focus();
-    } else if (!open && d.open) {
-      d.close();
-      if (opener.current instanceof HTMLElement && opener.current.isConnected)
-        opener.current.focus();
+      // Fast entry on desktop: forms can mark their first field to receive
+      // focus. On touch screens that would open the keyboard over the form,
+      // so focus stays on the dialog's first control (the close button).
+      const first = d.querySelector<HTMLElement>("[data-autofocus]");
+      if (first && !touchOnly()) first.focus();
     }
+    lockPage();
+    const stop = followVisualViewport(d);
+    return () => {
+      stop();
+      unlockPage();
+      if (d.open) d.close();
+      if (opener.current instanceof HTMLElement && opener.current.isConnected)
+        opener.current.focus({ preventScroll: true });
+    };
   }, [open]);
   useEffect(() => {
     const d = ref.current;
@@ -56,6 +144,10 @@ function useModal(open: boolean, onCancel: () => void) {
   }, [onCancel]);
   return ref;
 }
+
+/** Full-viewport transparent frame shared by sheets and confirmations. */
+const frame =
+  "m-0 h-dvh max-h-none w-full max-w-none overflow-hidden border-0 bg-transparent p-0 text-foreground [&:not([open])]:hidden open:flex";
 
 /** Bottom sheet on phones, centred panel from 640px. */
 export function Sheet({
@@ -81,11 +173,15 @@ export function Sheet({
     <dialog
       ref={ref}
       aria-labelledby={id}
-      className={`sheet-in mx-0 mb-0 mt-auto flex max-h-[92dvh] w-full max-w-none flex-col overflow-hidden rounded-t-[1.5rem] bg-surface p-0 text-foreground shadow-raised backdrop:bg-[#111314]/45 open:flex sm:m-auto sm:max-h-[86vh] sm:rounded-card ${wide ? "sm:max-w-2xl" : "sm:max-w-xl"} [&:not([open])]:hidden`}
+      data-sheet
+      className={`${frame} flex-col justify-end pt-[max(1rem,env(safe-area-inset-top))] backdrop:bg-[#111314]/45 sm:items-center sm:justify-center sm:px-6 sm:py-0`}
     >
       {open && (
-        <>
-          <header className="flex items-center gap-2 border-b border-border px-2 py-2 sm:px-3">
+        <div
+          data-sheet-panel
+          className={`sheet-in flex max-h-full min-h-0 w-full sm:max-h-[86%] flex-[0_1_auto] flex-col overflow-hidden rounded-t-[1.5rem] bg-surface shadow-raised sm:rounded-card ${wide ? "sm:max-w-2xl" : "sm:max-w-xl"}`}
+        >
+          <header className="flex shrink-0 items-center gap-2 border-b border-border px-2 py-2 sm:px-3">
             {back ? (
               <button
                 type="button"
@@ -110,15 +206,18 @@ export function Sheet({
               <Icon name="x" />
             </button>
           </header>
-          <div className="min-h-0 flex-1 overflow-y-auto px-4 py-5 sm:px-6">
+          <div
+            data-sheet-body
+            className={`min-h-0 flex-[0_1_auto] overflow-y-auto overscroll-contain px-4 py-5 sm:px-6 ${footer ? "" : "pb-[max(1.25rem,env(safe-area-inset-bottom))]"}`}
+          >
             {children}
           </div>
           {footer && (
-            <footer className="border-t border-border bg-surface px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:px-6">
+            <footer className="shrink-0 border-t border-border bg-surface px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:px-6 sm:pb-3">
               {footer}
             </footer>
           )}
-        </>
+        </div>
       )}
     </dialog>
   );
@@ -152,10 +251,10 @@ export function ConfirmDialog({
       role="alertdialog"
       aria-labelledby={t}
       aria-describedby={d}
-      className="sheet-in m-auto w-[min(92vw,28rem)] rounded-card bg-surface p-0 text-foreground shadow-raised backdrop:bg-[#111314]/50 [&:not([open])]:hidden"
+      className={`${frame} items-center justify-center p-4 backdrop:bg-[#111314]/50`}
     >
       {spec && (
-        <div className="p-6">
+        <div className="sheet-in max-h-full w-[min(92vw,28rem)] overflow-y-auto overscroll-contain rounded-card bg-surface p-6 shadow-raised">
           <h2 id={t} className="text-xl font-bold leading-tight">
             {spec.title}
           </h2>
@@ -416,13 +515,20 @@ export function MoneyField({
           minimumFractionDigits: cents % 100 ? 2 : 0,
         }),
   );
+  // Text that cannot be read as one amount ("1,250") gets a precise message,
+  // which takes precedence over the form's generic "write the amount".
+  const unreadable =
+    !unknown && parseEuroInput(text).status === "invalid"
+      ? "No entendemos ese importe. Usa coma o punto solo para los céntimos, por ejemplo 12,50."
+      : undefined;
+  const shown = unreadable ?? error;
   return (
     <div className="space-y-2">
       <label htmlFor={id} className="block font-semibold">
         {label}
       </label>
       <div
-        className={`flex items-baseline gap-2 rounded-control border bg-surface px-4 py-2 ${error ? "border-danger" : "border-border-strong"} ${unknown ? "opacity-50" : ""} focus-within:outline focus-within:outline-2 focus-within:outline-offset-2`}
+        className={`flex items-baseline gap-2 rounded-control border bg-surface px-4 py-2 ${shown ? "border-danger" : "border-border-strong"} ${unknown ? "opacity-50" : ""} focus-within:outline focus-within:outline-2 focus-within:outline-offset-2`}
       >
         <input
           id={id}
@@ -432,15 +538,14 @@ export function MoneyField({
           placeholder="0"
           disabled={unknown}
           value={unknown ? "" : text}
-          aria-invalid={!!error}
-          aria-describedby={error ? `${id}-error` : undefined}
+          aria-invalid={!!shown}
+          aria-describedby={shown ? `${id}-error` : undefined}
           onChange={(e) => {
-            const raw = e.target.value.replace(/[^\d.,]/g, "");
+            const raw = e.target.value.replace(/[^\d.,\s]/g, "");
             setText(raw);
-            const n = Number(raw.replace(/\./g, "").replace(",", "."));
+            const parsed = parseEuroInput(raw);
             onChange({
-              cents:
-                raw === "" || !Number.isFinite(n) ? null : Math.round(n * 100),
+              cents: parsed.status === "ok" ? parsed.cents : null,
               unknown,
               approx,
             });
@@ -449,13 +554,14 @@ export function MoneyField({
         />
         <span className="text-2xl font-bold text-muted-foreground">€</span>
       </div>
-      {error && (
+      {shown && (
         <p
           id={`${id}-error`}
+          role={unreadable ? "status" : undefined}
           className="flex items-start gap-1.5 text-sm font-semibold text-danger"
         >
           <Icon name="alert" className="mt-0.5 h-4 w-4" />
-          {error}
+          {shown}
         </p>
       )}
       <div className="flex flex-wrap gap-x-6">

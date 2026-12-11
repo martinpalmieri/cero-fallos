@@ -427,6 +427,12 @@ button[aria-disabled="true"] {
     padding-bottom: calc(4rem + env(safe-area-inset-bottom));
   }
 }
+/* While a Mi carnet sheet or confirmation is open the page behind it stays
+   put (iOS otherwise scrolls the page under the sheet). */
+html.modal-open {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
