@@ -17,15 +17,21 @@ const { GUIDE_IDS } = await import("../lib/foreign-licences/types.ts");
 
 const render = (guide, locale) => renderToStaticMarkup(createElement(ForeignLicenceGuide, { guide, locale }));
 
-test("route manifest has 24 unique pages: ES and EN for all, UK and AR only where specified", () => {
+test("route manifest has 42 unique pages: ES and EN for all, UK and AR only where specified", () => {
   const routes = allGuideRoutes();
-  assert.equal(routes.length, 24);
-  assert.equal(new Set(routes.map((r) => r.path)).size, 24);
+  assert.equal(routes.length, 42);
+  assert.equal(new Set(routes.map((r) => r.path)).size, 42);
   for (const id of GUIDE_IDS) {
     assert.ok(GUIDE_ROUTES[id].es.startsWith("/carnet-extranjero"));
     assert.ok(GUIDE_ROUTES[id].en.startsWith("/en/foreign-driving-licence"));
   }
-  assert.deepEqual(routes.filter((r) => r.locale === "uk").map((r) => r.guide), ["ukraine"]);
+  assert.deepEqual(routes.filter((r) => r.locale === "uk").map((r) => r.guide), [
+    "ukraine",
+    "exchange-appointment",
+    "ukraine-verification",
+    "provisional-licence",
+    "exchange-status",
+  ]);
   assert.deepEqual(routes.filter((r) => r.locale === "ar").map((r) => r.guide), ["morocco"]);
   for (const route of routes) assert.match(route.path, /^\/[a-z0-9/-]+$/, "ASCII lowercase paths only");
 });

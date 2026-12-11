@@ -293,3 +293,17 @@ Review follow-up (same day):
 
 **Manual actions:** none required for safety; collection remains off until the owner sets `ANALYTICS_PRODUCTION_COLLECTION=approved`.
 
+## Foreign licence guides Wave 2 — 2026-12-11
+
+**Checked areas:** analytics payloads (two new tool ids, one new event), client bundle (two small client tools and a CTA link), static Open Graph image route, vendored font assets, outbound links. No API route, Supabase, auth, env handling, rollout flag, dependency or production analytics gate change.
+
+**What changed:** `TOOL_IDS` gains `exchange_document_checklist` and `exchange_cost_calculator`; new `foreign_guide_official_link_clicked` with three enum properties (`guide_id`, `locale`, `source_id`), all validated by the registry allowlist at runtime. Tools keep state in memory only: no storage, upload, network call or personal field. Amounts, checkbox labels, counts and URLs are never sent. Official links are plain `<a>` elements with unchanged URLs; no iframe and no data passed in links. `/og/foreign-licence/[locale]/[guide]` is prerendered (`force-static`, `dynamicParams = false`), takes no user input and returns 404 for anything else.
+
+**Findings:**
+- Low (accepted): Open Graph fonts (Inter, IBM Plex Sans Arabic, OFL) are committed as binary assets in `lib/og/fonts` (about 380 KB, server-side only, not shipped to browsers). Copyright notices and the full SIL OFL 1.1 text are in `lib/og/fonts/OFL.txt`; provenance in that folder's README.
+- Low (fixed after owner review): the privacy notice did not mention use of the guide tools or clicks on official links. `/privacidad#analitica` now names both and states that entered amounts and checklist choices are not sent; `CONSENT_POLICY_VERSION` unchanged (see [analytics-consent.md](analytics-consent.md)).
+
+**Verification:** `tests/foreign-licences-wave2.test.mjs` (allowlists drop injected properties, payload contents), browser tests in `e2e/analytics/foreign-guides.spec.ts` (consent accepted, none, withdrawn, GPC, DNT, no retroactive events, one start/completion per attempt, no amounts or URLs in payloads), `pnpm security:audit`.
+
+**Manual actions:** none.
+

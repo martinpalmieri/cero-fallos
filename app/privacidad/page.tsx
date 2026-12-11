@@ -106,11 +106,16 @@ export default function PrivacyPage() {
           visitas (dominio de origen y etiquetas de campaña), qué modos de
           estudio y temas se usan, cuántas preguntas se responden, resultados
           y si se completan o abandonan los tests, si se comparte un resultado
-          o se instala la app, el tipo de dispositivo, el sistema operativo,
+          o se instala la app, si se empiezan y terminan las herramientas
+          públicas de las guías (como la lista de documentos o la calculadora
+          de costes), los clics en los enlaces a trámites oficiales (qué guía y
+          qué enlace, no la dirección completa), el tipo de dispositivo, el sistema operativo,
           el navegador y su idioma, el tamaño de la pantalla y de la ventana,
           la zona horaria y la versión de la web. No enviamos tu correo, tu cuenta, el texto de tus
           respuestas, textos libres, parámetros de las direcciones ni las
-          páginas de Mi carnet y de tu cuenta.
+          páginas de Mi carnet y de tu cuenta. Tampoco enviamos los importes
+          que escribes en las calculadoras ni qué casillas marcas en las
+          listas.
         </p>
         <p>
           Herramientas: PostHog (PostHog Inc., datos almacenados en su nube de

@@ -102,7 +102,71 @@ export const RECOMMENDATION_TYPES = [
   "daily_secondary",
   "weak_topic",
 ] as const;
-export const TOOL_IDS = ["trailer_eligibility"] as const;
+export const TOOL_IDS = [
+  "trailer_eligibility",
+  "exchange_document_checklist",
+  "exchange_cost_calculator",
+] as const;
+export type ToolId = (typeof TOOL_IDS)[number];
+
+/**
+ * Foreign licence guides (public editorial pages). Guide ids, page locales
+ * and official source ids are fixed lists; see lib/foreign-licences/types.ts,
+ * which a unit test keeps in step with these.
+ */
+export const FOREIGN_GUIDE_IDS = [
+  "hub",
+  "exchange",
+  "eu",
+  "no-agreement",
+  "ukraine",
+  "morocco",
+  "argentina",
+  "colombia",
+  "peru",
+  "united-kingdom",
+  "venezuela",
+  "exchange-appointment",
+  "ukraine-verification",
+  "exchange-documents",
+  "exchange-cost",
+  "medical-examination",
+  "provisional-licence",
+  "exchange-status",
+] as const;
+export const FOREIGN_GUIDE_LOCALES = ["es", "en", "uk", "ar"] as const;
+export const FOREIGN_GUIDE_SOURCE_IDS = [
+  "RGC",
+  "DGT-VALID",
+  "DGT-LIST",
+  "DGT-SEDE",
+  "DGT-ARPE",
+  "DGT-MACO",
+  "DGT-DIGITAL",
+  "DGT-UA",
+  "EU-UA",
+  "EU-UA-END",
+  "DGT-GB",
+  "BOE-GB",
+  "GOV-GB",
+  "GB-CODE",
+  "NI-CODE",
+  "BOE-VE",
+  "DGT-EU",
+  "EU-RECOGNITION",
+  "DGT-NEW",
+  "DGT-UA-CURRENT",
+  "DGT-APPOINT",
+  "DGT-MED",
+  "DGT-MED-90",
+  "DGT-MED-REPORT",
+  "DGT-TRACK",
+  "DGT-TRACK-INFO",
+  "UA-VERIFY",
+  "UA-ACCOUNT",
+  "UA-CONFIRM",
+  "UA-UPDATE",
+] as const;
 export const ABANDON_REASONS = ["exit", "restart"] as const;
 export const FINISH_REASONS = ["submitted", "timeout"] as const;
 export const SEO_PAGE_TYPES = ["topic", "question", "guide", "data"] as const;
@@ -527,6 +591,17 @@ export const EVENT_REGISTRY = {
   tool_completed: {
     props: { tool_id: oneOf(TOOL_IDS), tool_attempt_id: opaqueId, duration_seconds: seconds },
     required: ["tool_id", "tool_attempt_id", "duration_seconds"],
+    v2: true,
+  },
+  // Click on a guide's primary or secondary official CTA (not citations).
+  // A click, not a completed procedure. No URL, query or user detail.
+  foreign_guide_official_link_clicked: {
+    props: {
+      guide_id: oneOf(FOREIGN_GUIDE_IDS),
+      locale: oneOf(FOREIGN_GUIDE_LOCALES),
+      source_id: oneOf(FOREIGN_GUIDE_SOURCE_IDS),
+    },
+    required: ["guide_id", "locale", "source_id"],
     v2: true,
   },
 

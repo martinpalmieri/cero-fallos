@@ -2,7 +2,7 @@ import Link from "next/link";
 import { EXCHANGE_STATUS } from "@/lib/foreign-licences/facts";
 import { requireEdition } from "@/lib/foreign-licences/registry";
 import { guideLocales, guidePath } from "@/lib/foreign-licences/routes";
-import type { GuideId } from "@/lib/foreign-licences/types";
+import { PRACTICAL_GUIDE_IDS, type GuideId } from "@/lib/foreign-licences/types";
 import { GUIDE_DIR, GUIDE_UI, HUB_HEADINGS, HUB_STATUS_LABELS } from "@/lib/foreign-licences/ui";
 import { cardClass, interactiveCardClass } from "@/lib/ui/layout";
 
@@ -63,6 +63,16 @@ export function GuideCountryPicker({ locale }: { locale: "es" | "en" }) {
         </h2>
         <ul className="grid grid-cols-1 gap-3 min-[400px]:grid-cols-2 sm:grid-cols-3">
           {COUNTRIES.map((guide) => (
+            <GuideCard key={guide} guide={guide} locale={locale} />
+          ))}
+        </ul>
+      </section>
+      <section aria-labelledby="guias-practicas" className="flex flex-col gap-3">
+        <h2 id="guias-practicas" className="font-heading text-xl font-extrabold text-foreground sm:text-2xl">
+          {headings.practical}
+        </h2>
+        <ul className="grid grid-cols-1 gap-3 min-[400px]:grid-cols-2 sm:grid-cols-3">
+          {PRACTICAL_GUIDE_IDS.map((guide) => (
             <GuideCard key={guide} guide={guide} locale={locale} />
           ))}
         </ul>

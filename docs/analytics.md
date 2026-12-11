@@ -150,10 +150,34 @@ A tracked control (home CTA, study mode card, topic card, SEO CTA, header/mobile
 | `study_mode_selected` | Study mode cards on home. | `study_mode`, `entry_point`. |
 | `topic_selected` | Topic cards on home and `/temas`. | `topic`, `entry_point`. |
 | `study_recommendation_clicked` | Daily/weak-topic recommendations on home. | `recommendation_type`, `target`. |
-| `tool_started` | First interaction with the trailer calculator in a tool attempt. | `tool_id`, `entry_point`, `tool_attempt_id`. |
-| `tool_completed` | A valid result stays on screen for 1.5 s; once per tool attempt. Reset starts a new attempt. Input values are never sent. | `tool_id`, `tool_attempt_id`, `duration_seconds`. |
+| `tool_started` | First interaction with a tool in a tool attempt. Trailer calculator: first interaction (entry point resolved from navigation). Foreign-licence checklist and cost calculator: first edit **with consent**; `entry_point` is always `seo` (both tools exist only on public guides). | `tool_id`, `entry_point`, `tool_attempt_id`. |
+| `tool_completed` | A valid result stays on screen for 1.5 s; once per tool attempt. Reset starts a new attempt. Input values are never sent. Checklist: all six common items checked for 1.5 s (copy does not count). Cost calculator: a valid total visible for 1.5 s (blank or invalid medical amount never completes). Means a UI action, not a completed administrative procedure. | `tool_id`, `tool_attempt_id`, `duration_seconds`. |
+| `foreign_guide_official_link_clicked` | Primary or secondary official CTA on a foreign licence guide (not citations, not the source list). A click, not a completed application. | `guide_id`, `locale`, `source_id` (fixed enums). |
 | `seo_cta_clicked` | SEO CTA; `page`/`target` are route labels (`/test-senales`, never query strings). Sets entry `seo` for the destination. | `page`, `target`, `position`. |
 | `seo_landing_viewed`, `seo_to_full_test_clicked`, `seo_to_topic_practice_clicked`, `seo_mini_test_completed` | Unchanged. | `page_type`, `slug`, `topic`. |
+
+### Foreign licence guides (`/carnet-extranjero`, `/en/foreign-driving-licence`, `/uk/inozemne-vodiiske-posvidchennia`, `/ar/foreign-driving-licence`)
+
+All 42 editions mount `TrackSeoLanding` with `page_type: "guide"` and
+`slug: "<guide id>-<locale>"` (e.g. `exchange-cost-en`, `ukraine-uk`,
+`morocco-ar`). The guide id is the content id in
+`lib/foreign-licences/types.ts`, not the URL slug, so the same guide groups
+across languages. It is editorial context, never a statement about the
+visitor's nationality or status. One event per mount, consent-gated like
+every other event; a visit before consent is not replayed on acceptance.
+
+- The Spanish practice CTA (Venezuela, no-agreement) uses `SeoTrackedLink`:
+  `seo_cta_clicked` with `page` = the guide's public path, `target` =
+  `/practice`, `position` = `hero`, and the existing `seo` entry attribution.
+- Official CTAs send `foreign_guide_official_link_clicked`. The DGT/MVS URL is
+  never changed and never sent.
+- Language switches and related-guide links rely on `$pageview` only.
+- `ukraine-verification` gets nothing beyond the landing view and its CTA
+  click.
+- Tool events never carry checkbox ids, counts, amounts, totals or clipboard
+  contents. Tool attempts are in-memory only; an attempt from an earlier
+  consent period is discarded on the next edit (no retroactive start or
+  completion), and route changes unmount the tool and its timer.
 
 ## 7. Sharing and challenges
 
@@ -254,8 +278,9 @@ Privacy classification: all events are **anonymous product telemetry** (no perso
 | `study_mode_selected` | yes | **study_mode**, **entry_point** |
 | `topic_selected` | yes | **topic**, **entry_point** |
 | `study_recommendation_clicked` | yes | **recommendation_type** `daily_primary`\|`daily_secondary`\|`weak_topic`, **target** route |
-| `tool_started` | yes | **tool_id** `trailer_eligibility`, **entry_point**, **tool_attempt_id** uuid |
+| `tool_started` | yes | **tool_id** `trailer_eligibility`\|`exchange_document_checklist`\|`exchange_cost_calculator`, **entry_point**, **tool_attempt_id** uuid |
 | `tool_completed` | yes | **tool_id**, **tool_attempt_id**, **duration_seconds** |
+| `foreign_guide_official_link_clicked` | yes | **guide_id** (18 guide ids), **locale** `es`\|`en`\|`uk`\|`ar`, **source_id** (official source ids) |
 | `challenge_created` | yes | total, wrong, passed, origin `exam`\|`challenge` |
 | `challenge_available` | yes | **attempt_id**, **origin**, referral_id, total |
 | `challenge_landing_viewed` | yes | total, challenger_wrong, referral_id |

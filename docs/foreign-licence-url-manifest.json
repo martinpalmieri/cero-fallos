@@ -1,0 +1,207 @@
+{
+  "generated_from": "lib/foreign-licences/routes.ts",
+  "generated_at": "2026-12-11",
+  "origin": "https://www.cerofallos.es",
+  "sitemap": "https://www.cerofallos.es/sitemap.xml",
+  "lastmod": "2026-12-11",
+  "totals": {
+    "wave1": 24,
+    "wave2": 18,
+    "all": 42
+  },
+  "waves": {
+    "wave1": {
+      "es": [
+        "https://www.cerofallos.es/carnet-extranjero",
+        "https://www.cerofallos.es/carnet-extranjero/canje",
+        "https://www.cerofallos.es/carnet-extranjero/ue",
+        "https://www.cerofallos.es/carnet-extranjero/sin-convenio",
+        "https://www.cerofallos.es/carnet-extranjero/ucrania",
+        "https://www.cerofallos.es/carnet-extranjero/marruecos",
+        "https://www.cerofallos.es/carnet-extranjero/argentina",
+        "https://www.cerofallos.es/carnet-extranjero/colombia",
+        "https://www.cerofallos.es/carnet-extranjero/peru",
+        "https://www.cerofallos.es/carnet-extranjero/reino-unido",
+        "https://www.cerofallos.es/carnet-extranjero/venezuela"
+      ],
+      "en": [
+        "https://www.cerofallos.es/en/foreign-driving-licence",
+        "https://www.cerofallos.es/en/foreign-driving-licence/exchange",
+        "https://www.cerofallos.es/en/foreign-driving-licence/eu-eea",
+        "https://www.cerofallos.es/en/foreign-driving-licence/no-agreement",
+        "https://www.cerofallos.es/en/foreign-driving-licence/ukraine",
+        "https://www.cerofallos.es/en/foreign-driving-licence/morocco",
+        "https://www.cerofallos.es/en/foreign-driving-licence/argentina",
+        "https://www.cerofallos.es/en/foreign-driving-licence/colombia",
+        "https://www.cerofallos.es/en/foreign-driving-licence/peru",
+        "https://www.cerofallos.es/en/foreign-driving-licence/uk",
+        "https://www.cerofallos.es/en/foreign-driving-licence/venezuela"
+      ],
+      "uk": [
+        "https://www.cerofallos.es/uk/inozemne-vodiiske-posvidchennia/ukraina"
+      ],
+      "ar": [
+        "https://www.cerofallos.es/ar/foreign-driving-licence/morocco"
+      ]
+    },
+    "wave2": {
+      "es": [
+        "https://www.cerofallos.es/carnet-extranjero/cita-canje",
+        "https://www.cerofallos.es/carnet-extranjero/ucrania-verificar-carnet",
+        "https://www.cerofallos.es/carnet-extranjero/documentos-canje",
+        "https://www.cerofallos.es/carnet-extranjero/coste-canje",
+        "https://www.cerofallos.es/carnet-extranjero/reconocimiento-medico",
+        "https://www.cerofallos.es/carnet-extranjero/permiso-provisional",
+        "https://www.cerofallos.es/carnet-extranjero/estado-canje"
+      ],
+      "en": [
+        "https://www.cerofallos.es/en/foreign-driving-licence/exchange-appointment",
+        "https://www.cerofallos.es/en/foreign-driving-licence/ukrainian-licence-verification",
+        "https://www.cerofallos.es/en/foreign-driving-licence/exchange-documents",
+        "https://www.cerofallos.es/en/foreign-driving-licence/exchange-cost",
+        "https://www.cerofallos.es/en/foreign-driving-licence/medical-examination",
+        "https://www.cerofallos.es/en/foreign-driving-licence/provisional-licence",
+        "https://www.cerofallos.es/en/foreign-driving-licence/exchange-status"
+      ],
+      "uk": [
+        "https://www.cerofallos.es/uk/inozemne-vodiiske-posvidchennia/zapys-na-obmin",
+        "https://www.cerofallos.es/uk/inozemne-vodiiske-posvidchennia/perevirka-posvidchennia",
+        "https://www.cerofallos.es/uk/inozemne-vodiiske-posvidchennia/tymchasovyi-dozvil",
+        "https://www.cerofallos.es/uk/inozemne-vodiiske-posvidchennia/stan-oformlennia"
+      ]
+    }
+  },
+  "materially_updated_wave1_pages": [
+    {
+      "url": "https://www.cerofallos.es/carnet-extranjero",
+      "guide": "hub",
+      "locale": "es",
+      "change": "New practical guides section and links"
+    },
+    {
+      "url": "https://www.cerofallos.es/en/foreign-driving-licence",
+      "guide": "hub",
+      "locale": "en",
+      "change": "New practical guides section and links"
+    },
+    {
+      "url": "https://www.cerofallos.es/carnet-extranjero/canje",
+      "guide": "exchange",
+      "locale": "es",
+      "change": "Links to all seven practical guides; source language notes"
+    },
+    {
+      "url": "https://www.cerofallos.es/en/foreign-driving-licence/exchange",
+      "guide": "exchange",
+      "locale": "en",
+      "change": "Links to all seven practical guides; source language notes"
+    },
+    {
+      "url": "https://www.cerofallos.es/carnet-extranjero/ucrania",
+      "guide": "ukraine",
+      "locale": "es",
+      "change": "Links to verification, appointment, documents, cost, provisional and status guides"
+    },
+    {
+      "url": "https://www.cerofallos.es/en/foreign-driving-licence/ukraine",
+      "guide": "ukraine",
+      "locale": "en",
+      "change": "Links to verification, appointment, documents, cost, provisional and status guides"
+    },
+    {
+      "url": "https://www.cerofallos.es/uk/inozemne-vodiiske-posvidchennia/ukraina",
+      "guide": "ukraine",
+      "locale": "uk",
+      "change": "Links to Ukrainian verification, appointment, provisional and status guides; source language notes"
+    },
+    {
+      "url": "https://www.cerofallos.es/carnet-extranjero/marruecos",
+      "guide": "morocco",
+      "locale": "es",
+      "change": "Links to appointment, documents, cost and medical guides"
+    },
+    {
+      "url": "https://www.cerofallos.es/en/foreign-driving-licence/morocco",
+      "guide": "morocco",
+      "locale": "en",
+      "change": "Links to appointment, documents, cost and medical guides"
+    },
+    {
+      "url": "https://www.cerofallos.es/ar/foreign-driving-licence/morocco",
+      "guide": "morocco",
+      "locale": "ar",
+      "change": "Links to Spanish/English practical guides with language labels; source language notes"
+    },
+    {
+      "url": "https://www.cerofallos.es/carnet-extranjero/argentina",
+      "guide": "argentina",
+      "locale": "es",
+      "change": "Links to appointment, documents, cost and medical guides"
+    },
+    {
+      "url": "https://www.cerofallos.es/en/foreign-driving-licence/argentina",
+      "guide": "argentina",
+      "locale": "en",
+      "change": "Links to appointment, documents, cost and medical guides"
+    },
+    {
+      "url": "https://www.cerofallos.es/carnet-extranjero/colombia",
+      "guide": "colombia",
+      "locale": "es",
+      "change": "Links to appointment, documents, cost and medical guides"
+    },
+    {
+      "url": "https://www.cerofallos.es/en/foreign-driving-licence/colombia",
+      "guide": "colombia",
+      "locale": "en",
+      "change": "Links to appointment, documents, cost and medical guides"
+    },
+    {
+      "url": "https://www.cerofallos.es/carnet-extranjero/peru",
+      "guide": "peru",
+      "locale": "es",
+      "change": "Links to appointment, documents, cost and medical guides"
+    },
+    {
+      "url": "https://www.cerofallos.es/en/foreign-driving-licence/peru",
+      "guide": "peru",
+      "locale": "en",
+      "change": "Links to appointment, documents, cost and medical guides"
+    },
+    {
+      "url": "https://www.cerofallos.es/carnet-extranjero/reino-unido",
+      "guide": "united-kingdom",
+      "locale": "es",
+      "change": "Links to appointment, documents, cost and medical guides"
+    },
+    {
+      "url": "https://www.cerofallos.es/en/foreign-driving-licence/uk",
+      "guide": "united-kingdom",
+      "locale": "en",
+      "change": "Links to appointment, documents, cost and medical guides"
+    }
+  ],
+  "priority_inspection_urls": [
+    "https://www.cerofallos.es/carnet-extranjero",
+    "https://www.cerofallos.es/en/foreign-driving-licence",
+    "https://www.cerofallos.es/carnet-extranjero/ucrania",
+    "https://www.cerofallos.es/en/foreign-driving-licence/ukraine",
+    "https://www.cerofallos.es/uk/inozemne-vodiiske-posvidchennia/ukraina",
+    "https://www.cerofallos.es/ar/foreign-driving-licence/morocco",
+    "https://www.cerofallos.es/carnet-extranjero/cita-canje",
+    "https://www.cerofallos.es/en/foreign-driving-licence/exchange-appointment",
+    "https://www.cerofallos.es/uk/inozemne-vodiiske-posvidchennia/zapys-na-obmin",
+    "https://www.cerofallos.es/carnet-extranjero/ucrania-verificar-carnet",
+    "https://www.cerofallos.es/en/foreign-driving-licence/ukrainian-licence-verification",
+    "https://www.cerofallos.es/uk/inozemne-vodiiske-posvidchennia/perevirka-posvidchennia",
+    "https://www.cerofallos.es/carnet-extranjero/documentos-canje",
+    "https://www.cerofallos.es/en/foreign-driving-licence/exchange-documents",
+    "https://www.cerofallos.es/carnet-extranjero/coste-canje",
+    "https://www.cerofallos.es/en/foreign-driving-licence/exchange-cost"
+  ],
+  "notes": [
+    "All 42 URLs are in the sitemap with hreflang alternates (es, en, uk, ar where an edition exists; x-default = Spanish).",
+    "Other Wave 1 pages (EN/UK/AR) only changed source-label language notes and Open Graph images; lastmod is the shared review date 2026-12-11.",
+    "Use the sitemap for discovery; request indexing manually only for priority_inspection_urls. Do not use the Indexing API."
+  ]
+}

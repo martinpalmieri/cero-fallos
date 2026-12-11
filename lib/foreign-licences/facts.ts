@@ -33,6 +33,57 @@ export const LEGAL_DATES = {
   "venezuela.suspensionPublished": "2022-07-22",
 } as const;
 
+/**
+ * Practical-guide facts (Wave 2 brief §1, sources checked 2026-12-11).
+ * Durations are kept as numbers and rendered as the copy writes them, in
+ * words, by `formatDuration`. Changing a number without its phrase throws.
+ */
+export const PRACTICAL_FACTS = {
+  /** Medical fitness report validity (DGT-MED-90). */
+  medicalReportValidityDays: 90,
+  /** Provisional authorisation for the Ukrainian exchange, Spain only (DGT-UA). */
+  provisionalUkraineMonths: 6,
+  /** Indicative postal delivery after issuance is requested (DGT-TRACK-INFO). Not guaranteed. */
+  deliveryEstimateMonths: 1.5,
+  /** Contact the office when dispatched to Correos more than this many weeks ago (DGT-TRACK-INFO). */
+  correosFollowUpWeeks: 2,
+  /** MVS: some licences issued before this year have incomplete records (UA-CONFIRM). */
+  ukraineIncompleteRecordsBeforeYear: 2014,
+} as const;
+
+type DurationKey = Extract<FactKey, `duration.${string}`>;
+
+/** No Arabic practical guides exist, so there are no Arabic phrases to review. */
+const DURATION_PHRASES: Record<DurationKey, { value: number; text: Record<"es" | "en" | "uk", string> }> = {
+  "duration.provisionalUkraine": {
+    value: 6,
+    text: { es: "seis meses", en: "six months", uk: "шість місяців" },
+  },
+  "duration.deliveryEstimate": {
+    value: 1.5,
+    text: { es: "mes y medio", en: "a month and a half", uk: "півтора місяця" },
+  },
+  "duration.correosFollowUp": {
+    value: 2,
+    text: { es: "dos semanas", en: "two weeks", uk: "два тижні" },
+  },
+};
+
+const DURATION_SOURCE: Record<DurationKey, number> = {
+  "duration.provisionalUkraine": PRACTICAL_FACTS.provisionalUkraineMonths,
+  "duration.deliveryEstimate": PRACTICAL_FACTS.deliveryEstimateMonths,
+  "duration.correosFollowUp": PRACTICAL_FACTS.correosFollowUpWeeks,
+};
+
+export function formatDuration(key: DurationKey, locale: GuideLocale): string {
+  const phrase = DURATION_PHRASES[key];
+  if (phrase.value !== DURATION_SOURCE[key]) {
+    throw new Error(`${key}: fact changed to ${DURATION_SOURCE[key]}; update its phrase`);
+  }
+  if (locale === "ar") throw new Error(`${key}: no Arabic phrase`);
+  return phrase.text[locale];
+}
+
 /** Year of the Spain–Venezuela agreement, as stated in the supplied copy (not in the fact matrix). */
 export const VENEZUELA_AGREEMENT_YEAR = 2005;
 
@@ -40,6 +91,13 @@ export const VENEZUELA_AGREEMENT_YEAR = 2005;
 export const EXCHANGE_STATUS: Record<GuideId, ExchangeStatus> = {
   hub: "general",
   exchange: "general",
+  "exchange-appointment": "general",
+  "ukraine-verification": "general",
+  "exchange-documents": "general",
+  "exchange-cost": "general",
+  "medical-examination": "general",
+  "provisional-licence": "general",
+  "exchange-status": "general",
   "no-agreement": "general",
   eu: "eu",
   ukraine: "agreement",
@@ -111,6 +169,14 @@ export function formatFact(key: FactKey, locale: GuideLocale): string {
       return LEGAL_DATES["uk.agreement"].slice(0, 4);
     case "year.venezuela.agreement":
       return String(VENEZUELA_AGREEMENT_YEAR);
+    case "year.ukraine.incompleteRecordsBefore":
+      return String(PRACTICAL_FACTS.ukraineIncompleteRecordsBeforeYear);
+    case "number.medicalReportValidityDays":
+      return String(PRACTICAL_FACTS.medicalReportValidityDays);
+    case "duration.provisionalUkraine":
+    case "duration.deliveryEstimate":
+    case "duration.correosFollowUp":
+      return formatDuration(key, locale);
     default: {
       const dateKey = key.slice("date.".length) as keyof typeof LEGAL_DATES;
       return formatGuideDate(LEGAL_DATES[dateKey], locale);

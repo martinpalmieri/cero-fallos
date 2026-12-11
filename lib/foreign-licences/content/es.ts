@@ -1,4 +1,4 @@
-import type { Block, GuideEdition, GuideId, Inline, SourceId } from "../types";
+import type { Block, GuideEdition, Wave1GuideId, Inline, SourceId } from "../types";
 
 /**
  * Spanish editions. Copy is the supplied editorial text (brief §4); only
@@ -70,7 +70,7 @@ function exchangeSteps(options: { procedure?: SourceId; extraDocs?: Inline[][] }
 
 const PRACTICE: GuideEdition["primaryCta"] = { kind: "practice" };
 
-export const ES_EDITIONS: Record<GuideId, GuideEdition> = {
+export const ES_EDITIONS: Record<Wave1GuideId, GuideEdition> = {
   hub: {
     guide: "hub",
     locale: "es",
@@ -127,7 +127,7 @@ export const ES_EDITIONS: Record<GuideId, GuideEdition> = {
     ],
     body: exchangeSteps(),
     primaryCta: { kind: "official", source: "DGT-SEDE" },
-    related: ["hub", "no-agreement", "eu"],
+    related: ["hub", "exchange-appointment", "exchange-documents", "exchange-cost", "medical-examination", "provisional-licence", "exchange-status", "no-agreement", "eu"],
   },
 
   eu: {
@@ -271,7 +271,7 @@ export const ES_EDITIONS: Record<GuideId, GuideEdition> = {
       { kind: "cite", refs: [{ id: "EU-UA", articles: "5–6" }] },
     ],
     primaryCta: { kind: "official", source: "DGT-UA" },
-    related: ["hub", "exchange", "eu"],
+    related: ["hub", "exchange", "ukraine-verification", "exchange-appointment", "exchange-documents", "exchange-cost", "provisional-licence", "exchange-status", "eu"],
   },
 
   morocco: {
@@ -309,7 +309,7 @@ export const ES_EDITIONS: Record<GuideId, GuideEdition> = {
       ...exchangeSteps({ procedure: "DGT-MACO" }),
     ],
     primaryCta: { kind: "official", source: "DGT-MACO" },
-    related: ["hub", "exchange"],
+    related: ["hub", "exchange", "exchange-appointment", "exchange-documents", "exchange-cost", "medical-examination"],
   },
 
   argentina: {
@@ -351,7 +351,7 @@ export const ES_EDITIONS: Record<GuideId, GuideEdition> = {
       }),
     ],
     primaryCta: { kind: "official", source: "DGT-ARPE" },
-    related: ["hub", "exchange", "peru"],
+    related: ["hub", "exchange", "peru", "exchange-appointment", "exchange-documents", "exchange-cost", "medical-examination"],
   },
 
   colombia: {
@@ -385,7 +385,7 @@ export const ES_EDITIONS: Record<GuideId, GuideEdition> = {
       ...exchangeSteps({ procedure: "DGT-MACO" }),
     ],
     primaryCta: { kind: "official", source: "DGT-MACO" },
-    related: ["hub", "exchange"],
+    related: ["hub", "exchange", "exchange-appointment", "exchange-documents", "exchange-cost", "medical-examination"],
   },
 
   peru: {
@@ -423,7 +423,7 @@ export const ES_EDITIONS: Record<GuideId, GuideEdition> = {
       ...exchangeSteps({ procedure: "DGT-ARPE" }),
     ],
     primaryCta: { kind: "official", source: "DGT-ARPE" },
-    related: ["hub", "exchange", "argentina"],
+    related: ["hub", "exchange", "argentina", "exchange-appointment", "exchange-documents", "exchange-cost", "medical-examination"],
   },
 
   "united-kingdom": {
@@ -481,7 +481,7 @@ export const ES_EDITIONS: Record<GuideId, GuideEdition> = {
       }),
     ],
     primaryCta: { kind: "official", source: "DGT-GB" },
-    related: ["hub", "exchange"],
+    related: ["hub", "exchange", "exchange-appointment", "exchange-documents", "exchange-cost", "medical-examination"],
   },
 
   venezuela: {

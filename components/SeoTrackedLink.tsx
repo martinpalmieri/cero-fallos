@@ -19,6 +19,8 @@ type SeoTrackedLinkProps = {
   pageType?: SeoLandingPageType;
   topic?: string;
   growthIntent?: "full_test" | "topic_practice";
+  /** Language of the destination when it differs from the page (study pages are Spanish). */
+  hrefLang?: string;
 };
 
 export function SeoTrackedLink({
@@ -30,10 +32,12 @@ export function SeoTrackedLink({
   pageType,
   topic,
   growthIntent,
+  hrefLang,
 }: SeoTrackedLinkProps) {
   return (
     <Link
       href={href}
+      hrefLang={hrefLang}
       className={className}
       onClick={() => {
         setPendingEntry("seo", href);
