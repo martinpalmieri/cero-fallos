@@ -3,58 +3,16 @@
  * Coverage audit for generated/public question data.
  * Excludes reference_only. "Usable" = draft | reviewed | published.
  */
-import { readFileSync, existsSync } from "node:fs";
-import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
+import { findSimilarQuestions, normalizeText, readGeneratedBatches, readJson } from "./question-dataset.mjs";
 
-const __dirname = dirname(fileURLToPath(import.meta.url));
-const dgt = join(__dirname, "..", "data", "dgt");
 const TARGET_PER_TOPIC = 25;
-
 const USABLE = new Set(["draft", "reviewed", "published"]);
-
-function readJson(name) {
-  const path = join(dgt, name);
-  if (!existsSync(path)) return [];
-  return JSON.parse(readFileSync(path, "utf8"));
-}
-
-function normalizeText(text) {
-  return text
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/\p{M}/gu, "")
-    .replace(/[^\p{L}\p{N}\s]/gu, " ")
-    .replace(/\s+/g, " ")
-    .trim();
-}
-
-function wordOverlap(a, b) {
-  const wa = new Set(normalizeText(a).split(" ").filter((w) => w.length > 3));
-  const wb = new Set(normalizeText(b).split(" ").filter((w) => w.length > 3));
-  if (wa.size === 0 || wb.size === 0) return 0;
-  let shared = 0;
-  for (const w of wa) {
-    if (wb.has(w)) shared++;
-  }
-  return shared / Math.min(wa.size, wb.size);
-}
-
+const PUBLIC = new Set(["draft", "published"]);
 const topics = readJson("topics.json");
-const topicIds = topics.map((t) => t.id);
+const topicIds = topics.map((topic) => topic.id);
 
-const batchFiles = [
-  "questions.generated.batch-001.json",
-  "questions.generated.batch-002.json",
-  "questions.generated.batch-003.json",
-  "questions.generated.batch-004.json",
-  "questions.generated.batch-005.json",
-];
-
-const allGenerated = [];
-for (const file of batchFiles) {
-  allGenerated.push(...readJson(file));
-}
+const batches = readGeneratedBatches();
+const allGenerated = batches.flatMap(({ questions }) => questions);
 
 const usable = allGenerated.filter((q) => USABLE.has(q.status));
 
@@ -91,19 +49,7 @@ for (const q of usable) {
   }
 }
 
-const similarPairs = [];
-for (let i = 0; i < usable.length; i++) {
-  for (let j = i + 1; j < usable.length; j++) {
-    const overlap = wordOverlap(usable[i].question, usable[j].question);
-    if (overlap >= 0.85) {
-      similarPairs.push({
-        a: usable[i].id,
-        b: usable[j].id,
-        overlap: Math.round(overlap * 100),
-      });
-    }
-  }
-}
+const similarPairs = [...findSimilarQuestions(usable)];
 
 const belowTarget = topicIds
   .map((id) => ({ topic: id, count: byTopic[id] ?? 0, gap: Math.max(0, TARGET_PER_TOPIC - (byTopic[id] ?? 0)) }))
@@ -114,9 +60,13 @@ console.log("Question coverage audit");
 console.log("=======================");
 console.log(`Date: ${new Date().toISOString().slice(0, 10)}`);
 console.log(`Target per topic: ${TARGET_PER_TOPIC} usable questions`);
+for (const { file, questions } of batches) {
+  const name = file.replace("questions.generated.", "").replace(".json", "");
+  console.log(`  ${name}: ${questions.length}`);
+}
 console.log(`Total generated (all statuses): ${allGenerated.length}`);
 console.log(`Total usable (draft/reviewed/published): ${usable.length}`);
-console.log(`reference_only excluded from usable counts`);
+console.log(`Public-eligible source questions by status (draft/published): ${allGenerated.filter((q) => PUBLIC.has(q.status)).length}`);
 console.log("");
 
 console.log("By topic:");

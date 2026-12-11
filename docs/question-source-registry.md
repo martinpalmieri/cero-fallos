@@ -7,14 +7,14 @@ Tracks which sources are approved for Cero Fallos question generation and which 
 ### Manual del Permiso B en Lectura Fácil
 
 - **Publisher:** DGT / Ministerio del Interior / ETRASA
-- **Edition:** 1ª Edición Corregida, Junio 2025
+- **Edition:** the registry previously identified a local June 2025 corrected edition. Record the imprint of the copy used. The publicly linked accessibility PDF inspected in December 2026 identifies its corrected edition as October 2024. [DGT manual imprint](https://www.dgt.es/export/sites/web-DGT/.galleries/downloads/nuestros_servicios/permisos-de-conducir/Accesibilidad/TeoricaAbreviada_LecturaFacil_2023-12_Interactivo.pdf#page=2)
 - **Local filename (if stored):** `documento.pdf`
 - **Use:** Broad Permiso B study questions across all core topics (`/practice`, `/test`, `/mistakes`, `/temas`).
 - **Restrictions:**
   - Paraphrase only — no verbatim copying of sentences or paragraphs.
   - Do not copy images or reproduce sign pictograms from the manual.
   - Do not commit the PDF to the repo; keep it under `docs/sources/private/` (gitignored) if needed locally.
-  - Cite the manual title in question `source.title`.
+  - Cite the manual title in `source.title` and the specific page in `source.page`. Include the official URL and record the edition used.
   - Write original questions and explanations.
 
 ## Tier B — approved only with extra verification
@@ -26,7 +26,7 @@ Use for legally precise or frequently updated facts. Verify current wording befo
 | BOE consolidated traffic law / regulation | Legal definitions, obligations, sanctions |
 | Official DGT public pages (points, alcohol/drugs, VMP, ZBE, environmental labels, ITV, ADAS, safety) | Current regulatory facts |
 
-Mark sensitive items with tag `needs-review` or note in `source.note` until human review.
+Record the official URL, article or section, check date and any effective date in the source metadata or review manifest. Mark sensitive items with `needs-review` and keep them in private staging for human review. The tag and the `draft` status do not prevent runtime exposure. See the [generation brief](question-generation-brief.md) for verified official sources and the phased plan.
 
 ## Tier C — do not use for normal bank (current phase)
 
@@ -60,6 +60,7 @@ Generated questions must use **original Cero Fallos wording** based on approved 
 | batch-002 | Manual + RGC + law | Expanded coverage |
 | batch-003 | Manual + RGC + law | Weak-topic focus (señales, prioridad, etc.) |
 | batch-004 | Manual del Permiso B en Lectura Fácil | Weak-topic fill toward ≥25 usable questions per topic |
+| batch-005 | Manual del Permiso B en Lectura Fácil | 45 questions for weak-topic coverage |
 
 ## Local source storage
 
@@ -67,4 +68,4 @@ Generated questions must use **original Cero Fallos wording** based on approved 
 docs/sources/private/   ← gitignored; place PDFs here for local reference only
 ```
 
-Commit only: generated questions, this registry, validation scripts, and coverage reports — not source PDFs.
+Keep unapproved candidates and their review manifest in `docs/sources/private/question-candidates/`. The directory is ignored by Git and outside runtime discovery. The numbered `data/dgt/questions.generated.batch-*.json` files are inputs to the runtime seed. Add a batch there only with owner approval, then rebuild and validate the combined seed. Keep source PDFs and candidate files out of commits.

@@ -227,36 +227,38 @@
     "status": "draft",
     "topic": "senales",
     "subtopic": "prohibicion",
-    "question": "Una señal circular con fondo blanco y borde rojo, con un disco rojo en el centro, significa...",
+    "question": "Una señal circular roja con una franja horizontal blanca en el centro, R-101, ¿qué indica?",
     "answers": [
       {
         "id": "A",
-        "text": "entrada prohibida a toda clase de vehículos."
+        "text": "Entrada prohibida a toda clase de vehículos desde ese acceso."
       },
       {
         "id": "B",
-        "text": "prohibido el paso solo a vehículos pesados."
+        "text": "Circulación prohibida en ambos sentidos por el tramo."
       },
       {
         "id": "C",
-        "text": "prioridad de paso para los vehículos que entran."
+        "text": "Entrada prohibida solo a camiones por ese acceso."
       }
     ],
     "correctAnswerId": "A",
-    "explanation": "Es la señal R-101, entrada prohibida a toda clase de vehículos en ese sentido de circulación.",
+    "explanation": "La R-101 prohíbe entrar desde el acceso señalizado. La R-100 indica circulación prohibida en ambos sentidos.",
     "difficulty": "easy",
     "tags": [
       "senales",
       "prohibicion",
       "basica"
     ],
-    "sourceType": "manual",
+    "sourceType": "law",
     "source": {
-      "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
-      "note": "Usado como fuente pedagógica. Pregunta redactada de forma propia."
+      "title": "Real Decreto 465/2025 y catálogo oficial de señales",
+      "url": "https://www.boe.es/eli/es/rd/2025/06/10/465",
+      "article": "RGC anexo I, señal R-101",
+      "note": "Verificado el 2026-12-11."
     },
     "createdAt": "2026-05-19T00:00:00.000Z",
-    "updatedAt": "2026-05-19T00:00:00.000Z"
+    "updatedAt": "2026-12-11T00:00:00.000Z"
   },
   {
     "id": "own-batch-002-senales-008",
@@ -745,36 +747,38 @@
     "status": "draft",
     "topic": "velocidad-distancias",
     "subtopic": "distancia-seguridad",
-    "question": "Para calcular una distancia de seguridad mínima en marcha, una regla práctica habitual es...",
+    "question": "Con buena adherencia y fuera de un túnel, ¿qué regla práctica puede ayudar a estimar la distancia de seguimiento?",
     "answers": [
       {
         "id": "A",
-        "text": "dejar siempre 5 metros, sea cual sea la velocidad."
+        "text": "Dejar siempre cinco metros por cada vehículo que circule delante."
       },
       {
         "id": "B",
-        "text": "mantener al menos 2 segundos respecto al vehículo precedente."
+        "text": "Medir al menos dos segundos al pasar por una referencia fija."
       },
       {
         "id": "C",
-        "text": "ir lo más cerca posible para no estorbar al de atrás."
+        "text": "Medir dos segundos tomando como referencia un vehículo que circula en sentido contrario."
       }
     ],
     "correctAnswerId": "B",
-    "explanation": "La regla de los 2 segundos permite estimar una distancia de seguridad razonable adaptada a la velocidad y a las condiciones.",
+    "explanation": "La DGT usa dos segundos como orientación en condiciones normales. La distancia debe permitir frenar sin colisionar y aumentarse si cambian la visibilidad o la adherencia.",
     "difficulty": "medium",
     "tags": [
       "velocidad",
       "distancia-seguridad",
       "preventiva"
     ],
-    "sourceType": "manual",
+    "sourceType": "dgt_public",
     "source": {
-      "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
-      "note": "Usado como fuente pedagógica. Pregunta redactada de forma propia."
+      "title": "DGT · Conducción preventiva",
+      "url": "https://www.dgt.es/muevete-con-seguridad/conviertete-en-un-buen-conductor/consejos-generales/conduccion-preventiva/index.html",
+      "article": "RGC art. 54",
+      "note": "Verificado el 2026-12-11."
     },
     "createdAt": "2026-05-19T00:00:00.000Z",
-    "updatedAt": "2026-05-19T00:00:00.000Z"
+    "updatedAt": "2026-12-11T00:00:00.000Z"
   },
   {
     "id": "own-batch-002-velocidad-distancias-006",
@@ -965,24 +969,24 @@
     "license": "B",
     "status": "draft",
     "topic": "velocidad-distancias",
-    "subtopic": "ciclistas",
-    "question": "Al adelantar a un ciclista en vía interurbana, debe dejar una separación lateral mínima de...",
+    "subtopic": "velocidad-al-adelantar-ciclistas",
+    "question": "El límite de una carretera es de 90 km/h. Si va a adelantar a un ciclista y la maniobra es segura, ¿a qué velocidad máxima puede hacerlo?",
     "answers": [
       {
         "id": "A",
-        "text": "1 metro."
+        "text": "90 km/h, mientras respete la separación lateral."
       },
       {
         "id": "B",
-        "text": "1,5 metros."
+        "text": "70 km/h desde antes de iniciar la maniobra y durante ella."
       },
       {
         "id": "C",
-        "text": "50 centímetros."
+        "text": "80 km/h hasta alcanzar al ciclista y 90 km/h durante el adelantamiento."
       }
     ],
     "correctAnswerId": "B",
-    "explanation": "La separación lateral mínima al adelantar a ciclistas en vía interurbana es de 1,5 metros.",
+    "explanation": "Fuera de poblado se exige reducir al menos 20 km/h respecto al límite de la vía antes y durante la maniobra. Debe dejarse al menos 1,5 m de separación.",
     "difficulty": "easy",
     "tags": [
       "velocidad",
@@ -991,11 +995,13 @@
     ],
     "sourceType": "law",
     "source": {
-      "title": "Reglamento General de Circulación",
-      "note": "Pregunta redactada con texto propio a partir de la normativa."
+      "title": "Real Decreto 518/2026",
+      "url": "https://www.boe.es/eli/es/rd/2026/06/24/518",
+      "article": "RGC art. 85.4",
+      "note": "Verificado el 2026-12-11."
     },
     "createdAt": "2026-05-19T00:00:00.000Z",
-    "updatedAt": "2026-05-19T00:00:00.000Z"
+    "updatedAt": "2026-12-11T00:00:00.000Z"
   },
   {
     "id": "own-batch-002-velocidad-distancias-012",
@@ -1113,24 +1119,24 @@
     "license": "B",
     "status": "draft",
     "topic": "prioridad",
-    "subtopic": "intersecciones",
-    "question": "En una intersección sin señalizar, ¿a qué vehículos debe ceder el paso como norma general?",
+    "subtopic": "prioridad-railes",
+    "question": "En un cruce sin señales, un tranvía se acerca por su izquierda. ¿A quién corresponde la preferencia?",
     "answers": [
       {
         "id": "A",
-        "text": "A los vehículos que se aproximen por la derecha."
+        "text": "Al tranvía."
       },
       {
         "id": "B",
-        "text": "A los vehículos que se aproximen por la izquierda."
+        "text": "Al turismo, porque llega por la derecha del tranvía."
       },
       {
         "id": "C",
-        "text": "A los vehículos que circulen a menor velocidad."
+        "text": "Al vehículo que circule por la vía más ancha."
       }
     ],
     "correctAnswerId": "A",
-    "explanation": "Cuando no hay señales que regulen la prioridad, la norma general es ceder el paso a los vehículos que se aproximan por la derecha.",
+    "explanation": "Los vehículos que circulan por raíles son una excepción a la prioridad general de la derecha en cruces sin señalizar.",
     "difficulty": "easy",
     "tags": [
       "prioridad",
@@ -1140,34 +1146,36 @@
     "sourceType": "law",
     "source": {
       "title": "Reglamento General de Circulación",
-      "note": "Pregunta redactada con texto propio a partir de la normativa."
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+      "article": "Art. 57.1.b",
+      "note": "Verificado el 2026-12-11."
     },
     "createdAt": "2026-05-19T00:00:00.000Z",
-    "updatedAt": "2026-05-19T00:00:00.000Z"
+    "updatedAt": "2026-12-11T00:00:00.000Z"
   },
   {
     "id": "own-batch-002-prioridad-002",
     "license": "B",
     "status": "draft",
     "topic": "prioridad",
-    "subtopic": "glorieta",
-    "question": "En una glorieta, como norma general...",
+    "subtopic": "glorieta-orden-agente",
+    "question": "Un agente le indica entrar en una glorieta aunque circulen vehículos por dentro. ¿Qué debe obedecer?",
     "answers": [
       {
         "id": "A",
-        "text": "los vehículos que entran tienen prioridad sobre los que circulan dentro."
+        "text": "La prioridad de los vehículos de dentro, incluso contra la orden del agente."
       },
       {
         "id": "B",
-        "text": "los vehículos que ya circulan por la glorieta tienen prioridad sobre los que entran."
+        "text": "La orden del agente, entrando con la precaución necesaria."
       },
       {
         "id": "C",
-        "text": "todos los vehículos tienen la misma prioridad."
+        "text": "La regla general de prioridad de la derecha."
       }
     ],
     "correctAnswerId": "B",
-    "explanation": "Quien circula por una glorieta tiene prioridad sobre quien va a incorporarse a ella, salvo señalización específica que indique otra cosa.",
+    "explanation": "Las órdenes de los agentes prevalecen sobre la señalización y las reglas generales de preferencia.",
     "difficulty": "easy",
     "tags": [
       "prioridad",
@@ -1177,10 +1185,12 @@
     "sourceType": "law",
     "source": {
       "title": "Reglamento General de Circulación",
-      "note": "Pregunta redactada con texto propio a partir de la normativa."
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+      "article": "Art. 57.1.c y art. 133",
+      "note": "Verificado el 2026-12-11."
     },
     "createdAt": "2026-05-19T00:00:00.000Z",
-    "updatedAt": "2026-05-19T00:00:00.000Z"
+    "updatedAt": "2026-12-11T00:00:00.000Z"
   },
   {
     "id": "own-batch-002-prioridad-003",
@@ -1408,24 +1418,24 @@
     "license": "B",
     "status": "draft",
     "topic": "prioridad",
-    "subtopic": "estrechamiento",
-    "question": "En un estrechamiento no señalizado en el que no pueden cruzarse dos vehículos, tiene prioridad...",
+    "subtopic": "puente-estrecho-senalizado",
+    "question": "En un puente estrecho, una señal obliga a ceder el paso al sentido contrario. ¿Qué aplica cuando llegan dos vehículos?",
     "answers": [
       {
         "id": "A",
-        "text": "el que llegó primero al tramo estrecho."
+        "text": "La preferencia que indica la señal."
       },
       {
         "id": "B",
-        "text": "el de mayor tamaño y peor maniobrabilidad."
+        "text": "La prioridad del vehículo más pesado."
       },
       {
         "id": "C",
-        "text": "el que circula en sentido cuesta abajo."
+        "text": "La regla de llegada al puente aunque exista señal."
       }
     ],
     "correctAnswerId": "A",
-    "explanation": "Cuando no hay señalización, en los tramos estrechos tiene prioridad el vehículo que entró primero. En su defecto, el que tenga mayores dificultades de maniobra.",
+    "explanation": "En un puente estrecho señalizado, la señal determina el orden. La regla de quien ya entró primero se usa cuando no hay señalización expresa.",
     "difficulty": "hard",
     "tags": [
       "prioridad",
@@ -1434,10 +1444,12 @@
     "sourceType": "law",
     "source": {
       "title": "Reglamento General de Circulación",
-      "note": "Pregunta redactada con texto propio a partir de la normativa."
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+      "article": "Arts. 60–62",
+      "note": "Verificado el 2026-12-11."
     },
     "createdAt": "2026-05-19T00:00:00.000Z",
-    "updatedAt": "2026-05-19T00:00:00.000Z"
+    "updatedAt": "2026-12-11T00:00:00.000Z"
   },
   {
     "id": "own-batch-002-prioridad-010",
@@ -1556,23 +1568,23 @@
     "status": "draft",
     "topic": "prioridad",
     "subtopic": "pendiente",
-    "question": "En un tramo estrecho con pendiente fuerte y sin señalización, ¿quién tiene prioridad?",
+    "question": "En un estrechamiento sin señal con pendiente del 8 %, ninguno puede llegar antes a un apartadero. ¿Qué vehículo tiene preferencia?",
     "answers": [
       {
         "id": "A",
-        "text": "El que circula cuesta abajo, porque pesa más."
+        "text": "El que circula cuesta abajo."
       },
       {
         "id": "B",
-        "text": "El que circula cuesta arriba, porque le cuesta más reanudar la marcha."
+        "text": "El que circula cuesta arriba."
       },
       {
         "id": "C",
-        "text": "El de menor cilindrada."
+        "text": "El que lleve la marcha más corta."
       }
     ],
     "correctAnswerId": "B",
-    "explanation": "En tramos estrechos con fuerte pendiente y sin señalización tiene prioridad el que sube, porque le cuesta más reanudar la marcha.",
+    "explanation": "En un estrechamiento con pendiente de al menos el 7 %, la preferencia corresponde normalmente al vehículo que asciende.",
     "difficulty": "hard",
     "tags": [
       "prioridad",
@@ -1582,10 +1594,12 @@
     "sourceType": "law",
     "source": {
       "title": "Reglamento General de Circulación",
-      "note": "Pregunta redactada con texto propio a partir de la normativa."
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+      "article": "Art. 63",
+      "note": "Verificado el 2026-12-11."
     },
     "createdAt": "2026-05-19T00:00:00.000Z",
-    "updatedAt": "2026-05-19T00:00:00.000Z"
+    "updatedAt": "2026-12-11T00:00:00.000Z"
   },
   {
     "id": "own-batch-002-prioridad-014",
@@ -1702,23 +1716,23 @@
     "status": "draft",
     "topic": "maniobras",
     "subtopic": "adelantamiento",
-    "question": "Al adelantar a un ciclista en vía interurbana puede invadir el carril contiguo en sentido contrario...",
+    "question": "En carretera, una línea continua separa los dos sentidos. ¿Puede ocupar parte del sentido contrario para adelantar a un ciclista?",
     "answers": [
       {
         "id": "A",
-        "text": "nunca, porque está prohibido."
+        "text": "No, aunque la visibilidad sea buena y haya espacio suficiente."
       },
       {
         "id": "B",
-        "text": "si tiene visibilidad y no pone en peligro a otros vehículos, aunque la línea sea continua."
+        "text": "Sí, si la maniobra es segura y cumple las condiciones especiales de adelantamiento."
       },
       {
         "id": "C",
-        "text": "solo de noche."
+        "text": "Sí, aunque venga un vehículo de frente, si toca el claxon antes de salir."
       }
     ],
     "correctAnswerId": "B",
-    "explanation": "Para adelantar a ciclistas en vías interurbanas se puede ocupar parcialmente el carril contiguo, e incluso pisar la línea continua, siempre que haya visibilidad y seguridad.",
+    "explanation": "Puede hacerlo sin poner en peligro a nadie, dejando al menos 1,5 m y circulando al menos 20 km/h por debajo del límite antes y durante el adelantamiento.",
     "difficulty": "medium",
     "tags": [
       "maniobras",
@@ -1727,11 +1741,13 @@
     ],
     "sourceType": "law",
     "source": {
-      "title": "Reglamento General de Circulación",
-      "note": "Pregunta redactada con texto propio a partir de la normativa."
+      "title": "Real Decreto 518/2026",
+      "url": "https://www.boe.es/eli/es/rd/2026/06/24/518",
+      "article": "RGC arts. 85.4 y 88 y Ley de Tráfico art. 35.4",
+      "note": "Verificado el 2026-12-11."
     },
     "createdAt": "2026-05-19T00:00:00.000Z",
-    "updatedAt": "2026-05-19T00:00:00.000Z"
+    "updatedAt": "2026-12-11T00:00:00.000Z"
   },
   {
     "id": "own-batch-002-maniobras-004",
@@ -2106,24 +2122,24 @@
     "license": "B",
     "status": "draft",
     "topic": "estado-conductor",
-    "subtopic": "alcohol",
-    "question": "Para un conductor novel con menos de dos años de antigüedad, la tasa máxima de alcohol en aire espirado es...",
+    "subtopic": "alcohol-novato-sangre",
+    "question": "¿Qué tasa máxima en sangre se aplica a un conductor adulto en los dos primeros años de permiso?",
     "answers": [
       {
         "id": "A",
-        "text": "0,15 mg/l."
+        "text": "0,3 g/l."
       },
       {
         "id": "B",
-        "text": "0,25 mg/l."
+        "text": "0,15 g/l."
       },
       {
         "id": "C",
-        "text": "0,40 mg/l."
+        "text": "0,5 g/l."
       }
     ],
     "correctAnswerId": "A",
-    "explanation": "Los conductores noveles tienen una tasa reducida: 0,15 mg/l en aire espirado (0,3 g/l en sangre).",
+    "explanation": "Para un adulto novel, el máximo en sangre es 0,3 g/l. El máximo en aire espirado usa otra unidad y es 0,15 mg/l.",
     "difficulty": "easy",
     "tags": [
       "alcohol",
@@ -2132,11 +2148,13 @@
     ],
     "sourceType": "law",
     "source": {
-      "title": "Ley sobre Tráfico, Circulación de Vehículos a Motor y Seguridad Vial",
-      "note": "Pregunta redactada con texto propio a partir de la normativa."
+      "title": "Reglamento General de Circulación",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+      "article": "Art. 20",
+      "note": "Verificado el 2026-12-11."
     },
     "createdAt": "2026-05-19T00:00:00.000Z",
-    "updatedAt": "2026-05-19T00:00:00.000Z"
+    "updatedAt": "2026-12-11T00:00:00.000Z"
   },
   {
     "id": "own-batch-002-estado-conductor-003",
@@ -2254,23 +2272,23 @@
     "status": "draft",
     "topic": "estado-conductor",
     "subtopic": "drogas",
-    "question": "Respecto al consumo de drogas al conducir, la normativa establece que...",
+    "question": "Un medicamento prescrito contiene una sustancia que afecta a su capacidad de conducir. ¿Le permite conducir el hecho de que sea recetado?",
     "answers": [
       {
         "id": "A",
-        "text": "se permite si la concentración es baja."
+        "text": "Sí, si lleva encima la receta."
       },
       {
         "id": "B",
-        "text": "está prohibida la conducción con presencia de drogas en el organismo, salvo medicamentos por prescripción."
+        "text": "No. La excepción terapéutica exige, además, estar en condiciones de conducir."
       },
       {
         "id": "C",
-        "text": "solo se sanciona si se demuestra que afectaba a la conducción."
+        "text": "Sí, siempre que use la dosis prescrita, aunque esté somnoliento."
       }
     ],
     "correctAnswerId": "B",
-    "explanation": "Está prohibido conducir con presencia de drogas en el organismo. Solo se exceptúan los medicamentos legalmente prescritos cuando se siga la indicación facultativa.",
+    "explanation": "La excepción legal requiere una finalidad terapéutica y que la persona conserve las condiciones para conducir con seguridad.",
     "difficulty": "medium",
     "tags": [
       "drogas",
@@ -2279,10 +2297,12 @@
     "sourceType": "law",
     "source": {
       "title": "Ley sobre Tráfico, Circulación de Vehículos a Motor y Seguridad Vial",
-      "note": "Pregunta redactada con texto propio a partir de la normativa."
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722",
+      "article": "Art. 14.1",
+      "note": "Verificado el 2026-12-11."
     },
     "createdAt": "2026-05-19T00:00:00.000Z",
-    "updatedAt": "2026-05-19T00:00:00.000Z"
+    "updatedAt": "2026-12-11T00:00:00.000Z"
   },
   {
     "id": "own-batch-002-estado-conductor-007",
@@ -2290,35 +2310,37 @@
     "status": "draft",
     "topic": "estado-conductor",
     "subtopic": "fatiga",
-    "question": "La fatiga al volante...",
+    "question": "¿Cómo afecta la fatiga a la reacción ante un peligro inesperado?",
     "answers": [
       {
         "id": "A",
-        "text": "se elimina por completo bebiendo café."
+        "text": "Acorta el tiempo de reacción porque el conductor fuerza la concentración."
       },
       {
         "id": "B",
-        "text": "reduce el tiempo de reacción y la atención, aunque el conductor no se dé cuenta."
+        "text": "Puede aumentar el tiempo que se tarda en reaccionar y reducir la atención."
       },
       {
         "id": "C",
-        "text": "solo afecta a los conductores profesionales."
+        "text": "Afecta a la vista, pero no al tiempo que se tarda en empezar a frenar."
       }
     ],
     "correctAnswerId": "B",
-    "explanation": "La fatiga reduce la atención, la coordinación y los reflejos. No basta con estimulantes: requiere descanso real.",
+    "explanation": "Con fatiga se tarda más en detectar y responder a un peligro. Ante señales de fatiga, haga una pausa en un lugar seguro.",
     "difficulty": "hard",
     "tags": [
       "fatiga",
       "estado-conductor"
     ],
-    "sourceType": "manual",
+    "sourceType": "dgt_public",
     "source": {
-      "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
-      "note": "Usado como fuente pedagógica. Pregunta redactada de forma propia."
+      "title": "DGT · Conducción preventiva",
+      "url": "https://www.dgt.es/muevete-con-seguridad/conviertete-en-un-buen-conductor/consejos-generales/conduccion-preventiva/index.html",
+      "article": "Apartado de riesgos y atención al conducir",
+      "note": "Verificado el 2026-12-11."
     },
     "createdAt": "2026-05-19T00:00:00.000Z",
-    "updatedAt": "2026-05-19T00:00:00.000Z"
+    "updatedAt": "2026-12-11T00:00:00.000Z"
   },
   {
     "id": "own-batch-002-estado-conductor-008",
@@ -2546,23 +2568,23 @@
     "status": "draft",
     "topic": "seguridad",
     "subtopic": "casco",
-    "question": "El uso del casco homologado en motocicletas y ciclomotores es obligatorio...",
+    "question": "En una motocicleta convencional sin estructura de autoprotección, ¿quién debe usar casco de protección?",
     "answers": [
       {
         "id": "A",
-        "text": "solo fuera de poblado."
+        "text": "Solo quien conduce, si el pasajero es mayor de edad."
       },
       {
         "id": "B",
-        "text": "para el conductor y el pasajero, en cualquier vía."
+        "text": "Tanto quien conduce como quien viaja de pasajero."
       },
       {
         "id": "C",
-        "text": "solo para el conductor."
+        "text": "El pasajero solo fuera de poblado."
       }
     ],
     "correctAnswerId": "B",
-    "explanation": "El casco homologado es obligatorio para conductor y pasajero en motos y ciclomotores en todo tipo de vías.",
+    "explanation": "La obligación del casco se aplica a los dos ocupantes. Hay una exención para determinados vehículos con estructura de autoprotección y cinturón documentados.",
     "difficulty": "easy",
     "tags": [
       "casco",
@@ -2571,35 +2593,37 @@
     ],
     "sourceType": "law",
     "source": {
-      "title": "Reglamento General de Circulación",
-      "note": "Pregunta redactada con texto propio a partir de la normativa."
+      "title": "Real Decreto 518/2026",
+      "url": "https://www.boe.es/eli/es/rd/2026/06/24/518",
+      "article": "RGC art. 118.1 y disposición transitoria primera",
+      "note": "Verificado el 2026-12-11."
     },
     "createdAt": "2026-05-19T00:00:00.000Z",
-    "updatedAt": "2026-05-19T00:00:00.000Z"
+    "updatedAt": "2026-12-11T00:00:00.000Z"
   },
   {
     "id": "own-batch-002-seguridad-005",
     "license": "B",
     "status": "draft",
     "topic": "seguridad",
-    "subtopic": "casco-ciclistas",
-    "question": "En vía interurbana, el casco para ciclistas mayores de edad es...",
+    "subtopic": "casco-ciclista-profesional",
+    "question": "Un ciclista adulto hace entregas en bicicleta como actividad profesional en una vía urbana. ¿Debe llevar casco?",
     "answers": [
       {
         "id": "A",
-        "text": "opcional, está recomendado pero no obligatorio."
+        "text": "No, al ser mayor de edad el casco solo puede exigirse fuera de poblado."
       },
       {
         "id": "B",
-        "text": "obligatorio."
+        "text": "Sí, debe llevar casco de protección y cumplir la obligación de visibilidad para profesionales."
       },
       {
         "id": "C",
-        "text": "obligatorio solo en autovía."
+        "text": "Solo al llevar un pedido, no mientras circula entre dos entregas."
       }
     ],
     "correctAnswerId": "B",
-    "explanation": "En vías interurbanas el casco es obligatorio para todos los ciclistas. En zonas urbanas solo es obligatorio para los menores de 16 años.",
+    "explanation": "Quien usa la bicicleta en su jornada profesional debe llevar casco. El reglamento también exige un elemento de alta visibilidad en ese contexto.",
     "difficulty": "medium",
     "tags": [
       "casco",
@@ -2608,11 +2632,13 @@
     ],
     "sourceType": "law",
     "source": {
-      "title": "Reglamento General de Circulación",
-      "note": "Pregunta redactada con texto propio a partir de la normativa."
+      "title": "Real Decreto 518/2026",
+      "url": "https://www.boe.es/eli/es/rd/2026/06/24/518",
+      "article": "RGC art. 118.2 y 118.4",
+      "note": "Verificado el 2026-12-11."
     },
     "createdAt": "2026-05-19T00:00:00.000Z",
-    "updatedAt": "2026-05-19T00:00:00.000Z"
+    "updatedAt": "2026-12-11T00:00:00.000Z"
   },
   {
     "id": "own-batch-002-seguridad-006",
@@ -2876,37 +2902,39 @@
     "license": "B",
     "status": "draft",
     "topic": "documentacion",
-    "subtopic": "puntos",
-    "question": "Si pierde la totalidad de los puntos del permiso de conducir...",
+    "subtopic": "saldo-nuevo-permiso",
+    "question": "¿Qué saldo tiene el nuevo permiso obtenido tras la pérdida de vigencia por agotar todos los puntos?",
     "answers": [
       {
         "id": "A",
-        "text": "debe abonar una tasa y recibe automáticamente sus puntos."
+        "text": "12 puntos."
       },
       {
         "id": "B",
-        "text": "debe realizar un curso de sensibilización y, en algunos casos, una prueba teórica para recuperar el permiso."
+        "text": "8 puntos."
       },
       {
         "id": "C",
-        "text": "no se puede recuperar nunca."
+        "text": "15 puntos."
       }
     ],
     "correctAnswerId": "B",
-    "explanation": "Quien pierde todos los puntos debe realizar un curso de sensibilización y, en función del caso, superar una prueba para volver a obtener el permiso.",
+    "explanation": "Una vez transcurrido el plazo y superados el curso y la prueba teórica, el nuevo permiso se expide con ocho puntos.",
     "difficulty": "medium",
     "tags": [
       "documentacion",
       "puntos",
       "recuperacion"
     ],
-    "sourceType": "law",
+    "sourceType": "dgt_public",
     "source": {
-      "title": "Ley sobre Tráfico, Circulación de Vehículos a Motor y Seguridad Vial",
-      "note": "Pregunta redactada con texto propio a partir de la normativa."
+      "title": "DGT · Recupera tus puntos",
+      "url": "https://www.dgt.es/nuestros-servicios/permisos-de-conducir/tus-puntos-y-tus-permisos/recupera-tus-puntos/",
+      "article": "Ley de Tráfico art. 71.2",
+      "note": "Verificado el 2026-12-11."
     },
     "createdAt": "2026-05-19T00:00:00.000Z",
-    "updatedAt": "2026-05-19T00:00:00.000Z"
+    "updatedAt": "2026-12-11T00:00:00.000Z"
   },
   {
     "id": "own-batch-002-documentacion-006",
@@ -3278,23 +3306,23 @@
     "status": "draft",
     "topic": "puntos-sanciones",
     "subtopic": "perdida-total",
-    "question": "Al perder todos los puntos del permiso por puntos...",
+    "question": "Declarada la pérdida de vigencia por agotar los puntos, ¿puede seguir conduciendo mientras hace el curso de recuperación?",
     "answers": [
       {
         "id": "A",
-        "text": "se mantiene el permiso, pero con sanciones más duras."
+        "text": "Sí, si ya está matriculado en el curso."
       },
       {
         "id": "B",
-        "text": "se pierde la vigencia del permiso y para recuperarlo hay que hacer un curso y, según el caso, una prueba."
+        "text": "No. Debe obtener un nuevo permiso una vez cumplidos los requisitos."
       },
       {
         "id": "C",
-        "text": "se renueva automáticamente al pasar la ITV."
+        "text": "Sí, siempre que solo conduzca el vehículo que usaba antes."
       }
     ],
     "correctAnswerId": "B",
-    "explanation": "Quien pierde todos los puntos pierde la vigencia del permiso. Para recuperarlo se exige curso de sensibilización y, según las pérdidas, una prueba teórica.",
+    "explanation": "El curso y la prueba teórica forman parte del proceso de obtención de un nuevo permiso. Matricularse en el curso no permite conducir.",
     "difficulty": "medium",
     "tags": [
       "puntos",
@@ -3304,10 +3332,12 @@
     "sourceType": "law",
     "source": {
       "title": "Ley sobre Tráfico, Circulación de Vehículos a Motor y Seguridad Vial",
-      "note": "Pregunta redactada con texto propio a partir de la normativa."
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722",
+      "article": "Arts. 70 y 71.2",
+      "note": "Verificado el 2026-12-11."
     },
     "createdAt": "2026-05-19T00:00:00.000Z",
-    "updatedAt": "2026-05-19T00:00:00.000Z"
+    "updatedAt": "2026-12-11T00:00:00.000Z"
   },
   {
     "id": "own-batch-002-puntos-sanciones-007",
@@ -3315,23 +3345,23 @@
     "status": "draft",
     "topic": "puntos-sanciones",
     "subtopic": "velocidad",
-    "question": "Superar el límite de velocidad en más de 50 km/h en vía interurbana puede ser...",
+    "question": "Por el exceso de velocidad en sí mismo, ¿qué diferencia establece el Código Penal entre una vía urbana y una interurbana?",
     "answers": [
       {
         "id": "A",
-        "text": "solo una infracción administrativa leve."
+        "text": "Se refiere a exceder la velocidad permitida en 80 km/h en urbana o en 60 km/h en interurbana."
       },
       {
         "id": "B",
-        "text": "delito contra la seguridad vial, además de pérdida de puntos."
+        "text": "Se refiere a exceder la velocidad permitida en 60 km/h en vía urbana o en 80 km/h en interurbana."
       },
       {
         "id": "C",
-        "text": "una falta sin consecuencias."
+        "text": "Se aplica el mismo exceso de 50 km/h en ambos tipos de vía."
       }
     ],
     "correctAnswerId": "B",
-    "explanation": "Superar el límite en 60 km/h en vía urbana o 80 km/h en vía interurbana es delito (Código Penal). Excesos menores son infracciones graves o muy graves con pérdida de puntos.",
+    "explanation": "El umbral penal por velocidad depende del tipo de vía. Un exceso inferior puede seguir constituyendo una infracción administrativa.",
     "difficulty": "hard",
     "tags": [
       "puntos",
@@ -3340,11 +3370,13 @@
     ],
     "sourceType": "law",
     "source": {
-      "title": "Ley sobre Tráfico, Circulación de Vehículos a Motor y Seguridad Vial",
-      "note": "Pregunta redactada con texto propio a partir de la normativa."
+      "title": "Código Penal",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1995-25444",
+      "article": "Art. 379.1",
+      "note": "Verificado el 2026-12-11."
     },
     "createdAt": "2026-05-19T00:00:00.000Z",
-    "updatedAt": "2026-05-19T00:00:00.000Z"
+    "updatedAt": "2026-12-11T00:00:00.000Z"
   },
   {
     "id": "own-batch-002-puntos-sanciones-008",
@@ -3388,37 +3420,39 @@
     "license": "B",
     "status": "draft",
     "topic": "accidentes",
-    "subtopic": "pas",
-    "question": "Ante un accidente, la conducta general PAS consiste en...",
+    "subtopic": "avisar-localizacion",
+    "question": "Al llamar al 112 por un siniestro, ¿qué información ayuda más a localizar y atender la emergencia?",
     "answers": [
       {
         "id": "A",
-        "text": "proteger, avisar y socorrer, en ese orden."
+        "text": "Vía, sentido o punto de referencia, número de personas afectadas y peligros visibles."
       },
       {
         "id": "B",
-        "text": "parar, acelerar y seguir."
+        "text": "Solo la matrícula y el modelo de los vehículos implicados."
       },
       {
         "id": "C",
-        "text": "preguntar, anotar y salir."
+        "text": "Solo el nombre y dirección postal de su vivienda."
       }
     ],
     "correctAnswerId": "A",
-    "explanation": "PAS es la regla básica: primero proteger la zona, después avisar a emergencias y, por último, socorrer a las víctimas con seguridad.",
+    "explanation": "Identifique primero la ubicación y el sentido. Indique las personas afectadas y los riesgos que observe y siga las instrucciones del 112.",
     "difficulty": "easy",
     "tags": [
       "accidentes",
       "pas",
       "emergencia"
     ],
-    "sourceType": "manual",
+    "sourceType": "dgt_public",
     "source": {
-      "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
-      "note": "Usado como fuente pedagógica. Pregunta redactada de forma propia."
+      "title": "DGT · En caso de emergencia",
+      "url": "https://www.dgt.es/muevete-con-seguridad/viaja-seguro/consejos-extranjeros/en-caso-de-emergencia/index.html",
+      "article": "RGC art. 129 y orientación DGT sobre PAS",
+      "note": "Verificado el 2026-12-11."
     },
     "createdAt": "2026-05-19T00:00:00.000Z",
-    "updatedAt": "2026-05-19T00:00:00.000Z"
+    "updatedAt": "2026-12-11T00:00:00.000Z"
   },
   {
     "id": "own-batch-002-accidentes-002",
@@ -3426,36 +3460,38 @@
     "status": "draft",
     "topic": "accidentes",
     "subtopic": "senalizacion",
-    "question": "En autopista o autovía, ante una avería o accidente, la baliza V-16 conectada o los triángulos sustituyen su uso...",
+    "question": "Desde el 1 de enero de 2026, ¿qué dispositivo puede usar un turismo matriculado en España para señalizar una avería en carretera?",
     "answers": [
       {
         "id": "A",
-        "text": "solo con un triángulo en la parte delantera del vehículo."
+        "text": "Una baliza V-16 sin conexión si se ve desde lejos."
       },
       {
         "id": "B",
-        "text": "bastará con la baliza V-16 conectada, sin tener que bajar a colocar triángulos."
+        "text": "Una baliza V-16 conectada de un modelo certificado."
       },
       {
         "id": "C",
-        "text": "solo si no hay arcén."
+        "text": "Dos triángulos si el turismo también enciende sus luces de emergencia."
       }
     ],
     "correctAnswerId": "B",
-    "explanation": "La baliza V-16 conectada permite señalizar el vehículo sin necesidad de salir a colocar los triángulos, mejorando la seguridad del conductor.",
+    "explanation": "Desde esa fecha se exige la V-16 conectada. La DGT publica los modelos certificados. Las luces de emergencia siguen cumpliendo su propia función.",
     "difficulty": "medium",
     "tags": [
       "accidentes",
       "v16",
       "senalizacion"
     ],
-    "sourceType": "manual",
+    "sourceType": "dgt_public",
     "source": {
-      "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
-      "note": "Usado como fuente pedagógica. Pregunta redactada de forma propia."
+      "title": "DGT · Dispositivos de preseñalización V-16",
+      "url": "https://www.dgt.es/muevete-con-seguridad/tecnologia-e-innovacion-en-carretera/Dispositivos-de-presenalizacion-V16/",
+      "article": "RGC art. 130.4 y RGV anexo XI, señal V-16",
+      "note": "Verificado el 2026-12-11."
     },
     "createdAt": "2026-05-19T00:00:00.000Z",
-    "updatedAt": "2026-05-19T00:00:00.000Z"
+    "updatedAt": "2026-12-11T00:00:00.000Z"
   },
   {
     "id": "own-batch-002-accidentes-003",
@@ -3463,23 +3499,23 @@
     "status": "draft",
     "topic": "accidentes",
     "subtopic": "chaleco",
-    "question": "Si baja del vehículo en la calzada o en el arcén tras una avería o un accidente, debe...",
+    "question": "Tras una avería, ¿cuándo debe usar chaleco reflectante el conductor de un turismo al salir?",
     "answers": [
       {
         "id": "A",
-        "text": "ponerse el chaleco reflectante homologado antes de salir."
+        "text": "Cuando vaya a ocupar la calzada o el arcén de una vía interurbana."
       },
       {
         "id": "B",
-        "text": "ponerse el chaleco solo de noche."
+        "text": "Solo en autopista y autovía, aunque ocupe la calzada de otra carretera."
       },
       {
         "id": "C",
-        "text": "dejar el chaleco en el maletero."
+        "text": "Solo durante la noche, aunque salga a la calzada de día."
       }
     ],
     "correctAnswerId": "A",
-    "explanation": "El chaleco reflectante homologado es obligatorio fuera del vehículo en la calzada o el arcén, de día o de noche.",
+    "explanation": "La obligación del conductor depende de ocupar la calzada o el arcén interurbanos, también de día. Si no puede salir con seguridad, debe permanecer dentro con el cinturón abrochado.",
     "difficulty": "easy",
     "tags": [
       "accidentes",
@@ -3489,10 +3525,12 @@
     "sourceType": "law",
     "source": {
       "title": "Reglamento General de Circulación",
-      "note": "Pregunta redactada con texto propio a partir de la normativa."
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+      "article": "Art. 118.4",
+      "note": "Verificado el 2026-12-11."
     },
     "createdAt": "2026-05-19T00:00:00.000Z",
-    "updatedAt": "2026-05-19T00:00:00.000Z"
+    "updatedAt": "2026-12-11T00:00:00.000Z"
   },
   {
     "id": "own-batch-002-accidentes-004",
@@ -3721,24 +3759,24 @@
     "license": "B",
     "status": "draft",
     "topic": "luces",
-    "subtopic": "antiniebla-delanteras",
-    "question": "Las luces antiniebla delanteras se utilizan...",
+    "subtopic": "antiniebla-delantera-curvas",
+    "question": "En una vía estrecha con curvas próximas, ¿cuándo puede usarse la luz antiniebla delantera con buena visibilidad?",
     "answers": [
       {
         "id": "A",
-        "text": "siempre que llueva ligeramente."
+        "text": "Siempre que la calzada sea estrecha, aunque no haya señal de curvas."
       },
       {
         "id": "B",
-        "text": "en condiciones de niebla densa, lluvia intensa, nevada copiosa u otras situaciones de visibilidad muy reducida."
+        "text": "Si la calzada mide 6,50 m o menos y el tramo está señalizado con sucesión de curvas."
       },
       {
         "id": "C",
-        "text": "para circular más rápido por la noche."
+        "text": "Solo si también se enciende la luz antiniebla trasera."
       }
     ],
     "correctAnswerId": "B",
-    "explanation": "Las antiniebla delanteras están pensadas para mejorar la visión cuando esta es muy reducida (niebla densa, nevadas, lluvia intensa).",
+    "explanation": "El uso de la luz delantera está permitido en esas vías estrechas y señalizadas aunque la visibilidad sea buena. La luz trasera se reserva para condiciones especialmente desfavorables.",
     "difficulty": "medium",
     "tags": [
       "luces",
@@ -3748,10 +3786,12 @@
     "sourceType": "law",
     "source": {
       "title": "Reglamento General de Circulación",
-      "note": "Pregunta redactada con texto propio a partir de la normativa."
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+      "article": "Art. 106.2",
+      "note": "Verificado el 2026-12-11."
     },
     "createdAt": "2026-05-19T00:00:00.000Z",
-    "updatedAt": "2026-05-19T00:00:00.000Z"
+    "updatedAt": "2026-12-11T00:00:00.000Z"
   },
   {
     "id": "own-batch-002-luces-003",
@@ -4087,24 +4127,24 @@
     "license": "B",
     "status": "draft",
     "topic": "via",
-    "subtopic": "travesia",
-    "question": "Se considera travesía...",
+    "subtopic": "travesia-variante",
+    "question": "Una carretera pasa por poblado y dispone de una alternativa a la que tiene acceso. ¿Qué dato adicional permite excluir ese tramo de la definición de travesía?",
     "answers": [
       {
         "id": "A",
-        "text": "cualquier carretera fuera de poblado."
+        "text": "Que la carretera tenga un carril por sentido."
       },
       {
         "id": "B",
-        "text": "el tramo de una carretera que discurre por suelo urbano de una población."
+        "text": "Que la alternativa sea viaria o variante y el tramo disponga de acceso a ella."
       },
       {
         "id": "C",
-        "text": "el carril de aceleración de una autovía."
+        "text": "Que el límite del tramo esté señalizado a 30 km/h."
       }
     ],
     "correctAnswerId": "B",
-    "explanation": "La travesía es el tramo urbano de una carretera, normalmente con edificaciones a ambos lados.",
+    "explanation": "Un tramo de carretera que discurre por poblado es, en general, una travesía. La definición excluye los tramos con alternativa viaria o variante a la que tienen acceso.",
     "difficulty": "medium",
     "tags": [
       "via",
@@ -4113,10 +4153,12 @@
     "sourceType": "law",
     "source": {
       "title": "Ley sobre Tráfico, Circulación de Vehículos a Motor y Seguridad Vial",
-      "note": "Pregunta redactada con texto propio a partir de la normativa."
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722",
+      "article": "Anexo I, definiciones de travesía y vía urbana",
+      "note": "Verificado el 2026-12-11."
     },
     "createdAt": "2026-05-19T00:00:00.000Z",
-    "updatedAt": "2026-05-19T00:00:00.000Z"
+    "updatedAt": "2026-12-11T00:00:00.000Z"
   },
   {
     "id": "own-batch-002-via-005",
@@ -4674,23 +4716,23 @@
     "status": "draft",
     "topic": "mecanica",
     "subtopic": "profundidad",
-    "question": "La profundidad mínima legal del dibujo de los neumáticos de un turismo es de...",
+    "question": "¿En qué parte de un neumático de turismo se comprueba el mínimo legal de 1,6 mm?",
     "answers": [
       {
         "id": "A",
-        "text": "1,6 mm en todo el ancho."
+        "text": "En las ranuras principales de la banda de rodadura."
       },
       {
         "id": "B",
-        "text": "3,5 mm."
+        "text": "En los canales del hombro sin tener en cuenta el dibujo principal."
       },
       {
         "id": "C",
-        "text": "0,5 mm."
+        "text": "En una sola ranura central, aunque el resto del dibujo principal esté más gastado."
       }
     ],
     "correctAnswerId": "A",
-    "explanation": "La profundidad mínima legal del dibujo del neumático es 1,6 mm. Por debajo no se podrá pasar la ITV y la adherencia es insegura.",
+    "explanation": "El mínimo legal se aplica a las ranuras principales de la banda de rodadura. Los indicadores de desgaste ayudan a localizarlas.",
     "difficulty": "hard",
     "tags": [
       "mecanica",
@@ -4699,11 +4741,13 @@
     ],
     "sourceType": "law",
     "source": {
-      "title": "Reglamento General de Circulación",
-      "note": "Pregunta redactada con texto propio a partir de la normativa."
+      "title": "Reglamento General de Vehículos",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1999-1826",
+      "article": "Anexo VII, apartado de profundidad de dibujo",
+      "note": "Verificado el 2026-12-11."
     },
     "createdAt": "2026-05-19T00:00:00.000Z",
-    "updatedAt": "2026-05-19T00:00:00.000Z"
+    "updatedAt": "2026-12-11T00:00:00.000Z"
   },
   {
     "id": "own-batch-002-mecanica-003",
@@ -5038,23 +5082,23 @@
     "status": "draft",
     "topic": "movilidad-personal",
     "subtopic": "vmp",
-    "question": "Los Vehículos de Movilidad Personal (VMP) pueden circular...",
+    "question": "En una ciudad, ¿quién determina qué vías puede usar un VMP dentro de los límites de la normativa estatal?",
     "answers": [
       {
         "id": "A",
-        "text": "por aceras y zonas peatonales."
+        "text": "El titular del comercio más cercano a la vía."
       },
       {
         "id": "B",
-        "text": "por la calzada respetando las normas, pero no por aceras ni zonas peatonales."
+        "text": "La autoridad municipal."
       },
       {
         "id": "C",
-        "text": "solo por autopistas."
+        "text": "El conductor, si la vía no tiene un carril reservado."
       }
     ],
     "correctAnswerId": "B",
-    "explanation": "Los VMP no pueden circular por aceras ni zonas peatonales. Su lugar es la calzada y los carriles que les sean propios según la ordenanza local.",
+    "explanation": "La autoridad municipal regula las vías y zonas que puede usar un VMP, respetando las prohibiciones y condiciones del Reglamento General de Circulación.",
     "difficulty": "easy",
     "tags": [
       "movilidad-personal",
@@ -5063,11 +5107,13 @@
     ],
     "sourceType": "law",
     "source": {
-      "title": "Reglamento General de Circulación",
-      "note": "Pregunta redactada con texto propio a partir de la normativa."
+      "title": "Real Decreto 518/2026",
+      "url": "https://www.boe.es/eli/es/rd/2026/06/24/518",
+      "article": "RGC arts. 152 y 155",
+      "note": "Verificado el 2026-12-11."
     },
     "createdAt": "2026-05-19T00:00:00.000Z",
-    "updatedAt": "2026-05-19T00:00:00.000Z"
+    "updatedAt": "2026-12-11T00:00:00.000Z"
   },
   {
     "id": "own-batch-002-movilidad-personal-003",

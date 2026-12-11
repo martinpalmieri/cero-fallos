@@ -49,5 +49,6 @@ if (questions.length < 120 || questions.length > 180) {
   throw new Error(`Batch size ${questions.length} outside 120–180 range`);
 }
 
-writeFileSync(outPath, `${JSON.stringify(questions, null, 2)}\n`, "utf8");
+// Historical snapshot. Refuse to overwrite the reviewed source batch.
+writeFileSync(outPath, `${JSON.stringify(questions, null, 2)}\n`, { encoding: "utf8", flag: "wx" });
 console.log(`Wrote ${questions.length} questions to ${outPath}`);
