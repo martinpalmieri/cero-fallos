@@ -21,6 +21,10 @@ export const deleteRequestSchema = z
   })
   .strict();
 export const emptyRequestSchema = z.object({}).strict();
+/** "local" ends this browser's session; "global" (the default) every session. */
+export const logoutRequestSchema = z
+  .object({ scope: z.enum(["local", "global"]).optional() })
+  .strict();
 
 export function isTrustedOrigin(
   origin: string | null,

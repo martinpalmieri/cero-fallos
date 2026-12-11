@@ -230,3 +230,15 @@ test("signup marks only server-provisioned identities for scoped abandoned-accou
   assert.equal((await code.POST(req(valid))).status, 200);
   assert.deepEqual(created, { email: valid.email, email_confirm: false, app_metadata: { account_source: "mi-carnet" } });
 });
+
+test("logout ends only this device when asked, and every device by default", async () => {
+  const scopes = [];
+  client = { auth: { signOut: async ({ scope }) => { scopes.push(scope); return { error: null }; } } };
+  assert.equal((await logout.POST(req({ scope: "local" }))).status, 200);
+  assert.equal((await logout.POST(req({ scope: "global" }))).status, 200);
+  assert.equal((await logout.POST(req({}))).status, 200);
+  assert.deepEqual(scopes, ["local", "global", "global"]);
+  assert.equal((await logout.POST(req({ scope: "others" }))).status, 400);
+  assert.equal((await logout.POST(req({ scope: "local", extra: 1 }))).status, 400);
+  assert.deepEqual(scopes, ["local", "global", "global"]);
+});
