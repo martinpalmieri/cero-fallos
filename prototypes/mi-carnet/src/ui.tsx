@@ -26,6 +26,8 @@ function useModal(open: boolean, onCancel: () => void) {
     if (open && !d.open) {
       opener.current = document.activeElement;
       d.showModal();
+      // Fast entry: forms can mark their first field to receive focus once the dialog is open.
+      d.querySelector<HTMLElement>("[data-autofocus]")?.focus();
     } else if (!open && d.open) {
       d.close();
       if (opener.current instanceof HTMLElement && opener.current.isConnected) opener.current.focus();
@@ -212,12 +214,12 @@ export function Choice<T extends string>({
               ? `min-h-11 justify-center rounded-[0.7rem] px-2 text-sm font-semibold ${on ? "bg-surface shadow-card ring-1 ring-border-strong" : "text-muted-foreground"}`
               : layout === "chips"
                 ? `min-h-11 rounded-full border px-4 text-[15px] ${on ? "border-foreground bg-foreground text-background font-semibold" : "border-border-strong bg-surface"}`
-                : `min-h-14 rounded-control border px-4 py-3 ${on ? "border-foreground bg-primary-soft ring-1 ring-foreground" : "border-border-strong bg-surface hover:border-foreground"}`;
+                : `min-h-14 rounded-control border px-4 py-3 ${on ? "border-foreground bg-surface ring-1 ring-foreground" : "border-border-strong bg-surface hover:border-foreground"}`;
           return (
             <label key={o.value} className={`flex cursor-pointer items-center gap-3 has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 ${base}`}>
               <input type="radio" name={name} className="sr-only" checked={on} onChange={() => onChange(o.value)} />
               {o.icon && (
-                <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-full ${on ? "bg-primary" : "bg-muted"}`}>
+                <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-full ${on ? "bg-foreground text-background" : "bg-muted"}`}>
                   <Icon name={o.icon} className="h-[18px] w-[18px]" />
                 </span>
               )}
@@ -257,8 +259,12 @@ export function MoneyField({
   onChange,
   error,
   allowUnknown = true,
+  approxInline = true,
+  autoFocus = false,
 }: {
   label: string;
+  approxInline?: boolean;
+  autoFocus?: boolean;
   cents: number | null;
   unknown: boolean;
   approx: boolean;
@@ -276,6 +282,7 @@ export function MoneyField({
           id={id}
           inputMode="decimal"
           autoComplete="off"
+          data-autofocus={autoFocus || undefined}
           placeholder="0"
           disabled={unknown}
           value={unknown ? "" : text}
@@ -293,7 +300,7 @@ export function MoneyField({
       </div>
       {error && <p id={`${id}-error`} className="flex items-start gap-1.5 text-sm font-semibold text-danger"><Icon name="alert" className="mt-0.5 h-4 w-4" />{error}</p>}
       <div className="flex flex-wrap gap-x-6">
-        {!unknown && <Check label="Es una cantidad aproximada" checked={approx} onChange={(v) => onChange({ cents, unknown, approx: v })} />}
+        {approxInline && !unknown && <Check label="Es una cantidad aproximada" checked={approx} onChange={(v) => onChange({ cents, unknown, approx: v })} />}
         {allowUnknown && <Check label="No sé el importe" checked={unknown} onChange={(v) => onChange({ cents: v ? null : cents, unknown: v, approx: v ? false : approx })} />}
       </div>
     </div>
@@ -491,7 +498,7 @@ function Combobox({
                     aria-selected={i === active}
                     onMouseDown={(e) => { e.preventDefault(); commit(o); }}
                     onMouseEnter={() => setActive(i)}
-                    className={`flex min-h-11 cursor-pointer items-center justify-between gap-3 px-4 py-2 ${i === active ? "bg-primary-soft" : ""}`}
+                    className={`flex min-h-11 cursor-pointer items-center justify-between gap-3 px-4 py-2 ${i === active ? "bg-muted" : ""}`}
                   >
                     <span>{o.label}</span>
                     {o.detail && <span className="text-sm text-muted-foreground">{o.detail}</span>}

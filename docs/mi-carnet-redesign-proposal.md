@@ -138,16 +138,29 @@ Unchanged: auth, RLS, ownership, no-store/noindex, PWA exclusion, both rollout g
 
 ## 11. Small public-site fix (§7, separate PR)
 
-`components/SeoLandingPage.tsx` footer card: at 640–1280 px "Practicar teórico" and "Hacer simulacro" wrap to two lines because the button group shrinks. Tested fix: `sm:shrink-0` on the button group and `whitespace-nowrap` on both links; the text column wraps instead, buttons still stack full-width below 640 px, no font change, no horizontal overflow at 320/390/640/700/1280. Before/after: `cta/cta-before.png`, `cta/cta-after.png`. Not applied in this branch.
+`components/SeoLandingPage.tsx` footer card: at 640–1280 px "Practicar teórico" and "Hacer simulacro" wrap to two lines because the button group shrinks. Tested fix: `sm:shrink-0` on the button group and `whitespace-nowrap` on both links; the text column wraps instead, buttons still stack full-width below 640 px, no font change, no horizontal overflow at 320/390/640/700/1280. Before/after: `cta/cta-before.png`, `cta/cta-after.png`. Shipped separately as PR #27 (footer card only). Not applied in this branch.
 
-## 12. Open questions for you
+## 12. Decisions (owner review, round 1)
 
-1. Four sections with Exámenes inside Prácticas, or would you rather have Exámenes in the nav and Prácticas inside Resumen?
-2. Is the yellow "Siguiente paso" card the right weight, or should it be a quieter row under the journey card?
-3. Keep "≈" for approximate figures, or spell out "aprox."?
-4. Should the journey card always show the four Permiso B stages, or only stages with records?
-5. Approve an INE municipality file for implementation (size to be measured; loaded only by the tracker)?
-6. Sections as in-page tabs (simplest) or `?vista=` URLs?
-7. Onboarding for active learners: also ask for "¿Cuándo empezaste?" (journey start), or leave it to the journey form?
+| Question | Decision |
+| --- | --- |
+| Navigation | Keep the four sections: Resumen, Gastos, Prácticas (with exams), Historial. |
+| Siguiente paso | Quieter: a muted block with a link-style action. Solid yellow is kept for actions (Añadir, Guardar, the central add button). |
+| Approximate figures | Keep "≈". |
+| Journey stages | Always show the four Permiso B stages. |
+| Location | Approved: static INE municipality dataset, loaded on demand by the tracker only. |
+| Section URLs | `?vista=gastos\|practicas\|historial` (Resumen has no parameter), pushed to history so Back works. |
+| Journey start | Asked during onboarding as an optional step for every branch ("Saltar" leaves it unknown). |
+
+## 13. Final iteration (round 2)
+
+- **Less chrome.** Resumen, Gastos, Prácticas and Historial no longer wrap content in bordered cards. Hierarchy comes from headings, spacing and hairline dividers. Selected choices use a dark ring on white instead of yellow; the current stage icon is dark; the mobile nav's active tab uses a grey pill.
+- **Seconds to record.** Resumen shows "Anotar: Clase · Gasto · Examen" on every screen size. The expense form opens with the amount focused, concepts as compact chips, "Hoy" preselected and "No sé el importe" visible; refund, quote, approximate and school sit under "Más opciones". The lesson form preselects today and the last duration; "Varias clases a la vez" is a secondary link.
+- **Pack suggestion, never silent.** A new lesson starts with no payment. When the current school has a pack with time left, the form asks "¿Sale del pack de 280 € (7 nov)? Te quedan 2 clases." with "Sí, descontar del pack" / "No". Only "Sí" sets `payment_id`. Editing an existing lesson shows the explicit list.
+- **Theory first.** When the theory exam is neither passed nor booked, Siguiente paso asks "¿Tienes fecha para el teórico?", the Teórico stage carries an "Anotar examen teórico" link (hidden when Siguiente paso already says it), and Prácticas always shows an Exámenes section with theory and practical shortcuts, even with no lessons.
+- **One timeline entry per event.** A passed exam and a `theory_pass`/`practical_pass` milestone in the same month (or with either date unknown) show as one row, "Aprobaste el teórico". Both records stay in the document; the detail sheet shows the exam and a "También lo anotaste como paso del recorrido" block to edit or delete the milestone separately. Presentation only; no data is removed.
+- **Correcting past journeys.** Archived and completed journeys can add, edit and delete entries, with a banner saying so. The journey form edits the carnet date on completed journeys. "Volver a ponerlo en curso" appears only when there is no active journey (status `active`, `obtained` cleared; validated by the existing schema).
+- **Copy.** Removed database and admin words: "vinculado", "registro", "movimientos", "Convocado", "Modalidad", "Situación". Examples: "Sale de" / "No sale de ningún pack", "Con fecha", "En qué te lo has gastado", "Cómo te lo sacas", "Dónde estás".
+- **Unchanged:** schema, calculations, validation, coverage reset rule, auth/RLS model, no-store/noindex, rollout gates, analytics (no new events).
 
 After your visual approval I'll write the implementation plan (focused PRs, existing tests, regression matrix). No implementation or rollout before then.

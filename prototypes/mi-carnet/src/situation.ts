@@ -24,6 +24,7 @@ export type Stage = {
   label: string;
   state: "done" | "current" | "todo";
   detail: string;
+  action?: { label: string; preset: "theory" | "practical" };
 };
 
 const cmp = (a: string | null, b: string | null) => (a ?? "").localeCompare(b ?? "");
@@ -81,7 +82,7 @@ export function stages(j: Journey, today: string): Stage[] {
           ? `Apto · ${fmtDate(practicalPass.taken, today)}${practicalFails ? ` · ${practicalFails} no apto antes` : ""}`
           : "Apto"
         : practicalScheduled
-          ? `Convocado · ${fmtDate(practicalScheduled.scheduled, today)}`
+          ? `Tienes fecha · ${fmtDate(practicalScheduled.scheduled, today)}`
           : practicalFails
             ? `${plural(practicalFails, "intento", "intentos")} no apto`
             : "Sin fecha",
@@ -97,6 +98,8 @@ export function stages(j: Journey, today: string): Stage[] {
         : "Pendiente",
     },
   ];
+  if (!done && list[0].state === "todo" && !theoryScheduled) list[0].action = { label: "Anotar examen teórico", preset: "theory" };
+  if (!done && list[0].state === "done" && list[2].state === "todo") list[2].action = { label: "Anotar fecha del práctico", preset: "practical" };
   // Only one "current": the first unfinished stage with evidence of activity.
   let seen = false;
   return list.map((s) => {
@@ -207,6 +210,15 @@ export function nextStep(j: Journey, today: string): Next | null {
       action: "Anotar resultado",
       target: { kind: "exams", entryId: overdue.id },
     };
+  const theoryDone = j.milestones.some((m) => m.kind === "theory_pass") || j.exams.some((e) => e.kind === "theory" && e.result === "pass");
+  const theoryBooked = j.exams.some((e) => e.kind === "theory" && e.status === "scheduled");
+  if (!theoryDone && !theoryBooked)
+    return {
+      title: "¿Tienes fecha para el teórico?",
+      body: "Anótala y verás aquí cuántos días quedan. Si ya te has examinado, apunta cómo te fue.",
+      action: "Anotar examen teórico",
+      target: { kind: "exams", preset: "theory" },
+    };
   const wait = j.waits.find((w) => w.status === "active");
   if (wait)
     return {
@@ -309,6 +321,7 @@ export type Item = {
   pill?: { text: string; tone: "green" | "red" | "yellow" | "grey" };
   icon: string;
   group: "payments" | "lessons" | "exams" | "other";
+  merged?: { kind: EntryKind; entry: JourneyEntry };
 };
 
 export function items(j: Journey, today: string): Item[] {
@@ -337,7 +350,7 @@ export function items(j: Journey, today: string): Item[] {
       sub: subJoin(
         batch && l.end_date.value ? `${fmtDate(l.date, today)} – ${fmtDate(l.end_date, today)}` : fmtDate(l.date, today),
         l.minutes_per_lesson ? `${l.minutes_per_lesson} min${batch ? " cada una" : ""}` : "duración sin anotar",
-        linked ? `del ${categoryLabels[linked.category].toLowerCase()}` : null,
+        linked ? (linked.category === "lesson_pack" ? "del pack" : "pagada") : null,
         l.estimated ? "aprox." : null,
       ),
     });
@@ -350,7 +363,7 @@ export function items(j: Journey, today: string): Item[] {
       title: `Examen ${e.kind === "theory" ? "teórico" : "práctico"}`,
       sub: subJoin(fmtDate(date, today), school(e.school_period_id)),
       pill:
-        e.status === "scheduled" ? { text: "Convocado", tone: "yellow" }
+        e.status === "scheduled" ? { text: "Con fecha", tone: "grey" }
         : e.status === "cancelled" ? { text: "Cancelado", tone: "grey" }
         : e.result === "pass" ? { text: "Apto", tone: "green" }
         : e.result === "fail" ? { text: "No apto", tone: "red" }
@@ -364,7 +377,7 @@ export function items(j: Journey, today: string): Item[] {
       kind: "periods", entry: p, key: sortKey(p.start), future: false, group: "other", icon: "school",
       title: p.private_label ?? "Autoescuela sin nombre",
       sub: subJoin(p.end.value ? `${fmtDate(p.start, today)} – ${fmtDate(p.end, today)}` : `Desde ${fmtDate(p.start, today)}`, p.municipality),
-      pill: p.end.value ? { text: "Anterior", tone: "grey" } : { text: "Actual", tone: "yellow" },
+      pill: p.end.value ? { text: "Anterior", tone: "grey" } : { text: "Actual", tone: "grey" },
     });
   for (const w of j.waits) {
     const since = w.status === "active" && w.requested.precision === "exact" && w.requested.value ? daysBetween(w.requested.value, today) : null;
@@ -372,7 +385,7 @@ export function items(j: Journey, today: string): Item[] {
       kind: "waits", entry: w, key: sortKey(w.requested), future: false, group: "other", icon: "clock",
       title: w.kind === "first_practice" ? "Espera para la primera clase" : "Espera para el examen práctico",
       sub: subJoin(`Pedido ${fmtDate(w.requested, today)}`, since !== null ? `${since} días` : null, school(w.school_period_id)),
-      pill: w.status === "active" ? { text: "Esperando", tone: "yellow" } : w.status === "completed" ? { text: "Terminada", tone: "green" } : { text: "Cancelada", tone: "grey" },
+      pill: w.status === "active" ? { text: "Esperando", tone: "grey" } : w.status === "completed" ? { text: "Terminada", tone: "green" } : { text: "Cancelada", tone: "grey" },
     });
   }
   for (const s of j.summaries)
@@ -384,6 +397,23 @@ export function items(j: Journey, today: string): Item[] {
         ? s.amount_cents === null ? { text: "No lo sé", tone: "muted" } : { text: (s.amount_precision === "estimated" ? "≈ " : "") + money(s.amount_cents), tone: "ink" }
         : { text: s.count === null ? "No lo sé" : `${s.count_precision === "estimated" ? "≈ " : ""}${plural(s.count, "clase", "clases")}`, tone: "ink" },
     });
+  // One entry per real event: a passed exam and the matching milestone
+  // ("Teórico aprobado") are shown once. Both records stay stored.
+  const same = (x: { value: string | null; precision: string }, y: { value: string | null; precision: string }) =>
+    !x.value || !y.value || (x.value.slice(0, 7) === y.value.slice(0, 7) && (x.precision === "month" || y.precision === "month" || x.value === y.value));
+  for (const m of j.milestones) {
+    const kind = m.kind === "theory_pass" ? "theory" : m.kind === "practical_pass" ? "practical" : null;
+    if (!kind) continue;
+    const exam = j.exams.find((e) => e.kind === kind && e.status === "completed" && e.result === "pass" && same(e.taken, m.date));
+    if (!exam) continue;
+    const ei = out.find((i) => i.entry.id === exam.id);
+    const mi = out.findIndex((i) => i.entry.id === m.id);
+    if (ei && mi >= 0) {
+      ei.title = kind === "theory" ? "Aprobaste el teórico" : "Aprobaste el práctico";
+      ei.merged = { kind: "milestones", entry: m };
+      out.splice(mi, 1);
+    }
+  }
   return out.sort((a, b) => {
     if (a.key === null && b.key === null) return 0;
     if (a.key === null) return 1;
@@ -398,15 +428,15 @@ export function dependents(j: Journey, kind: EntryKind, entryId: string): string
   if (kind === "payments") {
     const l = j.lessons.filter((x) => x.payment_id === entryId).reduce((s, x) => s + x.count, 0);
     const e = j.exams.filter((x) => x.payment_id === entryId).length;
-    if (l) out.push(plural(l, "clase vinculada", "clases vinculadas"));
-    if (e) out.push(plural(e, "examen vinculado", "exámenes vinculados"));
+    if (l) out.push(`${plural(l, "clase pagada", "clases pagadas")} con este pago`);
+    if (e) out.push(`${plural(e, "examen pagado", "exámenes pagados")} con este pago`);
   }
   if (kind === "lessons" || kind === "exams")
-    if (j.waits.some((w) => w.service_id === entryId)) out.push("una espera que se cerró con este registro");
+    if (j.waits.some((w) => w.service_id === entryId)) out.push("una espera que terminó con esto");
   if (kind === "periods") {
     const n = (["milestones", "lessons", "payments", "exams", "waits", "summaries"] as const).reduce(
       (s, k) => s + j[k].filter((x) => x.school_period_id === entryId).length, 0);
-    if (n) out.push(plural(n, "registro de esta autoescuela", "registros de esta autoescuela"));
+    if (n) out.push(`${plural(n, "cosa anotada", "cosas anotadas")} en esta autoescuela`);
   }
   return out;
 }

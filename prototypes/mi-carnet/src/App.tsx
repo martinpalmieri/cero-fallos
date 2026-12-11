@@ -1,11 +1,11 @@
-import { useCallback, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { validateJourney, type EntryKind, type Journey, type JourneyEntry, type JourneyRow } from "../../../lib/mi-carnet/schema";
 import { calculateJourney, completedWaitDays } from "../../../lib/mi-carnet/calculations";
 import { newEntry } from "../../../components/mi-carnet/fields";
 import { BrandMark } from "../../../components/brand/BrandMark";
 import { personas, TODAY, type PersonaId } from "./fixtures";
 import { Icon } from "./icons";
-import { ConfirmDialog, Pill, Sheet, btn, btnPrimaryLg, type ConfirmSpec } from "./ui";
+import { ConfirmDialog, Pill, Sheet, btn, btnPrimaryLg, linkBtn, type ConfirmSpec } from "./ui";
 import { categoryLabels, fmtDate, hours, milestoneLabels, money, plural, resultLabels, schoolName, cap } from "./format";
 import { dependents, headline, type Item, type Next } from "./situation";
 import { CompleteForm, CoverageForm, JourneyForm, formFor, type Built } from "./forms";
@@ -38,11 +38,25 @@ const tabs: Array<{ id: Tab; label: string; icon: string }> = [
   { id: "historial", label: "Historial", icon: "history" },
 ];
 
+const isTab = (v: string | null): v is Tab => !!v && tabs.some((t) => t.id === v);
+/** ?vista= is the approved URL contract. The prototype runs inside a sandboxed
+ *  frame, so writes to history are best-effort and the URL is also shown in the toolbar. */
+function readVista(): Tab {
+  try { const v = new URLSearchParams(window.location.search).get("vista"); return isTab(v) ? v : "resumen"; } catch { return "resumen"; }
+}
+function writeVista(t: Tab, replace = false) {
+  try {
+    const url = new URL(window.location.href);
+    if (t === "resumen") url.searchParams.delete("vista"); else url.searchParams.set("vista", t);
+    window.history[replace ? "replaceState" : "pushState"]({ vista: t }, "", url);
+  } catch { /* sandboxed: the toolbar still shows the URL */ }
+}
+
 export function App() {
   const [persona, setPersona] = useState<PersonaId>("active");
   const [rows, setRows] = useState<JourneyRow[]>(() => personas[0].rows());
   const [selected, setSelected] = useState<string>(() => rows[0]?.id ?? "");
-  const [tab, setTab] = useState<Tab>("resumen");
+  const [tab, setTab] = useState<Tab>(readVista);
   const [category, setCategory] = useState<Category | undefined>();
   const [filter, setFilter] = useState<Filter>("all");
   const [simulate, setSimulate] = useState<Simulate>("ok");
@@ -60,11 +74,18 @@ export function App() {
   const [proto, setProto] = useState(true);
   const dirty = useRef(false);
   const builder = useRef<() => Built>(() => ({ ok: false }));
+  useEffect(() => {
+    const onPop = (e: PopStateEvent) => { const v = (e.state as { vista?: string } | null)?.vista ?? readVista(); setTab(isTab(v) ? v : "resumen"); setCategory(undefined); };
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
+  }, []);
   const row = rows.find((r) => r.id === selected) ?? rows[0];
   const j = row?.document;
+  const active = rows.filter((r) => r.document.status === "active");
 
+  const toastSeq = useRef(0);
   const toast = (text: string) => {
-    const id = Date.now();
+    const id = ++toastSeq.current;
     setToasts((t) => [...t, { id, text }]);
     setTimeout(() => setToasts((t) => t.filter((x) => x.id !== id)), 3200);
   };
@@ -78,7 +99,7 @@ export function App() {
       setRows(next);
       setSelected(next[0]?.id ?? "");
       setOnboarding(next.length === 0);
-      setTab("resumen"); setCategory(undefined); setFilter("all");
+      setTab("resumen"); writeVista("resumen", true); setCategory(undefined); setFilter("all");
       setLoading(false);
     }, 650);
   }
@@ -167,8 +188,8 @@ export function App() {
         title: `¿Sustituir tus ${what} por este total?`,
         body: (
           <>
-            <p>Hay {plural(r.count, "registro", "registros")} que se contarían dos veces. Si sigues, se eliminarán y quedará solo el total.</p>
-            <p className="text-muted-foreground">Las clases o exámenes que estaban vinculados a esos pagos se conservan, sin el vínculo. No se puede deshacer.</p>
+            <p>Tienes {plural(r.count, "cosa anotada", "cosas anotadas")} que se contarían dos veces. Si sigues, se borran y queda solo el total.</p>
+            <p className="text-muted-foreground">Las clases y los exámenes que salían de esos pagos se quedan, pero ya no salen de ningún pago. No se puede deshacer.</p>
           </>
         ),
         confirm: `Sustituir ${what}`,
@@ -192,16 +213,26 @@ export function App() {
     if (await save(built.journey, built.saved)) { dirty.current = false; setForm(null); }
   }
 
+  function reopen() {
+    if (!j || active.length) return;
+    setConfirm({
+      title: "¿Volver a ponerlo en curso?",
+      body: <p>Volverá a ser tu recorrido actual, con todo lo que anotaste.{j.status === "completed" ? " Se quita la fecha en la que conseguiste el carnet." : ""}</p>,
+      confirm: "Ponerlo en curso", tone: "primary",
+      onConfirm: async () => { if (await save({ ...j, status: "active", obtained: { value: null, precision: "unknown" } }, "Recorrido en curso otra vez")) setConfirm(null); else setConfirm(null); },
+    });
+  }
+
   function askDelete(item: Item) {
     if (!j) return;
     const deps = dependents(j, item.kind, item.entry.id);
-    const noun = item.kind === "payments" ? "gasto" : item.kind === "lessons" ? "clase" : item.kind === "exams" ? "examen" : item.kind === "waits" ? "espera" : item.kind === "periods" ? "autoescuela" : item.kind === "summaries" ? "total" : "momento";
+    const noun = item.kind === "payments" ? "gasto" : item.kind === "lessons" ? "clase" : item.kind === "exams" ? "examen" : item.kind === "waits" ? "espera" : item.kind === "periods" ? "autoescuela" : item.kind === "summaries" ? "total" : "paso";
     const art = ["clase", "espera", "autoescuela"].includes(noun) ? "esta" : "este";
     if (deps.length) {
       setConfirm({
         title: `Aún no se puede eliminar ${art} ${noun}`,
-        body: <><p>Tiene {deps.join(" y ")}. Si lo eliminamos, esos registros quedarían incompletos.</p><p>Quita primero el vínculo desde cada uno de ellos, o elimínalos.</p></>,
-        secondary: item.kind === "payments" ? { label: "Ver clases", run: () => { setDetail(null); setTab("practicas"); } } : undefined,
+        body: <><p>Tiene {deps.join(" y ")}. Si lo borramos, se quedarían a medias.</p><p>Abre cada uno y cambia de dónde sale, o bórralos antes.</p></>,
+        secondary: item.kind === "payments" ? { label: "Ver clases", run: () => { setDetail(null); nav("practicas"); } } : undefined,
       });
       return;
     }
@@ -237,6 +268,7 @@ export function App() {
   }
 
   const nav = (t: Tab, extra?: { category?: Category; filter?: Filter }) => {
+    if (t !== tab) writeVista(t);
     setTab(t);
     setCategory(extra?.category);
     if (extra?.filter) setFilter(extra.filter);
@@ -244,7 +276,6 @@ export function App() {
   };
 
   /* ───────────── render ───────────── */
-    const active = rows.filter((r) => r.document.status === "active");
 
   return (
     <div className="min-h-dvh pb-24 sm:pb-10">
@@ -268,6 +299,7 @@ export function App() {
                 <option value="expired">Falla: sesión caducada</option>
               </select>
             </label>
+            <span className="min-w-0 truncate font-mono text-xs text-[#c9c4ba]" aria-label="Dirección simulada">cerofallos.es/mi-carnet{tab !== "resumen" ? `?vista=${tab}` : ""}</span>
             <button type="button" onClick={() => setProto(false)} className="min-h-9 rounded-md px-2 text-[#c9c4ba] underline">Ocultar</button>
           </div>
         </div>
@@ -301,7 +333,7 @@ export function App() {
             if (!isDirty) return leave();
             setConfirm({ title: "¿Salir sin crear el recorrido?", body: <p>Se perderán las respuestas de estos pasos. No hemos guardado nada todavía.</p>, cancel: "Seguir", confirm: "Salir y descartar", onConfirm: () => { setConfirm(null); leave(); } });
           }}
-          onCreate={async (doc) => { if (await save(doc, "Recorrido creado", true)) { setOnboarding(false); setTab("resumen"); } }}
+          onCreate={async (doc) => { if (await save(doc, "Recorrido creado", true)) { setOnboarding(false); nav("resumen"); } }}
         />
       ) : (
         <>
@@ -318,21 +350,28 @@ export function App() {
                   <button key={t.id} type="button" aria-current={tab === t.id ? "page" : undefined} onClick={() => nav(t.id)} className={`min-h-11 rounded-full px-4 text-[15px] font-semibold focus-visible:outline focus-visible:outline-2 ${tab === t.id ? "bg-foreground text-background" : "hover:bg-muted"}`}>{t.label}</button>
                 ))}
               </nav>
-              {j.status !== "abandoned" && (
-                <span className="ml-auto hidden sm:block md:ml-2">
-                  <button type="button" onClick={() => setAddMenu(true)} className={btn()}><Icon name="plus" className="h-4 w-4" /> Añadir</button>
-                </span>
-              )}
+              <span className="ml-auto hidden sm:block md:ml-2">
+                <button type="button" onClick={() => setAddMenu(true)} className={btn()}><Icon name="plus" className="h-4 w-4" /> Añadir</button>
+              </span>
             </div>
           </header>
 
           <main className="mx-auto max-w-6xl px-4 pt-4 sm:pt-6">
             <h2 className="sr-only">{tabs.find((t) => t.id === tab)!.label}</h2>
-            {j.status === "abandoned" && (
-              <div className="mb-4 flex flex-wrap items-center gap-3 rounded-card bg-muted px-4 py-3">
-                <Icon name="archive" />
-                <p className="min-w-0 flex-1">Estás viendo un recorrido archivado. Puedes consultarlo; para anotar, vuelve a tu recorrido actual.</p>
-                {rows.find((r) => r.document.status !== "abandoned") && <button type="button" className={btn({ variant: "secondary" })} onClick={() => setSelected(rows.find((r) => r.document.status !== "abandoned")!.id)}>Ir al actual</button>}
+            {j.status !== "active" && (
+              <div className="mb-5 flex items-start gap-3 rounded-card bg-muted px-4 py-3">
+                <Icon name={j.status === "abandoned" ? "archive" : "flag"} className="mt-0.5 h-5 w-5 shrink-0" />
+                <div className="min-w-0 flex-1">
+                  <p>
+                    <span className="font-semibold">{j.status === "abandoned" ? "Este recorrido está archivado." : "Este recorrido ya está terminado."}</span>{" "}
+                    <span className="text-muted-foreground">Puedes corregir lo que anotaste: añadir, editar o borrar.</span>
+                  </p>
+                  {active.find((r) => r.id !== selected) ? (
+                    <button type="button" className={`${linkBtn} min-h-10`} onClick={() => { setSelected(active[0].id); nav("resumen"); }}>Ir al recorrido actual</button>
+                  ) : !active.length && (
+                    <button type="button" className={`${linkBtn} min-h-10`} onClick={reopen}>Volver a ponerlo en curso</button>
+                  )}
+                </div>
               </div>
             )}
             {tab === "resumen" && <Resumen j={j} today={TODAY} open={open} nav={nav} openItem={setDetail} act={act} />}
@@ -348,12 +387,12 @@ export function App() {
               {[tabs[0], tabs[1], null, tabs[2], tabs[3]].map((t) =>
                 t ? (
                   <button key={t.id} type="button" aria-current={tab === t.id ? "page" : undefined} onClick={() => nav(t.id)} className="flex min-h-16 flex-col items-center justify-center gap-0.5 text-[12px] font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-4px]">
-                    <span className={`grid h-8 w-12 place-items-center rounded-full ${tab === t.id ? "bg-primary" : ""}`}><Icon name={t.icon} className="h-[22px] w-[22px]" /></span>
+                    <span className={`grid h-8 w-12 place-items-center rounded-full ${tab === t.id ? "bg-muted" : ""}`}><Icon name={t.icon} className="h-[22px] w-[22px]" /></span>
                     <span className={tab === t.id ? "" : "text-muted-foreground"}>{t.label}</span>
                   </button>
                 ) : (
                   <div key="add" className="grid place-items-center">
-                    <button type="button" disabled={j.status === "abandoned"} onClick={() => setAddMenu(true)} aria-label="Añadir" className="grid h-14 w-14 -translate-y-3 place-items-center rounded-full border border-primary-hover bg-primary shadow-raised focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 disabled:border-border disabled:bg-muted disabled:shadow-none">
+                    <button type="button" onClick={() => setAddMenu(true)} aria-label="Añadir" className="grid h-14 w-14 -translate-y-3 place-items-center rounded-full border border-primary-hover bg-primary shadow-raised focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 disabled:border-border disabled:bg-muted disabled:shadow-none">
                       <Icon name="plus" className="h-7 w-7" />
                     </button>
                   </div>
@@ -369,7 +408,7 @@ export function App() {
         <div className="grid grid-cols-3 gap-2">
           {([["payments", "wallet", "Gasto"], ["lessons", "car", "Clase práctica"], ["exams", "exam", "Examen"]] as const).map(([k, ic, l]) => (
             <button key={k} type="button" onClick={() => open(k)} className="flex min-h-28 flex-col items-center justify-center gap-2 rounded-card border border-border-strong bg-surface p-3 text-center font-semibold leading-tight hover:border-foreground focus-visible:outline focus-visible:outline-2">
-              <span className="grid h-11 w-11 place-items-center rounded-full bg-primary"><Icon name={ic} /></span>{l}
+              <span className="grid h-11 w-11 place-items-center rounded-full bg-muted"><Icon name={ic} /></span>{l}
             </button>
           ))}
         </div>
@@ -399,7 +438,7 @@ export function App() {
             const hh = headline(r.document, TODAY);
             return (
               <li key={r.id}>
-                <button type="button" aria-current={r.id === selected} onClick={() => { setSelected(r.id); setJourneys(false); nav("resumen"); }} className={`flex w-full items-center gap-3 rounded-card border p-4 text-left focus-visible:outline focus-visible:outline-2 ${r.id === selected ? "border-foreground bg-primary-soft" : "border-border bg-surface"}`}>
+                <button type="button" aria-current={r.id === selected} onClick={() => { setSelected(r.id); setJourneys(false); nav("resumen"); }} className={`flex w-full items-center gap-3 rounded-card border p-4 text-left focus-visible:outline focus-visible:outline-2 ${r.id === selected ? "border-foreground bg-surface ring-1 ring-foreground" : "border-border bg-surface"}`}>
                   <span className="min-w-0 flex-1">
                     <span className="block font-bold">Permiso B · {r.document.status === "active" ? "En curso" : r.document.status === "completed" ? "Conseguido" : "Archivado"}</span>
                     <span className="block text-sm text-muted-foreground">{hh.title}{r.document.municipality ? ` · ${r.document.municipality}` : ""}</span>
@@ -413,10 +452,11 @@ export function App() {
         {j && (
           <div className="mt-6 space-y-1 border-t border-border pt-4">
             <h3 className="mb-1 text-sm font-bold text-muted-foreground">Este recorrido</h3>
-            <MenuRow icon="edit" label="Editar datos del recorrido" detail="Modalidad, lugar, fecha de inicio" onClick={() => { setJourneys(false); dirty.current = false; setForm({ type: "journey" }); }} />
+            <MenuRow icon="edit" label="Editar datos del recorrido" detail={j.status === "completed" ? "Cómo te lo sacaste, dónde, cuándo empezaste y cuándo lo conseguiste" : "Cómo te lo sacas, dónde y cuándo empezaste"} onClick={() => { setJourneys(false); dirty.current = false; setForm({ type: "journey" }); }} />
             <MenuRow icon="check" label="¿Está todo anotado?" detail="Revisa gastos y clases por separado" onClick={() => { setJourneys(false); dirty.current = false; setForm({ type: "coverage" }); }} />
+            {j.status !== "active" && !active.length && <MenuRow icon="history" label="Volver a ponerlo en curso" detail="Si lo archivaste o lo marcaste como terminado por error" onClick={() => { setJourneys(false); reopen(); }} />}
             {j.status === "active" && <MenuRow icon="flag" label="Ya tengo el carnet" onClick={() => { setJourneys(false); dirty.current = false; setForm({ type: "complete" }); }} />}
-            {j.status !== "abandoned" && (
+            {j.status === "active" && (
               <MenuRow icon="archive" label="Archivar este recorrido" detail="Si lo dejaste. Se conserva todo" onClick={() => setConfirm({
                 title: "¿Archivar este recorrido?",
                 body: <><p>Lo guardaremos en tus recorridos anteriores con todo lo que has anotado. Dejará de aparecer como recorrido en curso.</p><p>Después podrás empezar uno nuevo.</p></>,
@@ -437,13 +477,17 @@ export function App() {
       </Sheet>
 
       {/* Entry detail */}
-      <Sheet open={!!detail && !form} title={detail?.title ?? ""} onClose={() => setDetail(null)} footer={detail && j && j.status !== "abandoned" ? (
+      <Sheet open={!!detail && !form} title={detail?.title ?? ""} onClose={() => setDetail(null)} footer={detail && j ? (
         <div className="flex gap-3">
           <button type="button" className={`${btn()} flex-1`} onClick={() => open(detail.kind, { entry: detail.entry })}><Icon name="edit" className="h-4 w-4" /> Editar</button>
           <button type="button" className={btn({ variant: "secondary" })} onClick={() => askDelete(detail)}><Icon name="trash" className="h-4 w-4" /> Eliminar</button>
         </div>
       ) : undefined}>
-        {detail && j && <Detail item={detail} j={j} onOutcome={() => open("exams", { entry: detail.entry, preset: "outcome" })} />}
+        {detail && j && (
+          <Detail item={detail} j={j} onOutcome={() => open("exams", { entry: detail.entry, preset: "outcome" })}
+            onEditMerged={(m) => open(m.kind, { entry: m.entry })}
+            onDeleteMerged={(m) => askDelete({ ...detail, kind: m.kind, entry: m.entry, merged: undefined, title: milestoneLabels[(m.entry as { kind: keyof typeof milestoneLabels }).kind], sub: fmtDate((m.entry as { date: Parameters<typeof fmtDate>[0] }).date, TODAY), amount: undefined })} />
+        )}
       </Sheet>
 
       {/* Forms */}
@@ -499,7 +543,8 @@ function MenuRow({ icon, label, detail, onClick }: { icon: string; label: string
   );
 }
 
-function Detail({ item, j, onOutcome }: { item: Item; j: Journey; onOutcome: () => void }) {
+type Merged = NonNullable<Item["merged"]>;
+function Detail({ item, j, onOutcome, onEditMerged, onDeleteMerged }: { item: Item; j: Journey; onOutcome: () => void; onEditMerged: (m: Merged) => void; onDeleteMerged: (m: Merged) => void }) {
   const t = TODAY;
   const rows: Array<[string, string]> = [];
   const e = item.entry as Record<string, unknown>;
@@ -512,7 +557,7 @@ function Detail({ item, j, onOutcome }: { item: Item; j: Journey; onOutcome: () 
     rows.push(["Fecha", cap(fmtDate(p.date, t, true))]);
     if (p.purchased_minutes) rows.push(["Clases compradas", hours(p.purchased_minutes)]);
     const deps = dependents(j, "payments", p.id);
-    if (deps.length) rows.push(["Vinculado a", deps.join(", ")]);
+    if (deps.length) rows.push(["Relacionado", deps.join(", ")]);
   } else if (item.kind === "lessons") {
     const l = j.lessons.find((x) => x.id === item.entry.id)!;
     rows.push(["Clases", String(l.count)]);
@@ -520,12 +565,12 @@ function Detail({ item, j, onOutcome }: { item: Item; j: Journey; onOutcome: () 
     if (l.count > 1) rows.push(["Hasta", cap(fmtDate(l.end_date, t, true))]);
     rows.push(["Duración", l.minutes_per_lesson ? `${l.minutes_per_lesson} min${l.count > 1 ? " cada una" : ""}` : "No lo sé"]);
     const p = l.payment_id ? j.payments.find((x) => x.id === l.payment_id) : null;
-    rows.push(["Pagada con", p ? `${categoryLabels[p.category]} de ${p.amount_cents !== null ? money(p.amount_cents) : "importe sin anotar"}` : "Sin vincular a un pago"]);
+    rows.push(["Sale de", p ? `${categoryLabels[p.category]} de ${p.amount_cents !== null ? money(p.amount_cents) : "importe sin anotar"}` : "No sale de ningún pack"]);
     if (l.estimated) rows.push(["Precisión", "Aproximado"]);
   } else if (item.kind === "exams") {
     const x = j.exams.find((y) => y.id === item.entry.id)!;
     rows.push(["Examen", x.kind === "theory" ? "Teórico" : "Práctico"]);
-    rows.push(["Estado", x.status === "scheduled" ? "Convocado" : x.status === "completed" ? "Realizado" : "Cancelado"]);
+    rows.push(["Estado", x.status === "scheduled" ? "Con fecha" : x.status === "completed" ? "Ya te examinaste" : "Cancelado"]);
     rows.push([x.status === "completed" ? "Fecha" : "Fecha prevista", cap(fmtDate(x.status === "completed" ? x.taken : x.scheduled, t, true))]);
     if (x.status === "completed") rows.push(["Resultado", resultLabels[x.result ?? "unknown"]]);
     const p = x.payment_id ? j.payments.find((y) => y.id === x.payment_id) : null;
@@ -569,6 +614,19 @@ function Detail({ item, j, onOutcome }: { item: Item; j: Journey; onOutcome: () 
           </div>
         ))}
       </dl>
+      {item.merged && item.merged.kind === "milestones" && (() => {
+        const m = item.merged.entry as Journey["milestones"][number];
+        return (
+          <div className="rounded-control bg-muted px-4 py-3">
+            <p className="font-semibold">También lo anotaste como paso del recorrido</p>
+            <p className="text-sm text-muted-foreground">{milestoneLabels[m.kind]} · {cap(fmtDate(m.date, t, true))}. En tu historial sale una sola vez; aquí puedes corregir cada uno por separado.</p>
+            <div className="mt-1 flex flex-wrap gap-x-5">
+              <button type="button" className={`${linkBtn} text-sm`} onClick={() => onEditMerged(item.merged!)}>Editar el paso</button>
+              <button type="button" className={`${linkBtn} text-sm`} onClick={() => onDeleteMerged(item.merged!)}>Eliminar el paso</button>
+            </div>
+          </div>
+        );
+      })()}
       {scheduled && j.status === "active" && (
         <button type="button" className={`${btn()} w-full`} onClick={onOutcome}>Ya me he examinado: anotar resultado</button>
       )}

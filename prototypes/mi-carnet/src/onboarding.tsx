@@ -19,6 +19,7 @@ type Answers = {
   lessons: "none" | "count" | "unknown" | null;
   lessonCount: number | null;
   obtained: EvidenceDate;
+  started: EvidenceDate;
   cost: { cents: number | null; unknown: boolean; approx: boolean };
   practice: { count: number | null; unknown: boolean; approx: boolean };
 };
@@ -26,20 +27,21 @@ const initial: Answers = {
   situation: null, mode: null, province: null, municipality: null, school: "",
   theory: null, lessons: null, lessonCount: null,
   obtained: { value: null, precision: "unknown" },
+  started: { value: null, precision: "unknown" },
   cost: { cents: null, unknown: false, approx: true },
   practice: { count: null, unknown: false, approx: true },
 };
-type Step = "situation" | "mode" | "where" | "theory" | "lessons" | "obtained" | "cost" | "practice" | "review";
+type Step = "situation" | "mode" | "where" | "started" | "theory" | "lessons" | "obtained" | "cost" | "practice" | "review";
 
 function steps(a: Answers): Step[] {
-  const s: Step[] = ["situation", "mode", "where"];
+  const s: Step[] = ["situation", "mode", "where", "started"];
   if (a.situation === "practising") s.push("theory", "lessons");
   if (a.situation === "done") s.push("obtained", "cost", "practice");
   return [...s, "review"];
 }
 
 export function buildJourney(a: Answers, newId: () => string): Journey {
-  const j: Journey = { ...emptyJourney(), status: a.situation === "done" ? "completed" : "active", mode: a.mode ?? "unknown", province: a.province, municipality: a.municipality };
+  const j: Journey = { ...emptyJourney(), status: a.situation === "done" ? "completed" : "active", mode: a.mode ?? "unknown", province: a.province, municipality: a.municipality, started: a.started };
   const period = a.mode === "school" ? newId() : null;
   if (period) j.periods.push({ id: period, private_label: a.school.trim() || null, province: a.province, municipality: a.municipality, start: { value: null, precision: "unknown" }, end: { value: null, precision: "unknown" } });
   if (a.situation === "practising") {
@@ -82,6 +84,7 @@ export function Onboarding({ today, onCancel, onCreate, saving, error, firstRun 
   const next = () => {
     if (at === "situation" && !a.situation) return setErr("Elige la opción que más se parezca a tu situación.");
     if (at === "mode" && !a.mode) return setErr("Elige una opción. Si no lo tienes claro, «Aún no lo sé» vale.");
+    if (at === "started" && a.started.precision !== "unknown" && !a.started.value) return setErr("Elige la fecha o pulsa «Saltar».");
     if (at === "theory" && !a.theory) return setErr("Elige una opción para seguir.");
     if (at === "lessons" && !a.lessons) return setErr("Elige una opción para seguir.");
     if (at === "lessons" && a.lessons === "count" && !a.lessonCount) return setErr("Escribe cuántas, aunque sea aproximado.");
@@ -120,7 +123,7 @@ export function Onboarding({ today, onCancel, onCreate, saving, error, firstRun 
         )}
         {at === "mode" && (
           <Q title={doing ? "¿Cómo te lo sacaste?" : "¿Cómo te lo estás sacando?"} why="Si vas con autoescuela, separaremos lo de cada una por si algún día cambias.">
-            <Choice legend="Modalidad" legendHidden layout="cards" value={a.mode} onChange={(v) => up({ mode: v })}
+            <Choice legend="Cómo te lo sacas" legendHidden layout="cards" value={a.mode} onChange={(v) => up({ mode: v })}
               options={[{ value: "school", label: "Con autoescuela" }, { value: "independent", label: "Por libre", detail: "Sin autoescuela, presentándote por tu cuenta" }, { value: "unknown", label: "Aún no lo sé" }]} />
           </Q>
         )}
@@ -155,6 +158,11 @@ export function Onboarding({ today, onCancel, onCreate, saving, error, firstRun 
             )}
           </Q>
         )}
+        {at === "started" && (
+          <Q title={a.situation === "done" ? "¿Cuándo empezaste a sacártelo?" : "¿Cuándo empezaste?"} why="La primera fecha que recuerdes: la matrícula, el primer test o la primera clase. Con el mes basta, y si no lo sabes, sáltalo.">
+            <DateInput legend="Fecha de inicio" value={a.started} onChange={(d) => up({ started: d })} today={today} quick={false} />
+          </Q>
+        )}
         {at === "obtained" && (
           <Q title="¿Cuándo conseguiste el carnet?" why="Con el mes es suficiente. Si no lo recuerdas, también puedes seguir.">
             <DateInput legend="Fecha" value={a.obtained} onChange={(d) => up({ obtained: d })} today={today} quick={false} />
@@ -180,10 +188,11 @@ export function Onboarding({ today, onCancel, onCreate, saving, error, firstRun 
           <Q title="Revisa antes de crear tu recorrido" why="Solo guardaremos lo que ves aquí. No añadimos fechas, gastos ni clases que no nos hayas dicho.">
             <dl className="divide-y divide-border rounded-card border border-border bg-surface">
               {[
-                { k: "situation" as Step, t: "Situación", v: a.situation === "done" ? "Ya tengo el carnet" : a.situation === "practising" ? "Teórico aprobado, con prácticas" : "Empezando" },
-                { k: "mode" as Step, t: "Modalidad", v: a.mode === "school" ? "Con autoescuela" : a.mode === "independent" ? "Por libre" : "Aún no lo sé" },
+                { k: "situation" as Step, t: "Dónde estás", v: a.situation === "done" ? "Ya tengo el carnet" : a.situation === "practising" ? "Teórico aprobado, con prácticas" : "Empezando" },
+                { k: "mode" as Step, t: "Cómo te lo sacas", v: a.mode === "school" ? "Con autoescuela" : a.mode === "independent" ? "Por libre" : "Aún no lo sé" },
                 ...(a.mode === "school" ? [{ k: "where" as Step, t: "Autoescuela", v: a.school.trim() || "Sin nombre" }] : []),
                 { k: "where" as Step, t: "Lugar", v: [a.municipality, a.province].filter(Boolean).join(", ") || "Sin indicar" },
+                { k: "started" as Step, t: "Empezaste", v: a.started.precision === "unknown" ? "No lo has dicho" : fmtDate(a.started, today, true) },
                 ...(a.situation === "practising" ? [
                   { k: "theory" as Step, t: "Teórico aprobado", v: a.theory === "skip" || !a.theory ? "No se anotará" : fmtDate(a.theory, today, true) === "Sin fecha" ? "Sí, sin fecha" : `Sí, ${fmtDate(a.theory, today, true)}` },
                   { k: "lessons" as Step, t: "Clases hasta hoy", v: a.lessons === "count" && a.lessonCount ? `≈ ${plural(a.lessonCount, "clase", "clases")}, sin fecha ni duración` : a.lessons === "unknown" ? "No se anotarán" : "Ninguna" },
@@ -219,8 +228,8 @@ export function Onboarding({ today, onCancel, onCreate, saving, error, firstRun 
         ) : (
           <div className="flex gap-3">
             <button type="button" className={`${btnPrimaryLg} flex-1`} onClick={next}>{returnTo ? "Guardar y volver" : "Continuar"}</button>
-            {(at === "where" || at === "cost" || at === "practice" || at === "obtained") && (
-              <button type="button" className={btn({ variant: "ghost", size: "lg" })} onClick={() => { if (at === "where") up({ province: null, municipality: null, school: "" }); if (at === "cost") up({ cost: { ...initial.cost, unknown: true } }); if (at === "practice") up({ practice: { ...initial.practice, unknown: true } }); go(list[index + 1]); }}>
+            {(at === "where" || at === "started" || at === "cost" || at === "practice" || at === "obtained") && (
+              <button type="button" className={btn({ variant: "ghost", size: "lg" })} onClick={() => { if (at === "where") up({ province: null, municipality: null, school: "" }); if (at === "started") up({ started: initial.started }); if (at === "cost") up({ cost: { ...initial.cost, unknown: true } }); if (at === "practice") up({ practice: { ...initial.practice, unknown: true } }); go(list[index + 1]); }}>
                 Saltar
               </button>
             )}

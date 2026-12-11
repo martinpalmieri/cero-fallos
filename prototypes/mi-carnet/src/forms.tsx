@@ -4,7 +4,7 @@
 import { useState, type ReactNode } from "react";
 import type { EvidenceDate, Journey, JourneyEntry, EntryKind } from "../../../lib/mi-carnet/schema";
 import { categoryLabels, categories, fmtDate, hours, money, openPeriod, plural, schoolName, type Category } from "./format";
-import { Check, Choice, DateInput, Field, LocationPicker, MoneyField, Notice, NumberField, input } from "./ui";
+import { Check, Choice, DateInput, Field, LocationPicker, MoneyField, Notice, NumberField, btn, input, linkBtn } from "./ui";
 import { isKnownMunicipality, isKnownProvince } from "./locations";
 import { packs } from "./situation";
 
@@ -27,7 +27,6 @@ const upsert = <K extends EntryKind>(j: Journey, kind: K, e: P<K>): Journey => {
   const exists = list.some((x) => x.id === e.id);
   return { ...j, [kind]: exists ? list.map((x) => (x.id === e.id ? e : x)) : [...list, e] };
 };
-const catIcon = (c: Category) => c;
 
 function Section({ children }: { children: ReactNode }) {
   return <div className="space-y-6">{children}</div>;
@@ -85,7 +84,7 @@ export function ExpenseForm({ journey: j, entry, isNew, today, bind, dirty }: Fo
     if (!amount.unknown && amount.cents === 0) e.amount = "Si no pagaste nada, no hace falta anotarlo.";
     if ((date.precision === "exact" || date.precision === "estimated" || date.precision === "month") && !date.value) e.date = "Elige la fecha o marca «No lo sé».";
     if (date.value && type !== "quote" && date.value.slice(0, date.precision === "month" ? 7 : 10) > (date.precision === "month" ? today.slice(0, 7) : today)) e.date = "Esa fecha aún no ha llegado. Si todavía no lo has pagado, anótalo como presupuesto.";
-    if (links && type !== "payment") e.type = `Este pago está vinculado a ${plural(links, "registro", "registros")} (clases o exámenes). Para convertirlo, quita antes esos vínculos.`;
+    if (links && type !== "payment") e.type = `Con este pago tienes ${plural(links, "clase o examen", "clases o exámenes")}. Para cambiarlo, dile antes a cada uno que no sale de aquí.`;
     setErrors(e);
     if (Object.keys(e).length) return { ok: false };
     const next: Payment = {
@@ -102,14 +101,19 @@ export function ExpenseForm({ journey: j, entry, isNew, today, bind, dirty }: Fo
     return { ok: true, journey: upsert(j, "payments", next), saved: type === "quote" ? "Presupuesto guardado" : type === "refund" ? "Devolución guardada" : "Gasto guardado" };
   });
 
+  const advanced = !isNew && (type !== "payment" || amount.approx);
+  const typeChoice = (
+    <Choice legend="¿Qué es?" legendHidden={!advanced} layout="segmented" value={type} onChange={set(setType)} error={errors.type}
+      options={[{ value: "payment", label: "Pago" }, { value: "refund", label: "Devolución" }, { value: "quote", label: "Presupuesto" }]} />
+  );
+  const approxCheck = !amount.unknown && <Check label="Es una cantidad aproximada" checked={amount.approx} onChange={(v) => set(setAmount)({ ...amount, approx: v })} />;
   return (
     <Section>
-      <Choice legend="¿Qué quieres anotar?" legendHidden layout="segmented" value={type} onChange={set(setType)} error={errors.type}
-        options={[{ value: "payment", label: "Pago" }, { value: "refund", label: "Devolución" }, { value: "quote", label: "Presupuesto" }]} />
+      {advanced && typeChoice}
       {type === "quote" && <Notice>Un presupuesto es un precio que aún no has pagado. Lo guardamos aparte y <strong>no suma</strong> en lo que llevas gastado.</Notice>}
-      <MoneyField label={type === "refund" ? "¿Cuánto te devolvieron?" : type === "quote" ? "¿Cuánto te pidieron?" : "¿Cuánto pagaste?"} cents={amount.cents} unknown={amount.unknown} approx={amount.approx} onChange={set(setAmount)} error={errors.amount} allowUnknown={type !== "quote"} />
-      <Choice legend={type === "refund" ? "¿De qué era?" : "¿Qué es?"} layout="grid" value={category} onChange={set(setCategory)} error={errors.category}
-        options={categories.map((c) => ({ value: c, label: categoryLabels[c], icon: catIcon(c) }))} />
+      <MoneyField label={type === "refund" ? "¿Cuánto te devolvieron?" : type === "quote" ? "¿Cuánto te pidieron?" : "¿Cuánto pagaste?"} cents={amount.cents} unknown={amount.unknown} approx={amount.approx} onChange={set(setAmount)} error={errors.amount} allowUnknown={type !== "quote"} approxInline={advanced} autoFocus={isNew} />
+      <Choice legend={type === "refund" ? "¿De qué era?" : "¿En qué?"} layout="chips" value={category} onChange={set(setCategory)} error={errors.category}
+        options={categories.map((c) => ({ value: c, label: categoryLabels[c] }))} />
       {lessonish && type !== "refund" && (
         <fieldset className="space-y-2">
           <legend className="font-semibold">¿Cuántas clases incluye? <span className="font-normal text-muted-foreground">(opcional)</span></legend>
@@ -124,7 +128,16 @@ export function ExpenseForm({ journey: j, entry, isNew, today, bind, dirty }: Fo
       )}
       {losesMinutes ? <Notice tone="warn">Este gasto tenía {hours(entry.purchased_minutes!)} de clase compradas. Con este concepto ya no aplican y se quitarán al guardar.</Notice> : null}
       <DateInput legend={type === "quote" ? "¿De cuándo es el presupuesto?" : "¿Cuándo?"} value={date} onChange={set(setDate)} today={today} error={errors.date} allowFuture={type === "quote"} />
-      <PeriodSelect j={j} value={period} onChange={set(setPeriod)} />
+      <More label={advanced ? "Más detalles" : "Más opciones"}>
+        {!advanced && (
+          <div className="space-y-2">
+            <p className="text-sm text-muted-foreground">¿Te han devuelto dinero o solo te han dado un precio?</p>
+            {typeChoice}
+          </div>
+        )}
+        {!advanced && approxCheck}
+        <PeriodSelect j={j} value={period} onChange={set(setPeriod)} />
+      </More>
     </Section>
   );
 }
@@ -143,8 +156,10 @@ export function LessonForm({ journey: j, entry, isNew, today, bind, dirty }: For
   const [approx, setApprox] = useState(entry.count === 1 && entry.estimated);
   const [period, setPeriod] = useState<string | null>(isNew ? (openPeriod(j)?.id ?? null) : entry.school_period_id);
   const available = packs(j).filter((p) => p.payment.school_period_id === period);
-  const defaultPack = isNew ? (available.find((p) => p.remaining && p.remaining > 0)?.payment.id ?? null) : entry.payment_id;
-  const [payment, setPayment] = useState<string | null>(defaultPack);
+  // Never link silently: a new lesson starts unlinked and we only *suggest* the open pack.
+  const suggestion = isNew ? (available.find((p) => p.remaining && p.remaining > 0) ?? null) : null;
+  const [payment, setPayment] = useState<string | null>(isNew ? null : entry.payment_id);
+  const [answered, setAnswered] = useState<"yes" | "no" | null>(null);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const set = <T,>(f: (v: T) => void) => (v: T) => { f(v); dirty(); setErrors({}); };
   const usedByWait = j.waits.some((w) => w.service_id === entry.id);
@@ -170,27 +185,56 @@ export function LessonForm({ journey: j, entry, isNew, today, bind, dirty }: For
     return { ok: true, journey: upsert(j, "lessons", next), saved: many ? `${count} clases guardadas` : "Clase guardada" };
   });
 
+  const packName = (p: (typeof available)[number]) =>
+    `${p.payment.category === "lesson_pack" ? "pack" : "pago"} de ${p.payment.amount_cents !== null ? money(p.payment.amount_cents) : "importe sin anotar"} (${fmtDate(p.payment.date, today)})`;
+  const leftText = (p: (typeof available)[number]) => {
+    if (p.remaining === null) return null;
+    const per = j.lessons.find((l) => l.payment_id === p.payment.id)?.minutes_per_lesson;
+    const n = per ? Math.floor(p.remaining / per) : 0;
+    return n ? `Te quedan ${plural(n, "clase", "clases")}.` : `Te quedan ${hours(p.remaining)}.`;
+  };
+  const minuteChoice = (
+    <Choice legend={many ? "¿Cuánto duraba cada una?" : "¿Cuánto duró?"} value={minutes === null ? "unknown" : minutes === "other" ? "other" : String(minutes)} error={errors.minutes}
+      onChange={set((v: string) => setMinutes(v === "unknown" ? null : v === "other" ? "other" : Number(v)))}
+      options={[...durations.map((d) => ({ value: String(d), label: `${d} min` })), { value: "other", label: "Otra" }, { value: "unknown", label: "No lo sé" }]} />
+  );
   return (
     <Section>
-      <Choice legend="¿Cuántas?" legendHidden layout="segmented" value={many ? "many" : "one"} onChange={set((v: string) => setMany(v === "many"))}
-        options={[{ value: "one", label: "Una clase" }, { value: "many", label: "Varias a la vez" }]} />
-      {many && (
+      {many ? (
         <>
+          <div className="flex items-center justify-between gap-3">
+            <p className="font-semibold">Varias clases a la vez</p>
+            {!usedByWait && <button type="button" className={linkBtn} onClick={() => { setMany(false); dirty(); setErrors({}); }}>Solo una</button>}
+          </div>
           <Field label="¿Cuántas clases?" id="count" error={errors.count} hint="Útil si las anotas tarde o no recuerdas cada día. Las guardamos como aproximadas.">
             <NumberField id="count" value={count} onChange={set(setCount)} suffix="clases" error={errors.count} />
           </Field>
           <DateInput legend="¿Desde cuándo?" value={date} onChange={set(setDate)} today={today} quick={false} error={errors.date} />
           <DateInput legend="¿Hasta cuándo?" value={end} onChange={set(setEnd)} today={today} quick={false} />
         </>
+      ) : (
+        <DateInput legend="¿Cuándo fue?" value={date} onChange={set(setDate)} today={today} error={errors.date} />
       )}
-      {!many && <DateInput legend="¿Cuándo fue?" value={date} onChange={set(setDate)} today={today} error={errors.date} />}
-      <Choice legend={many ? "¿Cuánto duraba cada una?" : "¿Cuánto duró?"} value={minutes === null ? "unknown" : minutes === "other" ? "other" : String(minutes)} error={errors.minutes}
-        onChange={set((v: string) => setMinutes(v === "unknown" ? null : v === "other" ? "other" : Number(v)))}
-        options={[...durations.map((d) => ({ value: String(d), label: `${d} min` })), { value: "other", label: "Otra" }, { value: "unknown", label: "No lo sé" }]} />
+      {minuteChoice}
       {minutes === "other" && <NumberField id="other-min" value={other} onChange={set(setOther)} max={480} suffix="minutos" />}
-      <PeriodSelect j={j} value={period} onChange={set((v: string | null) => { setPeriod(v); setPayment(null); })} />
-      {available.length > 0 && (
-        <Choice legend="¿Cómo la pagaste?" layout="cards" value={payment ?? "none"} onChange={set((v: string) => setPayment(v === "none" ? null : v))}
+      {suggestion && answered === null && (
+        <div className="rounded-control bg-muted px-4 py-3" role="group" aria-label="¿Sale de un pack?">
+          <p className="font-semibold">¿Sale del {packName(suggestion)}?</p>
+          {leftText(suggestion) && <p className="text-sm text-muted-foreground">{leftText(suggestion)} Si dices que sí, la descontamos y no vuelve a sumar en tus gastos.</p>}
+          <div className="mt-2 flex flex-wrap gap-2">
+            <button type="button" className={btn({ variant: "secondary" })} onClick={() => { setPayment(suggestion.payment.id); setAnswered("yes"); dirty(); }}>Sí, descontar del pack</button>
+            <button type="button" className={btn({ variant: "ghost" })} onClick={() => { setPayment(null); setAnswered("no"); dirty(); }}>No</button>
+          </div>
+        </div>
+      )}
+      {suggestion && answered !== null && (
+        <p className="flex flex-wrap items-center gap-x-3 text-sm">
+          <span>{answered === "yes" ? `Se descuenta del ${packName(suggestion)}.` : "No sale de ningún pack."}</span>
+          <button type="button" className={`${linkBtn} text-sm`} onClick={() => { setAnswered(null); setPayment(null); }}>Cambiar</button>
+        </p>
+      )}
+      {!isNew && available.length > 0 && (
+        <Choice legend="¿Sale de algún pack?" layout="cards" value={payment ?? "none"} onChange={set((v: string) => setPayment(v === "none" ? null : v))}
           hint="Si sale de un pack que ya anotaste, no se vuelve a sumar."
           options={[
             ...available.map((p) => ({
@@ -198,10 +242,17 @@ export function LessonForm({ journey: j, entry, isNew, today, bind, dirty }: For
               label: `${categoryLabels[p.payment.category]} de ${p.payment.amount_cents !== null ? money(p.payment.amount_cents) : "importe sin anotar"}`,
               detail: `${fmtDate(p.payment.date, today)}${p.remaining !== null ? ` · quedan ${hours(p.remaining)}` : ""}`,
             })),
-            { value: "none", label: "La pagué aparte o aún no la he pagado", detail: "Puedes anotar el gasto por separado" },
+            { value: "none", label: "No, la pagué aparte o aún no la he pagado" },
           ]} />
       )}
-      {!many && <More><Check label="No recuerdo bien los detalles: guárdala como aproximada" checked={approx} onChange={set(setApprox)} /></More>}
+      {!many && isNew && (
+        <button type="button" className={`${linkBtn} -mt-2 text-sm`} onClick={() => { setMany(true); dirty(); setErrors({}); }}>¿Varias clases a la vez? Anótalas juntas</button>
+      )}
+      <More>
+        {!many && !isNew && !usedByWait && <Check label="Fueron varias clases a la vez" checked={false} onChange={() => { setMany(true); dirty(); }} />}
+        {!many && <Check label="No recuerdo bien los detalles: guárdala como aproximada" checked={approx} onChange={set(setApprox)} />}
+        <PeriodSelect j={j} value={period} onChange={set((v: string | null) => { setPeriod(v); setPayment(null); setAnswered(null); })} />
+      </More>
     </Section>
   );
 }
@@ -210,7 +261,7 @@ export function LessonForm({ journey: j, entry, isNew, today, bind, dirty }: For
 type Exam = P<"exams">;
 export function ExamForm({ journey: j, entry, isNew, today, bind, dirty, preset }: FormProps<Exam>) {
   const outcomeFlow = preset === "outcome";
-  const [kind, setKind] = useState(isNew ? (preset === "practical" || j.milestones.some((m) => m.kind === "theory_pass") ? "practical" : "theory") : entry.kind);
+  const [kind, setKind] = useState(isNew ? (preset === "theory" ? "theory" : preset === "practical" || j.milestones.some((m) => m.kind === "theory_pass") ? "practical" : "theory") : entry.kind);
   const [status, setStatus] = useState<Exam["status"]>(outcomeFlow ? "completed" : entry.status);
   const [taken, setTaken] = useState<EvidenceDate>(entry.status === "completed" ? entry.taken : entry.scheduled.value && entry.scheduled.value.slice(0, 10) <= today ? entry.scheduled : { value: today, precision: "exact" });
   const [scheduled, setScheduled] = useState<EvidenceDate>(entry.scheduled);
@@ -274,7 +325,7 @@ export function ExamForm({ journey: j, entry, isNew, today, bind, dirty, preset 
           <PeriodSelect j={j} value={period} onChange={set((v: string | null) => { setPeriod(v); setPayment(null); })} label="¿Con qué autoescuela?" />
           {fees.length > 0 && (
             <Choice legend="¿Lo pagaste con unas tasas que ya anotaste?" layout="cards" value={payment ?? "none"} onChange={set((v: string) => setPayment(v === "none" ? null : v))}
-              hint="Vincularlo no vuelve a sumar el gasto. Unas tasas de la DGT pueden cubrir varios intentos."
+              hint="Así no se suma dos veces. Unas tasas de la DGT pueden servir para varios intentos."
               options={[...fees.map((f) => ({ value: f.id, label: `${categoryLabels[f.category]} · ${f.amount_cents !== null ? money(f.amount_cents) : "sin importe"}`, detail: fmtDate(f.date, today) })), { value: "none", label: "No, o no lo sé" }]} />
           )}
         </More>
@@ -472,7 +523,7 @@ export function SummaryForm({ journey: j, entry, isNew, today, bind, dirty }: Fo
       <PeriodSelect j={j} value={period} onChange={set(setPeriod)} label="¿Qué abarca?" none="Todo el recorrido" />
       {overlap > 0 && (
         <Notice tone="warn">
-          <p><strong>Ya tienes {dimension === "cost" ? plural(overlapDetails, "gasto", "gastos") : plural(overlapDetails, "registro de clases", "registros de clases")}{overlapSummaries ? " y otro total" : ""} {period ? `en ${schoolName(j, period)}` : "en este recorrido"}.</strong></p>
+          <p><strong>Ya tienes {dimension === "cost" ? plural(overlapDetails, "gasto", "gastos") : plural(overlapDetails, "clase anotada", "clases anotadas")}{overlapSummaries ? " y otro total" : ""} {period ? `en ${schoolName(j, period)}` : "en este recorrido"}.</strong></p>
           <p>Para no contar nada dos veces, al guardar te preguntaremos si quieres sustituirlos por este total.</p>
         </Notice>
       )}
@@ -485,15 +536,17 @@ export function JourneyForm({ journey: j, today, bind, dirty }: Omit<FormProps<J
   const [mode, setMode] = useState(j.mode);
   const [loc, setLoc] = useState({ province: j.province, municipality: j.municipality });
   const [started, setStarted] = useState<EvidenceDate>(j.started);
+  const [obtained, setObtained] = useState<EvidenceDate>(j.obtained);
   const set = <T,>(f: (v: T) => void) => (v: T) => { f(v); dirty(); };
   const legacy = { p: !!j.province && !isKnownProvince(j.province), m: !!j.municipality && !isKnownMunicipality(j.municipality, j.province) };
-  bind(() => ({ ok: true, journey: { ...j, mode, province: loc.province, municipality: loc.municipality, started }, saved: "Recorrido actualizado" }));
+  bind(() => ({ ok: true, journey: { ...j, mode, province: loc.province, municipality: loc.municipality, started, obtained: j.status === "completed" ? obtained : j.obtained }, saved: "Recorrido actualizado" }));
   return (
     <Section>
-      <Choice legend="¿Cómo te lo estás sacando?" layout="cards" value={mode} onChange={set(setMode)}
+      <Choice legend={j.status === "completed" ? "¿Cómo te lo sacaste?" : "¿Cómo te lo estás sacando?"} layout="cards" value={mode} onChange={set(setMode)}
         options={[{ value: "school", label: "Con autoescuela" }, { value: "independent", label: "Por libre" }, { value: "mixed", label: "Un poco de cada" }, { value: "unknown", label: "Aún no lo sé" }]} />
       <LocationPicker province={loc.province} municipality={loc.municipality} onChange={set(setLoc)} legacyProvince={legacy.p && loc.province === j.province} legacyMunicipality={legacy.m && loc.municipality === j.municipality} />
       <DateInput legend="¿Cuándo empezaste?" value={started} onChange={set(setStarted)} today={today} quick={false} hint="La primera fecha que recuerdes: matrícula, primer test, primera clase…" />
+      {j.status === "completed" && <DateInput legend="¿Cuándo conseguiste el carnet?" value={obtained} onChange={set(setObtained)} today={today} quick={false} />}
     </Section>
   );
 }
