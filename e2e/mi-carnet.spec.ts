@@ -243,9 +243,12 @@ test("Every sheet fits the screen, scrolls and survives the on-screen keyboard",
       expect(box.y).toBeGreaterThanOrEqual(shrunk.headerBottom - 1);
       await keyboard(page, null);
       const restored = await expectUsableSheet(page, "Gasto after keyboard");
-      expect(restored.panelBottom - restored.panelTop).toBeCloseTo(
-        open.panelBottom - open.panelTop,
-        0,
+      // Full height again (the form grew with the pack fields, so compare
+      // with the visible area rather than the first measurement).
+      expect(restored.panelBottom).toBeGreaterThanOrEqual(restored.visibleBottom - 1);
+      expect(restored.bodyClient).toBeGreaterThan(shrunk.bodyClient);
+      expect(restored.panelBottom - restored.panelTop).toBeGreaterThanOrEqual(
+        open.panelBottom - open.panelTop - 1,
       );
     }
     await expect(amount).toHaveValue("12.50");
