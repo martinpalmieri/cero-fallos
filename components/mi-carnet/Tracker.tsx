@@ -21,6 +21,7 @@ import {
   type JourneyRow,
 } from "@/lib/mi-carnet/schema";
 import { calculateJourney } from "@/lib/mi-carnet/calculations";
+import { mergeServerRows } from "@/lib/mi-carnet/sync";
 import { newEntry } from "./fields";
 import { Icon } from "./icons";
 import {
@@ -142,6 +143,13 @@ export function Tracker({
   const [saving, setSaving] = useState(false);
   const [toasts, setToasts] = useState<Toast[]>([]);
   const [unsaved, setUnsaved] = useState(false);
+  // SessionSync revalidates with router.refresh(), which passes a fresh
+  // snapshot as `initial`. Take it in once nothing is open, typed or saving.
+  const [snapshot, setSnapshot] = useState(initial);
+  if (snapshot !== initial && !unsaved && !form && !saving) {
+    setSnapshot(initial);
+    setRows((current) => mergeServerRows(current, initial));
+  }
   const pending = useRef<{ fingerprint: string; id: string } | null>(null);
   // Stable id for a journey being created, so a retried creation is idempotent.
   const newJourneyId = useRef<string | null>(null);

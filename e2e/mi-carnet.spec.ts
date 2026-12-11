@@ -6,6 +6,7 @@ import {
   quick,
   dialog,
   isSave,
+  createJourney,
 } from "./tracker-helpers";
 import {
   installViewportProbe,
@@ -17,34 +18,6 @@ import {
 import { emptyJourney, unknownDate } from "../lib/mi-carnet/schema";
 import { randomUUID } from "node:crypto";
 import { mkdir } from "node:fs/promises";
-import type { Page } from "@playwright/test";
-async function createJourney(page: Page) {
-  await test.step("Create an ongoing por-libre journey through guided onboarding", async () => {
-    await page.goto("/mi-carnet");
-    await page.getByText("Estoy empezando", { exact: true }).click();
-    await page.getByRole("button", { name: "Continuar", exact: true }).click();
-    await page.getByText("Por libre", { exact: true }).click();
-    await page.getByRole("button", { name: "Continuar", exact: true }).click();
-    await page.getByRole("combobox", { name: /Municipio/ }).fill("velez-mal");
-    await page.getByRole("option", { name: /Vélez-Málaga/ }).click();
-    await page.getByRole("button", { name: "Continuar", exact: true }).click();
-    // Optional start date: left unknown.
-    await page.getByRole("button", { name: "Continuar", exact: true }).click();
-    const response = page.waitForResponse(isSave);
-    await page
-      .getByRole("button", { name: "Crear mi recorrido", exact: true })
-      .click();
-    expect((await response).status()).toBe(200);
-    await expect(
-      page.getByRole("region", { name: "Anotar rápido" }),
-    ).toBeVisible();
-    const row = await current(page);
-    expect(row.document.mode).toBe("independent");
-    expect(row.document.municipality).toBe("Vélez-Málaga");
-    expect(row.document.province).toBe("Málaga");
-    expect(row.document.started).toEqual({ value: null, precision: "unknown" });
-  });
-}
 const origin = "https://127.0.0.1:3443";
 
 test("OTP and responsive tracker entry, totals and keyboard controls", async ({

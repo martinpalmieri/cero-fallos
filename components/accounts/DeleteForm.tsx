@@ -56,7 +56,7 @@ export function DeleteForm() {
                 token: data.get("token"),
                 confirmation: data.get("confirmation"),
               });
-              notifyAccountChange();
+              notifyAccountChange("signed-out");
               setDeleted(true);
             } catch {
               setMessage(

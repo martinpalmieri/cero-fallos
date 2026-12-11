@@ -30,7 +30,7 @@ for (const scenario of [
   { name: 'visitor', account: null, enabled: true, text: 'Acceder a mi cuenta', href: '/acceder', reads: 0 },
   { name: 'verified identity without eligible profile', account: { client: {}, profile: null }, enabled: true, text: 'Has iniciado sesión', href: '/cuenta', reads: 0 },
   { name: 'active profile with rollout closed', account: { client: {}, profile: {} }, enabled: false, text: 'Tu cuenta está lista', href: '/cuenta', reads: 0 },
-  { name: 'active profile with rollout open', account: { client: {}, profile: {} }, enabled: true, text: 'Private tracker', reads: 1 },
+  { name: 'active profile with rollout open', account: { client: {}, user: { id: 'u1' }, profile: {} }, enabled: true, text: 'Private tracker', reads: 1 },
 ]) {
   test(`Mi carnet: ${scenario.name}`, async () => {
     account = scenario.account; enabled = scenario.enabled; trackerChecks = 0; journeyReads = 0;

@@ -20,7 +20,10 @@ export default async function MiCarnetPage() {
     // Suspense: the tracker reads ?vista= on the client (useSearchParams).
     return (
       <Suspense>
+        {/* Keyed by account: if another account signs in, nothing of the
+            previous one survives in client state. */}
         <Tracker
+          key={account.user.id}
           initial={await listJourneys(account.client)}
           today={todayInSpain()}
         />
