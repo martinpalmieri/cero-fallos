@@ -347,3 +347,7 @@ The TDD and production-risk checklists were applied to the question-selection, f
 ### Wave B integration
 
 The production-risk review covered batch discovery, public eligibility, canonical IDs, source metadata and the combined data boundary. The owner approved all 84 additions for runtime. All 647 other existing exam records were compared against main field by field. The 25 reference records, game bank and runtime loader were preserved. The change adds no code, API write, credentials, database operation, analytics fields or dependencies. The private candidate manifest stays outside Git and the runtime dataset.
+
+### Wave C integration
+
+Applied the repository TDD and production-risk checks to the existing dataset tooling and public loader. The 68 approved records match staging in all fields. One existing answer explanation and source were corrected with the same question ID and key B. The validator and public loader return 800 unique eligible items. Reference and game data were preserved. The change touches no application code, client data-loading path, API write, credentials, database operation, analytics fields or dependencies. The review package stays in the ignored private directory outside the release worktree.

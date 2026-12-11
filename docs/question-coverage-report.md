@@ -1,8 +1,34 @@
 # Cero Fallos Permiso B question-bank coverage
 
-**11 December 2026 · Through Wave B, batch 008**
+**11 December 2026 · Through Wave C, batch 009**
 
-The combined seed contains **732 public-eligible exam questions across 20 topics**. It also contains 25 reference records excluded by the public loader. The separate 50-question game bank sits outside the exam count. The exam batches contain 32 + 159 + 150 + 180 + 45 + 30 + 52 + 84 records.
+The combined seed contains **800 public-eligible exam questions across 20 topics**. It also contains 25 reference records excluded by the public loader. The separate 50-question game bank sits outside the exam count. The exam batches contain 32 + 159 + 150 + 180 + 45 + 30 + 52 + 84 + 68 records.
+
+## Wave C integration
+
+Batch 009 adds the 68 records approved after independent review. Each record matches its staged version in all fields. The eight additions by topic are definiciones +8, estado-conductor +10, vehiculo +8, via +10, conduccion-segura +10, mecanica +8, conduccion-preventiva +8 and medio-ambiente +6.
+
+The only changed existing question is `own-batch-004-definiciones-009`. Its answer B now identifies a junction where every vehicle-trajectory crossing is at grade. A straight section without exits is not a junction, and a signposted roundabout is only one possible type of intersection. The stem, ID, key and both distractors were preserved. Wave C’s `own-batch-009-definiciones-008` applies the rule to a grade-separated interchange. [RDL 6/2015, Annex I, points 62 and 63](https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722#ani)
+
+### The 12 Wave C advisory overlap warnings
+
+The dataset audit passed with **363 advisory warnings**. The increase from 351 is exactly **12 stem-overlap flags**, each against one of three short legacy stems. Each pair scored 100% because the comparison divides the shared words by the smaller stem’s word count. The comparison threshold is unchanged. The review found a distinct decision for every flagged candidate.
+
+- **`own-batch-002-via-006`**, the definition of a carriageway
+  - `own-batch-009-via-001` identifies reversible-lane markings and the applicable lighting.
+  - `own-batch-009-conduccion-segura-003` identifies where to expect hidden ice.
+  - `own-batch-009-conduccion-segura-005` applies the duty to slow when water or loose material may be projected.
+  - `own-batch-009-conduccion-preventiva-002` recognises direct building access as a cue to moderate speed.
+- **`own-batch-002-medio-ambiente-002`**, the definition of a low-emission zone
+  - `own-batch-009-medio-ambiente-004` asks where the binding local boundaries and restrictions are set.
+- **`own-batch-002-definiciones-003`**, the general definition of a driver
+  - `own-batch-009-definiciones-003` applies the dual-control instructor exception.
+  - `own-batch-009-definiciones-006` distinguishes actual laden mass from the maximum authorised mass.
+  - `own-batch-009-estado-conductor-002` applies the zero-alcohol rule to a minor.
+  - `own-batch-009-estado-conductor-004` distinguishes the contrast test and conditional payment.
+  - `own-batch-009-estado-conductor-006` asks for the saliva-testing sequence for drugs.
+  - `own-batch-009-estado-conductor-010` identifies the effects of cabin heat.
+  - `own-batch-009-via-010` applies the VAO occupancy exception for the specified mobility credential.
 
 ## Wave B integration
 
@@ -28,14 +54,14 @@ The audit passed with **351 advisory warnings**, up from 337. All **14 new warni
 
 Current counts by topic:
 
-- **definiciones 26**, **documentacion 37**, **estado-conductor 26**, **obligaciones 39**, **seguridad 37**.
-- **vehiculo 27**, **luces 35**, **senales 56**, **via 27**, **velocidad-distancias 50**.
-- **maniobras 52**, **prioridad 54**, **personas-cargas 39**, **conduccion-segura 26**, **mecanica 27**.
-- **accidentes 43**, **conduccion-preventiva 27**, **puntos-sanciones 37**, **movilidad-personal 42**, **medio-ambiente 25**.
+- **definiciones 34**, **documentacion 37**, **estado-conductor 36**, **obligaciones 39**, **seguridad 37**.
+- **vehiculo 35**, **luces 35**, **senales 56**, **via 37**, **velocidad-distancias 50**.
+- **maniobras 52**, **prioridad 54**, **personas-cargas 39**, **conduccion-segura 36**, **mecanica 35**.
+- **accidentes 43**, **conduccion-preventiva 35**, **puntos-sanciones 37**, **movilidad-personal 42**, **medio-ambiente 31**.
 
 - Revisit the deferred VMP certification candidate on or after **23 January 2027**. Recheck the separate daytime lighting and moped helmet transitions for **1 October 2027**. [DGT certification transition](https://www.dgt.es/comunicacion/notas-de-prensa/20261210-finalizacion-moratoria-vmp-sin-certificacion/) · [RD 518/2026 transitional provisions](https://www.boe.es/eli/es/rd/2026/06/24/518)
-- **454 legacy records** still lack a structured URL, article or page. The current bank has no `needs-review` tags. The remaining legacy QA warnings are advisory, and the audit does not certify every legacy rationale.
-- The next expansion plan targets the eight Wave C topics, with 68 proposed additions to reach 800. The [Claude brief](question-generation-brief.md) records the current coverage to consider before drafting. Wave C requires its own authorization.
+- **453 legacy records** still lack a structured URL, article or page. The current bank has no `needs-review` tags. The remaining legacy QA warnings are advisory, and the audit does not certify every legacy rationale.
+- Wave C completes the planned expansion to 800. The next question-bank initiative is the incremental legacy source-traceability audit. That work is outside this release.
 
 ## Historical and resolved findings
 

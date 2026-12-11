@@ -1,0 +1,2722 @@
+[
+  {
+    "id": "own-batch-009-definiciones-001",
+    "license": "B",
+    "status": "draft",
+    "topic": "definiciones",
+    "subtopic": "peaton-conduce-ciclo-a-pie",
+    "question": "Una persona se baja de su bicicleta y la lleva empujándola a pie por el borde de la vía. ¿Cómo la considera la ley mientras hace esto?",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Como conductora de un ciclo, porque sigue al cargo de un vehículo."
+      },
+      {
+        "id": "B",
+        "text": "Como peatón, porque conduce a pie un ciclo de dos ruedas."
+      },
+      {
+        "id": "C",
+        "text": "Como ciclista, salvo que la bicicleta sea de pedaleo asistido."
+      }
+    ],
+    "correctAnswerId": "B",
+    "explanation": "El anexo I de la Ley sobre Tráfico define peatón a quien transita a pie sin ser conductor, e incluye expresamente a quienes conducen a pie un ciclo o ciclomotor de dos ruedas. La propia definición de conductor excluye estos supuestos. Llevar la bicicleta empujada no la convierte en conductora ni en ciclista.",
+    "difficulty": "medium",
+    "tags": [
+      "definiciones",
+      "peaton-conduce-ciclo-a-pie",
+      "wave-c",
+      "candidate"
+    ],
+    "sourceType": "own_generated",
+    "source": {
+      "title": "Texto refundido de la Ley sobre Tráfico, Circulación de Vehículos a Motor y Seguridad Vial (RDL 6/2015, texto consolidado)",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722",
+      "article": "Anexo I, apartados 1 y 4",
+      "note": "Verificado el 2026-12-11."
+    },
+    "createdAt": "2026-12-11T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z"
+  },
+  {
+    "id": "own-batch-009-definiciones-002",
+    "license": "B",
+    "status": "draft",
+    "topic": "definiciones",
+    "subtopic": "ciclo-pedaleo-asistido",
+    "question": "Una bicicleta de dos ruedas lleva pedales y un motor auxiliar cuya ayuda disminuye progresivamente. ¿Qué límites debe cumplir para clasificarse como bicicleta de pedaleo asistido?",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Potencia nominal continua máxima de 250 W y corte antes de alcanzar 25 km/h o al dejar de pedalear."
+      },
+      {
+        "id": "B",
+        "text": "Potencia nominal continua máxima de 500 W y corte antes de alcanzar 25 km/h o al dejar de pedalear."
+      },
+      {
+        "id": "C",
+        "text": "Potencia nominal continua máxima de 250 W y corte antes de alcanzar 45 km/h o al dejar de pedalear."
+      }
+    ],
+    "correctAnswerId": "A",
+    "explanation": "El anexo II del RGV fija un máximo de 250 W de potencia nominal continua. La asistencia debe disminuir progresivamente y cesar antes de que la bicicleta alcance 25 km/h. También cesa si se deja de pedalear.",
+    "difficulty": "medium",
+    "tags": [
+      "definiciones",
+      "ciclo-pedaleo-asistido",
+      "wave-c",
+      "candidate"
+    ],
+    "sourceType": "own_generated",
+    "source": {
+      "title": "Reglamento General de Vehículos (RD 2822/1998)",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1999-1826",
+      "article": "Anexo II.A, ciclo y bicicleta de pedales con pedaleo asistido; Ley de Tráfico, anexo I, puntos 7 y 8",
+      "note": "Verificado el 2026-12-11. Definición técnica del RGV y clasificación de ciclo en la Ley de Tráfico."
+    },
+    "createdAt": "2026-12-11T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z"
+  },
+  {
+    "id": "own-batch-009-definiciones-003",
+    "license": "B",
+    "status": "draft",
+    "topic": "definiciones",
+    "subtopic": "conductor-vehiculo-aprendizaje",
+    "question": "En un turismo de autoescuela con doble mando, el alumno lleva el volante y el profesor va a cargo de los mandos adicionales. ¿Quién tiene la consideración de conductor?",
+    "answers": [
+      {
+        "id": "A",
+        "text": "El alumno, porque es quien maneja el mecanismo de dirección."
+      },
+      {
+        "id": "B",
+        "text": "Ambos por igual, porque los dos pueden actuar sobre el vehículo."
+      },
+      {
+        "id": "C",
+        "text": "El profesor, que está a cargo de los mandos adicionales."
+      }
+    ],
+    "correctAnswerId": "C",
+    "explanation": "El anexo I de la Ley sobre Tráfico define conductor como quien maneja la dirección o va al mando de un vehículo, pero precisa que en los vehículos que circulan en función de aprendizaje de la conducción tiene la consideración de conductor la persona que está a cargo de los mandos adicionales.",
+    "difficulty": "medium",
+    "tags": [
+      "definiciones",
+      "conductor-vehiculo-aprendizaje",
+      "wave-c",
+      "candidate"
+    ],
+    "sourceType": "own_generated",
+    "source": {
+      "title": "Texto refundido de la Ley sobre Tráfico, Circulación de Vehículos a Motor y Seguridad Vial (RDL 6/2015, texto consolidado)",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722",
+      "article": "Anexo I, apartado 1",
+      "note": "Verificado el 2026-12-11."
+    },
+    "createdAt": "2026-12-11T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z"
+  },
+  {
+    "id": "own-batch-009-definiciones-004",
+    "license": "B",
+    "status": "draft",
+    "topic": "definiciones",
+    "subtopic": "tara",
+    "question": "En la documentación de un turismo aparece su tara. ¿Qué masa indica este dato?",
+    "answers": [
+      {
+        "id": "A",
+        "text": "La del vehículo cargado hasta el máximo permitido para circular por las vías públicas."
+      },
+      {
+        "id": "B",
+        "text": "La del vehículo con su equipo fijo y dotación completa, sin pasajeros, personal ni carga."
+      },
+      {
+        "id": "C",
+        "text": "La del vehículo con el conductor, los pasajeros y la carga que lleva en ese momento."
+      }
+    ],
+    "correctAnswerId": "B",
+    "explanation": "La tara es la masa del vehículo con su equipo fijo autorizado y su dotación completa de agua, combustible, lubricante, repuestos, herramientas y accesorios, sin personal de servicio, pasajeros ni carga. La masa máxima con carga para circular es la MMA, y la masa real con ocupantes y carga es la masa en carga.",
+    "difficulty": "medium",
+    "tags": [
+      "definiciones",
+      "tara",
+      "wave-c",
+      "candidate"
+    ],
+    "sourceType": "own_generated",
+    "source": {
+      "title": "Texto refundido de la Ley sobre Tráfico, Circulación de Vehículos a Motor y Seguridad Vial (RDL 6/2015, texto consolidado)",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722",
+      "article": "Anexo I, apartados 35 a 37; RGV anexo IX, apartado 1.1",
+      "note": "Verificado el 2026-12-11."
+    },
+    "createdAt": "2026-12-11T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z"
+  },
+  {
+    "id": "own-batch-009-definiciones-005",
+    "license": "B",
+    "status": "draft",
+    "topic": "definiciones",
+    "subtopic": "masa-orden-de-marcha",
+    "question": "La documentación técnica de un turismo indica una tara y, además, una masa en orden de marcha mayor. ¿Qué añade la masa en orden de marcha a la tara?",
+    "answers": [
+      {
+        "id": "A",
+        "text": "La masa estándar del conductor, fijada en 75 kg."
+      },
+      {
+        "id": "B",
+        "text": "La masa de todos los pasajeros autorizados, a razón de 75 kg cada uno."
+      },
+      {
+        "id": "C",
+        "text": "La carga máxima que puede transportar el vehículo hasta su MMA."
+      }
+    ],
+    "correctAnswerId": "A",
+    "explanation": "El Reglamento General de Vehículos define la masa en orden de marcha como la suma de la tara y la masa estándar del conductor, de 75 kg. En autobuses y autocares se suma también la del acompañante si lo lleva. No incluye los pasajeros ni la carga.",
+    "difficulty": "hard",
+    "tags": [
+      "definiciones",
+      "masa-orden-de-marcha",
+      "wave-c",
+      "candidate"
+    ],
+    "sourceType": "own_generated",
+    "source": {
+      "title": "Reglamento General de Vehículos (RD 2822/1998, texto consolidado)",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1999-1826",
+      "article": "Anexo IX, apartado 1.2",
+      "note": "Verificado el 2026-12-11. Para los vehículos de categoría L remite al Reglamento (UE) 168/2013."
+    },
+    "createdAt": "2026-12-11T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z"
+  },
+  {
+    "id": "own-batch-009-definiciones-006",
+    "license": "B",
+    "status": "draft",
+    "topic": "definiciones",
+    "subtopic": "masa-en-carga-vs-mma",
+    "question": "Un turismo con una MMA de 2.000 kg circula con conductor, cuatro pasajeros y equipaje. ¿Qué nombre recibe la masa real que tiene en ese momento y qué límite no debe superar?",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Tara; no debe superar la masa en orden de marcha."
+      },
+      {
+        "id": "B",
+        "text": "Masa máxima autorizada; no debe superar la masa en carga."
+      },
+      {
+        "id": "C",
+        "text": "Masa en carga; no debe superar la MMA de 2.000 kg."
+      }
+    ],
+    "correctAnswerId": "C",
+    "explanation": "La masa en carga es la masa efectiva del vehículo y su carga, incluidos el personal de servicio y los pasajeros. La MMA es la masa máxima para utilizar el vehículo con carga en las vías públicas, por lo que la masa en carga no debe superarla.",
+    "difficulty": "medium",
+    "tags": [
+      "definiciones",
+      "masa-en-carga-vs-mma",
+      "wave-c",
+      "candidate"
+    ],
+    "sourceType": "own_generated",
+    "source": {
+      "title": "Texto refundido de la Ley sobre Tráfico, Circulación de Vehículos a Motor y Seguridad Vial (RDL 6/2015, texto consolidado)",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722",
+      "article": "Anexo I, apartados 36 y 37",
+      "note": "Verificado el 2026-12-11."
+    },
+    "createdAt": "2026-12-11T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z"
+  },
+  {
+    "id": "own-batch-009-definiciones-007",
+    "license": "B",
+    "status": "draft",
+    "topic": "definiciones",
+    "subtopic": "masa-remolcable-maxima",
+    "question": "La ficha técnica de un turismo indica su masa remolcable máxima autorizada. ¿A qué se refiere este dato?",
+    "answers": [
+      {
+        "id": "A",
+        "text": "A la masa máxima del turismo con ocupantes, equipaje y el remolque acoplado."
+      },
+      {
+        "id": "B",
+        "text": "A la masa máxima autorizada del remolque que el turismo puede arrastrar, calculada según su tipo."
+      },
+      {
+        "id": "C",
+        "text": "A la carga vertical máxima que puede transmitir el remolque a la bola."
+      }
+    ],
+    "correctAnswerId": "B",
+    "explanation": "Es el límite autorizado para el remolque que puede engancharse. En un remolque de eje central, se toma la masa máxima real menos la carga vertical real en el acoplamiento. La carga vertical admisible es otro límite.",
+    "difficulty": "hard",
+    "tags": [
+      "definiciones",
+      "masa-remolcable-maxima",
+      "wave-c",
+      "candidate"
+    ],
+    "sourceType": "own_generated",
+    "source": {
+      "title": "Reglamento General de Vehículos (RD 2822/1998, texto consolidado)",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1999-1826",
+      "article": "Anexo IX, apartados 1.10 y 1.14",
+      "note": "Verificado el 2026-12-11."
+    },
+    "createdAt": "2026-12-11T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z"
+  },
+  {
+    "id": "own-batch-009-definiciones-008",
+    "license": "B",
+    "status": "draft",
+    "topic": "definiciones",
+    "subtopic": "interseccion-a-nivel",
+    "question": "Un nudo de una autovía permite cambiar de vía mediante ramales y puentes, sin que ninguna trayectoria se cruce con otra al mismo nivel. ¿Es una intersección según la Ley sobre Tráfico?",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Sí, porque cualquier encuentro entre dos o más vías es siempre una intersección."
+      },
+      {
+        "id": "B",
+        "text": "Solo si el nudo dispone de semáforos o de señales verticales de prioridad."
+      },
+      {
+        "id": "C",
+        "text": "No, porque en una intersección todos los cruces de trayectorias son a nivel."
+      }
+    ],
+    "correctAnswerId": "C",
+    "explanation": "El anexo I define intersección como el nudo de la red viaria en el que todos los cruces de trayectorias posibles de los vehículos se realizan a nivel. Un enlace en el que las trayectorias se cruzan a distinto nivel mediante puentes o pasos inferiores no encaja en esa definición.",
+    "difficulty": "medium",
+    "tags": [
+      "definiciones",
+      "interseccion-a-nivel",
+      "wave-c",
+      "candidate"
+    ],
+    "sourceType": "own_generated",
+    "source": {
+      "title": "Texto refundido de la Ley sobre Tráfico, Circulación de Vehículos a Motor y Seguridad Vial (RDL 6/2015, texto consolidado)",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722",
+      "article": "Anexo I, apartado 62",
+      "note": "Verificado el 2026-12-11."
+    },
+    "createdAt": "2026-12-11T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z"
+  },
+  {
+    "id": "own-batch-009-estado-conductor-001",
+    "license": "B",
+    "status": "draft",
+    "topic": "estado-conductor",
+    "subtopic": "alcohol-ciclistas",
+    "question": "Un adulto con permiso desde hace diez años va en bicicleta, no en coche. ¿Qué tasa máxima de alcohol en aire espirado se le aplica?",
+    "answers": [
+      {
+        "id": "A",
+        "text": "0,25 mg/l, la tasa general."
+      },
+      {
+        "id": "B",
+        "text": "No se aplica ningún límite de alcohol porque va en bicicleta."
+      },
+      {
+        "id": "C",
+        "text": "0,15 mg/l, porque los ciclistas son usuarios vulnerables."
+      }
+    ],
+    "correctAnswerId": "A",
+    "explanation": "El artículo 20 del Reglamento General de Circulación prohíbe circular a los conductores de vehículos y también a los de bicicletas con más de 0,5 g/l en sangre o 0,25 mg/l en aire espirado. Las tasas reducidas se aplican a categorías concretas de conductores, no a los ciclistas por serlo.",
+    "difficulty": "medium",
+    "tags": [
+      "estado-conductor",
+      "alcohol-ciclistas",
+      "wave-c",
+      "candidate"
+    ],
+    "sourceType": "own_generated",
+    "source": {
+      "title": "Reglamento General de Circulación (RD 1428/2003, texto consolidado)",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+      "article": "Art. 20",
+      "note": "Verificado el 2026-12-11."
+    },
+    "createdAt": "2026-12-11T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z"
+  },
+  {
+    "id": "own-batch-009-estado-conductor-002",
+    "license": "B",
+    "status": "draft",
+    "topic": "estado-conductor",
+    "subtopic": "alcohol-menores",
+    "question": "Un conductor de 17 años circula con un ciclomotor. ¿Qué tasa de alcohol le permite la Ley sobre Tráfico?",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Hasta 0,15 mg/l en aire espirado, igual que a los conductores noveles."
+      },
+      {
+        "id": "B",
+        "text": "Ninguna: para un menor el límite es 0 g/l en sangre y 0 mg/l en aire."
+      },
+      {
+        "id": "C",
+        "text": "Hasta 0,25 mg/l en aire espirado, porque es el límite general."
+      }
+    ],
+    "correctAnswerId": "B",
+    "explanation": "El artículo 14.1 de la Ley sobre Tráfico establece que en ningún caso el conductor menor de edad puede circular con una tasa de alcohol en sangre superior a 0 g/l o en aire espirado superior a 0 mg/l, sea cual sea el vehículo.",
+    "difficulty": "medium",
+    "tags": [
+      "estado-conductor",
+      "alcohol-menores",
+      "wave-c",
+      "candidate"
+    ],
+    "sourceType": "own_generated",
+    "source": {
+      "title": "Texto refundido de la Ley sobre Tráfico, Circulación de Vehículos a Motor y Seguridad Vial (RDL 6/2015, texto consolidado)",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722",
+      "article": "Art. 14.1",
+      "note": "Verificado el 2026-12-11."
+    },
+    "createdAt": "2026-12-11T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z"
+  },
+  {
+    "id": "own-batch-009-estado-conductor-003",
+    "license": "B",
+    "status": "draft",
+    "topic": "estado-conductor",
+    "subtopic": "segunda-prueba-10-minutos",
+    "question": "La primera prueba de alcohol en aire espirado da un resultado superior al límite. Antes de la segunda prueba, ¿qué derecho tiene la persona examinada?",
+    "answers": [
+      {
+        "id": "A",
+        "text": "A que la segunda prueba se haga solo mediante análisis de sangre."
+      },
+      {
+        "id": "B",
+        "text": "A negarse a la segunda prueba, porque la primera ya es concluyente."
+      },
+      {
+        "id": "C",
+        "text": "A controlar que entre la primera y la segunda prueba pasen al menos 10 minutos."
+      }
+    ],
+    "correctAnswerId": "C",
+    "explanation": "Según el artículo 23 del Reglamento General de Circulación, si la primera prueba supera el límite o hay síntomas evidentes, el agente realiza una segunda prueba en aire espirado. Debe advertir del derecho a controlar que entre ambas medie un tiempo mínimo de 10 minutos y del derecho a contrastar el resultado con análisis de sangre, orina u otros análogos.",
+    "difficulty": "hard",
+    "tags": [
+      "estado-conductor",
+      "segunda-prueba-10-minutos",
+      "wave-c",
+      "candidate"
+    ],
+    "sourceType": "own_generated",
+    "source": {
+      "title": "Reglamento General de Circulación (RD 1428/2003, texto consolidado)",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+      "article": "Art. 23.1 a 23.3",
+      "note": "Verificado el 2026-12-11."
+    },
+    "createdAt": "2026-12-11T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z"
+  },
+  {
+    "id": "own-batch-009-estado-conductor-004",
+    "license": "B",
+    "status": "draft",
+    "topic": "estado-conductor",
+    "subtopic": "prueba-contraste-sangre",
+    "question": "Tras dar positivo en alcohol, el conductor pide una prueba de contraste. Según la Ley sobre Tráfico, ¿en qué consiste y quién la paga?",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Es una nueva prueba de aire espirado y siempre la paga la Administración."
+      },
+      {
+        "id": "B",
+        "text": "Consiste preferentemente en un análisis de sangre y la paga el interesado si el resultado es positivo."
+      },
+      {
+        "id": "C",
+        "text": "Es un análisis de orina que paga siempre el conductor, sea cual sea el resultado."
+      }
+    ],
+    "correctAnswerId": "B",
+    "explanation": "La prueba de contraste se hace a petición de la persona examinada. Se utiliza preferentemente un análisis de sangre, salvo excepción justificada. La persona interesada paga la prueba si da positivo. La segunda medición de aire espirado del procedimiento ordinario es una prueba distinta.",
+    "difficulty": "hard",
+    "tags": [
+      "estado-conductor",
+      "prueba-contraste-sangre",
+      "wave-c",
+      "candidate"
+    ],
+    "sourceType": "own_generated",
+    "source": {
+      "title": "Texto refundido de la Ley sobre Tráfico, Circulación de Vehículos a Motor y Seguridad Vial (RDL 6/2015, texto consolidado)",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722",
+      "article": "Art. 14.5",
+      "note": "Verificado el 2026-12-11. Complementado con RGC art. 23.3."
+    },
+    "createdAt": "2026-12-11T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z"
+  },
+  {
+    "id": "own-batch-009-estado-conductor-005",
+    "license": "B",
+    "status": "draft",
+    "topic": "estado-conductor",
+    "subtopic": "pictograma-medicamentos",
+    "question": "La caja de un medicamento lleva un triángulo rojo con un coche negro y el texto «Conducción: ver prospecto». ¿Qué indica este pictograma?",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Que el medicamento está prohibido para cualquier persona con permiso de conducir."
+      },
+      {
+        "id": "B",
+        "text": "Que el medicamento puede afectar a la conducción y el prospecto informa de ello."
+      },
+      {
+        "id": "C",
+        "text": "Que solo afecta a la conducción si se toma junto con alcohol."
+      }
+    ],
+    "correctAnswerId": "B",
+    "explanation": "El pictograma remite al prospecto para conocer el efecto del medicamento en la conducción. Por sí solo no establece una prohibición general. Se debe consultar la información del medicamento y evitar conducir si sus efectos impiden hacerlo con seguridad.",
+    "difficulty": "medium",
+    "tags": [
+      "estado-conductor",
+      "pictograma-medicamentos",
+      "wave-c",
+      "candidate"
+    ],
+    "sourceType": "own_generated",
+    "source": {
+      "title": "AEMPS · Medicamentos y conducción: el pictograma",
+      "url": "https://www.aemps.gob.es/ciudadania/medicamentos-y-conduccion/pictograma/",
+      "article": "AEMPS, finalidad del pictograma; RGC art. 27.1",
+      "note": "Verificado el 2026-12-11. AEMPS para el significado del símbolo. El RGC regula la conducción bajo los efectos de sustancias que alteren el estado físico o mental."
+    },
+    "createdAt": "2026-12-11T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z"
+  },
+  {
+    "id": "own-batch-009-estado-conductor-006",
+    "license": "B",
+    "status": "draft",
+    "topic": "estado-conductor",
+    "subtopic": "pruebas-drogas-saliva",
+    "question": "¿En qué consisten, según la Ley sobre Tráfico, las pruebas para detectar la presencia de drogas en un conductor?",
+    "answers": [
+      {
+        "id": "A",
+        "text": "En una prueba de aire espirado con un etilómetro, igual que para el alcohol."
+      },
+      {
+        "id": "B",
+        "text": "En un análisis de sangre obligatorio en un centro sanitario en todos los casos."
+      },
+      {
+        "id": "C",
+        "text": "En una prueba salival con un dispositivo autorizado y un análisis posterior de una muestra salival."
+      }
+    ],
+    "correctAnswerId": "C",
+    "explanation": "El artículo 14.3 de la Ley sobre Tráfico establece que la detección de drogas consiste en una prueba salival con un dispositivo autorizado y un posterior análisis de una muestra salival en cantidad suficiente. Solo cuando haya razones justificadas que impidan estas pruebas puede ordenarse un reconocimiento médico o análisis clínicos. El análisis de sangre preferente es la prueba de contraste a petición del interesado.",
+    "difficulty": "medium",
+    "tags": [
+      "estado-conductor",
+      "pruebas-drogas-saliva",
+      "wave-c",
+      "candidate"
+    ],
+    "sourceType": "own_generated",
+    "source": {
+      "title": "Texto refundido de la Ley sobre Tráfico, Circulación de Vehículos a Motor y Seguridad Vial (RDL 6/2015, texto consolidado)",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722",
+      "article": "Art. 14.3 y 14.5",
+      "note": "Verificado el 2026-12-11."
+    },
+    "createdAt": "2026-12-11T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z"
+  },
+  {
+    "id": "own-batch-009-estado-conductor-007",
+    "license": "B",
+    "status": "draft",
+    "topic": "estado-conductor",
+    "subtopic": "irritabilidad-cansancio",
+    "question": "En un viaje largo empieza a notarse impaciente y agresivo con los demás conductores, sin motivo claro. Según la DGT, ¿qué puede indicar?",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Que ha entrado en una fase de mayor concentración, si todavía no bosteza."
+      },
+      {
+        "id": "B",
+        "text": "Que la impaciencia solo es un indicio de fatiga cuando va acompañada de visión borrosa."
+      },
+      {
+        "id": "C",
+        "text": "Que puede estar fatigado, aunque todavía no note sueño."
+      }
+    ],
+    "correctAnswerId": "C",
+    "explanation": "La DGT incluye la irritabilidad o la ansiedad, como la impaciencia o la agresividad en el tráfico, entre las señales de alarma del cansancio, junto con la dificultad para concentrarse y la pérdida de coordinación. Ante ellas conviene parar en un lugar seguro y descansar.",
+    "difficulty": "medium",
+    "tags": [
+      "estado-conductor",
+      "irritabilidad-cansancio",
+      "wave-c",
+      "candidate"
+    ],
+    "sourceType": "own_generated",
+    "source": {
+      "title": "Revista DGT · Cansancio: estas son las señales de alarma (diciembre de 2025)",
+      "url": "https://revista.dgt.es/es/reportajes/2025/12DICIEMBRE/1219-N276-Senales-del-cansancio.shtml",
+      "article": "Señales de alarma: irritabilidad o ansiedad",
+      "note": "Verificado el 2026-12-11. Recomendación de seguridad, no requisito legal."
+    },
+    "createdAt": "2026-12-11T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z"
+  },
+  {
+    "id": "own-batch-009-estado-conductor-008",
+    "license": "B",
+    "status": "draft",
+    "topic": "estado-conductor",
+    "subtopic": "senales-previas-microsueno",
+    "question": "Según la DGT, ¿qué señales suelen preceder a los microsueños al volante?",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Inquietud por el tráfico, sin dificultad para mantener abiertos los ojos."
+      },
+      {
+        "id": "B",
+        "text": "Parpadeo excesivo y sensación de pesadez en los ojos."
+      },
+      {
+        "id": "C",
+        "text": "Rigidez en el cuello, sin cambios de alerta ni de la visión."
+      }
+    ],
+    "correctAnswerId": "B",
+    "explanation": "La DGT identifica el aumento del parpadeo y los párpados pesados como señales de somnolencia que pueden preceder a un microsueño. Si aparecen mientras conduce, busque un lugar seguro para detenerse y descansar.",
+    "difficulty": "medium",
+    "tags": [
+      "estado-conductor",
+      "senales-previas-microsueno",
+      "wave-c",
+      "candidate"
+    ],
+    "sourceType": "own_generated",
+    "source": {
+      "title": "Revista DGT · Cansancio: estas son las señales de alarma (diciembre de 2025)",
+      "url": "https://revista.dgt.es/es/reportajes/2025/12DICIEMBRE/1219-N276-Senales-del-cansancio.shtml",
+      "article": "Señales de alarma: microsueños, parpadeo y ojos pesados",
+      "note": "Verificado el 2026-12-11."
+    },
+    "createdAt": "2026-12-11T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z"
+  },
+  {
+    "id": "own-batch-009-estado-conductor-009",
+    "license": "B",
+    "status": "draft",
+    "topic": "estado-conductor",
+    "subtopic": "auriculares-telefono",
+    "question": "Al conducir un turismo quiere hablar por teléfono con un auricular de audio conectado al móvil. ¿Está permitido si no sujeta el teléfono?",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Sí, porque no utiliza las manos para hablar por teléfono mientras conduce."
+      },
+      {
+        "id": "B",
+        "text": "Sí, siempre que lleve puesto un solo auricular y el otro oído libre."
+      },
+      {
+        "id": "C",
+        "text": "No, la excepción exige no usar las manos ni cascos, auriculares o similares."
+      }
+    ],
+    "correctAnswerId": "C",
+    "explanation": "El manos libres solo se permite sin manejar el dispositivo con las manos ni usar auriculares o aparatos similares. El RGC contempla otro supuesto para conductores de motos y ciclomotores con dispositivos inalámbricos certificados u homologados integrados en el casco, destinados a intercomunicación o navegación y compatibles con la conducción segura.",
+    "difficulty": "hard",
+    "tags": [
+      "estado-conductor",
+      "auriculares-telefono",
+      "wave-c",
+      "candidate"
+    ],
+    "sourceType": "own_generated",
+    "source": {
+      "title": "Reglamento General de Circulación (RD 1428/2003, texto consolidado)",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+      "article": "RGC art. 18.2 a) y b); Ley de Tráfico art. 13.3",
+      "note": "Verificado el 2026-12-11. Redacción del RGC vigente desde 01/10/2026, RD 518/2026."
+    },
+    "createdAt": "2026-12-11T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z"
+  },
+  {
+    "id": "own-batch-009-estado-conductor-010",
+    "license": "B",
+    "status": "draft",
+    "topic": "estado-conductor",
+    "subtopic": "calor-capacidad-conductor",
+    "question": "En plena ola de calor, el interior del coche está muy caliente. ¿Qué efecto puede tener en el conductor, según la DGT?",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Puede causar incomodidad, pero solo afecta a los reflejos si el coche está al sol y detenido."
+      },
+      {
+        "id": "B",
+        "text": "Puede causar fatiga, tensión e irritabilidad que afecten a la conducción."
+      },
+      {
+        "id": "C",
+        "text": "Aumenta la fatiga muscular, pero no influye en el estado de alerta mientras la vía esté despejada."
+      }
+    ],
+    "correctAnswerId": "B",
+    "explanation": "El calor dentro del habitáculo puede afectar al estado físico y al ánimo del conductor y aumentar el cansancio y la irritabilidad. Es un riesgo para la conducción incluso si el tráfico es fluido.",
+    "difficulty": "medium",
+    "tags": [
+      "estado-conductor",
+      "calor-capacidad-conductor",
+      "wave-c",
+      "candidate"
+    ],
+    "sourceType": "own_generated",
+    "source": {
+      "title": "Revista DGT · Conducir con altas temperaturas (26/06/2019)",
+      "url": "https://revista.dgt.es/es/noticias/nacional/2019/06JUNIO/0626Conducir-con-calor.shtml",
+      "article": "Apartado «Conducir con altas temperaturas»",
+      "note": "Verificado el 2026-12-11. Recomendación de seguridad, no requisito legal."
+    },
+    "createdAt": "2026-12-11T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z"
+  },
+  {
+    "id": "own-batch-009-vehiculo-001",
+    "license": "B",
+    "status": "draft",
+    "topic": "vehiculo",
+    "subtopic": "testigo-tpms",
+    "question": "El cuadro de un turismo distingue el mensaje «Presión baja» del mensaje «Fallo del TPMS». ¿Qué diferencia hay?",
+    "answers": [
+      {
+        "id": "A",
+        "text": "El primero avisa de un inflado insuficiente y el segundo de un problema en la función de vigilancia."
+      },
+      {
+        "id": "B",
+        "text": "Los dos confirman presión baja. El segundo solo indica que afecta a varias ruedas."
+      },
+      {
+        "id": "C",
+        "text": "El primero indica un fallo de comunicación y el segundo confirma que hay que inflar una rueda."
+      }
+    ],
+    "correctAnswerId": "A",
+    "explanation": "Una alerta de presión insuficiente requiere comprobar los neumáticos cuando sea seguro. Una avería del TPMS indica que el sistema no funciona como debe y no confirma que la presión sea correcta. El indicador, los mensajes y el procedimiento de comprobación dependen del vehículo.",
+    "difficulty": "medium",
+    "tags": [
+      "vehiculo",
+      "testigo-tpms",
+      "wave-c",
+      "candidate"
+    ],
+    "sourceType": "own_generated",
+    "source": {
+      "title": "Reglamento ONU n.º 141, texto publicado en el DOUE [2021/1463]",
+      "url": "https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX%3A42021X1463",
+      "article": "Apartados 5.2–5.5, advertencias de presión y de avería",
+      "note": "Verificado el 2026-12-11. Norma de homologación. La pregunta usa mensajes explícitos, sin generalizar el patrón del testigo ni el procedimiento de reinicio."
+    },
+    "createdAt": "2026-12-11T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z"
+  },
+  {
+    "id": "own-batch-009-vehiculo-002",
+    "license": "B",
+    "status": "draft",
+    "topic": "vehiculo",
+    "subtopic": "estacionamiento-pendiente-descendente",
+    "question": "Va a estacionar un turismo con cambio manual en una pendiente descendente y salir del coche. Además del freno de estacionamiento, ¿qué debe dejar puesto?",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Punto muerto, para no cargar la transmisión."
+      },
+      {
+        "id": "B",
+        "text": "Primera velocidad, igual que en una pendiente ascendente."
+      },
+      {
+        "id": "C",
+        "text": "Marcha atrás."
+      }
+    ],
+    "correctAnswerId": "C",
+    "explanation": "Al abandonar un vehículo con cambio manual en pendiente descendente, debe detener el motor, dejar accionado el freno de estacionamiento y engranar la marcha atrás. En pendiente ascendente corresponde la primera velocidad.",
+    "difficulty": "hard",
+    "tags": [
+      "vehiculo",
+      "estacionamiento-pendiente-descendente",
+      "wave-c",
+      "candidate"
+    ],
+    "sourceType": "own_generated",
+    "source": {
+      "title": "Reglamento General de Circulación (RD 1428/2003)",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+      "article": "Art. 92.3 a), b) y c)",
+      "note": "Verificado el 2026-12-11. Obligación reglamentaria para el supuesto de estacionamiento. No pregunta cómo actúan los frenos eléctricos en marcha."
+    },
+    "createdAt": "2026-12-11T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z"
+  },
+  {
+    "id": "own-batch-009-vehiculo-003",
+    "license": "B",
+    "status": "draft",
+    "topic": "vehiculo",
+    "subtopic": "repostaje-motor-y-dispositivos",
+    "question": "Va a repostar en una gasolinera sin empleados. ¿Qué exige el Reglamento General de Circulación?",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Basta con apagar el motor; la radio y el móvil pueden seguir encendidos."
+      },
+      {
+        "id": "B",
+        "text": "Parar el motor y apagar luces, radio y dispositivos como el teléfono móvil."
+      },
+      {
+        "id": "C",
+        "text": "Mantener el motor al ralentí para no descargar la batería."
+      }
+    ],
+    "correctAnswerId": "B",
+    "explanation": "El artículo 115 exige que el vehículo tenga el motor parado para cargar combustible, con las luces, los sistemas eléctricos como la radio y los dispositivos emisores de radiación electromagnética como los móviles apagados. Sin empleados, la persona que reposta debe cumplir los mismos requisitos.",
+    "difficulty": "medium",
+    "tags": [
+      "vehiculo",
+      "repostaje-motor-y-dispositivos",
+      "wave-c",
+      "candidate"
+    ],
+    "sourceType": "own_generated",
+    "source": {
+      "title": "Reglamento General de Circulación (RD 1428/2003, texto consolidado)",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+      "article": "Art. 115.1, 115.3 y 115.4",
+      "note": "Verificado el 2026-12-11."
+    },
+    "createdAt": "2026-12-11T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z"
+  },
+  {
+    "id": "own-batch-009-vehiculo-004",
+    "license": "B",
+    "status": "draft",
+    "topic": "vehiculo",
+    "subtopic": "remolque-o1-enganche-secundario",
+    "question": "Un remolque ligero (categoría O1, hasta 750 kg) no lleva frenos propios. Según el Reglamento General de Vehículos, ¿qué debe tener para el caso de que se desenganche?",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Un enganche secundario, como una cadena o cable, que impida que la lanza toque el suelo."
+      },
+      {
+        "id": "B",
+        "text": "Un sistema de frenado automático que lo detenga al desengancharse."
+      },
+      {
+        "id": "C",
+        "text": "Ningún elemento adicional, porque los remolques ligeros están exentos."
+      }
+    ],
+    "correctAnswerId": "A",
+    "explanation": "Para este remolque O1 sin freno propio, el anexo VIII prevé un enganche secundario que evite que la lanza toque la calzada si falla el acoplamiento principal. El frenado automático se exige en otros supuestos, como los O2 de más de 1.500 kg.",
+    "difficulty": "hard",
+    "tags": [
+      "vehiculo",
+      "remolque-o1-enganche-secundario",
+      "wave-c",
+      "candidate"
+    ],
+    "sourceType": "own_generated",
+    "source": {
+      "title": "Reglamento General de Vehículos (RD 2822/1998, texto consolidado)",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1999-1826",
+      "article": "Anexo VIII, apartado 2, tabla y nota (3)",
+      "note": "Verificado el 2026-12-11."
+    },
+    "createdAt": "2026-12-11T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z"
+  },
+  {
+    "id": "own-batch-009-vehiculo-005",
+    "license": "B",
+    "status": "draft",
+    "topic": "vehiculo",
+    "subtopic": "remolque-o2-frenado-automatico",
+    "question": "Un remolque de categoría O2 tiene una MMA de 1.800 kg. ¿Qué exige el Reglamento General de Vehículos si se desengancha durante la marcha?",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Basta con una cadena o cable secundario que impida que la lanza toque el suelo."
+      },
+      {
+        "id": "B",
+        "text": "Nada, porque el frenado depende solo del vehículo tractor."
+      },
+      {
+        "id": "C",
+        "text": "Un frenado automático que lo detenga en caso de desenganche o rotura del acoplamiento."
+      }
+    ],
+    "correctAnswerId": "C",
+    "explanation": "Por superar 1.500 kg, el O2 de este caso necesita frenado automático en caso de desenganche. Para un O2 de hasta 1.500 kg, la tabla admite un enganche secundario en lugar de esa función de frenado automático. Son requisitos distintos del freno de servicio.",
+    "difficulty": "hard",
+    "tags": [
+      "vehiculo",
+      "remolque-o2-frenado-automatico",
+      "wave-c",
+      "candidate"
+    ],
+    "sourceType": "own_generated",
+    "source": {
+      "title": "Reglamento General de Vehículos (RD 2822/1998, texto consolidado)",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1999-1826",
+      "article": "Art. 12.8.3; anexo VIII, apartado 1.5 y tabla con nota (4)",
+      "note": "Verificado el 2026-12-11."
+    },
+    "createdAt": "2026-12-11T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z"
+  },
+  {
+    "id": "own-batch-009-vehiculo-006",
+    "license": "B",
+    "status": "draft",
+    "topic": "vehiculo",
+    "subtopic": "reparto-carga-remolque",
+    "question": "Al cargar un remolque de eje central para un viaje, ¿cómo debe repartir el peso y comprobar el apoyo sobre la bola?",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Concentrar el peso detrás para que la bola quede descargada, aunque el remolque quede desequilibrado."
+      },
+      {
+        "id": "B",
+        "text": "Distribuirlo equilibrado alrededor del eje y respetar los límites verticales aplicables y las instrucciones de los fabricantes."
+      },
+      {
+        "id": "C",
+        "text": "Cargar primero la parte delantera hasta el máximo autorizado del remolque, pues ese máximo ya cubre la presión sobre la bola."
+      }
+    ],
+    "correctAnswerId": "B",
+    "explanation": "La DGT recomienda repartir la carga alrededor de los ejes. Debe comprobarse la carga vertical sobre la bola y respetar el menor límite aplicable al vehículo, al acoplamiento y al remolque, así como las instrucciones de los fabricantes. Un reparto demasiado adelantado o retrasado perjudica la estabilidad.",
+    "difficulty": "medium",
+    "tags": [
+      "vehiculo",
+      "reparto-carga-remolque",
+      "wave-c",
+      "candidate"
+    ],
+    "sourceType": "own_generated",
+    "source": {
+      "title": "Revista DGT · Conducir seguro con remolque (18/06/2024)",
+      "url": "https://revista.dgt.es/es/educacion-formacion/conducir-mejor/2024/0620-Conducir-con-remolque.shtml",
+      "article": "DGT, «Carga»; RGV anexo IX, apartados 1.14 y 4.2",
+      "note": "Verificado el 2026-12-11. Reparto de carga como recomendación de seguridad. La carga vertical admisible depende del conjunto y de sus límites reglamentarios y de fabricante."
+    },
+    "createdAt": "2026-12-11T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z"
+  },
+  {
+    "id": "own-batch-009-vehiculo-007",
+    "license": "B",
+    "status": "draft",
+    "topic": "vehiculo",
+    "subtopic": "cadenas-ruedas-motrices",
+    "question": "En un tramo se requieren cadenas o neumáticos especiales. Si usa cadenas autorizadas, ¿en qué ruedas debe montarlas?",
+    "answers": [
+      {
+        "id": "A",
+        "text": "En al menos una rueda motriz de cada lado."
+      },
+      {
+        "id": "B",
+        "text": "En las dos ruedas delanteras, aunque sean las traseras las que transmitan la fuerza."
+      },
+      {
+        "id": "C",
+        "text": "En las ruedas que no son motrices, para no interferir con la tracción."
+      }
+    ],
+    "correctAnswerId": "A",
+    "explanation": "Si se emplean cadenas u otros dispositivos antideslizantes autorizados, se colocan al menos en una rueda motriz a cada lado. Compruebe la compatibilidad y las instrucciones de su vehículo y del dispositivo.",
+    "difficulty": "medium",
+    "tags": [
+      "vehiculo",
+      "cadenas-ruedas-motrices",
+      "wave-c",
+      "candidate"
+    ],
+    "sourceType": "own_generated",
+    "source": {
+      "title": "Reglamento General de Vehículos (RD 2822/1998, texto consolidado)",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1999-1826",
+      "article": "Art. 12.5.2",
+      "note": "Verificado el 2026-12-11. Las instrucciones del fabricante pueden limitar el tipo de cadena admisible en cada vehículo."
+    },
+    "createdAt": "2026-12-11T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z"
+  },
+  {
+    "id": "own-batch-009-vehiculo-008",
+    "license": "B",
+    "status": "draft",
+    "topic": "vehiculo",
+    "subtopic": "retrovisor-derecho-obligatorio",
+    "question": "Un turismo M1 con espejos convencionales no alcanza el campo de visión reglamentario con el espejo interior. Además del espejo exterior izquierdo, ¿qué debe llevar?",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Un segundo espejo interior, aunque la carrocería siga tapando la visión."
+      },
+      {
+        "id": "B",
+        "text": "Ningún otro si conserva el espejo interior instalado."
+      },
+      {
+        "id": "C",
+        "text": "Un retrovisor exterior en el lado derecho."
+      }
+    ],
+    "correctAnswerId": "C",
+    "explanation": "En este caso, el anexo III exige un espejo exterior derecho. El espejo interior pasa a ser opcional si no proporciona el campo de visión exigido. La pregunta se refiere a un vehículo equipado con espejos convencionales.",
+    "difficulty": "hard",
+    "tags": [
+      "vehiculo",
+      "retrovisor-derecho-obligatorio",
+      "wave-c",
+      "candidate"
+    ],
+    "sourceType": "own_generated",
+    "source": {
+      "title": "Reglamento General de Vehículos (RD 2822/1998, texto consolidado)",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1999-1826",
+      "article": "Anexo III, apartado 2, tabla y nota (1)",
+      "note": "Verificado el 2026-12-11."
+    },
+    "createdAt": "2026-12-11T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z"
+  },
+  {
+    "id": "own-batch-009-via-001",
+    "license": "B",
+    "status": "draft",
+    "topic": "via",
+    "subtopic": "carril-reversible",
+    "question": "En una calzada de doble sentido, un carril está delimitado por marcas dobles discontinuas a ambos lados. ¿Qué indica y qué alumbrado debe llevar quien circule por él?",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Es un carril para adelantar y no exige ningún alumbrado especial."
+      },
+      {
+        "id": "B",
+        "text": "Es un carril reversible y exige al menos luz de cruce de día y de noche."
+      },
+      {
+        "id": "C",
+        "text": "Es un carril VAO y exige llevar la luz de cruce solo durante la noche."
+      }
+    ],
+    "correctAnswerId": "B",
+    "explanation": "Según el artículo 40, las marcas dobles discontinuas que delimitan un carril por ambos lados indican que es reversible: el sentido puede regularse en uno u otro sentido con semáforos de carril u otros medios. Quien circula por él debe llevar encendida al menos la luz de cruce, tanto de día como de noche.",
+    "difficulty": "medium",
+    "tags": [
+      "via",
+      "carril-reversible",
+      "wave-c",
+      "candidate"
+    ],
+    "sourceType": "own_generated",
+    "source": {
+      "title": "Reglamento General de Circulación (RD 1428/2003, texto consolidado)",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+      "article": "Art. 40.1",
+      "note": "Verificado el 2026-12-11."
+    },
+    "createdAt": "2026-12-11T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z"
+  },
+  {
+    "id": "own-batch-009-via-002",
+    "license": "B",
+    "status": "draft",
+    "topic": "via",
+    "subtopic": "carril-sentido-contrario-vehiculos",
+    "question": "La autoridad habilita por fluidez un carril en sentido contrario al habitual. ¿Qué vehículos de los propuestos pueden utilizarlo?",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Una motocicleta sin remolque y un turismo sin remolque."
+      },
+      {
+        "id": "B",
+        "text": "Un turismo con remolque y una furgoneta de menos de 3.500 kg."
+      },
+      {
+        "id": "C",
+        "text": "Un autobús y un camión ligero, si pueden mantener la velocidad mínima."
+      }
+    ],
+    "correctAnswerId": "A",
+    "explanation": "El carril habilitado por fluidez se reserva a motocicletas y turismos. Se excluyen otros tipos y expresamente los turismos con remolque. Las habilitaciones por obras se rigen por una excepción distinta.",
+    "difficulty": "medium",
+    "tags": [
+      "via",
+      "carril-sentido-contrario-vehiculos",
+      "wave-c",
+      "candidate"
+    ],
+    "sourceType": "own_generated",
+    "source": {
+      "title": "Reglamento General de Circulación (RD 1428/2003, texto consolidado)",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+      "article": "Art. 41.1",
+      "note": "Verificado el 2026-12-11. Si la habilitación se debe a obras en la calzada, el art. 41 permite otras condiciones."
+    },
+    "createdAt": "2026-12-11T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z"
+  },
+  {
+    "id": "own-batch-009-via-003",
+    "license": "B",
+    "status": "draft",
+    "topic": "via",
+    "subtopic": "carril-sentido-contrario-velocidad",
+    "question": "En condiciones normales y sin límites inferiores establecidos, ¿qué regla sigue un turismo en un carril habilitado en sentido contrario al habitual?",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Puede invadir el sentido normal para adelantar si está despejado."
+      },
+      {
+        "id": "B",
+        "text": "Puede bajar de 60 km/h por comodidad si no hay nadie detrás."
+      },
+      {
+        "id": "C",
+        "text": "Circula entre 60 y 80 km/h y no invade los carriles del sentido normal."
+      }
+    ],
+    "correctAnswerId": "C",
+    "explanation": "La regla del art. 41 es 60–80 km/h, salvo límites inferiores establecidos o señalizados. Lleve al menos luz de cruce. Puede ser necesario bajar del mínimo si el tráfico, el vehículo o la vía impiden mantenerlo con seguridad. No se permite invadir el sentido normal, ni para adelantar.",
+    "difficulty": "hard",
+    "tags": [
+      "via",
+      "carril-sentido-contrario-velocidad",
+      "wave-c",
+      "candidate"
+    ],
+    "sourceType": "own_generated",
+    "source": {
+      "title": "Reglamento General de Circulación (RD 1428/2003, texto consolidado)",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+      "article": "Arts. 41.1, 45 y 49.2",
+      "note": "Verificado el 2026-12-11. Regla general del carril y excepción justificada por las circunstancias previstas en el RGC."
+    },
+    "createdAt": "2026-12-11T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z"
+  },
+  {
+    "id": "own-batch-009-via-004",
+    "license": "B",
+    "status": "draft",
+    "topic": "via",
+    "subtopic": "carril-adicional-arcenes",
+    "question": "En un carril adicional circunstancial balizado, una retención obliga a ir por debajo de 60 km/h. ¿Cómo debe actuar?",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Reducir a una velocidad segura, manteniendo encendida al menos la luz de cruce."
+      },
+      {
+        "id": "B",
+        "text": "Mantener los 60 km/h hasta que un agente ordene reducir, porque no hay una señal inferior."
+      },
+      {
+        "id": "C",
+        "text": "Salir del carril por el arcén para poder mantener los 60 km/h."
+      }
+    ],
+    "correctAnswerId": "A",
+    "explanation": "En condiciones normales se circula entre 60 y 80 km/h, salvo límites inferiores establecidos o señalizados. Si la retención impide mantener el mínimo sin riesgo, se puede circular por debajo. Sigue siendo obligatorio el alumbrado de cruce.",
+    "difficulty": "hard",
+    "tags": [
+      "via",
+      "carril-adicional-arcenes",
+      "wave-c",
+      "candidate"
+    ],
+    "sourceType": "own_generated",
+    "source": {
+      "title": "Reglamento General de Circulación (RD 1428/2003, texto consolidado)",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+      "article": "Arts. 42.1, 45 y 49.2",
+      "note": "Verificado el 2026-12-11. Aplicación de la excepción por tráfico a la velocidad mínima del carril adicional."
+    },
+    "createdAt": "2026-12-11T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z"
+  },
+  {
+    "id": "own-batch-009-via-005",
+    "license": "B",
+    "status": "draft",
+    "topic": "via",
+    "subtopic": "carril-emergencia-dos-carriles",
+    "question": "En una autovía de dos carriles por sentido, el tráfico se detiene en una retención. ¿Dónde debe formarse el carril de emergencia?",
+    "answers": [
+      {
+        "id": "A",
+        "text": "En el arcén derecho, que debe quedar libre para los servicios de emergencia."
+      },
+      {
+        "id": "B",
+        "text": "En el centro, entre los dos carriles, orillándose cada uno hacia su lado."
+      },
+      {
+        "id": "C",
+        "text": "En el carril izquierdo, que queda vacío desplazándose todos al carril derecho."
+      }
+    ],
+    "correctAnswerId": "B",
+    "explanation": "Desde el 1 de octubre de 2026, el artículo 32 obliga en autopistas y autovías a dejar un carril de emergencia cuando una retención hace circular a paso de peatón o detenerse. Con dos carriles por sentido debe formarse en el centro, entre ambos carriles.",
+    "difficulty": "medium",
+    "tags": [
+      "via",
+      "carril-emergencia-dos-carriles",
+      "wave-c",
+      "candidate"
+    ],
+    "sourceType": "own_generated",
+    "source": {
+      "title": "Reglamento General de Circulación (RD 1428/2003, texto consolidado)",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+      "article": "Art. 32.1",
+      "note": "Verificado el 2026-12-11. Art. 32 en la redacción del RD 518/2026, en vigor desde el 01/10/2026."
+    },
+    "createdAt": "2026-12-11T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z"
+  },
+  {
+    "id": "own-batch-009-via-006",
+    "license": "B",
+    "status": "draft",
+    "topic": "via",
+    "subtopic": "carril-emergencia-tres-carriles",
+    "question": "En una autopista de tres carriles por sentido el tráfico está detenido. Usted ocupa el carril central. ¿Hacia dónde debe orillarse para formar el carril de emergencia?",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Hacia la izquierda, porque el hueco se forma entre el carril central y el derecho."
+      },
+      {
+        "id": "B",
+        "text": "No debe moverse: el hueco se forma solo con los vehículos del carril izquierdo."
+      },
+      {
+        "id": "C",
+        "text": "Hacia la derecha, porque el hueco se forma entre el carril izquierdo y el central."
+      }
+    ],
+    "correctAnswerId": "C",
+    "explanation": "Con tres o más carriles por sentido, el carril de emergencia se forma entre el carril situado más a la izquierda y el contiguo. Los vehículos del carril izquierdo se mueven lo más a la izquierda posible y los de los demás carriles lo más a la derecha posible.",
+    "difficulty": "hard",
+    "tags": [
+      "via",
+      "carril-emergencia-tres-carriles",
+      "wave-c",
+      "candidate"
+    ],
+    "sourceType": "own_generated",
+    "source": {
+      "title": "Reglamento General de Circulación (RD 1428/2003, texto consolidado)",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+      "article": "Art. 32.1",
+      "note": "Verificado el 2026-12-11. Art. 32 en la redacción del RD 518/2026, en vigor desde el 01/10/2026."
+    },
+    "createdAt": "2026-12-11T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z"
+  },
+  {
+    "id": "own-batch-009-via-007",
+    "license": "B",
+    "status": "draft",
+    "topic": "via",
+    "subtopic": "carril-emergencia-cuando",
+    "question": "¿Cuándo obliga el Reglamento General de Circulación a formar el carril de emergencia?",
+    "answers": [
+      {
+        "id": "A",
+        "text": "En autopistas y autovías, si una retención obliga a ir a paso de peatón o a parar."
+      },
+      {
+        "id": "B",
+        "text": "En cualquier tipo de vía, siempre que el tráfico circule más lento de lo habitual."
+      },
+      {
+        "id": "C",
+        "text": "Solo cuando ya se oye la sirena y el vehículo prioritario está a la vista."
+      }
+    ],
+    "correctAnswerId": "A",
+    "explanation": "El artículo 32.1 obliga a orillarse en autopistas y autovías cuando, con motivo de una retención, los vehículos circulen a paso de peatón o se detengan, para dejar paso a los vehículos prioritarios que se aproximen. No exige esperar a ver o oír al vehículo prioritario.",
+    "difficulty": "medium",
+    "tags": [
+      "via",
+      "carril-emergencia-cuando",
+      "wave-c",
+      "candidate"
+    ],
+    "sourceType": "own_generated",
+    "source": {
+      "title": "Reglamento General de Circulación (RD 1428/2003, texto consolidado)",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+      "article": "Art. 32.1",
+      "note": "Verificado el 2026-12-11. Art. 32 en la redacción del RD 518/2026, en vigor desde el 01/10/2026."
+    },
+    "createdAt": "2026-12-11T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z"
+  },
+  {
+    "id": "own-batch-009-via-008",
+    "license": "B",
+    "status": "draft",
+    "topic": "via",
+    "subtopic": "nieve-autopista-carril-derecho",
+    "question": "En una autovía de dos carriles por sentido la nieve dificulta la circulación. ¿Qué establece el Reglamento General de Circulación desde el 1 de octubre de 2026?",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Se puede adelantar con precaución si el carril izquierdo está limpio."
+      },
+      {
+        "id": "B",
+        "text": "Está prohibido adelantar y hay que circular por el carril derecho, dejando libre el izquierdo."
+      },
+      {
+        "id": "C",
+        "text": "Se debe circular por el carril izquierdo, más alejado de la nieve acumulada en el arcén."
+      }
+    ],
+    "correctAnswerId": "B",
+    "explanation": "El artículo 32.2 establece que, cuando la nieve dificulte la circulación en autopistas y autovías, está prohibido adelantar y es obligatorio circular por el carril más a la derecha. En tramos de tres o más carriles puede usarse también el contiguo. El resto de carriles a la izquierda quedan para emergencias y quitanieves.",
+    "difficulty": "medium",
+    "tags": [
+      "via",
+      "nieve-autopista-carril-derecho",
+      "wave-c",
+      "candidate"
+    ],
+    "sourceType": "own_generated",
+    "source": {
+      "title": "Reglamento General de Circulación (RD 1428/2003, texto consolidado)",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+      "article": "Art. 32.2",
+      "note": "Verificado el 2026-12-11. Art. 32 en la redacción del RD 518/2026, en vigor desde el 01/10/2026."
+    },
+    "createdAt": "2026-12-11T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z"
+  },
+  {
+    "id": "own-batch-009-via-009",
+    "license": "B",
+    "status": "draft",
+    "topic": "via",
+    "subtopic": "vao-vehiculos-admitidos",
+    "question": "Un turismo con remolque cumple la ocupación indicada para un tramo VAO. No hay autorización excepcional ni orden de los agentes. ¿Puede usar ese carril?",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Sí, porque cumple el número mínimo de ocupantes exigido en ese tramo."
+      },
+      {
+        "id": "B",
+        "text": "Sí, siempre que la MMA del conjunto no supere en total los 3.500 kg."
+      },
+      {
+        "id": "C",
+        "text": "No, porque los turismos con remolque tienen prohibido el carril VAO."
+      }
+    ],
+    "correctAnswerId": "C",
+    "explanation": "La regla ordinaria excluye a los turismos con remolque aunque cumplan la ocupación o el conjunto pese menos de 3.500 kg de MMA. El Reglamento prevé autorizaciones excepcionales de la autoridad competente en determinadas circunstancias.",
+    "difficulty": "medium",
+    "tags": [
+      "via",
+      "vao-vehiculos-admitidos",
+      "wave-c",
+      "candidate"
+    ],
+    "sourceType": "own_generated",
+    "source": {
+      "title": "Reglamento General de Circulación (RD 1428/2003, texto consolidado)",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+      "article": "Art. 35.2 a) y b)",
+      "note": "Verificado el 2026-12-11. Art. 35.2 a) en vigor desde 01/10/2026. El supuesto excluye las autorizaciones excepcionales del art. 35.2 b)."
+    },
+    "createdAt": "2026-12-11T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z"
+  },
+  {
+    "id": "own-batch-009-via-010",
+    "license": "B",
+    "status": "draft",
+    "topic": "via",
+    "subtopic": "vao-solo-conductor",
+    "question": "Un tramo VAO exige dos ocupantes. No hay autorizaciones adicionales de acceso para ese tramo, incluidas las vinculadas al distintivo ambiental. ¿Cuándo puede acceder un turismo con solo su conductor?",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Si lleva la señal V-15 o la tarjeta de estacionamiento para personas con movilidad reducida."
+      },
+      {
+        "id": "B",
+        "text": "Si su distintivo ambiental es C o ECO, porque contamina menos que otros vehículos."
+      },
+      {
+        "id": "C",
+        "text": "Si el tráfico en los demás carriles está detenido y el carril VAO va despejado."
+      }
+    ],
+    "correctAnswerId": "A",
+    "explanation": "La regla general permite el acceso con solo el conductor si el turismo ostenta la señal V-15 o la tarjeta de estacionamiento para personas con discapacidad que presenten movilidad reducida. Un distintivo ambiental no basta en el tramo del enunciado, que no dispone de una autorización adicional.",
+    "difficulty": "hard",
+    "tags": [
+      "via",
+      "vao-solo-conductor",
+      "wave-c",
+      "candidate"
+    ],
+    "sourceType": "own_generated",
+    "source": {
+      "title": "Reglamento General de Circulación (RD 1428/2003, texto consolidado)",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+      "article": "Art. 35.2 a), b) y d)",
+      "note": "Verificado el 2026-12-11. Art. 35.2 a) en vigor desde 01/10/2026 tras RD 518/2026. El supuesto excluye permisos adicionales del tramo."
+    },
+    "createdAt": "2026-12-11T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z"
+  },
+  {
+    "id": "own-batch-009-conduccion-segura-001",
+    "license": "B",
+    "status": "draft",
+    "topic": "conduccion-segura",
+    "subtopic": "viento-lateral-actuacion",
+    "question": "Circula por carretera con fuertes rachas de viento lateral. ¿Qué recomienda la DGT?",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Mantener la velocidad y usar marchas largas para ganar estabilidad frente a las rachas."
+      },
+      {
+        "id": "B",
+        "text": "Reducir la velocidad, ampliar las distancias y sujetar el volante con suavidad y firmeza."
+      },
+      {
+        "id": "C",
+        "text": "Circular muy cerca del vehículo de delante para que le proteja del viento lateral."
+      }
+    ],
+    "correctAnswerId": "B",
+    "explanation": "La DGT aconseja reducir la velocidad, ampliar la separación frontal y lateral y manejar el volante sin brusquedad. Prevea cambios de viento al cruzarse con vehículos grandes, adelantarlos o salir de un túnel.",
+    "difficulty": "medium",
+    "tags": [
+      "conduccion-segura",
+      "viento-lateral-actuacion",
+      "wave-c",
+      "candidate"
+    ],
+    "sourceType": "own_generated",
+    "source": {
+      "title": "Revista DGT · Seguridad Vial para el invierno (18/12/2025)",
+      "url": "https://revista.dgt.es/es/reportajes/2025/12DICIEMBRE/1219_ConducirInvierno.shtml",
+      "article": "Apartado «Viento: el peligro invisible»",
+      "note": "Verificado el 2026-12-11. Recomendación de seguridad, no requisito legal."
+    },
+    "createdAt": "2026-12-11T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z"
+  },
+  {
+    "id": "own-batch-009-conduccion-segura-002",
+    "license": "B",
+    "status": "draft",
+    "topic": "conduccion-segura",
+    "subtopic": "nieve-rodadas",
+    "question": "Con un turismo manual cruza un tramo cubierto de nieve reciente, con rodadas visibles y sin placas de hielo. Si puede seguir circulando con seguridad, ¿qué técnica recomienda la DGT?",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Circular por las rodadas de otros vehículos y soltar el embrague con suavidad."
+      },
+      {
+        "id": "B",
+        "text": "Circular por la nieve virgen, que da más agarre que las rodadas."
+      },
+      {
+        "id": "C",
+        "text": "Mantener una marcha corta y acelerar con decisión para no quedarse parado."
+      }
+    ],
+    "correctAnswerId": "A",
+    "explanation": "En estas condiciones la DGT aconseja seguir las rodadas, reducir la velocidad y usar los mandos con suavidad, incluido el embrague. Mantenga mayor margen de seguridad y obedezca la señalización y las restricciones que procedan.",
+    "difficulty": "medium",
+    "tags": [
+      "conduccion-segura",
+      "nieve-rodadas",
+      "wave-c",
+      "candidate"
+    ],
+    "sourceType": "own_generated",
+    "source": {
+      "title": "Revista DGT · Seguridad Vial para el invierno (18/12/2025)",
+      "url": "https://revista.dgt.es/es/reportajes/2025/12DICIEMBRE/1219_ConducirInvierno.shtml",
+      "article": "Apartado «Cómo actuar con nieve»",
+      "note": "Verificado el 2026-12-11. Recomendación de seguridad; las cadenas o neumáticos de invierno pueden ser obligatorios según la señalización."
+    },
+    "createdAt": "2026-12-11T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z"
+  },
+  {
+    "id": "own-batch-009-conduccion-segura-003",
+    "license": "B",
+    "status": "draft",
+    "topic": "conduccion-segura",
+    "subtopic": "hielo-donde-se-forma",
+    "question": "En una mañana fría la calzada parece seca. ¿Dónde es más probable encontrar placas de hielo?",
+    "answers": [
+      {
+        "id": "A",
+        "text": "En las rectas soleadas y despejadas, donde el agua se evapora antes."
+      },
+      {
+        "id": "B",
+        "text": "En los tramos con mucho tráfico pesado, porque el asfalto está más gastado."
+      },
+      {
+        "id": "C",
+        "text": "En zonas de sombra, húmedas u orientadas al norte, sobre todo bajo 3 ºC."
+      }
+    ],
+    "correctAnswerId": "C",
+    "explanation": "La DGT advierte que el hielo es difícil de ver y suele formarse en zonas de sombra, resguardadas, con alta humedad u orientadas al norte. Recomienda extremar la precaución cuando la temperatura baja de 3 ºC.",
+    "difficulty": "medium",
+    "tags": [
+      "conduccion-segura",
+      "hielo-donde-se-forma",
+      "wave-c",
+      "candidate"
+    ],
+    "sourceType": "own_generated",
+    "source": {
+      "title": "Revista DGT · Seguridad Vial para el invierno (18/12/2025)",
+      "url": "https://revista.dgt.es/es/reportajes/2025/12DICIEMBRE/1219_ConducirInvierno.shtml",
+      "article": "Apartado «Hielo y nieve»",
+      "note": "Verificado el 2026-12-11."
+    },
+    "createdAt": "2026-12-11T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z"
+  },
+  {
+    "id": "own-batch-009-conduccion-segura-004",
+    "license": "B",
+    "status": "draft",
+    "topic": "conduccion-segura",
+    "subtopic": "remolque-bandazos",
+    "question": "Un remolque empieza a oscilar lateralmente en marcha. Como reacción inicial general, ¿qué debe hacer quien conduce?",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Frenar de golpe para detener el conjunto en la menor distancia posible."
+      },
+      {
+        "id": "B",
+        "text": "Levantar el pie del acelerador y mantener la trayectoria sin maniobras bruscas."
+      },
+      {
+        "id": "C",
+        "text": "Acelerar para estirar el conjunto y corregir el balanceo."
+      }
+    ],
+    "correctAnswerId": "B",
+    "explanation": "La DGT recomienda levantar el pie del acelerador cuando el remolque oscila. Evite frenazos y correcciones bruscas. Si el conjunto lleva un control de estabilidad o un sistema específico de frenado para remolque, su uso depende del equipo y de las instrucciones del fabricante.",
+    "difficulty": "hard",
+    "tags": [
+      "conduccion-segura",
+      "remolque-bandazos",
+      "wave-c",
+      "candidate"
+    ],
+    "sourceType": "own_generated",
+    "source": {
+      "title": "Revista DGT · Conducir seguro con remolque (18/06/2024)",
+      "url": "https://revista.dgt.es/es/educacion-formacion/conducir-mejor/2024/0620-Conducir-con-remolque.shtml",
+      "article": "Apartado «Velocidad y viento»",
+      "note": "Verificado el 2026-12-11. Recomendación de la DGT para la reacción inicial. Sin regla universal sobre los sistemas de estabilización o frenado del remolque."
+    },
+    "createdAt": "2026-12-11T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z"
+  },
+  {
+    "id": "own-batch-009-conduccion-segura-005",
+    "license": "B",
+    "status": "draft",
+    "topic": "conduccion-segura",
+    "subtopic": "pavimento-deslizante-salpicar",
+    "question": "Circula por una calzada con charcos y gravilla suelta, junto a peatones y ciclistas. ¿Qué exige el Reglamento General de Circulación?",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Mantener la velocidad para pasar cuanto antes por la zona con charcos."
+      },
+      {
+        "id": "B",
+        "text": "Encender las luces antiniebla traseras para avisar a quienes van detrás."
+      },
+      {
+        "id": "C",
+        "text": "Moderar la velocidad, porque el firme desliza y puede salpicar agua o gravilla."
+      }
+    ],
+    "correctAnswerId": "C",
+    "explanation": "El artículo 46.1 g) obliga a circular a velocidad moderada, y detenerse si es preciso, al circular por pavimento deslizante o cuando pueda salpicarse o proyectarse agua, gravilla u otras materias a los demás usuarios.",
+    "difficulty": "medium",
+    "tags": [
+      "conduccion-segura",
+      "pavimento-deslizante-salpicar",
+      "wave-c",
+      "candidate"
+    ],
+    "sourceType": "own_generated",
+    "source": {
+      "title": "Reglamento General de Circulación (RD 1428/2003, texto consolidado)",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+      "article": "Art. 46.1 g)",
+      "note": "Verificado el 2026-12-11."
+    },
+    "createdAt": "2026-12-11T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z"
+  },
+  {
+    "id": "own-batch-009-conduccion-segura-006",
+    "license": "B",
+    "status": "draft",
+    "topic": "conduccion-segura",
+    "subtopic": "viento-efecto-vacio",
+    "question": "Hay fuerte viento que sopla desde su izquierda y va a cruzarse con un camión que viene de frente. Según la DGT, ¿qué puede ocurrir?",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Puede sufrir un desplazamiento lateral brusco que debe anticipar."
+      },
+      {
+        "id": "B",
+        "text": "El camión amortigua el viento hasta que ambos vehículos se hayan alejado."
+      },
+      {
+        "id": "C",
+        "text": "El cambio de empuje aparece solo al adelantar, no en un cruce en sentidos opuestos."
+      }
+    ],
+    "correctAnswerId": "A",
+    "explanation": "La DGT advierte de cambios repentinos en el empuje del aire al cruzarse con vehículos voluminosos con viento lateral. Mantenga el volante con firmeza y evite correcciones bruscas.",
+    "difficulty": "hard",
+    "tags": [
+      "conduccion-segura",
+      "viento-efecto-vacio",
+      "wave-c",
+      "candidate"
+    ],
+    "sourceType": "own_generated",
+    "source": {
+      "title": "Revista DGT · Seguridad Vial para el invierno (18/12/2025)",
+      "url": "https://revista.dgt.es/es/reportajes/2025/12DICIEMBRE/1219_ConducirInvierno.shtml",
+      "article": "Apartado «Viento: el peligro invisible»",
+      "note": "Verificado el 2026-12-11."
+    },
+    "createdAt": "2026-12-11T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z"
+  },
+  {
+    "id": "own-batch-009-conduccion-segura-007",
+    "license": "B",
+    "status": "draft",
+    "topic": "conduccion-segura",
+    "subtopic": "niebla-muy-cerrada",
+    "question": "Circula por una carretera convencional y entra en una niebla tan cerrada que apenas ve. ¿Qué aconseja la DGT si no mejora?",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Seguir al vehículo de delante más de cerca para orientarse por sus luces."
+      },
+      {
+        "id": "B",
+        "text": "Salir de la calzada por un acceso seguro y esperar en un lugar adecuado fuera de ella."
+      },
+      {
+        "id": "C",
+        "text": "Detenerse en el propio carril y confiar en las luces de emergencia."
+      }
+    ],
+    "correctAnswerId": "B",
+    "explanation": "Con niebla muy cerrada, la DGT recomienda abandonar la vía y esperar a que mejore. Busque un lugar seguro fuera de la calzada, como un área de servicio o un aparcamiento. Evite detenerse en el carril. Mientras circule, adapte la velocidad a lo que pueda ver.",
+    "difficulty": "medium",
+    "tags": [
+      "conduccion-segura",
+      "niebla-muy-cerrada",
+      "wave-c",
+      "candidate"
+    ],
+    "sourceType": "own_generated",
+    "source": {
+      "title": "Revista DGT · Seguridad Vial para el invierno (18/12/2025)",
+      "url": "https://revista.dgt.es/es/reportajes/2025/12DICIEMBRE/1219_ConducirInvierno.shtml",
+      "article": "Apartado «Niebla: cuando no se ve»",
+      "note": "Verificado el 2026-12-11. Recomendación de seguridad; adelantar está prohibido cuando la visibilidad es muy reducida."
+    },
+    "createdAt": "2026-12-11T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z"
+  },
+  {
+    "id": "own-batch-009-conduccion-segura-008",
+    "license": "B",
+    "status": "draft",
+    "topic": "conduccion-segura",
+    "subtopic": "primeras-gotas-lluvia",
+    "question": "Empieza a llover tras varias semanas secas. ¿Por qué pide la DGT especial atención con las primeras gotas?",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Porque, mezcladas con el polvo y la grasa del asfalto, lo vuelven muy deslizante."
+      },
+      {
+        "id": "B",
+        "text": "Porque la lluvia fina limpia el asfalto y hace que el agarre aumente de golpe."
+      },
+      {
+        "id": "C",
+        "text": "Porque el agua enfría los neumáticos y les hace perder presión rápidamente."
+      }
+    ],
+    "correctAnswerId": "A",
+    "explanation": "La DGT advierte que las primeras gotas, al mezclarse con el polvo y la grasa del asfalto y con las hojas, hacen que el pavimento se vuelva muy deslizante. Recomienda reducir la velocidad, aumentar la distancia y evitar acelerones y frenazos.",
+    "difficulty": "medium",
+    "tags": [
+      "conduccion-segura",
+      "primeras-gotas-lluvia",
+      "wave-c",
+      "candidate"
+    ],
+    "sourceType": "own_generated",
+    "source": {
+      "title": "Revista DGT · Seguridad Vial para el invierno (18/12/2025)",
+      "url": "https://revista.dgt.es/es/reportajes/2025/12DICIEMBRE/1219_ConducirInvierno.shtml",
+      "article": "Apartado «Lluvia: lo más frecuente»",
+      "note": "Verificado el 2026-12-11."
+    },
+    "createdAt": "2026-12-11T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z"
+  },
+  {
+    "id": "own-batch-009-conduccion-segura-009",
+    "license": "B",
+    "status": "draft",
+    "topic": "conduccion-segura",
+    "subtopic": "visibilidad-nula-50",
+    "question": "Se aproxima a una intersección debidamente señalizada con visibilidad prácticamente nula. ¿Cómo se aplica el límite de 50 km/h del Reglamento?",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Reemplaza cualquier límite inferior siempre que estén encendidas las luces antiniebla."
+      },
+      {
+        "id": "B",
+        "text": "Permite mantener 50 km/h aunque a esa velocidad no pueda detenerse dentro de lo que ve."
+      },
+      {
+        "id": "C",
+        "text": "Es un techo. Debe respetar los límites inferiores aplicables y reducir más si lo exige la visibilidad."
+      }
+    ],
+    "correctAnswerId": "C",
+    "explanation": "El art. 46.1 h) fija un techo de 50 km/h para ese supuesto. El art. 45 obliga además a respetar los límites establecidos y ajustar la velocidad para poder detenerse dentro del campo visible. Si la situación exige detenerse, también debe hacerlo.",
+    "difficulty": "hard",
+    "tags": [
+      "conduccion-segura",
+      "visibilidad-nula-50",
+      "wave-c",
+      "candidate"
+    ],
+    "sourceType": "own_generated",
+    "source": {
+      "title": "Reglamento General de Circulación (RD 1428/2003, texto consolidado)",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+      "article": "Arts. 45 y 46.1 h)",
+      "note": "Verificado el 2026-12-11."
+    },
+    "createdAt": "2026-12-11T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z"
+  },
+  {
+    "id": "own-batch-009-conduccion-segura-010",
+    "license": "B",
+    "status": "draft",
+    "topic": "conduccion-segura",
+    "subtopic": "reaccion-pinchazo",
+    "question": "En carretera nota un pinchazo repentino y el turismo tiende a desviarse. ¿Qué recomienda hacer primero la DGT para mantener la trayectoria?",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Frenar a fondo y girar al arcén antes de que se desinfle más."
+      },
+      {
+        "id": "B",
+        "text": "Girar de inmediato al lado contrario al desvío, aunque tenga que invadir otro carril."
+      },
+      {
+        "id": "C",
+        "text": "Levantar el pie del acelerador y sujetar el volante con firmeza sin dar volantazos."
+      }
+    ],
+    "correctAnswerId": "C",
+    "explanation": "La DGT aconseja levantar el pie del acelerador y mantener la trayectoria con el volante firme, sin movimientos bruscos. Una vez controlado el vehículo, reduzca con prudencia y busque un lugar seguro para detenerse.",
+    "difficulty": "hard",
+    "tags": [
+      "conduccion-segura",
+      "reaccion-pinchazo",
+      "wave-c",
+      "candidate"
+    ],
+    "sourceType": "own_generated",
+    "source": {
+      "title": "DGT · Situaciones de riesgo imprevistas: cómo manejarlas",
+      "url": "https://www.dgt.es/comunicacion/noticias/situaciones-de-riesgo-imprevistas-como-manejarlas",
+      "article": "Apartado sobre pinchazos",
+      "note": "Verificado el 2026-12-11. Recomendación de seguridad de la DGT. Trata la reacción ante la pérdida repentina de presión, no la detección del TPMS."
+    },
+    "createdAt": "2026-12-11T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z"
+  },
+  {
+    "id": "own-batch-009-mecanica-001",
+    "license": "B",
+    "status": "draft",
+    "topic": "mecanica",
+    "subtopic": "dibujo-remolque-ligero",
+    "question": "¿Qué profundidad mínima del dibujo deben tener los neumáticos de un remolque ligero (categoría O1) enganchado a un turismo?",
+    "answers": [
+      {
+        "id": "A",
+        "text": "1,6 mm en las ranuras principales, igual que el turismo."
+      },
+      {
+        "id": "B",
+        "text": "1,0 mm, porque el remolque no lleva motor."
+      },
+      {
+        "id": "C",
+        "text": "No hay mínimo, porque los remolques ligeros no pasan ITV."
+      }
+    ],
+    "correctAnswerId": "A",
+    "explanation": "El anexo VII del Reglamento General de Vehículos exige un mínimo de 1,6 mm en las ranuras principales a los neumáticos de las categorías M1, N1, O1 y O2. El mínimo de 1,0 mm corresponde a vehículos pesados y remolques O3 y O4.",
+    "difficulty": "hard",
+    "tags": [
+      "mecanica",
+      "dibujo-remolque-ligero",
+      "wave-c",
+      "candidate"
+    ],
+    "sourceType": "own_generated",
+    "source": {
+      "title": "Reglamento General de Vehículos (RD 2822/1998, texto consolidado)",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1999-1826",
+      "article": "Anexo VII, profundidad del dibujo",
+      "note": "Verificado el 2026-12-11."
+    },
+    "createdAt": "2026-12-11T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z"
+  },
+  {
+    "id": "own-batch-009-mecanica-002",
+    "license": "B",
+    "status": "draft",
+    "topic": "mecanica",
+    "subtopic": "presion-en-caliente",
+    "question": "Tras un trayecto largo por autopista mide la presión de los neumáticos y está por encima de la recomendada. ¿Qué conviene hacer?",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Quitar aire en ese momento hasta dejarla en la presión recomendada."
+      },
+      {
+        "id": "B",
+        "text": "Volver a medirla en frío, porque la presión aumenta con el calor."
+      },
+      {
+        "id": "C",
+        "text": "Dejarla así, porque una presión mayor siempre mejora el agarre en carretera."
+      }
+    ],
+    "correctAnswerId": "B",
+    "explanation": "La DGT recuerda que la presión se revisa con los neumáticos fríos, porque en caliente aumenta. Ajustarla en caliente puede dejar los neumáticos desinflados al enfriarse. Además, el exceso de presión reduce el agarre y desgasta de forma irregular.",
+    "difficulty": "medium",
+    "tags": [
+      "mecanica",
+      "presion-en-caliente",
+      "wave-c",
+      "candidate"
+    ],
+    "sourceType": "own_generated",
+    "source": {
+      "title": "Revista DGT · Cómo cuidar los neumáticos en verano (01/07/2019)",
+      "url": "https://revista.dgt.es/es/motor/noticias/2019/07JULIO/0701-Neumaticos.shtml",
+      "article": "Recordatorio final y apartado «Presión»",
+      "note": "Verificado el 2026-12-11. Los valores de presión dependen del fabricante del vehículo y de la carga."
+    },
+    "createdAt": "2026-12-11T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z"
+  },
+  {
+    "id": "own-batch-009-mecanica-003",
+    "license": "B",
+    "status": "draft",
+    "topic": "mecanica",
+    "subtopic": "sobrecarga-neumaticos",
+    "question": "¿Qué efecto tiene circular con el vehículo sobrecargado por encima de lo indicado por el fabricante?",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Mejora la adherencia porque apoya mejor los neumáticos."
+      },
+      {
+        "id": "B",
+        "text": "Solo aumenta el consumo de combustible, sin efectos en los neumáticos."
+      },
+      {
+        "id": "C",
+        "text": "Los neumáticos tienden a calentarse en exceso y pueden llegar a romperse."
+      }
+    ],
+    "correctAnswerId": "C",
+    "explanation": "La DGT advierte que unos neumáticos sobrecargados tienden a calentarse en exceso, lo que puede provocar su rotura, y recomienda seguir las indicaciones de carga máxima del fabricante.",
+    "difficulty": "medium",
+    "tags": [
+      "mecanica",
+      "sobrecarga-neumaticos",
+      "wave-c",
+      "candidate"
+    ],
+    "sourceType": "own_generated",
+    "source": {
+      "title": "Revista DGT · Cómo cuidar los neumáticos en verano (01/07/2019)",
+      "url": "https://revista.dgt.es/es/motor/noticias/2019/07JULIO/0701-Neumaticos.shtml",
+      "article": "Apartado «Nunca con sobrecarga»",
+      "note": "Verificado el 2026-12-11."
+    },
+    "createdAt": "2026-12-11T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z"
+  },
+  {
+    "id": "own-batch-009-mecanica-004",
+    "license": "B",
+    "status": "draft",
+    "topic": "mecanica",
+    "subtopic": "fatiga-frenos-pendiente",
+    "question": "En un descenso largo, ¿qué puede ocurrir si abusa del freno de servicio?",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Que los frenos se calienten y pierdan eficacia."
+      },
+      {
+        "id": "B",
+        "text": "Que el ABS mejore la frenada porque el calor aumenta el agarre de los neumáticos."
+      },
+      {
+        "id": "C",
+        "text": "Que el frenado pierda eficacia solo si el motor está también sobrecalentado."
+      }
+    ],
+    "correctAnswerId": "A",
+    "explanation": "Usar demasiado el freno de servicio durante un descenso prolongado puede elevar la temperatura del sistema y reducir su eficacia. La DGT recomienda controlar la velocidad y usar el freno con moderación.",
+    "difficulty": "medium",
+    "tags": [
+      "mecanica",
+      "fatiga-frenos-pendiente",
+      "wave-c",
+      "candidate"
+    ],
+    "sourceType": "own_generated",
+    "source": {
+      "title": "Revista DGT · Frenos: cómo usarlos correctamente",
+      "url": "https://www-pr.dgt.es/es/educacion-formacion/conducir-mejor/2023/0315-Frenadas.shtml",
+      "article": "Apartado sobre descenso por pendientes prolongadas",
+      "note": "Verificado el 2026-12-11. Consejo técnico de la DGT, no requisito sobre la marcha concreta que deba usarse."
+    },
+    "createdAt": "2026-12-11T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z"
+  },
+  {
+    "id": "own-batch-009-mecanica-005",
+    "license": "B",
+    "status": "draft",
+    "topic": "mecanica",
+    "subtopic": "pedal-blando-causas",
+    "question": "El pedal de freno está muy blando. Según la DGT, ¿cuál es la causa probable?",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Un fallo del servofreno por inactividad prolongada."
+      },
+      {
+        "id": "B",
+        "text": "Poco líquido de frenos o aire en el circuito."
+      },
+      {
+        "id": "C",
+        "text": "Unas pastillas de freno recién cambiadas."
+      }
+    ],
+    "correctAnswerId": "B",
+    "explanation": "Según la DGT, un pedal muy blando puede indicar que ha bajado el líquido de frenos o que ha entrado aire en el circuito. Hace falta revisar el sistema. Un pedal anormalmente duro con el motor en marcha y menos frenada apunta a otra causa posible, como un fallo del servofreno.",
+    "difficulty": "medium",
+    "tags": [
+      "mecanica",
+      "pedal-blando-causas",
+      "wave-c",
+      "candidate"
+    ],
+    "sourceType": "own_generated",
+    "source": {
+      "title": "Revista DGT · Frenos, un elemento clave para la seguridad (15/10/2025)",
+      "url": "https://revista.dgt.es/es/motor/tecnologia-seguridad/2025/1015-N275-vehiculo-al-dia-frenos.shtml",
+      "article": "Apartado sobre síntomas: pedal blando y pedal duro",
+      "note": "Verificado el 2026-12-11."
+    },
+    "createdAt": "2026-12-11T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z"
+  },
+  {
+    "id": "own-batch-009-mecanica-006",
+    "license": "B",
+    "status": "draft",
+    "topic": "mecanica",
+    "subtopic": "pedal-duro-servofreno",
+    "question": "Con el motor en marcha, debe hacer mucha más fuerza de lo normal sobre el pedal y el coche frena peor. ¿Qué sistema podría estar fallando según la DGT?",
+    "answers": [
+      {
+        "id": "A",
+        "text": "El servofreno."
+      },
+      {
+        "id": "B",
+        "text": "El circuito de líquido de frenos, por exceso de líquido."
+      },
+      {
+        "id": "C",
+        "text": "El sistema antibloqueo (ABS)."
+      }
+    ],
+    "correctAnswerId": "A",
+    "explanation": "Un pedal anormalmente duro con el motor en marcha y menor frenada puede señalar un fallo de la asistencia del servofreno. Se trata de un indicio para solicitar una revisión, no de un diagnóstico definitivo.",
+    "difficulty": "hard",
+    "tags": [
+      "mecanica",
+      "pedal-duro-servofreno",
+      "wave-c",
+      "candidate"
+    ],
+    "sourceType": "own_generated",
+    "source": {
+      "title": "Revista DGT · Frenos, un elemento clave para la seguridad (15/10/2025)",
+      "url": "https://revista.dgt.es/es/motor/tecnologia-seguridad/2025/1015-N275-vehiculo-al-dia-frenos.shtml",
+      "article": "Apartado sobre síntomas: pedal duro",
+      "note": "Verificado el 2026-12-11."
+    },
+    "createdAt": "2026-12-11T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z"
+  },
+  {
+    "id": "own-batch-009-mecanica-007",
+    "license": "B",
+    "status": "draft",
+    "topic": "mecanica",
+    "subtopic": "no-circular-frenos-averiados",
+    "question": "Ha conseguido detener el coche tras un fallo de frenos. El taller está a solo dos kilómetros. ¿Qué aconseja la DGT?",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Llegar al taller despacio con las luces de emergencia."
+      },
+      {
+        "id": "B",
+        "text": "Esperar a que se enfríen los frenos y continuar el viaje."
+      },
+      {
+        "id": "C",
+        "text": "Llevarlo al taller en grúa, sin circular con él ni siquiera despacio."
+      }
+    ],
+    "correctAnswerId": "C",
+    "explanation": "La DGT aconseja que, una vez detenido, el vehículo con un fallo de frenos se lleve en grúa al taller y no se circule con él, ni siquiera despacio.",
+    "difficulty": "medium",
+    "tags": [
+      "mecanica",
+      "no-circular-frenos-averiados",
+      "wave-c",
+      "candidate"
+    ],
+    "sourceType": "own_generated",
+    "source": {
+      "title": "Revista DGT · Frenos, un elemento clave para la seguridad (15/10/2025)",
+      "url": "https://revista.dgt.es/es/motor/tecnologia-seguridad/2025/1015-N275-vehiculo-al-dia-frenos.shtml",
+      "article": "Apartado sobre qué hacer si fallan los frenos",
+      "note": "Verificado el 2026-12-11."
+    },
+    "createdAt": "2026-12-11T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z"
+  },
+  {
+    "id": "own-batch-009-mecanica-008",
+    "license": "B",
+    "status": "draft",
+    "topic": "mecanica",
+    "subtopic": "impacto-bordillo",
+    "question": "Ha golpeado con fuerza un bordillo con una rueda. ¿Por qué conviene revisar ese neumático aunque no pierda aire?",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Porque un golpe así solo puede afectar a la alineación, nunca al neumático."
+      },
+      {
+        "id": "B",
+        "text": "Porque los daños por bordillos o baches pueden no verse y ser peligrosos."
+      },
+      {
+        "id": "C",
+        "text": "No hace falta revisarlo: si no pierde aire, el neumático está en buen estado."
+      }
+    ],
+    "correctAnswerId": "B",
+    "explanation": "La DGT señala que los daños por choques con bordillos, baches y otros objetos son especialmente preocupantes porque no se detectan fácilmente, y pueden dañar las ruedas y poner en peligro al conductor.",
+    "difficulty": "medium",
+    "tags": [
+      "mecanica",
+      "impacto-bordillo",
+      "wave-c",
+      "candidate"
+    ],
+    "sourceType": "own_generated",
+    "source": {
+      "title": "Revista DGT · Neumáticos: detectar fallos en tiempo real (03/07/2020)",
+      "url": "https://revista.dgt.es/es/motor/noticias/2020/07JULIO/0706-Neumatico-Conectado.shtml",
+      "article": "Apartado «Los daños en los neumáticos»",
+      "note": "Verificado el 2026-12-11."
+    },
+    "createdAt": "2026-12-11T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z"
+  },
+  {
+    "id": "own-batch-009-conduccion-preventiva-001",
+    "license": "B",
+    "status": "draft",
+    "topic": "conduccion-preventiva",
+    "subtopic": "vehiculos-inmovilizados-interurbana",
+    "question": "Fuera de poblado se aproxima a una grúa que presta auxilio junto a un vehículo inmovilizado en su carril. Aún no puede rebasarlos. ¿Qué exige el Reglamento al aproximarse?",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Mantener la velocidad, porque la grúa ya señaliza el obstáculo."
+      },
+      {
+        "id": "B",
+        "text": "Circular a velocidad moderada y detenerse si es preciso."
+      },
+      {
+        "id": "C",
+        "text": "Adelantarlos por la izquierda sin reducir para no formar retención."
+      }
+    ],
+    "correctAnswerId": "B",
+    "explanation": "El art. 46.1 f) exige moderar la velocidad al acercarse y detenerse si es preciso. Si después puede rebasar el obstáculo legalmente, se aplican además las condiciones del art. 88.",
+    "difficulty": "medium",
+    "tags": [
+      "conduccion-preventiva",
+      "vehiculos-inmovilizados-interurbana",
+      "wave-c",
+      "candidate"
+    ],
+    "sourceType": "own_generated",
+    "source": {
+      "title": "Reglamento General de Circulación (RD 1428/2003, texto consolidado)",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+      "article": "Arts. 46.1 f) y 88",
+      "note": "Verificado el 2026-12-11."
+    },
+    "createdAt": "2026-12-11T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z"
+  },
+  {
+    "id": "own-batch-009-conduccion-preventiva-002",
+    "license": "B",
+    "status": "draft",
+    "topic": "conduccion-preventiva",
+    "subtopic": "edificios-acceso-inmediato",
+    "question": "Circula por un tramo con casas y portales que dan directamente a la calzada. ¿Por qué exige el Reglamento General de Circulación moderar la velocidad?",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Porque pueden salir peatones o vehículos de forma repentina."
+      },
+      {
+        "id": "B",
+        "text": "Porque es una travesía y siempre está limitada a 30 km/h."
+      },
+      {
+        "id": "C",
+        "text": "Porque está prohibido adelantar en esos tramos."
+      }
+    ],
+    "correctAnswerId": "A",
+    "explanation": "El artículo 46.1 d) incluye entre los casos en que hay que moderar la velocidad, y detenerse si es preciso, los tramos con edificios de acceso inmediato a la vía. En ellos pueden aparecer peatones o vehículos sin apenas aviso.",
+    "difficulty": "medium",
+    "tags": [
+      "conduccion-preventiva",
+      "edificios-acceso-inmediato",
+      "wave-c",
+      "candidate"
+    ],
+    "sourceType": "own_generated",
+    "source": {
+      "title": "Reglamento General de Circulación (RD 1428/2003, texto consolidado)",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+      "article": "Art. 46.1 d)",
+      "note": "Verificado el 2026-12-11."
+    },
+    "createdAt": "2026-12-11T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z"
+  },
+  {
+    "id": "own-batch-009-conduccion-preventiva-003",
+    "license": "B",
+    "status": "draft",
+    "topic": "conduccion-preventiva",
+    "subtopic": "remolque-adelantamiento-duda",
+    "question": "Con un remolque, duda si tiene espacio suficiente para adelantar. ¿Qué recomienda la DGT?",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Iniciar la maniobra y, si falta espacio, volver bruscamente al carril."
+      },
+      {
+        "id": "B",
+        "text": "Adelantar con más velocidad de la habitual para acortar la maniobra."
+      },
+      {
+        "id": "C",
+        "text": "No adelantar, porque con remolque se necesita más espacio y tiempo."
+      }
+    ],
+    "correctAnswerId": "C",
+    "explanation": "La DGT recuerda que con un remolque se necesita más espacio y tiempo para adelantar y que, si no se está seguro, no hay que adelantar. Una maniobra evasiva en pleno adelantamiento puede desestabilizar el conjunto.",
+    "difficulty": "medium",
+    "tags": [
+      "conduccion-preventiva",
+      "remolque-adelantamiento-duda",
+      "wave-c",
+      "candidate"
+    ],
+    "sourceType": "own_generated",
+    "source": {
+      "title": "Revista DGT · Conducir seguro con remolque (18/06/2024)",
+      "url": "https://revista.dgt.es/es/educacion-formacion/conducir-mejor/2024/0620-Conducir-con-remolque.shtml",
+      "article": "Apartado «Adelantamientos»",
+      "note": "Verificado el 2026-12-11."
+    },
+    "createdAt": "2026-12-11T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z"
+  },
+  {
+    "id": "own-batch-009-conduccion-preventiva-004",
+    "license": "B",
+    "status": "draft",
+    "topic": "conduccion-preventiva",
+    "subtopic": "preparar-viaje-puerto-invierno",
+    "question": "En invierno va a hacer un viaje que cruza un puerto de montaña. ¿Qué preparación aconseja la DGT?",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Consultar el estado y las restricciones del puerto y prever cadenas o neumáticos de invierno admitidos."
+      },
+      {
+        "id": "B",
+        "text": "Elegir la noche para evitar tráfico y comprobar el estado de la vía al llegar al puerto."
+      },
+      {
+        "id": "C",
+        "text": "Mantener el plan si no nieva al salir, sin comprobar restricciones del puerto."
+      }
+    ],
+    "correctAnswerId": "A",
+    "explanation": "La DGT recomienda consultar el estado de las carreteras, especialmente si el trayecto cruza un puerto. Prepare el equipo que pueda exigir la señalización y compruebe que sea compatible con su vehículo. Las condiciones del puerto pueden ser distintas de las del punto de salida.",
+    "difficulty": "medium",
+    "tags": [
+      "conduccion-preventiva",
+      "preparar-viaje-puerto-invierno",
+      "wave-c",
+      "candidate"
+    ],
+    "sourceType": "own_generated",
+    "source": {
+      "title": "DGT · Cómo planificar un viaje seguro por carretera",
+      "url": "https://www.dgt.es/muevete-con-seguridad/viaja-seguro/como-planificar-un-viaje-seguro-por-carretera/index.html",
+      "article": "DGT, planificación previa en invierno; RGV art. 12.5.2",
+      "note": "Verificado el 2026-12-11."
+    },
+    "createdAt": "2026-12-11T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z"
+  },
+  {
+    "id": "own-batch-009-conduccion-preventiva-005",
+    "license": "B",
+    "status": "draft",
+    "topic": "conduccion-preventiva",
+    "subtopic": "horas-de-sueno-turnos",
+    "question": "Organiza un viaje largo. Según la DGT, ¿qué planificación reduce el riesgo de somnolencia?",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Salir a primera hora de la tarde aunque se encuentre somnoliento, para evitar el tráfico."
+      },
+      {
+        "id": "B",
+        "text": "Evitar la madrugada y las primeras horas de la tarde y programar pausas."
+      },
+      {
+        "id": "C",
+        "text": "Elegir la madrugada cuando haya menos tráfico y dejar la primera pausa para el final del viaje."
+      }
+    ],
+    "correctAnswerId": "B",
+    "explanation": "La DGT señala la madrugada y las primeras horas de la tarde como momentos de mayor facilidad para que aparezca el sueño. Planifique la salida para evitarlos si es posible, programe pausas y deténgase antes si se nota somnoliento.",
+    "difficulty": "medium",
+    "tags": [
+      "conduccion-preventiva",
+      "horas-de-sueno-turnos",
+      "wave-c",
+      "candidate"
+    ],
+    "sourceType": "own_generated",
+    "source": {
+      "title": "DGT · Conducir con sueño o cansancio",
+      "url": "https://www.dgt.es/muevete-con-seguridad/evita-conductas-de-riesgo/Conducir-con-sueno-o-cansancio",
+      "article": "Apartados «El momento del día» y recomendaciones para evitar el sueño",
+      "note": "Verificado el 2026-12-11. Consejo de planificación de la DGT. Las horas citadas describen mayor riesgo y no establecen una prohibición."
+    },
+    "createdAt": "2026-12-11T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z"
+  },
+  {
+    "id": "own-batch-009-conduccion-preventiva-006",
+    "license": "B",
+    "status": "draft",
+    "topic": "conduccion-preventiva",
+    "subtopic": "calor-planificacion",
+    "question": "Debe viajar en plena ola de calor. ¿Qué recomienda la DGT?",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Viajar en las horas centrales del día para llegar antes al destino."
+      },
+      {
+        "id": "B",
+        "text": "Llevar el climatizador lo más frío posible, con las toberas hacia la cara."
+      },
+      {
+        "id": "C",
+        "text": "Evitar las horas de más calor, beber con frecuencia y parar cada 2 horas."
+      }
+    ],
+    "correctAnswerId": "C",
+    "explanation": "La DGT recomienda planificar la salida fuera de las horas de más calor, beber agua con frecuencia y programar pausas. Como orientación en trayectos largos, propone descansos cada dos horas o 200 km.",
+    "difficulty": "medium",
+    "tags": [
+      "conduccion-preventiva",
+      "calor-planificacion",
+      "wave-c",
+      "candidate"
+    ],
+    "sourceType": "own_generated",
+    "source": {
+      "title": "Revista DGT · Conducir con altas temperaturas (26/06/2019)",
+      "url": "https://revista.dgt.es/es/noticias/nacional/2019/06JUNIO/0626Conducir-con-calor.shtml",
+      "article": "Recomendaciones para conducir con altas temperaturas",
+      "note": "Verificado el 2026-12-11."
+    },
+    "createdAt": "2026-12-11T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z"
+  },
+  {
+    "id": "own-batch-009-conduccion-preventiva-007",
+    "license": "B",
+    "status": "draft",
+    "topic": "conduccion-preventiva",
+    "subtopic": "pendiente-punto-muerto",
+    "question": "En un turismo de combustión con cambio manual, ¿por qué desaconseja la DGT bajar un puerto en punto muerto o con el motor apagado?",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Porque se pierde la retención del motor y se depende más del freno de servicio."
+      },
+      {
+        "id": "B",
+        "text": "Porque las bajadas se deben hacer siempre en primera, sea cual sea la velocidad."
+      },
+      {
+        "id": "C",
+        "text": "Porque solo afecta a la batería y no cambia cómo se controla la velocidad."
+      }
+    ],
+    "correctAnswerId": "A",
+    "explanation": "Al bajar en punto muerto se pierde la retención del motor. Puede aumentar la necesidad de usar el freno de servicio y el riesgo de calentamiento. La DGT desaconseja también apagar el motor. La conducción debe adaptarse a las circunstancias y al vehículo.",
+    "difficulty": "medium",
+    "tags": [
+      "conduccion-preventiva",
+      "pendiente-punto-muerto",
+      "wave-c",
+      "candidate"
+    ],
+    "sourceType": "own_generated",
+    "source": {
+      "title": "DGT · Conducción eficiente",
+      "url": "https://www.dgt.es/muevete-con-seguridad/conviertete-en-un-buen-conductor/consejos-generales/conduccion-eficiente/",
+      "article": "Apartado «Medidas de ahorro no efectivas»",
+      "note": "Verificado el 2026-12-11. Recomendación de seguridad y eficiencia, no requisito legal."
+    },
+    "createdAt": "2026-12-11T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z"
+  },
+  {
+    "id": "own-batch-009-conduccion-preventiva-008",
+    "license": "B",
+    "status": "draft",
+    "topic": "conduccion-preventiva",
+    "subtopic": "remolque-descenso",
+    "question": "Baja una pendiente pronunciada con un remolque. ¿Qué aconseja la DGT?",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Usar solo el freno de servicio y bajar con el embrague pisado."
+      },
+      {
+        "id": "B",
+        "text": "Usar el freno motor y frenar con suavidad y el conjunto alineado."
+      },
+      {
+        "id": "C",
+        "text": "Bajar en punto muerto para que el remolque no empuje al coche."
+      }
+    ],
+    "correctAnswerId": "B",
+    "explanation": "La DGT aconseja usar el freno motor al descender con remolque, evitar movimientos bruscos y frenar con el conjunto siempre alineado, para que el remolque no 'adelante' al coche.",
+    "difficulty": "hard",
+    "tags": [
+      "conduccion-preventiva",
+      "remolque-descenso",
+      "wave-c",
+      "candidate"
+    ],
+    "sourceType": "own_generated",
+    "source": {
+      "title": "Revista DGT · Conducir seguro con remolque (18/06/2024)",
+      "url": "https://revista.dgt.es/es/educacion-formacion/conducir-mejor/2024/0620-Conducir-con-remolque.shtml",
+      "article": "Apartado «Pendientes»",
+      "note": "Verificado el 2026-12-11."
+    },
+    "createdAt": "2026-12-11T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z"
+  },
+  {
+    "id": "own-batch-009-medio-ambiente-001",
+    "license": "B",
+    "status": "draft",
+    "topic": "medio-ambiente",
+    "subtopic": "etiqueta-b-criterios",
+    "question": "Un turismo diésel figura en el Registro de Vehículos como Euro 5 y no reúne los requisitos de ECO ni de 0 emisiones. ¿Qué distintivo le corresponde?",
+    "answers": [
+      {
+        "id": "A",
+        "text": "C, por cumplir Euro 5."
+      },
+      {
+        "id": "B",
+        "text": "B, el distintivo amarillo."
+      },
+      {
+        "id": "C",
+        "text": "Ninguno, por tratarse de un diésel anterior a Euro 6."
+      }
+    ],
+    "correctAnswerId": "B",
+    "explanation": "Para un turismo diésel que no reúne los requisitos de ECO ni de 0 emisiones, el anexo II.E asigna B si figura como Euro 4 o Euro 5. El criterio diésel para la clasificación C es Euro 6.",
+    "difficulty": "hard",
+    "tags": [
+      "medio-ambiente",
+      "etiqueta-b-criterios",
+      "wave-c",
+      "candidate"
+    ],
+    "sourceType": "own_generated",
+    "source": {
+      "title": "Reglamento General de Vehículos (RD 2822/1998, texto consolidado)",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1999-1826",
+      "article": "Anexo II, apartado E.2 d) y c)",
+      "note": "Verificado el 2026-12-11. Coherente con la página de la DGT sobre distintivos."
+    },
+    "createdAt": "2026-12-11T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z"
+  },
+  {
+    "id": "own-batch-009-medio-ambiente-002",
+    "license": "B",
+    "status": "draft",
+    "topic": "medio-ambiente",
+    "subtopic": "etiqueta-c-diesel",
+    "question": "Un turismo diésel no reúne los requisitos de ECO ni de 0 emisiones. ¿Qué norma debe figurar en el Registro de Vehículos para que le corresponda el distintivo C?",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Euro 4."
+      },
+      {
+        "id": "B",
+        "text": "Euro 5."
+      },
+      {
+        "id": "C",
+        "text": "Euro 6."
+      }
+    ],
+    "correctAnswerId": "C",
+    "explanation": "En el supuesto planteado, el criterio del anexo II.E para la categoría C es diésel Euro 6. Los diésel Euro 4 y Euro 5 encajan en el criterio B.",
+    "difficulty": "hard",
+    "tags": [
+      "medio-ambiente",
+      "etiqueta-c-diesel",
+      "wave-c",
+      "candidate"
+    ],
+    "sourceType": "own_generated",
+    "source": {
+      "title": "Reglamento General de Vehículos (RD 2822/1998, texto consolidado)",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1999-1826",
+      "article": "Anexo II, apartado E.2 c)",
+      "note": "Verificado el 2026-12-11."
+    },
+    "createdAt": "2026-12-11T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z"
+  },
+  {
+    "id": "own-batch-009-medio-ambiente-003",
+    "license": "B",
+    "status": "draft",
+    "topic": "medio-ambiente",
+    "subtopic": "sin-distintivo-a",
+    "question": "Un turismo de gasolina matriculado en 1998, anterior a la norma Euro 3, no cumple los requisitos de 0, ECO, C ni B. ¿Cómo queda clasificado?",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Como vehículo A, sin derecho a distintivo ambiental."
+      },
+      {
+        "id": "B",
+        "text": "Como B, porque todo vehículo de gasolina tiene al menos la etiqueta amarilla."
+      },
+      {
+        "id": "C",
+        "text": "Como C, si ha pasado la ITV con resultado favorable."
+      }
+    ],
+    "correctAnswerId": "A",
+    "explanation": "El anexo II.E clasifica como A a todo vehículo a motor que no cumple los requisitos de 0 emisiones, ECO, C o B. La DGT explica que estos vehículos, los más contaminantes, no tienen derecho a distintivo. Pasar la ITV no cambia esa clasificación.",
+    "difficulty": "medium",
+    "tags": [
+      "medio-ambiente",
+      "sin-distintivo-a",
+      "wave-c",
+      "candidate"
+    ],
+    "sourceType": "own_generated",
+    "source": {
+      "title": "Reglamento General de Vehículos (RD 2822/1998, texto consolidado)",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1999-1826",
+      "article": "Anexo II, apartado E.2 e)",
+      "note": "Verificado el 2026-12-11. DGT: los vehículos más contaminantes no tienen derecho a distintivo."
+    },
+    "createdAt": "2026-12-11T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z"
+  },
+  {
+    "id": "own-batch-009-medio-ambiente-004",
+    "license": "B",
+    "status": "draft",
+    "topic": "medio-ambiente",
+    "subtopic": "zbe-quien-regula",
+    "question": "Va a entrar con su coche en una zona de bajas emisiones (ZBE). ¿Dónde se fijan sus límites y restricciones concretas?",
+    "answers": [
+      {
+        "id": "A",
+        "text": "En una norma estatal única con las mismas restricciones para todas las ciudades."
+      },
+      {
+        "id": "B",
+        "text": "En el permiso de circulación de cada vehículo."
+      },
+      {
+        "id": "C",
+        "text": "En la normativa municipal de cada entidad local, según la clasificación ambiental de los vehículos."
+      }
+    ],
+    "correctAnswerId": "C",
+    "explanation": "El Real Decreto 1052/2022 establece que las ZBE las delimitan y regulan las entidades locales en su normativa municipal. Las restricciones de acceso, circulación y estacionamiento se basan en la clasificación ambiental del anexo II.E del Reglamento General de Vehículos y afectan prioritariamente a los vehículos más contaminantes.",
+    "difficulty": "medium",
+    "tags": [
+      "medio-ambiente",
+      "zbe-quien-regula",
+      "wave-c",
+      "candidate"
+    ],
+    "sourceType": "own_generated",
+    "source": {
+      "title": "Real Decreto 1052/2022, por el que se regulan las zonas de bajas emisiones (texto consolidado)",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-22689",
+      "article": "Arts. 2.3 y 5.2",
+      "note": "Verificado el 2026-12-11. Las restricciones concretas de cada ZBE deben consultarse en la ordenanza del municipio."
+    },
+    "createdAt": "2026-12-11T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z"
+  },
+  {
+    "id": "own-batch-009-medio-ambiente-005",
+    "license": "B",
+    "status": "draft",
+    "topic": "medio-ambiente",
+    "subtopic": "ruido-gases-inmovilizacion",
+    "question": "Un agente detecta que un vehículo supera los niveles de ruido, gases o humos permitidos. ¿Qué prevé el Reglamento General de Circulación?",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Solo una recomendación para que pase por el taller cuando pueda."
+      },
+      {
+        "id": "B",
+        "text": "Que puede inmovilizar el vehículo, y el conductor debe colaborar en las pruebas."
+      },
+      {
+        "id": "C",
+        "text": "Que solo se actúe si el vehículo fue matriculado antes del año 2006."
+      }
+    ],
+    "correctAnswerId": "B",
+    "explanation": "El artículo 7 prohíbe circular con niveles de ruido, gases o humos superiores a los permitidos, incluido el escape libre o con silenciadores deteriorados. Obliga a los conductores a colaborar en las pruebas de detección, y los agentes pueden inmovilizar el vehículo si supera los niveles permitidos.",
+    "difficulty": "medium",
+    "tags": [
+      "medio-ambiente",
+      "ruido-gases-inmovilizacion",
+      "wave-c",
+      "candidate"
+    ],
+    "sourceType": "own_generated",
+    "source": {
+      "title": "Reglamento General de Circulación (RD 1428/2003, texto consolidado)",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+      "article": "Art. 7.1 y 7.2",
+      "note": "Verificado el 2026-12-11."
+    },
+    "createdAt": "2026-12-11T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z"
+  },
+  {
+    "id": "own-batch-009-medio-ambiente-006",
+    "license": "B",
+    "status": "draft",
+    "topic": "medio-ambiente",
+    "subtopic": "carga-polvo-cubrir",
+    "question": "Transporta arena o escombros que pueden producir polvo o caer. ¿Qué exige el Reglamento General de Circulación?",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Cubrir la carga total y eficazmente."
+      },
+      {
+        "id": "B",
+        "text": "Circular a menos de 50 km/h; no es necesario cubrirla."
+      },
+      {
+        "id": "C",
+        "text": "Mojar la carga antes de salir; con eso basta."
+      }
+    ],
+    "correctAnswerId": "A",
+    "explanation": "El artículo 14 exige que la carga no pueda caer, desplazarse ni producir polvo u otras molestias evitables. El transporte de materias que producen polvo o pueden caer debe hacerse siempre cubriéndolas total y eficazmente.",
+    "difficulty": "medium",
+    "tags": [
+      "medio-ambiente",
+      "carga-polvo-cubrir",
+      "wave-c",
+      "candidate"
+    ],
+    "sourceType": "own_generated",
+    "source": {
+      "title": "Reglamento General de Circulación (RD 1428/2003, texto consolidado)",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+      "article": "Art. 14.1 c) y 14.2",
+      "note": "Verificado el 2026-12-11."
+    },
+    "createdAt": "2026-12-11T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z"
+  }
+]
