@@ -1,6 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
+import { ExternalLink } from "@/components/ui/ExternalLink";
 import { trackForeignGuideOfficialLinkClicked } from "@/lib/analytics/events";
 import type { GuideId, GuideLocale, SourceId } from "@/lib/foreign-licences/types";
 
@@ -27,13 +28,14 @@ export function OfficialCtaLink({
   children: ReactNode;
 }) {
   return (
-    <a
+    <ExternalLink
       href={href}
       hrefLang={hrefLang}
+      locale={locale}
       className={className}
       onClick={() => trackForeignGuideOfficialLinkClicked({ guide_id: guide, locale, source_id: source })}
     >
       {children}
-    </a>
+    </ExternalLink>
   );
 }

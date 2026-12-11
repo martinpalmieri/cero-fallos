@@ -4,6 +4,7 @@ import { formatFact } from "@/lib/foreign-licences/facts";
 import { guidePath } from "@/lib/foreign-licences/routes";
 import { ExchangeChecklist } from "@/components/foreign-licence/ExchangeChecklist";
 import { ExchangeCostCalculator } from "@/components/foreign-licence/ExchangeCostCalculator";
+import { ExternalLink } from "@/components/ui/ExternalLink";
 import { citationLabel, sourceLanguage, sourceUrl } from "@/lib/foreign-licences/sources";
 import type { Block, GuideLocale, GuideToolId, Inline, SourceId } from "@/lib/foreign-licences/types";
 import { GUIDE_DIR, GUIDE_UI } from "@/lib/foreign-licences/ui";
@@ -42,9 +43,15 @@ function renderInline(inline: Inline, locale: GuideLocale, key: number): ReactNo
     );
   }
   return (
-    <a key={key} href={sourceUrl(inline.source, locale)} hrefLang={sourceHrefLang(inline.source, locale)} className={textLinkClass}>
+    <ExternalLink
+      key={key}
+      href={sourceUrl(inline.source, locale)}
+      hrefLang={sourceHrefLang(inline.source, locale)}
+      locale={locale}
+      className={textLinkClass}
+    >
       {inline.text}
-    </a>
+    </ExternalLink>
   );
 }
 
@@ -106,13 +113,14 @@ function Citation({ block, locale }: { block: Extract<Block, { kind: "cite" }>; 
       {block.refs.map((ref, index) => (
         <span key={`${ref.id}-${index}`}>
           {index > 0 ? <span aria-hidden> · </span> : null}
-          <a
+          <ExternalLink
             href={sourceUrl(ref.id, locale)}
             hrefLang={sourceHrefLang(ref.id, locale)}
+            locale={locale}
             className="underline decoration-border-strong underline-offset-4 hover:text-foreground hover:decoration-foreground"
           >
             <BidiLabel text={citationLabel(ref, locale)} locale={locale} />
-          </a>
+          </ExternalLink>
         </span>
       ))}
     </p>

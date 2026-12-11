@@ -8,6 +8,7 @@ import {
 import { trackQuestionReported } from "@/lib/analytics/events";
 import { submitQuestionReport } from "@/lib/questionReports/submitQuestionReport";
 import { primaryButtonBaseClass } from "@/lib/ui/buttonClasses";
+import { ExternalLink } from "@/components/ui/ExternalLink";
 
 type QuestionTrustPanelProps = {
   questionId: string;
@@ -232,14 +233,12 @@ export function QuestionTrustPanel({
         ) : null}
         {showSafeUrl ? (
           <p>
-            <a
+            <ExternalLink
               href={sourceUrl}
-              target="_blank"
-              rel="noopener noreferrer"
               className="font-medium text-foreground underline decoration-primary decoration-2 underline-offset-2 hover:decoration-foreground"
             >
               Ver fuente
-            </a>
+            </ExternalLink>
           </p>
         ) : null}
       </div>

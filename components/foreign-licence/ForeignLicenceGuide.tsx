@@ -5,6 +5,7 @@ import { GuideCountryPicker } from "@/components/foreign-licence/GuideCountryPic
 import { OfficialCtaLink } from "@/components/foreign-licence/OfficialCtaLink";
 import { GuideLanguageSwitcher } from "@/components/foreign-licence/GuideLanguageSwitcher";
 import { BidiLabel, GuideBlocks, sourceHrefLang } from "@/components/foreign-licence/GuideRichText";
+import { ExternalLink } from "@/components/ui/ExternalLink";
 import { formatGuideDate, GUIDES_REVIEWED_AT } from "@/lib/foreign-licences/facts";
 import { editionSources, getEdition, requireEdition } from "@/lib/foreign-licences/registry";
 import { guidePath } from "@/lib/foreign-licences/routes";
@@ -183,13 +184,14 @@ function OfficialSources({ edition }: { edition: GuideEdition }) {
       <ul className="mt-4 flex flex-col gap-3">
         {editionSources(edition).map((id) => (
           <li key={id} className="text-sm leading-relaxed">
-            <a
+            <ExternalLink
               href={sourceUrl(id, locale)}
               hrefLang={sourceHrefLang(id, locale)}
+              locale={locale}
               className="font-semibold text-foreground underline decoration-primary decoration-2 underline-offset-4 hover:decoration-foreground"
             >
               <BidiLabel text={sourceLabel(id, locale)} locale={locale} />
-            </a>{" "}
+            </ExternalLink>{" "}
             <bdi dir="ltr" className="text-muted-foreground">
               ({sourceHost(id, locale)})
             </bdi>

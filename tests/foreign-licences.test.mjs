@@ -17,6 +17,28 @@ const { GUIDE_IDS } = await import("../lib/foreign-licences/types.ts");
 
 const render = (guide, locale) => renderToStaticMarkup(createElement(ForeignLicenceGuide, { guide, locale }));
 
+test("external guide links announce a new tab in the reader's language and internal links stay in place", () => {
+  const notices = {
+    es: "se abre en una pestaña nueva",
+    en: "opens in a new tab",
+    uk: "відкривається в новій вкладці",
+    ar: "يفتح في علامة تبويب جديدة",
+  };
+  for (const { guide, locale } of allEditions()) {
+    const links = [...render(guide, locale).matchAll(/<a\b([^>]*)>(.*?)<\/a>/gs)];
+    const external = links.filter(([, attrs]) => /href="https?:\/\//.test(attrs));
+    assert.ok(external.length > 0, `${guide}/${locale} has external sources`);
+    for (const [, attrs, content] of external) {
+      assert.match(attrs, /target="_blank"/);
+      assert.match(attrs, /rel="noopener noreferrer"/);
+      assert.ok(content.includes(notices[locale]), `${guide}/${locale} has a localised notice`);
+    }
+    for (const [, attrs] of links.filter(([, attrs]) => /href="(?:\/|#)/.test(attrs))) {
+      assert.doesNotMatch(attrs, /target=/);
+    }
+  }
+});
+
 test("route manifest has 42 unique pages: ES and EN for all, UK and AR only where specified", () => {
   const routes = allGuideRoutes();
   assert.equal(routes.length, 42);
