@@ -1,6 +1,23 @@
 # Growth opportunities, ranked
 
-Prepared: 11 December 2026. Based on [current-state.md](current-state.md), [competitor-research.md](competitor-research.md) and [user-demand-research.md](user-demand-research.md).
+Prepared: 11 December 2026. Based on [current-state.md](current-state.md), [competitor-research.md](competitor-research.md) and [user-demand-research.md](user-demand-research.md). Amended the same day after the owner's review.
+
+## Adopted direction (owner, 11 December 2026)
+
+**Primary growth hypothesis: the independent learner.** Cero Fallos grows by serving people preparing for the theory exam on their own: free theory preparation, sourced explanations, no mandatory registration, and a meaningful mistakes review.
+
+**Priorities, in order:**
+
+1. Search Console baseline (opportunity 1)
+2. The resumen page (opportunity 2)
+3. The por libre guide (opportunity 3)
+4. The failed-exam guide (opportunity 4)
+5. Internal linking (opportunity 5)
+6. Distribution of existing resources (opportunities 6, 9 and 12)
+
+**All speculative feature development stays frozen** (opportunity 7 and the rejected list).
+
+The ICE ranking below is kept as the reasoning behind these choices. Where it differs, the adopted order above wins.
 
 ## Scoring
 
@@ -24,9 +41,9 @@ Every opportunity costs **0 € of money**. The cost is the owner's or an agent'
 | 2 | Upgrade `/resumen-teorico-permiso-b`, the one page that already ranks | Quick win | 3 | 4 | 4 | 48 |
 | 3 | Write one "examen teórico por libre" guide | Experiment | 4 | 3 | 4 | 48 |
 | 4 | Turn the failing guide into "he suspendido el teórico: qué pasa y cómo cambiar de método" | Experiment | 4 | 3 | 3 | 36 |
-| 5 | Re-link and retitle the 10 invisible study pages in learner wording | Quick win | 2 | 3 | 5 | 30 |
+| 5 | Re-link and retitle the 10 study pages in learner wording | Quick win | 2 | 3 | 5 | 30 |
 | 6 | Manual, disclosed answers in learner communities, using the existing monitoring | Experiment | 2 | 3 | 4 | 24 |
-| 7 | Stop investing in sharing, challenges, PWA prompt and game; measure and decide | Quick win (stop-doing) | 1 | 4 | 5 | 20 |
+| 7 | Stop investing in sharing, challenges, PWA prompt and game; measure and decide | Quick win (stop-doing) | 1 | 3 | 5 | 15 |
 | 8 | State the differentiator ("explicaciones gratis, sin registro, con fuentes") in snippets | Quick win | 2 | 2 | 5 | 20 |
 | 9 | Distribute the foreign-licence guides to organisations that serve newcomers | Experiment | 3 | 2 | 3 | 18 |
 | 10 | Keep the mobile consent banner off the answer options | Experiment | 2 | 2 | 4 | 16 |
@@ -41,7 +58,7 @@ Every opportunity costs **0 € of money**. The cost is the owner's or an agent'
 ### 1. Get Search Console and Bing data, and set a baseline
 
 - **Description:** confirm the Search Console property for `https://www.cerofallos.es` (Domain property if possible). Check the sitemap submission and coverage report. Export 16 months of queries and pages and keep the export privately (not in the public repository; see the note under the 90-day plan). Add Bing Webmaster Tools (it can import from Search Console). Inspect and request indexing for the resumen page, the 10 study pages and the four foreign-guide hubs. Record annotations: Google Ads stopped (around July 2026), SEO pages shipped (2026-10-21, 2026-11-24), analytics v2 and consent (2026-12-10), foreign guides (2026-12-11).
-- **Evidence:** no Search Console numbers exist anywhere in the repository or PostHog (checked 2026-12-11). Since 2026-12-10 all analytics are consent-gated, so Search Console is the only consent-independent acquisition source ([analytics.md](../../analytics.md) §2). Bing sent 55 sessions since July (PostHog) and is not set up ([indexing.md](../../indexing.md)).
+- **Evidence:** no Search Console numbers exist anywhere in the repository or PostHog (checked 2026-12-11). Since 2026-12-10 all website analytics are consent-gated ([analytics.md](../../analytics.md) §2). Search Console measures **Google Search impressions and clicks**, and it does so independently of website analytics consent. It does not count every website visitor: direct visits, other search engines, AI assistants and referrals are outside it. Google also omits anonymised (rare) queries from query-level reports, so non-brand clicks cannot be read off the query table exactly (see the KPI notes in [90-day-growth-plan.md](90-day-growth-plan.md)). Bing sent 55 sessions since July (PostHog) and is not set up ([indexing.md](../../indexing.md)).
 - **Audience:** internal (decision-making).
 - **Expected impact:** no traffic by itself. Without it, opportunities 2–5 and 11 cannot be judged, and the 90-day decision would rest on consent-sampled data.
 - **Confidence:** high. **Effort:** about 1 hour of owner time. Only the owner can sign in. **Cost:** 0 €.
@@ -77,7 +94,7 @@ Every opportunity costs **0 € of money**. The cost is the owner's or an agent'
 - **Measurement:** Search Console impressions, clicks and positions for `por libre` queries. Guide landing → `seo_cta_clicked` → `study_session_activated`.
 - **Dependencies:** #1. Owner fact review.
 - **Time to results:** 6–12 weeks for search.
-- **Kill criterion:** under 100 impressions a week by day 60 means stop writing guides of this type.
+- **Kill criterion:** under 100 page-level impressions a week after the guide has been indexed for 6 weeks means stop writing guides of this type. Before 6 weeks, it is too early to judge.
 
 ### 4. "He suspendido el teórico": rules plus a change of method
 
@@ -92,8 +109,8 @@ Every opportunity costs **0 € of money**. The cost is the owner's or an agent'
 
 ### 5. Re-link and retitle the 10 study pages
 
-- **Description:** the study pages (`/prioridad-rotondas`, `/distancia-seguridad`, `/test-senales`…) answer confusing-rule questions but had 0 organic entries. Link them from the resumen page (#2) and from the relevant `/temas/*` pages. Where Search Console shows impressions, align titles with learner wording ("¿Quién tiene prioridad en una rotonda?" rather than a label). Do not create new pages.
-- **Evidence:** 0 organic entries since they shipped on 2026-11-24 (PostHog). PAA questions on `prioridad en rotondas` and `distancia de seguridad dgt` use question wording. The internal-link audit is in [current-state.md](current-state.md) §9.
+- **Description:** the study pages (`/prioridad-rotondas`, `/distancia-seguridad`, `/test-senales`…) answer confusing-rule questions. They have had no organic entries since they shipped on 2026-11-24, which is too short a period to judge them. Link them from the resumen page (#2) and from the relevant `/temas/*` pages. Where Search Console shows impressions, align titles with learner wording ("¿Quién tiene prioridad en una rotonda?" rather than a label). Do not create new pages.
+- **Evidence:** 0 organic entries since 2026-11-24 (PostHog). That is insufficient observation time, not demonstrated failure. Linking them from the page that does get traffic is cheap either way. PAA questions on `prioridad en rotondas` and `distancia de seguridad dgt` use question wording. The internal-link audit is in [current-state.md](current-state.md) §9.
 - **Audience:** learners searching for specific rules.
 - **Impact:** low to medium. These SERPs are dominated by the DGT and the press, so the main gain is internal flow from the resumen page.
 - **Confidence:** medium. **Effort:** half a day. **Cost:** 0 €.
@@ -108,7 +125,7 @@ Every opportunity costs **0 € of money**. The cost is the owner's or an agent'
 - **Audience:** learners asking for help right now.
 - **Impact:** low direct traffic. It also tests the wording that resonates.
 - **Confidence:** medium. **Effort:** about 1 hour a week. **Cost:** 0 €.
-- **Measurement:** Referral sessions from reddit.com (PostHog channel, consent-sampled). Replies and upvotes kept in a private log. `utm_source=reddit` on links if the subreddit allows it.
+- **Measurement:** Referral sessions from reddit.com (PostHog channel, consent-sampled). Replies and upvotes kept in the private location, not in this repository. `utm_source=reddit` on links if the subreddit allows it.
 - **Dependencies:** owner's personal Reddit account and judgement.
 - **Time to results:** days.
 - **Risk:** bans or reputational damage if it looks like spam. Stop immediately at any moderator warning.
@@ -116,10 +133,10 @@ Every opportunity costs **0 € of money**. The cost is the owner's or an agent'
 ### 7. Stop investing in sharing, challenges, PWA prompt and game; measure and decide
 
 - **Description:** freeze work on `/reto` challenges, share copy, the install prompt and `/jugar`. Use 30 days of v2 data to decide whether to keep, simplify or remove them. Proposed thresholds: keep sharing if `share_completed / exam_summary_viewed` ≥ 5 % **and** there is at least one non-internal `challenge_test_started` a week.
-- **Evidence:** since September: 6 share clicks, 2 completed shares, 1 challenge attempt from one device, and **0 `challenge_landing_viewed` in the project's history**. 1 install from 36 devices prompted. 1 game start ([current-state.md](current-state.md) §12).
+- **Evidence (provisional):** since September: 6 share clicks, 2 completed shares, 1 challenge attempt from one device, and **0 `challenge_landing_viewed` in the project's history**. 1 install from 36 devices prompted. 1 game start ([current-state.md](current-state.md) §12). Legacy instrumentation with internal devices included, and the challenge loop is only 17 days old.
 - **Audience:** internal.
 - **Impact:** it protects time for 1–5. Removing features is not proposed until the 30-day data is in.
-- **Confidence:** high that these features drive no acquisition today. **Effort:** none. **Cost:** 0 €.
+- **Confidence:** medium. The freeze is justified by priorities, not by proof of failure. **Effort:** none. **Cost:** 0 €.
 - **Measurement:** the dashboard in [analytics-dashboard.md](../../analytics-dashboard.md).
 - **Time to results:** 30 days.
 
@@ -134,12 +151,12 @@ Every opportunity costs **0 € of money**. The cost is the owner's or an agent'
 
 ### 9. Distribute the foreign-licence guides
 
-- **Description:** the 42 guides (es/en/uk/ar) shipped on 2026-12-11. Instead of adding pages, send a short, personal email to organisations that help newcomers and might list a free, sourced resource: immigrant-support NGOs (Accem, CEAR, Cruz Roja, local Spanish-for-foreigners programmes), Ukrainian community associations, and municipal immigrant-information offices. Also do the Search Console indexing requests. Use the Ukrainian guides only after native-speaker review, which [foreign-licence-guides.md](../../foreign-licence-guides.md) says is still needed.
+- **Description:** the 42 guides (es/en/uk/ar) shipped on 2026-12-11. They have not had any evaluation period yet. Instead of adding pages, send a short, personal email to organisations that help newcomers and might list a free, sourced resource: immigrant-support NGOs (Accem, CEAR, Cruz Roja, local Spanish-for-foreigners programmes), Ukrainian community associations, and municipal immigrant-information offices. Also do the Search Console indexing requests. Use the Ukrainian guides only after native-speaker review, which [foreign-licence-guides.md](../../foreign-licence-guides.md) says is still needed.
 - **Evidence:** the canje SERP has the DGT plus two generalist pages (burocraciazero.es, caixabank.es). PAA questions name Venezuela and Morocco, which match existing guides. Reddit threads about appointments and documents ([user-demand-research.md](user-demand-research.md) §1F). The guides have had no visitors yet (Vercel, last 30 days).
 - **Audience:** foreign-licence holders. Non-agreement-country holders need the theory exam, so they are potential learners.
 - **Impact:** medium if a few organisations link. Each link is a durable backlink from a relevant site.
 - **Confidence:** low. It is untested whether organisations reply. **Effort:** about 4 hours for 20 personalised emails. **Cost:** 0 €.
-- **Measurement:** replies and links obtained (manual log). Referral sessions. Guide `seo_cta_clicked` → `/practice` for the Venezuela and no-agreement guides.
+- **Measurement:** replies and links obtained (log kept in the private location, not in this repository). Referral sessions. Guide `seo_cta_clicked` → `/practice` for the Venezuela and no-agreement guides.
 - **Dependencies:** owner sends the emails. A message from Cero Fallos to outside organisations needs the owner's approval.
 - **Time to results:** 2–8 weeks.
 - **Kill criterion:** zero positive replies from 20 emails.
@@ -167,7 +184,7 @@ Every opportunity costs **0 € of money**. The cost is the owner's or an agent'
 - **Description:** identify 10–15 pages that list free study resources for the theory exam (motoring media roundups such as the MAPFRE list, youth and Carné Joven portals, public library and adult-education guides). Ask once, politely, to be considered. Lead with the free, no-signup explanations and sourced content.
 - **Evidence:** the MAPFRE roundup ([15 Nov 2025](https://www.motor.mapfre.es/consejos-practicos/seguridad-vial/5-apps-sacarte-carnet-conducir/)) lists 10 apps and sites. No Cero Fallos mentions were found.
 - **Impact:** a few backlinks if any accept. **Confidence:** low. Roundups favour apps with store ratings. **Effort:** about 4 hours. **Cost:** 0 €.
-- **Measurement:** links obtained (manual log). Referral sessions.
+- **Measurement:** links obtained (log kept in the private location). Referral sessions.
 - **Dependencies:** owner sends the emails.
 
 ### 13. Short-form video, 4-week test

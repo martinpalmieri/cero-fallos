@@ -1,13 +1,13 @@
 # Competitor acquisition research
 
-Observed: 11 December 2026. The focus is **how competitors acquire users**, not what features they have. Claims made by competitors about themselves (user counts, pass rates) are quoted as claims and are not evidence of traction.
+Observed: 11 December 2026. Amended the same day after the owner's review (Autoescuelas10 reference). The focus is **how competitors acquire users**, not what features they have. Claims made by competitors about themselves (user counts, pass rates) are quoted as claims and are not evidence of traction.
 
 ## Method and limits
 
 - **SERPs:** google.es results seen from the owner's desktop browser (signed out, cookies rejected, `hl=es&gl=es`) on 2026-12-11. These are first-page domains only. They are not rank tracking, and they can vary by location and day. The same queries can be re-run from any browser to check.
 - **Sites:** homepages and key pages were read with a fetcher or the browser on 2026-12-11.
 - **Not available:** traffic estimates, keyword volumes and backlink profiles. These need paid tools, which are outside the constraints. Where I talk about demand or authority, I infer it from who ranks, not from measured volume.
-- **Not reachable:** `zonauto.es` returned HTTP 503 ("Sitio en mantenimiento") in the browser on 2026-12-11. Its structure is described from Google result titles only. "Autoescuelas10" could not be identified with confidence (see below).
+- **Not reachable:** `zonauto.es` returned HTTP 503 ("Sitio en mantenimiento") in the browser on 2026-12-11. Its structure is described from Google result titles only. Autoescuelas10 was confirmed by the owner after the research (see below).
 
 ## 1. Who wins which queries (google.es, 2026-12-11)
 
@@ -85,7 +85,8 @@ Cero Fallos did not appear on the first page for any of these queries.
 
 ### Autoescuelas10
 
-- **Not identified with confidence.** Google results for "autoescuelas10" (2026-12-11) show a job-training platform ("autoescuela10 | Plataforma de formación laboral"), an "Autoescuelas 10 · Autoescuelas de tu ciudad, por carnet y por …" directory, and a physical school, "10 Autoescuela", in Marbella / San Pedro de Alcántara. If the intended competitor is the city directory, it is another programmatic directory and the Zonauto lesson applies. **Action:** Martín should confirm which site was meant. I have not drawn conclusions from it.
+- **Site:** [autoescuelas10.es](https://autoescuelas10.es/), confirmed by the owner on 2026-12-11.
+- **Status in this sprint:** not reviewed. The owner confirmed the URL after the research was done and asked not to expand the scope. Google's result for the brand query (2026-12-11) shows the title "Autoescuelas 10 · Autoescuelas de tu ciudad, por carnet y por …", which suggests a city-by-licence driving-school directory. If so, the Zonauto lesson applies (programmatic directory, outside this sprint's constraints). That is an inference from one result title, not a finding.
 
 ## 3. Other relevant competitors found
 

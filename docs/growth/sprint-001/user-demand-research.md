@@ -130,7 +130,7 @@ Taken from thread titles, PAA and SERP titles above. Use these words in titles a
 | --- | --- | --- | --- | --- |
 | N1 | "How do I sit the theory exam por libre, step by step, and what does it cost?" | Strong: 5 r/askspain threads in the last 2–10 months, 4 PAA | None public. Mi Carnet supports por-libre learners privately | **Gap** |
 | N2 | "I keep failing. What happens now, and how do I study differently?" | Strong: Reddit (4+ threads), PAA on two SERPs | `/guias/cuantos-fallos-examen-teorico` (rules only), `/mistakes` (tool) | **Partial**: rules yes, "what to change" no |
-| N3 | "Explain the confusing rules / trick questions" | Medium: PAA on 3 SERPs, media coverage | 10 study pages (`/prioridad-rotondas`, `/distancia-seguridad`…), `resumen-teorico` "Tres distinciones que conviene clavar" | **Covered but invisible**: 0 organic entries to the study pages |
+| N3 | "Explain the confusing rules / trick questions" | Medium: PAA on 3 SERPs, media coverage | 10 study pages (`/prioridad-rotondas`, `/distancia-seguridad`…), `resumen-teorico` "Tres distinciones que conviene clavar" | **Covered, too early to judge**: 0 organic entries since 2026-11-24, which is not yet an adequate evaluation period |
 | N4 | "Give me a summary of the syllabus" | Medium: Cero Fallos' own top page | `/resumen-teorico-permiso-b` | **Covered**. The best asset, and it can be improved |
 | N5 | "Practice tests" (head term) | Very strong demand, closed SERP | `/test`, `/practice`, 8 head-term pages | Covered. Competing is not realistic |
 | N6 | "Exchange my foreign licence / which countries / my country" | Strong, durable, appointment pain | 42 guide pages (es/en/uk/ar), checklist, cost calculator; shipped 2026-12-11 | **Covered, undistributed** |
@@ -143,7 +143,7 @@ Taken from thread titles, PAA and SERP titles above. Use these words in titles a
 ## 4. Conclusions
 
 1. **The biggest unmet need that also fits the product is N1 + N2**: the self-studying, cost-conscious learner who is failing or worried about failing. The recent threads are concentrated here. The SERPs are thin. The answer naturally ends in "practise free with explanations and review your mistakes", which is what Cero Fallos already does.
-2. **N3 content exists but nobody finds it.** Improve links and titles before writing anything new.
+2. **N3 content exists but is not reached yet.** The study pages are only 17 days old. Improving internal links costs little either way. Write nothing new for this need until the pages have had a fair evaluation period.
 3. **N6 needs distribution, not more pages.** The pain on Reddit is getting an appointment. The guides cannot fix that. They can make sure people arrive at the appointment with the right documents.
 4. **Language segments (N7, N8)** are real but would need product work (translated, reviewed questions). That is beyond this sprint's "no speculative feature development" rule. Keep them as a later decision, informed by how many English foreign-guide readers click through to practice.
 5. Head-term demand (N5) is huge and closed. Writing more for it is the main way to waste the next 90 days.
