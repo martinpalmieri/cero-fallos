@@ -25,7 +25,7 @@ export async function save(page: Page) {
 export async function expense(page: Page, amount: string, refund = false) {
   await quick(page, "Gasto");
   if (refund) {
-    await dialog(page).getByText("Más opciones", { exact: true }).click();
+    await dialog(page).locator("summary", { hasText: "Más opciones" }).click();
     await dialog(page).getByText("Devolución", { exact: true }).click();
     await dialog(page).getByLabel("¿Cuánto te devolvieron?").fill(amount);
   } else await dialog(page).getByLabel("¿Cuánto pagaste?").fill(amount);
