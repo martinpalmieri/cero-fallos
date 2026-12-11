@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { buildShareMetadata } from "@/lib/seo/shareMetadata";
 import { notFound } from "next/navigation";
 import { TopicPracticeClient } from "@/components/TopicPracticeClient";
-import { createExamQuestions } from "@/lib/questions/createExam";
+import { createExamQuestions, orderAttemptAnswers } from "@/lib/questions/createExam";
 import { getPublishedQuestions } from "@/lib/questions/loadQuestions";
 import { getTopicLabel } from "@/lib/questions/topics";
 
@@ -67,7 +67,7 @@ export default async function TopicPracticePage({
     <TopicPracticeClient
       topic={topic}
       topicLabel={getTopicLabel(topic)}
-      questions={questions}
+      questions={orderAttemptAnswers(questions)}
     />
   );
 }

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { buildShareMetadata } from "@/lib/seo/shareMetadata";
 import { PracticeClient } from "@/components/PracticeClient";
-import { createExamQuestions } from "@/lib/questions/createExam";
+import { createExamQuestions, orderAttemptAnswers } from "@/lib/questions/createExam";
 import { getPublishedQuestions } from "@/lib/questions/loadQuestions";
 
 export const dynamic = "force-dynamic";
@@ -45,5 +45,5 @@ export default async function PracticePage({ searchParams }: PracticePageProps) 
     );
   }
 
-  return <PracticeClient key={session ?? "initial"} questions={questions} />;
+  return <PracticeClient key={session ?? "initial"} questions={orderAttemptAnswers(questions)} />;
 }

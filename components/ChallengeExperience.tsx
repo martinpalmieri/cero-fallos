@@ -8,6 +8,7 @@ import {
   formatDuration,
   formatWrongLabel,
 } from "@/lib/challenges/copy";
+import { orderAttemptAnswers } from "@/lib/questions/createExam";
 import type { Question } from "@/lib/questions/schema";
 import { primaryButtonBaseClass } from "@/lib/ui/buttonClasses";
 import { cardClass, textLinkClass } from "@/lib/ui/layout";
@@ -44,7 +45,7 @@ export function ChallengeExperience({
   if (started) {
     return (
       <ExamClient
-        questions={questions}
+        questions={orderAttemptAnswers(questions)}
         challenge={{ challengerWrong, challengerSeconds, referralId }}
       />
     );

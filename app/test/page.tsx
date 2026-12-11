@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { buildShareMetadata } from "@/lib/seo/shareMetadata";
 import { ExamClient } from "@/components/ExamClient";
-import { createExamQuestions } from "@/lib/questions/createExam";
+import { createExamQuestions, orderAttemptAnswers } from "@/lib/questions/createExam";
 import { getPublishedQuestions } from "@/lib/questions/loadQuestions";
 
 export const dynamic = "force-dynamic";
@@ -43,7 +43,7 @@ export default function TestPage() {
   return (
     <ExamClient
       key={questions.map((question) => question.id).join(",")}
-      questions={questions}
+      questions={orderAttemptAnswers(questions)}
     />
   );
 }

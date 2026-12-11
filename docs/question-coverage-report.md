@@ -1,111 +1,70 @@
-# Question coverage report
+# Cero Fallos Permiso B question-bank audit
 
-**Last updated:** 2026-05-29 (Task 049)
+**11 December 2026 · Baseline audit before remediation**
 
-## Task 049 summary
+See the [remediation register](question-bank-remediation.md) for the corrected items and the [updated Claude brief](question-generation-brief.md) for remaining expansion priorities.
 
-| Metric | Before Task 049 | After Task 049 |
-| --- | ---: | ---: |
-| Total usable questions | 521 | **566** |
-| Topics at ≥25 usable | 10 / 20 | **20 / 20** |
-| Remaining gap to 25/topic | 28 | **0** |
-| Batch added | — | `batch-005` (45 questions) |
+The runtime seed contains **566 draft questions across 20 topics**, all eligible for public practice through `getPublishedQuestions()`. Its generated batches contain **32 + 159 + 150 + 180 + 45** records. The seed also contains **25 reference-only records** excluded by the public loader. The separate `/jugar` bank contains **50 draft prompts** and is excluded from the 566 baseline and expansion targets.
 
-Usable = `draft`, `reviewed`, or `published`. `reference_only` excluded.
+The source batches were checked against the combined seed field by field, including reference records, topics and exam configuration. The review used the stems and keyed answers across the exam bank, the reference and game records, option and explanation checks, similarity triage and targeted BOE/DGT verification. The issue lists are editorial priorities. They do not certify every existing explanation against a primary source.
 
-## Count by topic (after Task 049)
+## Highest-priority editorial fixes
 
-| Topic | After Task 048 | After Task 049 |
-| --- | ---: | ---: |
-| definiciones | 24 | 26 |
-| documentacion | 25 | 25 |
-| estado-conductor | 26 | 26 |
-| obligaciones | 21 | 27 |
-| seguridad | 25 | 25 |
-| vehiculo | 22 | 27 |
-| luces | 25 | 25 |
-| senales | 42 | 42 |
-| via | 24 | 27 |
-| velocidad-distancias | 34 | 34 |
-| maniobras | 34 | 34 |
-| prioridad | 38 | 38 |
-| personas-cargas | 22 | 27 |
-| conduccion-segura | 22 | 26 |
-| mecanica | 21 | 27 |
-| accidentes | 24 | 27 |
-| conduccion-preventiva | 21 | 27 |
-| puntos-sanciones | 25 | 25 |
-| movilidad-personal | 21 | 26 |
-| medio-ambiente | 25 | 25 |
+- **Immobilized vehicles and triangles.** `own-batch-004-accidentes-004` and `own-batch-005-accidentes-001` teach triangle placement for ordinary Spanish vehicles. `own-batch-002-accidentes-002` has a broken stem that mixes devices. Triangle wording remains in `own-batch-004-accidentes-001`, `own-batch-004-accidentes-006`, `own-batch-003-maniobras-008` and `own-batch-003-luces-014`. Specify the connected V-16 rule from 1 January 2026, the exception for foreign vehicles in international circulation, and the decision about whether occupants can safely leave the vehicle. [DGT V-16](https://www.dgt.es/muevete-con-seguridad/tecnologia-e-innovacion-en-carretera/Dispositivos-de-presenalizacion-V16/) · [RGC art. 130](https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a130)
+- **VMP and cycles.** `own-batch-005-movilidad-personal-003` teaches riding slowly on a pavement, contradicting `own-batch-002-movilidad-personal-002` and current law. `own-batch-004-movilidad-personal-003` and `own-batch-004-movilidad-personal-012` understate the nationwide VMP helmet requirement and minimum age of 15 in force since 1 October. `own-batch-005-movilidad-personal-004` needs urban/interurban scope given urban cyclists’ preferred position in the centre of their lane. `own-batch-002-seguridad-005` needs an updated explanation for professional riders. Recheck `own-batch-005-movilidad-personal-002` (blanket equipment wording), `own-batch-005-movilidad-personal-005` (lights versus visibility equipment and deferred daytime rule), and `own-batch-004-movilidad-personal-004` (blanket cycle-lane obligation). Registration, insurance and the end of the certification transition on 22 January 2027 need dedicated coverage. [RD 518/2026](https://www.boe.es/eli/es/rd/2026/06/24/518) · [DGT December 2026 VMP update](https://www.dgt.es/comunicacion/notas-de-prensa/20261210-finalizacion-moratoria-vmp-sin-certificacion/)
+- **Passing vulnerable users.** `own-batch-004-conduccion-segura-011` makes the 1.5 m clearance conditional on feasibility. `own-batch-005-conduccion-segura-004` should make the legal clearance explicit in its urban scenario. `own-batch-002-maniobras-003`, `own-batch-003-maniobras-003` and `own-batch-002-velocidad-distancias-011` teach pieces of the rule. Review their explanations for the October 2026 interurban speed reduction and the full lane change where applicable. `own-batch-003-prioridad-014` describes a vehicle in the shoulder. If a replacement scenario has the vehicle occupying the travel lane, apply the new passing requirements for that case. [Traffic Act art. 35](https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722#a35) · [DGT October 2026 changes](https://www.dgt.es/comunicacion/notas-de-prensa/20260930-reforma-del-reglamento-de-circulacion-usuarios-vulnerables)
+- **Speed and priority contradictions.** `own-batch-003-velocidad-distancias-001` and `game-batch-001-velocidad-002` give 50 km/h as a generic urban limit without specifying lane layout. Compare `own-batch-002-velocidad-distancias-002` and `own-vel-002`. `game-batch-001-velocidad-006` gives a universal-looking 80 km/h tunnel rule without a road type or sign. `own-batch-004-via-014` and `own-batch-005-via-002` conflict with the correct first-entry rule in `own-batch-003-prioridad-009`. Name the fallback for doubt about entry order and the separate steep-gradient rule. Replace “arrived first” with “entered first” in `own-batch-002-prioridad-009`. [RGC arts. 48–50, 60–63 and 95](https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514)
+- **Sanctions and document requirements.** `own-batch-002-puntos-sanciones-007` implies a criminal threshold just over 50 km/h above the interurban limit. The speed threshold in art. 379 is 80 km/h above the interurban limit and 60 km/h in urban areas. `own-batch-003-puntos-sanciones-007` gives one year for time-based points recovery and `own-batch-003-puntos-sanciones-008` says a practical test is needed after total loss. Compare the two-year restoration rule and the course plus knowledge test after total loss. `own-batch-002-puntos-sanciones-006` and `own-batch-002-documentacion-005` need review for their conditional wording on that test. `own-batch-004-obligaciones-001` muddles mandatory insurance with the documents to carry and omits the ITV card. `own-batch-003-documentacion-005` also conflates legally different meanings of driving “sin permiso”. [Código Penal arts. 379–384](https://www.boe.es/buscar/act.php?id=BOE-A-1995-25444#a379) · [Traffic Act art. 65](https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722#a65) · [DGT points recovery](https://www.dgt.es/nuestros-servicios/permisos-de-conducir/tus-puntos-y-tus-permisos/recupera-tus-puntos/) · [DGT mandatory documents](https://www.dgt.es/nuestros-servicios/tu-vehiculo/documentacion-de-un-vehiculo/que-documentacion-debes-llevar-en-tu-vehiculo/)
+- **Alcohol, reaction and restraints.** `game-batch-001-alcohol-001` equates the legal adult novice limit with zero. Compare RGC art. 20 with the distinct zero rule for minors. `own-batch-002-estado-conductor-007` keys fatigue as reducing reaction time, although fatigue slows reactions and the explanation describes reduced alertness. `own-batch-005-personas-cargas-001` presents belt fit as the legal threshold for stopping SRI use. See `own-batch-002-seguridad-002` and the inclusive 135 cm threshold. [RGC arts. 20 and 117](https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514) · [Traffic Act art. 14](https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722#a14)
+- **Sign descriptions and stopping terminology.** `own-batch-002-senales-007` describes R-101 with incorrect colours and markings. Check `own-batch-003-senales-015` against the specific end-of-restriction signs, `own-batch-003-senales-016` against actual reversible lane signals, and `own-batch-003-senales-018` against how temporary additional lanes are marked. `own-batch-003-maniobras-001` and `own-batch-003-maniobras-002` conflate `detención`, `parada` and `estacionamiento`. [Current sign catalogue](https://www.boe.es/eli/es/rd/2025/06/10/465) · [DGT R-101 description](https://www.dgt.es/export/sites/web-DGT/.galleries/downloads/muevete-con-seguridad/tecnologia-e-innovacion/Guia-NAP-Titulares.pdf#page=26) · [Traffic Act Annex I](https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722)
 
-**All 20 topics meet the ≥25 usable target.**
+## Duplicates and item-writing findings
 
-## Batch 005 distribution
+The 566 exam records have zero duplicate IDs and zero identical or normalized-identical stems. Across all three banks, three exam/game pairs share a normalized stem. They are `own-batch-002-estado-conductor-007` / `game-batch-001-alcohol-004`, `own-batch-003-senales-009` / `game-batch-001-senales-005`, and `own-batch-003-velocidad-distancias-008` / `game-batch-001-velocidad-004`. Cross-mode repetition may be intentional. The fatigue pair has materially different answer content.
 
-45 questions from Manual del Permiso B en Lectura Fácil (original wording):
+The scripts report **101 lexical-overlap pairs**. This includes shared vocabulary and short-stem matches. Examples of semantic duplicates that test the same decision are:
 
-| Topic | Added |
-| --- | ---: |
-| obligaciones | 6 |
-| mecanica | 6 |
-| conduccion-preventiva | 6 |
-| movilidad-personal | 5 |
-| vehiculo | 5 |
-| personas-cargas | 5 |
-| conduccion-segura | 4 |
-| definiciones | 2 |
-| via | 3 |
-| accidentes | 3 |
+- **Priority by the right and entering a roundabout.** `own-prio-001`, `own-batch-002-prioridad-001` and `own-batch-003-prioridad-003` ask the first rule. `own-prio-002`, `own-batch-002-prioridad-002`, `own-batch-003-prioridad-001` and `own-batch-004-via-009` ask the second.
+- **Steady amber, flashing amber and red-border speed signs.** Compare `own-batch-002-senales-005` / `own-batch-003-senales-001`, `own-batch-002-senales-016` / `own-batch-003-senales-002`, and `own-batch-002-senales-008` / `own-batch-003-senales-023`. The amber sets test different rules from each other despite high word overlap.
+- **Travesía definition, vehicle permit and insurance cover.** Compare `own-via-001`, `own-batch-002-via-004`, `own-batch-005-via-001`. Compare `own-doc-004`, `own-batch-003-documentacion-001`, and `own-batch-002-documentacion-002`, `own-batch-003-documentacion-003`, `own-batch-004-obligaciones-003`.
+- **Lights and PAS.** Compare `own-batch-002-luces-006` / `own-batch-003-luces-007`, `own-batch-002-luces-003` / `own-batch-004-luces-002`, `own-acc-001` / `own-batch-002-accidentes-001`, and `own-batch-003-accidentes-001` / `own-batch-004-accidentes-001` / `own-batch-005-accidentes-003`.
+- **Same answer across topic boundaries.** Examples include the adult novice alcohol limit in `own-batch-002-estado-conductor-002` and `own-batch-003-estado-conductor-002`, rain following distance in `own-batch-002-velocidad-distancias-014`, `own-batch-003-velocidad-distancias-009` and `own-batch-005-conduccion-segura-001`, and rear load marking in `own-batch-002-personas-cargas-001`, `own-batch-004-personas-cargas-013` and `own-batch-005-personas-cargas-002`. The reference records contain overlaps in learning objective with the exam bank, including ADAS cross-traffic (`ref-pons-2022-003` / `own-seg-003`) and a saturated intersection (`ref-dgt-2026-03-007` / `own-prio-003`). Keep reference records isolated and retain objective-level comparisons for future candidates.
 
-Difficulty mix: ~67% easy, ~31% medium, ~2% hard (coverage-focused batch).
+Other items for revision:
 
-## Similarity warnings review (Task 049)
+- **Ambiguity.** `own-batch-004-luces-001` lacks the time, illumination and speed conditions that make main beam mandatory. `own-batch-002-velocidad-distancias-005` and `own-batch-003-velocidad-distancias-010` teach conflicting two-second and three-second baselines. Specify conditions and distinguish DGT rules of thumb from legal tunnel headway. `own-batch-005-obligaciones-004` attaches a hands-free exception to physically holding a phone and `own-batch-003-maniobras-018` invents a vague emergency exception. [RGC arts. 95 and 100–106](https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514) · [DGT preventive driving](https://www.dgt.es/muevete-con-seguridad/conviertete-en-un-buen-conductor/consejos-generales/conduccion-preventiva/index.html)
+- **Technical accuracy.** `own-batch-004-mecanica-004` incorrectly keys moisture as raising the brake-fluid boiling point and contradicts its own rationale. `own-batch-002-mecanica-002` describes the 1.6 mm tread requirement across the entire width. The regulation specifies the main grooves. `own-batch-004-definiciones-003` gives an incomplete definition of pedestrian. [Vehicles Annex VII](https://www.boe.es/buscar/act.php?id=BOE-A-1999-1826) · [DGT brakes](https://revista.dgt.es/es/motor/tecnologia-seguridad/2025/1015-N275-vehiculo-al-dia-frenos.shtml) · [Traffic Act Annex I](https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722)
+- **Implausible distractors.** `own-batch-005-vehiculo-003` asks what the brake pedal operates and offers the accelerator and rear wiper. `own-batch-005-definiciones-002` suggests a straight road is reserved for buses. `own-batch-004-accidentes-007` offers storing insurance documents as a use of the first-aid kit. `own-batch-002-estado-conductor-007` uses “coffee eliminates fatigue completely” and “only affects professionals.” Replace giveaways with plausible errors about the same decision.
+- **Answer-key cue.** A is correct for **305** exam records, B for **258**, C for **3**. All **45** batch-005 keys are A. Exam assembly shuffles questions. The answer displays use the stored option order. Balance candidate keys as part of drafting. Review stable answer IDs and historical attempts before rekeying existing items.
+- **Provenance and difficulty.** All 566 have a title. Only **5** have a URL, **2** an article and **0** a page. Overall **561** have no structured locator. Six batch-004 sanctions records still carry `needs-review`. The bank tags 211 easy, 250 medium and 105 hard. These are author labels. The audit did not calibrate difficulty from learner outcomes.
 
-| Category | Count | Action |
-| --- | ---: | --- |
-| Warnings before Task 049 (`pnpm audit:questions`) | 368 | Reviewed |
-| Obvious duplicates rewritten | **6** | Fixed in batch-004 and batch-005 source data |
-| Warnings after Task 049 | **353** | Mostly acceptable shared vocabulary (B/C) |
-| Overlap pairs ≥85% (coverage audit) | ~101 | Down from ~124 pre-rewrites |
+## Learning-concept inventory by topic
 
-### Rewrites applied (category A)
+The counts are generated exam records. Concepts group overlapping subtopic names editorially. “Gap” denotes an absent, thin or inadequately tested decision in the generated bank. The raw tags comprise 468 distinct topic/subtopic combinations and are too fragmented to estimate unique learning objectives by label alone.
 
-1. **batch-004 `movilidad-personal-001`** — replaced VMP definition duplicate of `own-vmp-001` with VMP prohibited roads question.
-2. **batch-004 `definiciones-009`** — rephrased intersección definition to reduce overlap with prioridad questions.
-3. **batch-004 `luces-002`** — rephrased antiniebla trasera question vs batch-003.
-4. **batch-004 `via-005`** — rephrased carril definition.
-5. **batch-005 `personas-cargas-005`** — rephrased remolque cargo vs batch-004.
-6. **batch-005 `accidentes-001`** — rephrased triángulos placement vs batch-004.
+- **definiciones · 26.** Covered vehicle classes, road parts, basic users and priority vehicles. Gap in actual mass versus MMA and tare, assisted mobility users and grade-separated junctions.
+- **documentacion · 25.** Covered B age and renewal, first ITV, insurance, permits and circulation documents, transfer and miDGT. Gap in unfavourable versus negative ITV, use of digital documents abroad and multi-vehicle licence boundaries.
+- **estado-conductor · 26.** Covered alcohol limits/tests, drugs, medicines, distraction, fatigue and stress. Gap in driver-class/unit combinations, illness and fitness decisions and medication scenarios that require the complete therapeutic exception.
+- **obligaciones · 27.** Covered agents, vehicle documents, belts and helmets, pedestrians, collision duties and driver identification. Gap in owner versus habitual-driver duties, proof of coverage versus the documents to carry, and the updated national/local urban boundary.
+- **seguridad · 25.** Covered belts, child restraints, airbags, helmets, ABS, head restraints and basic ADAS. Gap in ESC versus ABS, ISA/AEB/lane-system distinctions, sensor limitations and applying fit/adjustment rules.
+- **vehiculo · 27.** Covered controls, mirrors, warnings, fluids, steering, basic braking and trailer masses. Gap in checking a trailer coupling and breakaway provisions, interpreting warnings in combination and responding when sensors are blocked.
+- **luces · 25.** Covered dipped and main beam, front/rear fog, position, hazards, tunnels and daytime running lights. Gap in temporary/reversible lane lighting, mandatory versus optional fog use, and glare or parking scenarios with full conditions.
+- **senales · 42.** Covered basic shapes, STOP/cede, red/amber, lines, work zones and level crossings. Gap in signal conflicts at the same rank, arrows and lane control, updated sign meanings and closely related restrictions.
+- **via · 27.** Covered carriageway, shoulder, median, road classes, level/non-level crossings, BUS/VAO and tunnels. Gap in lane deployments, 2+1 layout, the October 2026 emergency corridor and designated snow restrictions.
+- **velocidad-distancias · 34.** Covered common limits, bad weather, minimum speeds, following/braking distance and cycle clearance. Gap in combining street geometry and reserved lanes, vehicle-specific exceptions, tunnel headway and a reaction/braking/stopping comparison.
+- **maniobras · 34.** Covered reversing, overtaking, turns, exits/merges, parking and signalling. Gap in current cycle passing and passing immobilized vehicles, cases that distinguish the three stoppage categories and lawful exceptions to overtaking on the left.
+- **prioridad · 38.** Covered priority from the right, roundabouts, road entry, narrow sections, pedestrians, trams and emergency vehicles. Gap in competing rules in the same scene, passing order when entry is uncertain, and priority of a cycling group.
+- **personas-cargas · 27.** Covered seating, belt/restraint fit, pets, load securing and rear overhang. Gap in SRI exceptions, one versus two V-20 panels, nighttime marking and allowable divisible/indivisible overhang.
+- **conduccion-segura · 26.** Covered weather, anticipation, following gaps, reaction and vulnerable users. Gap in responding to aquaplaning or side wind, maintaining control on descents and selecting a safe response around obscured hazards.
+- **mecanica · 27.** Covered tyres, fluids, brake and steering symptoms, cooling, battery, escape and wipers. Gap in assessing tyre condition across several cues, distinguishing brake fade or hydraulic faults, and deciding when a warning requires stopping.
+- **accidentes · 27.** Covered PAS, 112, vests, basic assistance and immobilization. Gap in current connected V-16 use, the safe-place test for occupants leaving the vehicle, precise information for 112 and situational application of PAS.
+- **conduccion-preventiva · 27.** Covered looking ahead, headway, route planning, checks, gentle controls and efficient gears. Gap in recognizing hidden or developing hazards, managing space at a queue and planning for compounded weather and fatigue.
+- **puntos-sanciones · 25.** Covered initial/maximum balance, course and point-loss concepts, alcohol, phones and speed. Gap in distinct recovery paths, which conduct incurs a deduction and unambiguous administrative/criminal comparisons.
+- **movilidad-personal · 26.** Covered VMP definition, permissions, cycles, basic lights and mopeds. Gap in current certification and insurance, national minimum age and protective equipment, arm signals and urban/interurban cycle positions.
+- **medio-ambiente · 25.** Covered labels 0/ECO/C, basic ZBEs, fuel and emissions, idling, waste and noise. Gap in B/no-label distinctions, reading a location-specific restriction and choosing a practical emissions or noise response.
 
-### Intentionally kept (category B/C)
+## Pipeline and approval
 
-- Questions sharing terms like “velocidad”, “prioridad”, “casco”, “semáforo” across topics — different learning points.
-- Pre-existing batch-002 internal overlaps (e.g. señales variants) — deferred to human review pass.
-- Short question stems that trigger high word-overlap scores without being true duplicates.
+The README, source policy, source registry, historical generation scripts and runtime schema were reviewed using the repo’s TDD and architecture audit guidance. Earlier scripts repeated lists of approved batches, used historical count ranges as structural checks, and compared the combined seed largely by IDs. Existing generator templates write files directly under `data/dgt` and assign `draft`; they are historical reproducibility tools. Future work uses the private staging location in the [Claude brief](question-generation-brief.md).
 
-## Source distribution (566 usable)
-
-| sourceType | Count |
-| --- | ---: |
-| manual | 309 |
-| law | 225 |
-| own_generated | 32 |
-
-## Known risks
-
-1. All 566 generated questions remain **`draft`** — human review before publishing.
-2. Six batch-004 `puntos-sanciones` items still carry `needs-review` tag from Task 048.
-3. Residual similarity warnings (353 in dataset audit) should be triaged during editorial review, not auto-deleted.
-4. Question volume expansion should pause until usage data shows repeat rates in `/practice`, `/test`, `/mistakes`, `/temas`.
-
-## Next recommended task
-
-**Task 050 — Practice session summary**
-
-Do not generate batch-006 unless analytics show users hitting repeats too quickly after review/publish workflow begins.
-
----
-
-## Historical: Task 048 (batch 004)
-
-See prior metrics in git history. Task 048 added 180 questions (341 → 521 usable), closing most but not all topic gaps.
+The shared discovery rule reads numbered files directly under `data/dgt` in numeric order. The validator uses the runtime Zod schemas, adds global question ID checks, per-question answer ID uniqueness, exact answer-key matching and full comparison against combined seed sources. Game records are checked with their own schema. Rebuilding validates input before replacing the output. The release checklist and candidate source requirements are recorded in the [source registry](question-source-registry.md).

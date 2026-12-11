@@ -28,6 +28,7 @@ import { StudyAttempt } from "@/lib/analytics/studyAttempt";
 import { getWeakTopics } from "@/lib/practice/sessionSummary";
 import { recordAnswer } from "@/lib/progress/localProgress";
 import { recordPracticeDay } from "@/lib/progress/streak";
+import { answerLabelAt, formatAttemptAnswer } from "@/lib/questions/createExam";
 import type { Question } from "@/lib/questions/schema";
 import { getTopicLabel } from "@/lib/questions/topics";
 import { PRACTICE_BOTTOM_LINKS } from "@/lib/seo/internalLinks";
@@ -58,11 +59,6 @@ type PracticeClientProps = {
   /** When set, labels the session as topic practice. */
   topicLabel?: string;
 };
-
-function getAnswerText(question: Question, answerId: AnswerId): string {
-  const answer = question.answers.find((a) => a.id === answerId);
-  return answer ? `${answerId}. ${answer.text}` : answerId;
-}
 
 export function PracticeClient({
   questions,
@@ -304,7 +300,7 @@ export function PracticeClient({
   }
 
   const topicName = topicLabel ?? getTopicLabel(currentQuestion.topic);
-  const correctAnswerText = getAnswerText(
+  const correctAnswerText = formatAttemptAnswer(
     currentQuestion,
     currentQuestion.correctAnswerId,
   );
@@ -336,7 +332,7 @@ export function PracticeClient({
         </h1>
 
         <AnswerList>
-          {currentQuestion.answers.map((answer) => {
+          {currentQuestion.answers.map((answer, position) => {
             const isSelected = currentAnswer?.selectedAnswerId === answer.id;
             const isCorrectAnswer =
               answer.id === currentQuestion.correctAnswerId;
@@ -364,7 +360,7 @@ export function PracticeClient({
               <li key={answer.id}>
                 <AnswerOption
                   id={`practice-answer-${answer.id}`}
-                  label={answer.id}
+                  label={answerLabelAt(position)}
                   text={answer.text}
                   state={state}
                   disabled={hasAnswered}

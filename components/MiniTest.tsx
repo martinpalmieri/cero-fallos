@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { SeoTrackedLink } from "@/components/SeoTrackedLink";
 import { AnswerList, AnswerOption } from "@/components/quiz/AnswerOption";
 import { FeedbackPanel } from "@/components/quiz/FeedbackPanel";
@@ -13,6 +13,7 @@ import {
 import { StudyAttempt } from "@/lib/analytics/studyAttempt";
 import { recordAnswer } from "@/lib/progress/localProgress";
 import { recordPracticeDay } from "@/lib/progress/streak";
+import { answerLabelAt, formatAttemptAnswer, orderAttemptAnswers } from "@/lib/questions/createExam";
 import type { Question } from "@/lib/questions/schema";
 import { primaryButtonBaseClass } from "@/lib/ui/buttonClasses";
 import { cardClass } from "@/lib/ui/layout";
@@ -28,14 +29,27 @@ type MiniTestProps = {
 
 type AnswerId = "A" | "B" | "C";
 
+function subscribeNoop() {
+  return () => {};
+}
+
+function getServerSeed() {
+  return "";
+}
+
 export function MiniTest({
-  questions,
+  questions: sourceQuestions,
   pageType,
   slug,
   topic,
   topicPracticeHref,
   topicPracticeLabel,
 }: MiniTestProps) {
+  // Keep the prerendered quiz hydration-safe and give each browser visit a seed.
+  const [browserSeed] = useState(() => crypto.randomUUID());
+  const seed = useSyncExternalStore(subscribeNoop, () => browserSeed, getServerSeed);
+  const questions = useMemo(() => orderAttemptAnswers(sourceQuestions, seed), [sourceQuestions, seed]);
+
   const [index, setIndex] = useState(0);
   const [selected, setSelected] = useState<AnswerId | null>(null);
   const [correctCount, setCorrectCount] = useState(0);
@@ -196,9 +210,6 @@ export function MiniTest({
   }
 
   const answered = selected !== null;
-  const correctText =
-    question.answers.find((answer) => answer.id === question.correctAnswerId)
-      ?.text ?? question.correctAnswerId;
 
   return (
     <section
@@ -224,7 +235,7 @@ export function MiniTest({
       </p>
 
       <AnswerList>
-        {question.answers.map((answer) => {
+        {question.answers.map((answer, position) => {
           const isSelected = selected === answer.id;
           const isCorrectAnswer = answer.id === question.correctAnswerId;
           let state: "default" | "correct" | "wrong" | "correct_reveal" | "dimmed" =
@@ -248,7 +259,7 @@ export function MiniTest({
             <li key={answer.id}>
               <AnswerOption
                 id={`mini-${question.id}-${answer.id}`}
-                label={answer.id}
+                label={answerLabelAt(position)}
                 text={answer.text}
                 state={state}
                 disabled={answered}
@@ -264,7 +275,7 @@ export function MiniTest({
         <>
           <FeedbackPanel
             isCorrect={selected === question.correctAnswerId}
-            correctAnswerText={`${question.correctAnswerId}. ${correctText}`}
+            correctAnswerText={formatAttemptAnswer(question, question.correctAnswerId)}
             explanation={question.explanation}
             trust={
               <QuestionTrustPanel

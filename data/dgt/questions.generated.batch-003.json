@@ -5,23 +5,23 @@
     "status": "draft",
     "topic": "senales",
     "subtopic": "semaforo-amarillo",
-    "question": "En un semáforo, la luz amarilla fija indica que...",
+    "question": "El semáforo pasa a amarillo fijo cuando está tan cerca de la línea que frenar podría provocar un choque. ¿Qué debe hacer?",
     "answers": [
       {
         "id": "A",
-        "text": "debe acelerar para pasar antes de que cambie a rojo."
+        "text": "Debe frenar bruscamente en cualquier circunstancia."
       },
       {
         "id": "B",
-        "text": "el semáforo va a cambiar a rojo y, si puede detenerse con seguridad, debe hacerlo."
+        "text": "Puede continuar con precaución si no puede detenerse con seguridad."
       },
       {
         "id": "C",
-        "text": "tiene prioridad sobre los peatones que crucen."
+        "text": "Debe acelerar para cruzar antes de que cambie a rojo."
       }
     ],
     "correctAnswerId": "B",
-    "explanation": "El amarillo fijo anuncia el cambio inminente a rojo. Si aún puede detenerse sin riesgo ni frenazo brusco, debe hacerlo; solo continúa si ya está tan cerca que parar sería peligroso.",
+    "explanation": "El amarillo fijo obliga a detenerse salvo que, por cercanía, no pueda hacerlo con seguridad suficiente. La excepción no justifica acelerar.",
     "difficulty": "medium",
     "tags": [
       "semaforo",
@@ -31,34 +31,36 @@
     "sourceType": "law",
     "source": {
       "title": "Reglamento General de Circulación",
-      "note": "Pregunta redactada con texto propio a partir de la normativa."
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+      "article": "Anexo I, apartado 4.2",
+      "note": "Verificado el 2026-12-11."
     },
     "createdAt": "2026-05-22T00:00:00.000Z",
-    "updatedAt": "2026-05-22T00:00:00.000Z"
+    "updatedAt": "2026-12-11T00:00:00.000Z"
   },
   {
     "id": "own-batch-003-senales-002",
     "license": "B",
     "status": "draft",
     "topic": "senales",
-    "subtopic": "semaforo-amarillo",
-    "question": "Un semáforo con luz amarilla intermitente significa que...",
+    "subtopic": "amarillo-intermitente-stop",
+    "question": "Hay un semáforo amarillo intermitente y una señal STOP en ese acceso. ¿Debe detenerse?",
     "answers": [
       {
         "id": "A",
-        "text": "debe detenerse obligatoriamente antes de la línea de detención."
+        "text": "Solo si se aproxima otro vehículo, porque el STOP pasa a ser un ceda el paso."
       },
       {
         "id": "B",
-        "text": "debe extremar la precaución y ceder el paso si fuera necesario, como en una intersección sin señalizar."
+        "text": "Sí, debe cumplir el STOP aunque el semáforo esté en amarillo intermitente."
       },
       {
         "id": "C",
-        "text": "tiene prioridad absoluta frente a cualquier otro usuario."
+        "text": "No, porque cualquier luz del semáforo deja sin efecto el STOP."
       }
     ],
     "correctAnswerId": "B",
-    "explanation": "El amarillo intermitente no obliga a detenerse siempre: advierte de peligro o intersección conflictiva y exige circular con prudencia y ceder el paso cuando corresponda, no confundirlo con el amarillo fijo previo al rojo.",
+    "explanation": "La luz amarilla intermitente exige precaución y no exime de obedecer otras señales que obliguen a detenerse.",
     "difficulty": "hard",
     "tags": [
       "semaforo",
@@ -68,10 +70,12 @@
     "sourceType": "law",
     "source": {
       "title": "Reglamento General de Circulación",
-      "note": "Pregunta redactada con texto propio a partir de la normativa."
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+      "article": "Anexo I, apartado 4.2, y art. 133",
+      "note": "Verificado el 2026-12-11."
     },
     "createdAt": "2026-05-22T00:00:00.000Z",
-    "updatedAt": "2026-05-22T00:00:00.000Z"
+    "updatedAt": "2026-12-11T00:00:00.000Z"
   },
   {
     "id": "own-batch-003-senales-003",
@@ -79,23 +83,23 @@
     "status": "draft",
     "topic": "senales",
     "subtopic": "linea-continua",
-    "question": "Una línea longitudinal continua blanca entre carriles del mismo sentido...",
+    "question": "Una línea continua delimita dos carriles del mismo sentido. Como norma general, ¿puede pisarla para cambiar de carril?",
     "answers": [
       {
         "id": "A",
-        "text": "permite cambiar de carril si no viene nadie."
+        "text": "Sí, si lo anuncia con suficiente antelación con el intermitente."
       },
       {
         "id": "B",
-        "text": "prohíbe traspasarla para adelantar o cambiar de carril, salvo excepciones como adelantar ciclistas."
+        "text": "No, si no concurre una excepción prevista por el Reglamento."
       },
       {
         "id": "C",
-        "text": "solo indica que la calzada está mojada."
+        "text": "Sí, si el carril contiguo está libre en el momento del cambio."
       }
     ],
     "correctAnswerId": "B",
-    "explanation": "La línea continua separa sentidos o carriles y no puede traspasarse para adelantar o cambiar de carril. Confundirla con una discontinua es un error habitual en el examen.",
+    "explanation": "La línea continua no debe pisarse ni cruzarse como norma general. Las excepciones reglamentarias exigen un supuesto concreto y una maniobra segura.",
     "difficulty": "hard",
     "tags": [
       "marcas",
@@ -105,10 +109,12 @@
     "sourceType": "law",
     "source": {
       "title": "Reglamento General de Circulación",
-      "note": "Pregunta redactada con texto propio a partir de la normativa."
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+      "article": "Arts. 85.4, 88 y anexo I, marca longitudinal continua",
+      "note": "Verificado el 2026-12-11."
     },
     "createdAt": "2026-05-22T00:00:00.000Z",
-    "updatedAt": "2026-05-22T00:00:00.000Z"
+    "updatedAt": "2026-12-11T00:00:00.000Z"
   },
   {
     "id": "own-batch-003-senales-004",
@@ -444,36 +450,38 @@
     "status": "draft",
     "topic": "senales",
     "subtopic": "paso-nivel",
-    "question": "La señal de CRUZ DE SAN ANDRÉS o la baliza de paso a nivel advierten de...",
+    "question": "¿Qué advierte una cruz de San Andrés, señal P-11, situada junto a las vías?",
     "answers": [
       {
         "id": "A",
-        "text": "un cruce ferroviario con o sin barreras."
+        "text": "La proximidad inmediata de un paso a nivel sin barreras."
       },
       {
         "id": "B",
-        "text": "una zona escolar exclusivamente."
+        "text": "La aproximación a un paso a nivel con barreras operativas."
       },
       {
         "id": "C",
-        "text": "un estrechamiento de calzada."
+        "text": "La entrada en una zona reservada únicamente para tranvías."
       }
     ],
     "correctAnswerId": "A",
-    "explanation": "Estas señales marcan la proximidad de un cruce con vía férrea. Debe reducir la velocidad y estar preparado para detenerse si procede.",
+    "explanation": "La P-11 identifica la cercanía inmediata de un paso a nivel sin barreras. Las señales previas de peligro ayudan a distinguir pasos con y sin barreras.",
     "difficulty": "medium",
     "tags": [
       "paso-nivel",
       "senal-peligro",
       "senales"
     ],
-    "sourceType": "manual",
+    "sourceType": "law",
     "source": {
-      "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
-      "note": "Usado como fuente pedagógica. Pregunta redactada de forma propia."
+      "title": "Real Decreto 465/2025 y catálogo oficial de señales",
+      "url": "https://www.boe.es/eli/es/rd/2025/06/10/465",
+      "article": "RGC anexo I, señales P-7, P-8 y P-11",
+      "note": "Verificado el 2026-12-11."
     },
     "createdAt": "2026-05-22T00:00:00.000Z",
-    "updatedAt": "2026-05-22T00:00:00.000Z"
+    "updatedAt": "2026-12-11T00:00:00.000Z"
   },
   {
     "id": "own-batch-003-senales-014",
@@ -518,35 +526,37 @@
     "status": "draft",
     "topic": "senales",
     "subtopic": "fin-prohibicion",
-    "question": "Una señal circular con franjas negras diagonales sobre fondo blanco y borde rojo indica...",
+    "question": "¿Qué indica la señal R-500, circular, blanca y con franjas diagonales negras?",
     "answers": [
       {
         "id": "A",
-        "text": "peligro por obras."
+        "text": "Únicamente el fin de la prohibición de adelantar."
       },
       {
         "id": "B",
-        "text": "fin de la prohibición señalizada anteriormente."
+        "text": "El fin de las prohibiciones señalizadas aplicables."
       },
       {
         "id": "C",
-        "text": "obligación de girar."
+        "text": "El final de un carril reservado a determinados vehículos."
       }
     ],
     "correctAnswerId": "B",
-    "explanation": "Es la señal de fin de prohibición: levanta la restricción que había una señal previa, por ejemplo fin de prohibido adelantar.",
+    "explanation": "La R-500 señala el fin general de prohibiciones. Para el fin específico de la prohibición de adelantar se utiliza la R-502.",
     "difficulty": "medium",
     "tags": [
       "fin-prohibicion",
       "senales"
     ],
-    "sourceType": "manual",
+    "sourceType": "law",
     "source": {
-      "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
-      "note": "Usado como fuente pedagógica. Pregunta redactada de forma propia."
+      "title": "Real Decreto 465/2025 y catálogo oficial de señales",
+      "url": "https://www.boe.es/eli/es/rd/2025/06/10/465",
+      "article": "RGC anexo I, señales R-500 y R-502",
+      "note": "Verificado el 2026-12-11."
     },
     "createdAt": "2026-05-22T00:00:00.000Z",
-    "updatedAt": "2026-05-22T00:00:00.000Z"
+    "updatedAt": "2026-12-11T00:00:00.000Z"
   },
   {
     "id": "own-batch-003-senales-016",
@@ -554,23 +564,23 @@
     "status": "draft",
     "topic": "senales",
     "subtopic": "carril",
-    "question": "Flechas reversibles pintadas en el pavimento sobre fondo rojo indican que...",
+    "question": "Sobre un carril reversible se enciende un aspa roja. ¿Qué indica?",
     "answers": [
       {
         "id": "A",
-        "text": "el carril es reversible y solo puede usarse cuando las señales lo permitan."
+        "text": "Que no debe entrar en ese carril y debe abandonarlo de forma segura si lo ocupa."
       },
       {
         "id": "B",
-        "text": "el carril es siempre de sentido contrario al habitual."
+        "text": "Que puede usar el carril hasta que llegue un vehículo en sentido contrario."
       },
       {
         "id": "C",
-        "text": "puede circular por él a cualquier hora."
+        "text": "Que solo se prohíbe cambiar a otro carril desde el carril reversible."
       }
     ],
     "correctAnswerId": "A",
-    "explanation": "El carril reversible cambia de sentido según señalización luminosa o paneles. Usarlo cuando está cerrado para su sentido supone circular en contra y es muy peligroso.",
+    "explanation": "El aspa roja prohíbe ocupar el carril al que se refiere. Si ya está en él debe abandonarlo en condiciones de seguridad.",
     "difficulty": "hard",
     "tags": [
       "carril-reversible",
@@ -579,11 +589,13 @@
     ],
     "sourceType": "law",
     "source": {
-      "title": "Reglamento General de Circulación",
-      "note": "Pregunta redactada con texto propio a partir de la normativa."
+      "title": "Real Decreto 465/2025 y catálogo oficial de señales",
+      "url": "https://www.boe.es/eli/es/rd/2025/06/10/465",
+      "article": "RGC anexo I, apartado 4.3",
+      "note": "Verificado el 2026-12-11."
     },
     "createdAt": "2026-05-22T00:00:00.000Z",
-    "updatedAt": "2026-05-22T00:00:00.000Z"
+    "updatedAt": "2026-12-11T00:00:00.000Z"
   },
   {
     "id": "own-batch-003-senales-017",
@@ -591,23 +603,23 @@
     "status": "draft",
     "topic": "senales",
     "subtopic": "carril-vao",
-    "question": "Un carril VAO está destinado, como norma general, a vehículos con...",
+    "question": "¿Dónde debe comprobarse la ocupación mínima para usar un carril VAO?",
     "answers": [
       {
         "id": "A",
-        "text": "más de dos ocupantes u otros vehículos autorizados según la señalización."
+        "text": "En la señalización o regulación aplicable a ese carril."
       },
       {
         "id": "B",
-        "text": "cualquier turismo aunque vaya solo el conductor."
+        "text": "En el permiso de circulación del vehículo, con independencia del carril."
       },
       {
         "id": "C",
-        "text": "solo vehículos eléctricos sin más condiciones."
+        "text": "En un mínimo general de tres ocupantes para todos los carriles VAO."
       }
     ],
     "correctAnswerId": "A",
-    "explanation": "El carril VAO busca compartir vehículo: su uso depende de la señal, pero lo habitual es ocupación múltiple o vehículos autorizados. Circular solo cuando exige compañeros es infracción.",
+    "explanation": "La autoridad competente fija las condiciones de uso del carril VAO. La ocupación mínima y las excepciones pueden variar.",
     "difficulty": "hard",
     "tags": [
       "carril-vao",
@@ -615,11 +627,13 @@
     ],
     "sourceType": "law",
     "source": {
-      "title": "Ley sobre Tráfico, Circulación de Vehículos a Motor y Seguridad Vial",
-      "note": "Pregunta redactada con texto propio a partir de la normativa."
+      "title": "Reglamento General de Circulación",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+      "article": "Art. 35.2",
+      "note": "Verificado el 2026-12-11."
     },
     "createdAt": "2026-05-22T00:00:00.000Z",
-    "updatedAt": "2026-05-22T00:00:00.000Z"
+    "updatedAt": "2026-12-11T00:00:00.000Z"
   },
   {
     "id": "own-batch-003-senales-018",
@@ -627,23 +641,23 @@
     "status": "draft",
     "topic": "senales",
     "subtopic": "carril-adicional",
-    "question": "Un carril adicional circunstancial delimitado por marcas en zigzag...",
+    "question": "¿Cómo se delimita un carril adicional circunstancial utilizando los arcenes?",
     "answers": [
       {
         "id": "A",
-        "text": "es permanente en autopista."
+        "text": "Con una línea central en zigzag de carácter permanente."
       },
       {
         "id": "B",
-        "text": "solo puede usarse cuando la señalización lo habilita y desaparece cuando deja de estar operativo."
+        "text": "Con elementos provisionales de señalización y balizamiento."
       },
       {
         "id": "C",
-        "text": "sirve para aparcar en emergencia."
+        "text": "Con marcas blancas reservadas a estacionamiento en cordón."
       }
     ],
     "correctAnswerId": "B",
-    "explanation": "El carril adicional se abre y cierra según necesidad de capacidad. Cuando deja de estar activo, debe abandonarse conforme a las señales, no tratarlo como carril normal siempre.",
+    "explanation": "La habilitación es temporal y recurre a elementos de balizamiento para ordenar la circulación. Deben respetarse sus indicaciones mientras el carril esté habilitado.",
     "difficulty": "hard",
     "tags": [
       "carril-adicional",
@@ -652,10 +666,12 @@
     "sourceType": "law",
     "source": {
       "title": "Reglamento General de Circulación",
-      "note": "Pregunta redactada con texto propio a partir de la normativa."
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+      "article": "Art. 42",
+      "note": "Verificado el 2026-12-11."
     },
     "createdAt": "2026-05-22T00:00:00.000Z",
-    "updatedAt": "2026-05-22T00:00:00.000Z"
+    "updatedAt": "2026-12-11T00:00:00.000Z"
   },
   {
     "id": "own-batch-003-senales-019",
@@ -808,24 +824,24 @@
     "license": "B",
     "status": "draft",
     "topic": "senales",
-    "subtopic": "velocidad-maxima",
-    "question": "Una señal circular con borde rojo y número negro sobre fondo blanco indica...",
+    "subtopic": "distinguir-velocidad-minima",
+    "question": "Ve una señal con número blanco 60 sobre fondo circular azul. ¿Qué significa ese número?",
     "answers": [
       {
         "id": "A",
-        "text": "velocidad mínima obligatoria."
+        "text": "Velocidad máxima permitida de 60 km/h."
       },
       {
         "id": "B",
-        "text": "velocidad máxima permitida en ese tramo."
+        "text": "Velocidad mínima obligatoria de 60 km/h, salvo causa justificada."
       },
       {
         "id": "C",
-        "text": "velocidad recomendada sin carácter obligatorio."
+        "text": "Velocidad recomendada de 60 km/h."
       }
     ],
     "correctAnswerId": "B",
-    "explanation": "Es la señal de limitación de velocidad máxima: no puede superar ese valor en el tramo señalizado, aunque las condiciones parezcan permitir más.",
+    "explanation": "El círculo azul con número blanco fija una velocidad mínima. Un círculo de borde rojo con número negro corresponde a un límite máximo.",
     "difficulty": "easy",
     "tags": [
       "limite-velocidad",
@@ -833,35 +849,37 @@
     ],
     "sourceType": "law",
     "source": {
-      "title": "Reglamento General de Circulación",
-      "note": "Pregunta redactada con texto propio a partir de la normativa."
+      "title": "Real Decreto 465/2025 y catálogo oficial de señales",
+      "url": "https://www.boe.es/eli/es/rd/2025/06/10/465",
+      "article": "RGC anexo I, señales R-301 y R-411",
+      "note": "Verificado el 2026-12-11."
     },
     "createdAt": "2026-05-22T00:00:00.000Z",
-    "updatedAt": "2026-05-22T00:00:00.000Z"
+    "updatedAt": "2026-12-11T00:00:00.000Z"
   },
   {
     "id": "own-batch-003-senales-024",
     "license": "B",
     "status": "draft",
     "topic": "senales",
-    "subtopic": "velocidad-minima",
-    "question": "Una señal circular azul con número blanco indica...",
+    "subtopic": "fin-velocidad-minima",
+    "question": "Una señal de fin de velocidad mínima aparece tras un tramo con mínimo señalizado. ¿Qué deja sin efecto?",
     "answers": [
       {
         "id": "A",
-        "text": "velocidad mínima obligatoria en ese tramo."
+        "text": "La obligación del mínimo indicado para ese tramo."
       },
       {
         "id": "B",
-        "text": "velocidad máxima permitida."
+        "text": "Todos los límites máximos de velocidad del itinerario."
       },
       {
         "id": "C",
-        "text": "distancia hasta la próxima salida."
+        "text": "La obligación de mantener una distancia de seguridad."
       }
     ],
     "correctAnswerId": "A",
-    "explanation": "La señal azul circular con número impone velocidad mínima: circular muy por debajo sin causa justificada puede obstaculizar el tráfico e incumplir la norma.",
+    "explanation": "La señal R-506 finaliza la limitación mínima específica. Siguen aplicándose las normas de velocidad y distancia de la vía.",
     "difficulty": "medium",
     "tags": [
       "velocidad-minima",
@@ -869,11 +887,13 @@
     ],
     "sourceType": "law",
     "source": {
-      "title": "Reglamento General de Circulación",
-      "note": "Pregunta redactada con texto propio a partir de la normativa."
+      "title": "Real Decreto 465/2025 y catálogo oficial de señales",
+      "url": "https://www.boe.es/eli/es/rd/2025/06/10/465",
+      "article": "RGC anexo I, señales R-411 y R-506",
+      "note": "Verificado el 2026-12-11."
     },
     "createdAt": "2026-05-22T00:00:00.000Z",
-    "updatedAt": "2026-05-22T00:00:00.000Z"
+    "updatedAt": "2026-12-11T00:00:00.000Z"
   },
   {
     "id": "own-batch-003-senales-025",
@@ -917,24 +937,24 @@
     "license": "B",
     "status": "draft",
     "topic": "prioridad",
-    "subtopic": "glorieta",
-    "question": "Al entrar en una glorieta, como norma general debe...",
+    "subtopic": "glorieta-salida-carril-ocupado",
+    "question": "Va por el carril interior de una glorieta. Para tomar la salida debe pasar al exterior, pero está ocupado. ¿Qué debe hacer?",
     "answers": [
       {
         "id": "A",
-        "text": "tener prioridad sobre quien ya circula dentro."
+        "text": "Salir directamente desde el interior si ya ha puesto el intermitente."
       },
       {
         "id": "B",
-        "text": "ceder el paso a los vehículos que ya circulan por la glorieta."
+        "text": "Continuar por la glorieta hasta poder colocarse en el carril exterior con seguridad."
       },
       {
         "id": "C",
-        "text": "detenerse siempre en el centro aunque esté vacía."
+        "text": "Detenerse en el carril interior hasta que alguien le deje cruzar."
       }
     ],
     "correctAnswerId": "B",
-    "explanation": "En la glorieta tienen prioridad quienes ya circulan por ella. Al entrar debe cederles el paso, salvo señalización específica que indique lo contrario.",
+    "explanation": "La salida no da prioridad para cambiar de carril. Debe respetar a quien ya circula por el carril al que quiere desplazarse.",
     "difficulty": "medium",
     "tags": [
       "glorieta",
@@ -944,10 +964,12 @@
     "sourceType": "law",
     "source": {
       "title": "Reglamento General de Circulación",
-      "note": "Pregunta redactada con texto propio a partir de la normativa."
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+      "article": "Arts. 74 y 75",
+      "note": "Verificado el 2026-12-11."
     },
     "createdAt": "2026-05-22T00:00:00.000Z",
-    "updatedAt": "2026-05-22T00:00:00.000Z"
+    "updatedAt": "2026-12-11T00:00:00.000Z"
   },
   {
     "id": "own-batch-003-prioridad-002",
@@ -991,24 +1013,24 @@
     "license": "B",
     "status": "draft",
     "topic": "prioridad",
-    "subtopic": "interseccion",
-    "question": "En una intersección sin señalizar, si dos vehículos se aproximan por sendas perpendiculares...",
+    "subtopic": "ceder-paso-anticipacion",
+    "question": "Ve a su derecha un vehículo en un cruce sin señalizar. ¿Cómo debe mostrarle que le cede el paso?",
     "answers": [
       {
         "id": "A",
-        "text": "tiene prioridad quien circule por la derecha del otro."
+        "text": "Reduciendo con suficiente antelación y deteniéndose si hace falta."
       },
       {
         "id": "B",
-        "text": "siempre tiene prioridad el que llegue primero."
+        "text": "Entrando en el cruce primero para indicar que ya lo ha visto."
       },
       {
         "id": "C",
-        "text": "tiene prioridad el vehículo más grande."
+        "text": "Haciendo una señal con las luces sin modificar la velocidad."
       }
     ],
     "correctAnswerId": "A",
-    "explanation": "La regla general es ceder el paso a quien venga por la derecha. No confundir con glorietas ni con vías principales señalizadas.",
+    "explanation": "Quien cede el paso debe mostrar su intención con antelación, especialmente reduciendo la velocidad de forma progresiva.",
     "difficulty": "hard",
     "tags": [
       "interseccion",
@@ -1018,10 +1040,12 @@
     "sourceType": "law",
     "source": {
       "title": "Reglamento General de Circulación",
-      "note": "Pregunta redactada con texto propio a partir de la normativa."
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+      "article": "Arts. 57–58",
+      "note": "Verificado el 2026-12-11."
     },
     "createdAt": "2026-05-22T00:00:00.000Z",
-    "updatedAt": "2026-05-22T00:00:00.000Z"
+    "updatedAt": "2026-12-11T00:00:00.000Z"
   },
   {
     "id": "own-batch-003-prioridad-004",
@@ -1398,23 +1422,23 @@
     "status": "draft",
     "topic": "prioridad",
     "subtopic": "emergencia",
-    "question": "Un vehículo detenido en el arcén por emergencia...",
+    "question": "Un vehículo averiado ocupa parte de su carril en una carretera de 90 km/h. Si puede rebasarlo con seguridad, ¿qué debe hacer?",
     "answers": [
       {
         "id": "A",
-        "text": "puede adelantarse siempre a máxima velocidad."
+        "text": "Mantener el límite de 90 km/h si deja 1,5 m de separación."
       },
       {
         "id": "B",
-        "text": "debe rebasarlo con precaución, reduciendo velocidad y separándose si es posible."
+        "text": "Dejar al menos 1,5 m de separación lateral y circular como máximo a 70 km/h."
       },
       {
         "id": "C",
-        "text": "obliga a detenerse a todos los conductores."
+        "text": "Circular a 70 km/h como máximo, aunque pase a menos de un metro."
       }
     ],
     "correctAnswerId": "B",
-    "explanation": "Debe proteger a quien está parado en el arcén, especialmente si hay personas fuera del vehículo. La norma de separación lateral refuerza este caso.",
+    "explanation": "Cuando la avería ocupa la calzada del propio sentido hay que respetar ambos márgenes. Si el tráfico contrario no permite rebasar sin peligro, espere.",
     "difficulty": "medium",
     "tags": [
       "averia",
@@ -1423,11 +1447,13 @@
     ],
     "sourceType": "law",
     "source": {
-      "title": "Reglamento General de Circulación",
-      "note": "Pregunta redactada con texto propio a partir de la normativa."
+      "title": "Real Decreto 518/2026",
+      "url": "https://www.boe.es/eli/es/rd/2026/06/24/518",
+      "article": "RGC art. 88",
+      "note": "Verificado el 2026-12-11."
     },
     "createdAt": "2026-05-22T00:00:00.000Z",
-    "updatedAt": "2026-05-22T00:00:00.000Z"
+    "updatedAt": "2026-12-11T00:00:00.000Z"
   },
   {
     "id": "own-batch-003-prioridad-015",
@@ -1651,24 +1677,24 @@
     "license": "B",
     "status": "draft",
     "topic": "velocidad-distancias",
-    "subtopic": "limite-urbano",
-    "question": "En vía urbana, la velocidad genérica máxima para un turismo, salvo señal que indique otra cosa, es de...",
+    "subtopic": "limite-urbano-carril-reservado",
+    "question": "Una calle tiene un carril general y otro reservado solo al autobús en cada sentido. Sin señal específica y con aceras a distinto nivel, ¿qué límite genérico tiene un turismo?",
     "answers": [
       {
         "id": "A",
-        "text": "30 km/h."
-      },
-      {
-        "id": "B",
         "text": "50 km/h."
       },
       {
+        "id": "B",
+        "text": "30 km/h."
+      },
+      {
         "id": "C",
-        "text": "90 km/h."
+        "text": "20 km/h."
       }
     ],
     "correctAnswerId": "B",
-    "explanation": "En calles urbanas sin señal específica el límite genérico es 50 km/h. Confundirlo con 30 (zonas especiales) o con interurbano es habitual en el test.",
+    "explanation": "Para el límite genérico no cuentan los carriles reservados al transporte público. Con un carril general por sentido y sin plataforma única, el límite es de 30 km/h.",
     "difficulty": "easy",
     "tags": [
       "velocidad",
@@ -1678,10 +1704,12 @@
     "sourceType": "law",
     "source": {
       "title": "Reglamento General de Circulación",
-      "note": "Pregunta redactada con texto propio a partir de la normativa."
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+      "article": "Art. 50.1",
+      "note": "Verificado el 2026-12-11."
     },
     "createdAt": "2026-05-22T00:00:00.000Z",
-    "updatedAt": "2026-05-22T00:00:00.000Z"
+    "updatedAt": "2026-12-11T00:00:00.000Z"
   },
   {
     "id": "own-batch-003-velocidad-distancias-002",
@@ -1947,74 +1975,78 @@
     "license": "B",
     "status": "draft",
     "topic": "velocidad-distancias",
-    "subtopic": "distancia-seguridad",
-    "question": "Con lluvia intensa en autopista, además de reducir velocidad, debe...",
+    "subtopic": "lluvia-vehiculo-detras",
+    "question": "Con lluvia intensa, el vehículo que le sigue circula demasiado cerca. ¿Qué puede hacer para poder frenar más progresivamente?",
     "answers": [
       {
         "id": "A",
-        "text": "acortar la distancia para que otros no se cuelen."
+        "text": "Reducir el hueco delante para que el vehículo de detrás copie su velocidad."
       },
       {
         "id": "B",
-        "text": "aumentar la distancia de seguridad respecto al vehículo precedente."
+        "text": "Ampliar la distancia con el vehículo que va delante y suavizar las maniobras."
       },
       {
         "id": "C",
-        "text": "circular por el arcén."
+        "text": "Dar un frenazo breve para obligar al vehículo de detrás a separarse."
       }
     ],
     "correctAnswerId": "B",
-    "explanation": "La adherencia y la visibilidad empeoran: más distancia y menos velocidad. Pegarse al de delante en lluvia multiplica el riesgo de alcance.",
+    "explanation": "Más espacio por delante permite frenar antes y con suavidad, lo que da más margen al vehículo que circula detrás.",
     "difficulty": "hard",
     "tags": [
       "distancia",
       "lluvia",
       "velocidad-distancias"
     ],
-    "sourceType": "law",
+    "sourceType": "dgt_public",
     "source": {
-      "title": "Reglamento General de Circulación",
-      "note": "Pregunta redactada con texto propio a partir de la normativa."
+      "title": "DGT · Conducción preventiva",
+      "url": "https://www.dgt.es/muevete-con-seguridad/conviertete-en-un-buen-conductor/consejos-generales/conduccion-preventiva/index.html",
+      "article": "RGC arts. 45 y 54",
+      "note": "Verificado el 2026-12-11."
     },
     "createdAt": "2026-05-22T00:00:00.000Z",
-    "updatedAt": "2026-05-22T00:00:00.000Z"
+    "updatedAt": "2026-12-11T00:00:00.000Z"
   },
   {
     "id": "own-batch-003-velocidad-distancias-010",
     "license": "B",
     "status": "draft",
     "topic": "velocidad-distancias",
-    "subtopic": "tiempo-distancia",
-    "question": "Como referencia práctica en buenas condiciones, se recomienda mantener al menos...",
+    "subtopic": "distancia-tunel",
+    "question": "¿Qué separación mínima debe mantener un turismo en un túnel si no pretende adelantar?",
     "answers": [
       {
         "id": "A",
-        "text": "medio segundo de separación a cualquier velocidad."
+        "text": "50 metros o un intervalo de dos segundos."
       },
       {
         "id": "B",
-        "text": "tres segundos de separación con el vehículo precedente."
+        "text": "100 metros o un intervalo de cuatro segundos."
       },
       {
         "id": "C",
-        "text": "cincuenta metros en ciudad sin importar la velocidad."
+        "text": "La misma distancia que fuera del túnel, aunque sea inferior a 100 metros y cuatro segundos."
       }
     ],
     "correctAnswerId": "B",
-    "explanation": "La regla de los tres segundos ayuda a adaptar la distancia a la velocidad. A mayor velocidad, más metros se recorren en ese tiempo.",
+    "explanation": "El Reglamento fija ese mínimo específico para turismos en túneles. No se aplica aquí el criterio orientativo de dos segundos usado en otras condiciones.",
     "difficulty": "medium",
     "tags": [
       "tiempo",
       "seguridad",
       "velocidad-distancias"
     ],
-    "sourceType": "manual",
+    "sourceType": "law",
     "source": {
-      "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
-      "note": "Usado como fuente pedagógica. Pregunta redactada de forma propia."
+      "title": "Reglamento General de Circulación",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+      "article": "Art. 95.6",
+      "note": "Verificado el 2026-12-11."
     },
     "createdAt": "2026-05-22T00:00:00.000Z",
-    "updatedAt": "2026-05-22T00:00:00.000Z"
+    "updatedAt": "2026-12-11T00:00:00.000Z"
   },
   {
     "id": "own-batch-003-velocidad-distancias-011",
@@ -2318,23 +2350,23 @@
     "status": "draft",
     "topic": "maniobras",
     "subtopic": "parar-estacionar",
-    "question": "Parar el vehículo es...",
+    "question": "Se detiene ante un semáforo rojo durante un minuto sin abandonar el vehículo. ¿Qué clase de inmovilización es?",
     "answers": [
       {
         "id": "A",
-        "text": "dejarlo inmovilizado por tiempo superior a dos minutos."
+        "text": "Parada, porque dura menos de dos minutos."
       },
       {
         "id": "B",
-        "text": "inmovilizarlo por necesidades de la circulación o por menos de dos minutos sin abandonar el puesto de conducción."
+        "text": "Detención, porque viene impuesta por la circulación."
       },
       {
         "id": "C",
-        "text": "lo mismo que estacionar siempre."
+        "text": "Estacionamiento, porque el vehículo queda inmovilizado ante la señal."
       }
     ],
     "correctAnswerId": "B",
-    "explanation": "Parar es breve y ligada a la circulación; estacionar implica permanencia mayor o abandonar el vehículo. Confundir ambos es trampa clásica del examen.",
+    "explanation": "La causa distingue la detención. La parada es una inmovilización voluntaria inferior a dos minutos sin que el conductor abandone el vehículo.",
     "difficulty": "hard",
     "tags": [
       "parada",
@@ -2343,11 +2375,13 @@
     ],
     "sourceType": "law",
     "source": {
-      "title": "Reglamento General de Circulación",
-      "note": "Pregunta redactada con texto propio a partir de la normativa."
+      "title": "Ley sobre Tráfico, Circulación de Vehículos a Motor y Seguridad Vial",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722",
+      "article": "Anexo I, definiciones de detención y parada",
+      "note": "Verificado el 2026-12-11."
     },
     "createdAt": "2026-05-22T00:00:00.000Z",
-    "updatedAt": "2026-05-22T00:00:00.000Z"
+    "updatedAt": "2026-12-11T00:00:00.000Z"
   },
   {
     "id": "own-batch-003-maniobras-002",
@@ -2355,23 +2389,23 @@
     "status": "draft",
     "topic": "maniobras",
     "subtopic": "parar-estacionar",
-    "question": "Estacionar un vehículo es...",
+    "question": "Deja voluntariamente el turismo junto al bordillo y entra en una tienda durante un minuto. ¿Cómo se clasifica la inmovilización?",
     "answers": [
       {
         "id": "A",
-        "text": "detenerlo menos de un minuto para consultar el móvil."
+        "text": "Parada, porque dura menos de dos minutos."
       },
       {
         "id": "B",
-        "text": "dejarlo inmovilizado sin estar sujeto a las exigencias de la circulación, o por más de dos minutos."
+        "text": "Estacionamiento, porque el conductor abandona el vehículo."
       },
       {
         "id": "C",
-        "text": "detenerse ante un semáforo en rojo."
+        "text": "Detención, porque la visita es breve."
       }
     ],
     "correctAnswerId": "B",
-    "explanation": "Estacionar supone permanencia o abandono del puesto. Detenerse en semáforo es parada por circulación, no estacionamiento.",
+    "explanation": "Para que sea parada deben cumplirse a la vez la duración inferior a dos minutos y la permanencia del conductor en el vehículo.",
     "difficulty": "hard",
     "tags": [
       "estacionamiento",
@@ -2379,35 +2413,37 @@
     ],
     "sourceType": "law",
     "source": {
-      "title": "Reglamento General de Circulación",
-      "note": "Pregunta redactada con texto propio a partir de la normativa."
+      "title": "Ley sobre Tráfico, Circulación de Vehículos a Motor y Seguridad Vial",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722",
+      "article": "Anexo I, definiciones de parada y estacionamiento",
+      "note": "Verificado el 2026-12-11."
     },
     "createdAt": "2026-05-22T00:00:00.000Z",
-    "updatedAt": "2026-05-22T00:00:00.000Z"
+    "updatedAt": "2026-12-11T00:00:00.000Z"
   },
   {
     "id": "own-batch-003-maniobras-003",
     "license": "B",
     "status": "draft",
     "topic": "maniobras",
-    "subtopic": "adelantamiento",
-    "question": "Al adelantar a un ciclista en una vía de un carril por sentido, debe dejar una separación lateral de al menos...",
+    "subtopic": "adelantamiento-ciclista-cambio-carril",
+    "question": "En una calzada con dos carriles para su sentido, ¿cómo debe adelantar a un ciclista que va por el carril derecho?",
     "answers": [
       {
         "id": "A",
-        "text": "0,5 metros."
+        "text": "Ocupar solo parte del carril contiguo si estima suficiente el margen."
       },
       {
         "id": "B",
-        "text": "1,5 metros (o más si la norma local exige mayor margen)."
+        "text": "Cambiar por completo al carril contiguo para rebasarlo con seguridad."
       },
       {
         "id": "C",
-        "text": "puede rozar el ciclo si no hay tráfico."
+        "text": "Permanecer en el carril derecho si el ciclista no cambia de trayectoria."
       }
     ],
     "correctAnswerId": "B",
-    "explanation": "La norma exige margen lateral suficiente con ciclistas. Si no hay espacio, debe esperar. Adelantar rozando es muy peligroso y sancionable.",
+    "explanation": "Cuando hay más de un carril por sentido, para adelantar a un ciclo se exige cambiar completamente al carril contiguo. Fuera de poblado hay que respetar además la reducción de velocidad exigida.",
     "difficulty": "medium",
     "tags": [
       "adelantamiento",
@@ -2416,11 +2452,13 @@
     ],
     "sourceType": "law",
     "source": {
-      "title": "Reglamento General de Circulación",
-      "note": "Pregunta redactada con texto propio a partir de la normativa."
+      "title": "Ley sobre Tráfico, Circulación de Vehículos a Motor y Seguridad Vial",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722",
+      "article": "Art. 35.4 y RGC art. 85.4",
+      "note": "Verificado el 2026-12-11."
     },
     "createdAt": "2026-05-22T00:00:00.000Z",
-    "updatedAt": "2026-05-22T00:00:00.000Z"
+    "updatedAt": "2026-12-11T00:00:00.000Z"
   },
   {
     "id": "own-batch-003-maniobras-004",
@@ -2573,23 +2611,23 @@
     "status": "draft",
     "topic": "maniobras",
     "subtopic": "detencion-emergencia",
-    "question": "Si debe detenerse por emergencia en autopista...",
+    "question": "Si queda inmovilizado en autopista y los ocupantes no pueden salir con seguridad, ¿dónde deben esperar?",
     "answers": [
       {
         "id": "A",
-        "text": "puede hacerlo en el carril de circulación si enciende las luces de emergencia."
+        "text": "En el arcén, aunque salir suponga exponerse al tráfico."
       },
       {
         "id": "B",
-        "text": "debe salir al arcén o lugar habilitado, señalizar y ocupar el vehículo con chaleco fuera por el lado seguro."
+        "text": "Dentro del vehículo, con el cinturón abrochado."
       },
       {
         "id": "C",
-        "text": "puede bajarse siempre por el lado izquierdo."
+        "text": "Dentro del vehículo, con los cinturones sueltos para salir rápidamente."
       }
     ],
     "correctAnswerId": "B",
-    "explanation": "La autopista exige salir de los carriles de circulación. La señalización V16 o triángulos y el chaleco refuerzan la visibilidad; bajar por el lado del tráfico es mortal.",
+    "explanation": "Si salir no es seguro, los ocupantes deben permanecer dentro con el cinturón abrochado. En un turismo matriculado en España se señaliza la avería con la V-16 conectada.",
     "difficulty": "medium",
     "tags": [
       "detencion",
@@ -2599,10 +2637,12 @@
     "sourceType": "law",
     "source": {
       "title": "Reglamento General de Circulación",
-      "note": "Pregunta redactada con texto propio a partir de la normativa."
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+      "article": "Art. 130.3–4",
+      "note": "Verificado el 2026-12-11."
     },
     "createdAt": "2026-05-22T00:00:00.000Z",
-    "updatedAt": "2026-05-22T00:00:00.000Z"
+    "updatedAt": "2026-12-11T00:00:00.000Z"
   },
   {
     "id": "own-batch-003-maniobras-009",
@@ -2941,23 +2981,23 @@
     "status": "draft",
     "topic": "maniobras",
     "subtopic": "uso-movil-maniobra",
-    "question": "Mientras realiza una maniobra, ¿puede usar el teléfono móvil sujetándolo con la mano?",
+    "question": "Antes de llamar con el teléfono en la mano durante un viaje, ¿qué debe hacer?",
     "answers": [
       {
         "id": "A",
-        "text": "sí, si la maniobra es corta."
+        "text": "Esperar a detenerse ante un semáforo rojo sin salir de la circulación."
       },
       {
         "id": "B",
-        "text": "no, está prohibido usar el móvil con la mano en la mano mientras conduce, salvo emergencias muy concretas."
+        "text": "Interrumpir la marcha y estacionar en un lugar permitido y seguro."
       },
       {
         "id": "C",
-        "text": "sí, si va a menos de 30 km/h."
+        "text": "Detenerse en doble fila con las luces de emergencia."
       }
     ],
     "correctAnswerId": "B",
-    "explanation": "El uso manual del móvil distrae y está prohibido. Los sistemas manos libres homologados son la vía legal; maniobrar con el móvil en la mano sigue siendo conducción.",
+    "explanation": "Para manejar el teléfono con la mano, estacione en un lugar permitido y seguro. Estar momentáneamente detenido en el tráfico no permite usarlo de ese modo.",
     "difficulty": "hard",
     "tags": [
       "movil",
@@ -2966,10 +3006,12 @@
     "sourceType": "law",
     "source": {
       "title": "Ley sobre Tráfico, Circulación de Vehículos a Motor y Seguridad Vial",
-      "note": "Pregunta redactada con texto propio a partir de la normativa."
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722",
+      "article": "Art. 13.3 y anexo II",
+      "note": "Verificado el 2026-12-11."
     },
     "createdAt": "2026-05-22T00:00:00.000Z",
-    "updatedAt": "2026-05-22T00:00:00.000Z"
+    "updatedAt": "2026-12-11T00:00:00.000Z"
   },
   {
     "id": "own-batch-003-luces-001",
@@ -3197,24 +3239,24 @@
     "license": "B",
     "status": "draft",
     "topic": "luces",
-    "subtopic": "tunel",
-    "question": "Al entrar en un túnel de día con buena visibilidad, debe...",
+    "subtopic": "luces-sentido-contrario",
+    "question": "De día y con buena visibilidad, entra en un carril habilitado en sentido contrario al habitual. ¿Qué alumbrado debe llevar?",
     "answers": [
       {
         "id": "A",
-        "text": "apagar todas las luces."
+        "text": "Solo las luces de posición."
       },
       {
         "id": "B",
-        "text": "encender las luces de cruce aunque sea de día."
+        "text": "Las luces de cruce."
       },
       {
         "id": "C",
-        "text": "usar solo antiniebla trasera."
+        "text": "Solo las luces diurnas."
       }
     ],
     "correctAnswerId": "B",
-    "explanation": "En túnel es obligatorio el alumbrado de cruce aunque sea de día, para ser visible y ver el tramo oscuro.",
+    "explanation": "En los carriles habilitados en sentido contrario al habitual hay que usar luz de cruce tanto de día como de noche. Las luces diurnas no la sustituyen.",
     "difficulty": "medium",
     "tags": [
       "tunel",
@@ -3223,10 +3265,12 @@
     "sourceType": "law",
     "source": {
       "title": "Reglamento General de Circulación",
-      "note": "Pregunta redactada con texto propio a partir de la normativa."
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+      "article": "Arts. 41 y 104.b",
+      "note": "Verificado el 2026-12-11."
     },
     "createdAt": "2026-05-22T00:00:00.000Z",
-    "updatedAt": "2026-05-22T00:00:00.000Z"
+    "updatedAt": "2026-12-11T00:00:00.000Z"
   },
   {
     "id": "own-batch-003-luces-008",
@@ -3453,23 +3497,23 @@
     "status": "draft",
     "topic": "luces",
     "subtopic": "averia-noche",
-    "question": "Si su vehículo queda inmovilizado de noche en calzada, además de las luces de emergencia debe...",
+    "question": "Un turismo matriculado en España queda inmovilizado de noche en la calzada. Además de la V-16 conectada, ¿qué alumbrado debe usar cuando procede?",
     "answers": [
       {
         "id": "A",
-        "text": "señalizar la presencia con dispositivo luminoso homologado (V16 conectado) o, si la norma lo permite aún, triángulos, y salir del vehículo con chaleco."
+        "text": "Las luces de emergencia y, si corresponde, las de posición y gálibo."
       },
       {
         "id": "B",
-        "text": "permanecer dentro sin avisar a nadie."
+        "text": "Las luces largas para señalar a quienes circulan de frente."
       },
       {
         "id": "C",
-        "text": "encender solo luces de carretera hacia atrás."
+        "text": "Las luces de emergencia únicamente cuando se agote la baliza."
       }
     ],
     "correctAnswerId": "A",
-    "explanation": "Debe advertir a otros conductores y proteger la ocupación. La señalización y el chaleco reducen alcances en carretera.",
+    "explanation": "La baliza conectada advierte de la inmovilización. También deben encenderse las luces de emergencia cuando el vehículo disponga de ellas y las de posición y gálibo cuando proceda.",
     "difficulty": "hard",
     "tags": [
       "averia",
@@ -3479,10 +3523,12 @@
     "sourceType": "law",
     "source": {
       "title": "Reglamento General de Circulación",
-      "note": "Pregunta redactada con texto propio a partir de la normativa."
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+      "article": "Arts. 109 y 130.4",
+      "note": "Verificado el 2026-12-11."
     },
     "createdAt": "2026-05-22T00:00:00.000Z",
-    "updatedAt": "2026-05-22T00:00:00.000Z"
+    "updatedAt": "2026-12-11T00:00:00.000Z"
   },
   {
     "id": "own-batch-003-seguridad-001",
@@ -4260,23 +4306,23 @@
     "status": "draft",
     "topic": "estado-conductor",
     "subtopic": "prueba-alcohol",
-    "question": "Si un agente solicita una prueba de alcoholemia, el conductor...",
+    "question": "Tras un siniestro, ¿puede un conductor negarse a la prueba de alcoholemia alegando que no parece estar bajo los efectos del alcohol?",
     "answers": [
       {
         "id": "A",
-        "text": "puede negarse sin consecuencias."
+        "text": "Sí, si el agente no ha observado signos de embriaguez."
       },
       {
         "id": "B",
-        "text": "debe someterse; la negativa puede tener consecuencias como si hubiera dado positivo."
+        "text": "No. Si un agente la requiere legalmente, debe someterse a ella."
       },
       {
         "id": "C",
-        "text": "solo debe si ha bebido."
+        "text": "Sí, si el conductor considera que no causó el siniestro."
       }
     ],
     "correctAnswerId": "B",
-    "explanation": "La negativa a pruebas reglamentarias se sanciona severamente. Las pruebas buscan proteger la seguridad vial.",
+    "explanation": "La obligación de someterse a una prueba legalmente requerida no depende de la opinión del conductor sobre su estado o su responsabilidad.",
     "difficulty": "medium",
     "tags": [
       "prueba",
@@ -4286,10 +4332,12 @@
     "sourceType": "law",
     "source": {
       "title": "Ley sobre Tráfico, Circulación de Vehículos a Motor y Seguridad Vial",
-      "note": "Pregunta redactada con texto propio a partir de la normativa."
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722",
+      "article": "Art. 14.2 y RGC art. 21",
+      "note": "Verificado el 2026-12-11."
     },
     "createdAt": "2026-05-22T00:00:00.000Z",
-    "updatedAt": "2026-05-22T00:00:00.000Z"
+    "updatedAt": "2026-12-11T00:00:00.000Z"
   },
   {
     "id": "own-batch-003-estado-conductor-009",
@@ -4481,24 +4529,24 @@
     "license": "B",
     "status": "draft",
     "topic": "puntos-sanciones",
-    "subtopic": "perdida",
-    "question": "Si un conductor acumula la pérdida total de puntos...",
+    "subtopic": "plazo-primera-perdida",
+    "question": "Un conductor no profesional pierde la vigencia del permiso por puntos por primera vez. ¿Cuánto debe esperar para poder obtener un nuevo permiso?",
     "answers": [
       {
         "id": "A",
-        "text": "solo paga una multa leve."
+        "text": "Tres meses desde la notificación de la pérdida de vigencia."
       },
       {
         "id": "B",
-        "text": "pierde la validez del permiso y debe realizar curso y pruebas para recuperarlo."
+        "text": "Seis meses desde la notificación de la pérdida de vigencia."
       },
       {
         "id": "C",
-        "text": "puede seguir conduciendo sin límite."
+        "text": "Doce meses desde la notificación de la pérdida de vigencia."
       }
     ],
     "correctAnswerId": "B",
-    "explanation": "Agotar el saldo implica pérdida de validez. Recuperar el permiso exige curso en centro autorizado y superar pruebas.",
+    "explanation": "La primera pérdida exige seis meses para un conductor no profesional. El plazo para profesionales y el de pérdidas sucesivas son distintos.",
     "difficulty": "medium",
     "tags": [
       "perdida-puntos",
@@ -4507,10 +4555,12 @@
     "sourceType": "law",
     "source": {
       "title": "Ley sobre Tráfico, Circulación de Vehículos a Motor y Seguridad Vial",
-      "note": "Pregunta redactada con texto propio a partir de la normativa."
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722",
+      "article": "Art. 71.1",
+      "note": "Verificado el 2026-12-11."
     },
     "createdAt": "2026-05-22T00:00:00.000Z",
-    "updatedAt": "2026-05-22T00:00:00.000Z"
+    "updatedAt": "2026-12-11T00:00:00.000Z"
   },
   {
     "id": "own-batch-003-puntos-sanciones-003",
@@ -4665,24 +4715,24 @@
     "license": "B",
     "status": "draft",
     "topic": "puntos-sanciones",
-    "subtopic": "recuperacion",
-    "question": "Se pueden recuperar puntos parcialmente...",
+    "subtopic": "recuperacion-plazo",
+    "question": "Un conductor conserva parte de sus puntos. ¿Qué plazo sin sanción firme por una infracción que reste puntos le permite recuperar el crédito inicial de doce?",
     "answers": [
       {
         "id": "A",
-        "text": "conduciendo un año sin infracciones, dentro de límites legales."
+        "text": "Dos años."
       },
       {
         "id": "B",
-        "text": "pagando cualquier cantidad en la DGT."
+        "text": "Un año."
       },
       {
         "id": "C",
-        "text": "automáticamente cada mes."
+        "text": "Tres años."
       }
     ],
     "correctAnswerId": "A",
-    "explanation": "La recuperación parcial por periodo sin infracciones y los cursos autorizados están regulados. No se compran puntos.",
+    "explanation": "La recuperación por el transcurso del tiempo exige dos años sin sanciones firmes por infracciones que lleven aparejada la pérdida de puntos.",
     "difficulty": "medium",
     "tags": [
       "recuperacion",
@@ -4692,10 +4742,12 @@
     "sourceType": "law",
     "source": {
       "title": "Ley sobre Tráfico, Circulación de Vehículos a Motor y Seguridad Vial",
-      "note": "Pregunta redactada con texto propio a partir de la normativa."
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722",
+      "article": "Art. 65.1",
+      "note": "Verificado el 2026-12-11."
     },
     "createdAt": "2026-05-22T00:00:00.000Z",
-    "updatedAt": "2026-05-22T00:00:00.000Z"
+    "updatedAt": "2026-12-11T00:00:00.000Z"
   },
   {
     "id": "own-batch-003-puntos-sanciones-008",
@@ -4703,36 +4755,38 @@
     "status": "draft",
     "topic": "puntos-sanciones",
     "subtopic": "curso",
-    "question": "Tras perder la totalidad de puntos, para recuperar el permiso debe...",
+    "question": "Después de un curso de recuperación por pérdida de todos los puntos y una vez cumplido el plazo aplicable, ¿qué examen debe superar?",
     "answers": [
       {
         "id": "A",
-        "text": "realizar curso en centro autorizado y superar pruebas teórica y práctica."
+        "text": "Una prueba teórica sobre los contenidos del curso."
       },
       {
         "id": "B",
-        "text": "solo pagar la multa pendiente."
+        "text": "Una prueba práctica de circulación sin parte teórica."
       },
       {
         "id": "C",
-        "text": "esperar un mes sin hacer nada."
+        "text": "Las pruebas teórica y práctica ordinarias del permiso B."
       }
     ],
     "correctAnswerId": "A",
-    "explanation": "No basta con el tiempo: hay formación y pruebas. El objetivo es reeducar en seguridad vial.",
+    "explanation": "Después de perder todos los puntos se realiza el curso de reeducación y se supera una prueba de conocimientos sobre su contenido.",
     "difficulty": "medium",
     "tags": [
       "curso",
       "recuperacion",
       "puntos-sanciones"
     ],
-    "sourceType": "law",
+    "sourceType": "dgt_public",
     "source": {
-      "title": "Ley sobre Tráfico, Circulación de Vehículos a Motor y Seguridad Vial",
-      "note": "Pregunta redactada con texto propio a partir de la normativa."
+      "title": "DGT · Recupera tus puntos",
+      "url": "https://www.dgt.es/nuestros-servicios/permisos-de-conducir/tus-puntos-y-tus-permisos/recupera-tus-puntos/",
+      "article": "Ley de Tráfico art. 71.2 y Reglamento General de Conductores art. 38",
+      "note": "Verificado el 2026-12-11."
     },
     "createdAt": "2026-05-22T00:00:00.000Z",
-    "updatedAt": "2026-05-22T00:00:00.000Z"
+    "updatedAt": "2026-12-11T00:00:00.000Z"
   },
   {
     "id": "own-batch-003-puntos-sanciones-009",
@@ -4740,23 +4794,23 @@
     "status": "draft",
     "topic": "puntos-sanciones",
     "subtopic": "estacionamiento",
-    "question": "Estacionar en lugar prohibido o peligroso puede suponer...",
+    "question": "Estacionar en un lugar que impide el paso puede provocar, además de multa, ¿qué medida?",
     "answers": [
       {
         "id": "A",
-        "text": "solo una nota amable."
+        "text": "La pérdida obligatoria de dos puntos del permiso."
       },
       {
         "id": "B",
-        "text": "multa y, según el caso, retirada de puntos o grúa."
+        "text": "La retirada del vehículo cuando concurra una causa legal."
       },
       {
         "id": "C",
-        "text": "nunca sanción si enciende emergencias."
+        "text": "La pérdida automática de vigencia del permiso."
       }
     ],
     "correctAnswerId": "B",
-    "explanation": "Estacionar mal obstruye y genera riesgo. Hay infracciones leves y graves; algunas retiran puntos.",
+    "explanation": "La retirada del vehículo y la detracción de puntos son medidas diferentes. El estacionamiento irregular puede motivar retirada en los supuestos previstos.",
     "difficulty": "medium",
     "tags": [
       "estacionamiento",
@@ -4766,10 +4820,12 @@
     "sourceType": "law",
     "source": {
       "title": "Ley sobre Tráfico, Circulación de Vehículos a Motor y Seguridad Vial",
-      "note": "Pregunta redactada con texto propio a partir de la normativa."
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722",
+      "article": "Arts. 76, 105 y anexo II",
+      "note": "Verificado el 2026-12-11."
     },
     "createdAt": "2026-05-22T00:00:00.000Z",
-    "updatedAt": "2026-05-22T00:00:00.000Z"
+    "updatedAt": "2026-12-11T00:00:00.000Z"
   },
   {
     "id": "own-batch-003-puntos-sanciones-010",
@@ -4813,36 +4869,38 @@
     "license": "B",
     "status": "draft",
     "topic": "documentacion",
-    "subtopic": "permiso-circulacion",
-    "question": "El permiso de circulación acredita que el vehículo...",
+    "subtopic": "duplicado-permiso-circulacion",
+    "question": "Se ha perdido el permiso de circulación del turismo. ¿Qué trámite permite sustituir ese documento?",
     "answers": [
       {
         "id": "A",
-        "text": "puede circular cumpliendo requisitos administrativos y técnicos."
+        "text": "Pedir a la DGT un duplicado del permiso de circulación."
       },
       {
         "id": "B",
-        "text": "sustituye al seguro obligatorio."
+        "text": "Pedir un duplicado del permiso de conducir del titular."
       },
       {
         "id": "C",
-        "text": "solo sirve para vender el coche."
+        "text": "Pedir una nueva tarjeta ITV sin solicitar el permiso de circulación."
       }
     ],
     "correctAnswerId": "A",
-    "explanation": "Identifica el vehículo y su titular. No sustituye ITV ni seguro, que son obligaciones distintas.",
+    "explanation": "El permiso de circulación identifica al vehículo y su autorización. La tarjeta ITV y el permiso del conductor tienen funciones distintas.",
     "difficulty": "easy",
     "tags": [
       "permiso-circulacion",
       "documentacion"
     ],
-    "sourceType": "law",
+    "sourceType": "dgt_public",
     "source": {
-      "title": "Ley sobre Tráfico, Circulación de Vehículos a Motor y Seguridad Vial",
-      "note": "Pregunta redactada con texto propio a partir de la normativa."
+      "title": "DGT · Duplicados de documentación",
+      "url": "https://www.dgt.es/nuestros-servicios/tu-vehiculo/documentacion-de-un-vehiculo/has-perdido-o-deteriorado-la-documentacion/",
+      "article": "DGT, duplicados de permiso de circulación y tarjeta ITV",
+      "note": "Verificado el 2026-12-11."
     },
     "createdAt": "2026-05-22T00:00:00.000Z",
-    "updatedAt": "2026-05-22T00:00:00.000Z"
+    "updatedAt": "2026-12-11T00:00:00.000Z"
   },
   {
     "id": "own-batch-003-documentacion-002",
@@ -4885,24 +4943,24 @@
     "license": "B",
     "status": "draft",
     "topic": "documentacion",
-    "subtopic": "seguro",
-    "question": "El seguro obligatorio de un turismo cubre principalmente...",
+    "subtopic": "seguro-danos-conductor",
+    "question": "El conductor causa un siniestro y sufre lesiones. ¿Le cubre esas lesiones el seguro obligatorio de responsabilidad civil del propio turismo?",
     "answers": [
       {
         "id": "A",
-        "text": "daños materiales propios siempre."
+        "text": "Sí, porque el conductor es ocupante del vehículo."
       },
       {
         "id": "B",
-        "text": "responsabilidad civil frente a terceros por daños causados a personas y bienes."
+        "text": "No. Los daños personales del conductor causante están excluidos de ese seguro obligatorio."
       },
       {
         "id": "C",
-        "text": "multas de tráfico."
+        "text": "Sí, si el vehículo es de uso particular."
       }
     ],
     "correctAnswerId": "B",
-    "explanation": "El Seguro Obligatorio de Automóviles (SOA) cubre la responsabilidad civil frente a terceros por los daños causados a personas y bienes. Los daños propios requieren coberturas adicionales si se contratan, y las multas de tráfico nunca están cubiertas por el seguro.",
+    "explanation": "Este seguro obligatorio cubre la responsabilidad frente a terceros. Las lesiones del conductor causante pueden estar cubiertas por otra garantía contratada.",
     "difficulty": "medium",
     "tags": [
       "seguro",
@@ -4911,11 +4969,13 @@
     ],
     "sourceType": "law",
     "source": {
-      "title": "Ley sobre Tráfico, Circulación de Vehículos a Motor y Seguridad Vial",
-      "note": "Pregunta redactada con texto propio a partir de la normativa."
+      "title": "Ley sobre responsabilidad civil y seguro en la circulación de vehículos a motor",
+      "url": "https://www.boe.es/eli/es/rdlg/2004/10/29/8/con/20260626",
+      "article": "RDL 8/2004 arts. 1 y 5.1",
+      "note": "Verificado el 2026-12-11."
     },
     "createdAt": "2026-05-22T00:00:00.000Z",
-    "updatedAt": "2026-11-07T00:00:00.000Z"
+    "updatedAt": "2026-12-11T00:00:00.000Z"
   },
   {
     "id": "own-batch-003-documentacion-004",
@@ -4923,23 +4983,23 @@
     "status": "draft",
     "topic": "documentacion",
     "subtopic": "lunas",
-    "question": "El tintado de lunas delanteras laterales debe respetar...",
+    "question": "Como regla general, ¿en qué cristales admite el Reglamento láminas adhesivas si hay dos retrovisores exteriores reglamentarios?",
     "answers": [
       {
         "id": "A",
-        "text": "cualquier porcentaje si el coche es negro."
+        "text": "En las ventanillas laterales delanteras."
       },
       {
         "id": "B",
-        "text": "los límites reglamentarios de transmisión luminosa; un exceso puede ser motivo de inspección negativa."
+        "text": "En las ventanillas posteriores."
       },
       {
         "id": "C",
-        "text": "no hay norma."
+        "text": "En el parabrisas y las dos ventanillas delanteras."
       }
     ],
     "correctAnswerId": "B",
-    "explanation": "Lunas excesivamente tintadas reducen visibilidad y pueden impedir pasar ITV o circular legalmente.",
+    "explanation": "El Reglamento prevé láminas en las ventanillas posteriores si hay dos retrovisores exteriores reglamentarios. Existen supuestos especiales regulados aparte.",
     "difficulty": "hard",
     "tags": [
       "lunas",
@@ -4948,11 +5008,13 @@
     ],
     "sourceType": "law",
     "source": {
-      "title": "Ley sobre Tráfico, Circulación de Vehículos a Motor y Seguridad Vial",
-      "note": "Pregunta redactada con texto propio a partir de la normativa."
+      "title": "Reglamento General de Circulación",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+      "article": "Art. 19.1",
+      "note": "Verificado el 2026-12-11."
     },
     "createdAt": "2026-05-22T00:00:00.000Z",
-    "updatedAt": "2026-05-22T00:00:00.000Z"
+    "updatedAt": "2026-12-11T00:00:00.000Z"
   },
   {
     "id": "own-batch-003-documentacion-005",
@@ -4960,23 +5022,23 @@
     "status": "draft",
     "topic": "documentacion",
     "subtopic": "conducir-sin-permiso",
-    "question": "Conducir sin permiso o con el permiso retirado cautelarmente...",
+    "question": "¿Qué diferencia hay entre olvidar el permiso B en casa y conducir un turismo sin haber obtenido nunca permiso ni licencia?",
     "answers": [
       {
         "id": "A",
-        "text": "es infracción muy grave con fuertes sanciones."
+        "text": "Conducir sin haber obtenido nunca permiso puede constituir delito."
       },
       {
         "id": "B",
-        "text": "solo es falta administrativa leve."
+        "text": "Ambas conductas constituyen el mismo delito."
       },
       {
         "id": "C",
-        "text": "está permitido en trayectos cortos."
+        "text": "Conducir sin haber obtenido nunca permiso es solo un problema de documentación."
       }
     ],
     "correctAnswerId": "A",
-    "explanation": "Conducir sin autorización pone en riesgo a terceros y se sanciona severamente, incluida posible retirada del vehículo.",
+    "explanation": "El Código Penal tipifica conducir sin haber obtenido nunca permiso o licencia. Olvidar un documento con la autorización vigente es un supuesto distinto.",
     "difficulty": "hard",
     "tags": [
       "permiso",
@@ -4985,11 +5047,13 @@
     ],
     "sourceType": "law",
     "source": {
-      "title": "Ley sobre Tráfico, Circulación de Vehículos a Motor y Seguridad Vial",
-      "note": "Pregunta redactada con texto propio a partir de la normativa."
+      "title": "Código Penal",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1995-25444",
+      "article": "Art. 384",
+      "note": "Verificado el 2026-12-11."
     },
     "createdAt": "2026-05-22T00:00:00.000Z",
-    "updatedAt": "2026-05-22T00:00:00.000Z"
+    "updatedAt": "2026-12-11T00:00:00.000Z"
   },
   {
     "id": "own-batch-003-documentacion-006",
@@ -5105,37 +5169,39 @@
     "license": "B",
     "status": "draft",
     "topic": "accidentes",
-    "subtopic": "pas",
-    "question": "Ante un accidente con heridos, lo primero en la conducta PAS es...",
+    "subtopic": "proteger-propio-vehiculo",
+    "question": "Es la primera persona en llegar a un siniestro y aún circulan vehículos. ¿Dónde debe detener su propio coche para ayudar?",
     "answers": [
       {
         "id": "A",
-        "text": "Proteger el lugar para evitar nuevos atropellos o choques."
+        "text": "En un lugar donde no añada peligro y pueda avisar con seguridad."
       },
       {
         "id": "B",
-        "text": "Avisar antes de proteger siempre."
+        "text": "En el carril contiguo al siniestro para hacerse visible al resto."
       },
       {
         "id": "C",
-        "text": "Sacar a los heridos del vehículo inmediatamente."
+        "text": "Junto a los vehículos implicados aunque su coche estreche el paso."
       }
     ],
     "correctAnswerId": "A",
-    "explanation": "Proteger evita un segundo siniestro. Luego avisar a emergencias y socorrer sin mover innecesariamente si hay traumatismo.",
+    "explanation": "Proteger empieza por evitar convertirse en otro peligro. Detenga su vehículo en un lugar seguro y llame a emergencias.",
     "difficulty": "medium",
     "tags": [
       "pas",
       "primeros-auxilios",
       "accidentes"
     ],
-    "sourceType": "manual",
+    "sourceType": "dgt_public",
     "source": {
-      "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
-      "note": "Usado como fuente pedagógica. Pregunta redactada de forma propia."
+      "title": "DGT · En caso de emergencia",
+      "url": "https://www.dgt.es/muevete-con-seguridad/viaja-seguro/consejos-extranjeros/en-caso-de-emergencia/index.html",
+      "article": "RGC art. 129 y orientación DGT sobre PAS",
+      "note": "Verificado el 2026-12-11."
     },
     "createdAt": "2026-05-22T00:00:00.000Z",
-    "updatedAt": "2026-05-22T00:00:00.000Z"
+    "updatedAt": "2026-12-11T00:00:00.000Z"
   },
   {
     "id": "own-batch-003-accidentes-002",
@@ -5143,23 +5209,23 @@
     "status": "draft",
     "topic": "accidentes",
     "subtopic": "chaleco",
-    "question": "Si debe ocupar la calzada tras una avería, debe ponerse el chaleco reflectante...",
+    "question": "Si resulta seguro salir y debe ocupar el arcén de una carretera interurbana, ¿cuándo se coloca el chaleco?",
     "answers": [
       {
         "id": "A",
-        "text": "antes de salir del vehículo, si es seguro hacerlo."
+        "text": "Antes de salir del turismo."
       },
       {
         "id": "B",
-        "text": "solo si llueve."
+        "text": "Una vez fuera, al alcanzar una zona protegida."
       },
       {
         "id": "C",
-        "text": "nunca, es opcional."
+        "text": "Solo cuando un agente se lo solicite."
       }
     ],
     "correctAnswerId": "A",
-    "explanation": "El chaleco mejora visibilidad. Salir sin él de noche o en autopista es muy arriesgado.",
+    "explanation": "Póngase el chaleco antes de exponerse al tráfico. La obligación de usarlo no justifica salir si no existe un lugar seguro.",
     "difficulty": "easy",
     "tags": [
       "chaleco",
@@ -5169,47 +5235,51 @@
     "sourceType": "law",
     "source": {
       "title": "Reglamento General de Circulación",
-      "note": "Pregunta redactada con texto propio a partir de la normativa."
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+      "article": "Arts. 118.4 y 130.3",
+      "note": "Verificado el 2026-12-11."
     },
     "createdAt": "2026-05-22T00:00:00.000Z",
-    "updatedAt": "2026-05-22T00:00:00.000Z"
+    "updatedAt": "2026-12-11T00:00:00.000Z"
   },
   {
     "id": "own-batch-003-accidentes-003",
     "license": "B",
     "status": "draft",
     "topic": "accidentes",
-    "subtopic": "triangulo-v16",
-    "question": "La señalización luminosa V16 conectada en avería...",
+    "subtopic": "aviso-conectado-v16",
+    "question": "Al activar la V-16 conectada, ¿qué aviso ofrece además de su luz?",
     "answers": [
       {
         "id": "A",
-        "text": "sustituye al chaleco reflectante."
+        "text": "Envía al 112 una petición automática de ambulancia."
       },
       {
         "id": "B",
-        "text": "avisar a otros conductores; no sustituye la precaución ni el chaleco al ocupar la vía."
+        "text": "Envía la ubicación para advertir de la incidencia a través de la plataforma de tráfico."
       },
       {
         "id": "C",
-        "text": "solo es obligatoria en ciudad."
+        "text": "Da aviso únicamente a los vehículos que estén conectados a nuestro teléfono."
       }
     ],
     "correctAnswerId": "B",
-    "explanation": "La V16 mejora visibilidad del vehículo. El conductor sigue necesitando protegerse y señalizar conforme a la norma vigente.",
+    "explanation": "La propia baliza comunica la ubicación al activarse. Si hace falta ayuda, hay que solicitarla por el canal adecuado. Activar la V-16 no sustituye una llamada al 112.",
     "difficulty": "hard",
     "tags": [
       "v16",
       "senalizacion",
       "accidentes"
     ],
-    "sourceType": "law",
+    "sourceType": "dgt_public",
     "source": {
-      "title": "Ley sobre Tráfico, Circulación de Vehículos a Motor y Seguridad Vial",
-      "note": "Pregunta redactada con texto propio a partir de la normativa."
+      "title": "DGT · Dispositivos de preseñalización V-16",
+      "url": "https://www.dgt.es/muevete-con-seguridad/tecnologia-e-innovacion-en-carretera/Dispositivos-de-presenalizacion-V16/",
+      "article": "RGV anexo XI, señal V-16",
+      "note": "Verificado el 2026-12-11."
     },
     "createdAt": "2026-05-22T00:00:00.000Z",
-    "updatedAt": "2026-05-22T00:00:00.000Z"
+    "updatedAt": "2026-12-11T00:00:00.000Z"
   },
   {
     "id": "own-batch-003-accidentes-004",

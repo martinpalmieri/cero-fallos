@@ -1,35 +1,29 @@
 #!/usr/bin/env node
 /**
- * Rebuild data/dgt/combined.seed.json from reference + generated batches.
+ * Rebuild the runtime seed from approved batch files in data/dgt.
  */
-import { readFileSync, writeFileSync } from "node:fs";
-import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
+import { renameSync, rmSync, writeFileSync } from "node:fs";
+import { randomUUID } from "node:crypto";
+import { join } from "node:path";
+import { dgtDirectory, readDataset, validateDataset } from "./question-dataset.mjs";
 
-const __dirname = dirname(fileURLToPath(import.meta.url));
-const dgt = join(__dirname, "..", "data", "dgt");
+try {
+  const dataset = readDataset();
+  const errors = validateDataset(dataset);
+  if (errors.length) throw new Error(`\n- ${errors.join("\n- ")}`);
 
-function readJson(name) {
-  return JSON.parse(readFileSync(join(dgt, name), "utf8"));
+  const { seed, batches } = dataset;
+  const temporaryPath = join(dgtDirectory, `.combined.seed.${randomUUID()}.tmp`);
+  try {
+    writeFileSync(temporaryPath, `${JSON.stringify(seed, null, 2)}\n`, { encoding: "utf8", flag: "wx" });
+    renameSync(temporaryPath, join(dgtDirectory, "combined.seed.json"));
+  } finally {
+    rmSync(temporaryPath, { force: true });
+  }
+  console.log(
+    `combined.seed.json rebuilt: ${seed.generatedQuestions.length} generated (${batches.map(({ questions }) => questions.length).join("+")}), ${seed.referenceQuestions.length} reference`,
+  );
+} catch (error) {
+  console.error(`Combined seed rebuild failed: ${error.message}`);
+  process.exitCode = 1;
 }
-
-const batch001 = readJson("questions.generated.batch-001.json");
-const batch002 = readJson("questions.generated.batch-002.json");
-const batch003 = readJson("questions.generated.batch-003.json");
-const batch004 = readJson("questions.generated.batch-004.json");
-const batch005 = readJson("questions.generated.batch-005.json");
-const reference = readJson("questions.reference.seed.json");
-const topics = readJson("topics.json");
-const examConfig = readJson("exam.config.json");
-
-const combined = {
-  topics,
-  referenceQuestions: reference,
-  generatedQuestions: [...batch001, ...batch002, ...batch003, ...batch004, ...batch005],
-  examConfig,
-};
-
-writeFileSync(join(dgt, "combined.seed.json"), `${JSON.stringify(combined, null, 2)}\n`, "utf8");
-console.log(
-  `combined.seed.json rebuilt: ${combined.generatedQuestions.length} generated (${batch001.length}+${batch002.length}+${batch003.length}+${batch004.length}+${batch005.length}), ${reference.length} reference`,
-);

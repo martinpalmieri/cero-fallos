@@ -90,3 +90,37 @@ function seededRandom(seed: string): () => number {
     return state / 0x100000000;
   };
 }
+
+const answerLabels = ["A", "B", "C"] as const;
+
+export function answerLabelAt(position: number): Question["correctAnswerId"] {
+  return answerLabels[position];
+}
+
+/**
+ * The ordered question IDs identify the attempt and are also carried by challenge
+ * links. A separate seed lets repeated reviews of the same queue vary.
+ */
+export function orderAttemptAnswers(
+  questions: readonly Question[],
+  seed = questions.map((question) => question.id).join("|"),
+): Question[] {
+  return questions.map((question) => ({
+    ...question,
+    answers: shuffle(
+      [...question.answers].sort((a, b) => a.id.charCodeAt(0) - b.id.charCodeAt(0)),
+      seededRandom(`answer-order-v1|${seed}|${question.id}`),
+    ),
+  }));
+}
+
+export function formatAttemptAnswer(
+  question: Question,
+  answerId: Question["correctAnswerId"] | undefined,
+): string {
+  if (!answerId) return "Sin responder";
+  const position = question.answers.findIndex((answer) => answer.id === answerId);
+  return position === -1
+    ? answerId
+    : `${answerLabelAt(position)}. ${question.answers[position].text}`;
+}

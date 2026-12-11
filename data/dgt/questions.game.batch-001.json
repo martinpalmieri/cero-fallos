@@ -54,12 +54,12 @@
   {
     "id": "game-batch-001-senales-005",
     "topicId": "senales",
-    "prompt": "La señal de ceda el paso obliga a...",
+    "prompt": "Ante un ceda el paso con tráfico en la vía preferente, ¿cuándo debe detenerse?",
     "options": [
-      { "id": "A", "text": "Ceder sin detenerse si no hay vehículos", "isCorrect": true },
-      { "id": "B", "text": "Detenerse siempre como en STOP", "isCorrect": false }
+      { "id": "A", "text": "Cuando sea necesario para ceder el paso", "isCorrect": true },
+      { "id": "B", "text": "Siempre, aunque tenga espacio suficiente", "isCorrect": false }
     ],
-    "explanation": "Ceda el paso obliga a ceder la prioridad; solo se detiene si es necesario.",
+    "explanation": "La señal de ceda el paso exige facilitar el paso de la vía prioritaria. Deténgase si no puede cederlo de otro modo.",
     "tags": ["senales", "ceda"],
     "status": "draft",
     "sourceType": "law"
@@ -145,12 +145,12 @@
   {
     "id": "game-batch-001-velocidad-002",
     "topicId": "velocidad",
-    "prompt": "En vía urbana, el límite genérico es...",
+    "prompt": "Una calle tiene dos carriles por sentido, ninguno reservado. Sin señal, ¿qué límite genérico rige?",
     "options": [
       { "id": "A", "text": "50 km/h", "isCorrect": true },
       { "id": "B", "text": "30 km/h", "isCorrect": false }
     ],
-    "explanation": "En vía urbana el límite genérico es 50 km/h salvo señalización específica.",
+    "explanation": "En vías urbanas con dos o más carriles computables por sentido el límite genérico es de 50 km/h.",
     "tags": ["velocidad", "urbana"],
     "status": "draft",
     "sourceType": "law"
@@ -171,12 +171,12 @@
   {
     "id": "game-batch-001-velocidad-004",
     "topicId": "velocidad",
-    "prompt": "La distancia de seguridad debe permitir...",
+    "prompt": "¿Qué debe hacer con la distancia de seguimiento si empeora la adherencia?",
     "options": [
-      { "id": "A", "text": "Detenerse sin colisionar", "isCorrect": true },
-      { "id": "B", "text": "Circular pegado al de delante", "isCorrect": false }
+      { "id": "A", "text": "Aumentarla para poder frenar sin colisionar", "isCorrect": true },
+      { "id": "B", "text": "Mantenerla si no cambia el límite de velocidad", "isCorrect": false }
     ],
-    "explanation": "La distancia de seguridad debe permitir detenerse sin colisionar.",
+    "explanation": "Cuanto peor es la adherencia, mayor margen necesita para detenerse sin alcanzar al vehículo de delante.",
     "tags": ["velocidad", "distancia"],
     "status": "draft",
     "sourceType": "law"
@@ -197,12 +197,12 @@
   {
     "id": "game-batch-001-velocidad-006",
     "topicId": "velocidad",
-    "prompt": "En un túnel sin señal específica, la velocidad máxima suele ser...",
+    "prompt": "Un panel del túnel fija un máximo de 60 km/h. ¿Qué límite debe respetar?",
     "options": [
-      { "id": "A", "text": "80 km/h", "isCorrect": true },
-      { "id": "B", "text": "120 km/h", "isCorrect": false }
+      { "id": "A", "text": "60 km/h mientras se aplique la señal", "isCorrect": true },
+      { "id": "B", "text": "80 km/h por el hecho de estar en un túnel", "isCorrect": false }
     ],
-    "explanation": "En túneles el límite genérico es 80 km/h salvo señalización distinta.",
+    "explanation": "La velocidad máxima señalizada en el túnel prevalece sobre el límite genérico del tramo.",
     "tags": ["velocidad", "tunel"],
     "status": "draft",
     "sourceType": "law"
@@ -353,12 +353,12 @@
   {
     "id": "game-batch-001-seguridad-002",
     "topicId": "seguridad-vial",
-    "prompt": "Con niebla densa, lo más seguro es usar...",
+    "prompt": "Una avería inmoviliza un turismo matriculado en España. ¿Con qué se señaliza?",
     "options": [
-      { "id": "A", "text": "Luces de corto alcance o antiniebla", "isCorrect": true },
-      { "id": "B", "text": "Luces largas siempre", "isCorrect": false }
+      { "id": "A", "text": "Con una V-16 conectada certificada", "isCorrect": true },
+      { "id": "B", "text": "Con una V-16 sin conexión", "isCorrect": false }
     ],
-    "explanation": "Con niebla conviene luz corta o antiniebla; las largas deslumbran.",
+    "explanation": "Desde el 1 de enero de 2026 la V-16 conectada es el dispositivo exigido para señalizar el turismo inmovilizado.",
     "tags": ["seguridad", "niebla"],
     "status": "draft",
     "sourceType": "manual"
@@ -418,12 +418,12 @@
   {
     "id": "game-batch-001-alcohol-001",
     "topicId": "alcohol-drogas",
-    "prompt": "Para conductores novel, la tasa máxima de alcohol es...",
+    "prompt": "¿Cuál es el máximo de alcohol en sangre de un conductor novel adulto?",
     "options": [
-      { "id": "A", "text": "0,0 g/l en sangre", "isCorrect": true },
-      { "id": "B", "text": "0,5 g/l en sangre", "isCorrect": false }
+      { "id": "A", "text": "0,3 g/l", "isCorrect": true },
+      { "id": "B", "text": "0,5 g/l", "isCorrect": false }
     ],
-    "explanation": "Los conductores novel tienen tasa 0,0 g/l en sangre.",
+    "explanation": "La tasa reducida para adultos se aplica durante los dos primeros años. Para conductores menores de edad rige la tasa cero.",
     "tags": ["alcohol", "novel"],
     "status": "draft",
     "sourceType": "law"
@@ -457,12 +457,12 @@
   {
     "id": "game-batch-001-alcohol-004",
     "topicId": "alcohol-drogas",
-    "prompt": "La fatiga al volante...",
+    "prompt": "Tiene párpados pesados y le cuesta mantener el carril. ¿Qué debe hacer?",
     "options": [
-      { "id": "A", "text": "Aumenta el riesgo de accidente", "isCorrect": true },
-      { "id": "B", "text": "No afecta si tienes experiencia", "isCorrect": false }
+      { "id": "A", "text": "Parar en un lugar seguro y descansar", "isCorrect": true },
+      { "id": "B", "text": "Aumentar la ventilación y seguir hasta llegar", "isCorrect": false }
     ],
-    "explanation": "La fatiga reduce la atención y aumenta el riesgo de accidente.",
+    "explanation": "La somnolencia puede dejar al conductor sin capacidad de reacción. Debe detenerse en un lugar seguro y descansar.",
     "tags": ["fatiga", "seguridad"],
     "status": "draft",
     "sourceType": "manual"

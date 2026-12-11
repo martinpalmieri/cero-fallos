@@ -116,36 +116,38 @@
     "status": "draft",
     "topic": "obligaciones",
     "subtopic": "telefono-conduccion",
-    "question": "Mientras conduce, ¿puede sostener el teléfono móvil en la mano?",
+    "question": "¿Puede sostener el teléfono en la mano para conversar mientras conduce, si usa el altavoz?",
     "answers": [
       {
         "id": "A",
-        "text": "No, salvo uso permitido con dispositivo manos libres homologado."
+        "text": "No. El altavoz no permite sujetar manualmente el teléfono."
       },
       {
         "id": "B",
-        "text": "Sí, si el trayecto es corto."
+        "text": "Sí, siempre que el altavoz esté activado antes de iniciar la marcha."
       },
       {
         "id": "C",
-        "text": "Sí, solo en semáforos en rojo."
+        "text": "Sí, si no mira la pantalla durante la conversación."
       }
     ],
     "correctAnswerId": "A",
-    "explanation": "Sujetar el móvil distrae y está prohibido. Manos libres permitidos no significan mirar la pantalla mientras se conduce.",
+    "explanation": "El uso permitido exige no utilizar las manos para manejar el dispositivo. Sostenerlo mientras se conduce sigue prohibido aunque se utilice el altavoz.",
     "difficulty": "easy",
     "tags": [
       "movil",
       "distraccion",
       "obligaciones"
     ],
-    "sourceType": "manual",
+    "sourceType": "law",
     "source": {
-      "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
-      "note": "Usado como fuente pedagógica. Pregunta redactada con texto propio; no copia literal del manual."
+      "title": "Ley sobre Tráfico, Circulación de Vehículos a Motor y Seguridad Vial",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722",
+      "article": "Art. 13.3 y anexo II",
+      "note": "Verificado el 2026-12-11."
     },
     "createdAt": "2026-05-29T12:00:00.000Z",
-    "updatedAt": "2026-05-29T12:00:00.000Z"
+    "updatedAt": "2026-12-11T00:00:00.000Z"
   },
   {
     "id": "own-batch-005-obligaciones-005",
@@ -671,73 +673,77 @@
     "status": "draft",
     "topic": "movilidad-personal",
     "subtopic": "bici-paso-peatones",
-    "question": "En general, el ciclista debe bajarse de la bicicleta para cruzar un paso de peatones cuando...",
+    "question": "Para cruzar como peatón por un paso que solo está señalizado para peatones, ¿cómo debe actuar un ciclista?",
     "answers": [
       {
         "id": "A",
-        "text": "la normativa local o las condiciones lo exijan para no poner en riesgo a peatones."
+        "text": "Bajar de la bicicleta y llevarla a pie."
       },
       {
         "id": "B",
-        "text": "nunca: siempre puede cruzar montado a toda velocidad."
+        "text": "Cruzar montado a paso de persona para adquirir prioridad de peatón."
       },
       {
         "id": "C",
-        "text": "solo si lleva casco."
+        "text": "Cruzar montado si usa el timbre antes de llegar al paso."
       }
     ],
     "correctAnswerId": "A",
-    "explanation": "Cruzar montado puede asustar o golpear peatones. Muchas normas exigen bajar o reducir mucho la velocidad en pasos señalizados.",
+    "explanation": "Quien lleva la bicicleta a pie tiene condición de peatón. Un paso reservado para peatones no equivale a un paso para ciclistas.",
     "difficulty": "easy",
     "tags": [
       "bicicleta",
       "paso-cebra",
       "movilidad-personal"
     ],
-    "sourceType": "manual",
+    "sourceType": "law",
     "source": {
-      "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
-      "note": "Usado como fuente pedagógica. Pregunta redactada con texto propio; no copia literal del manual."
+      "title": "Reglamento General de Circulación",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+      "article": "Arts. 65 y 152–153 y Ley de Tráfico anexo I",
+      "note": "Verificado el 2026-12-11."
     },
     "createdAt": "2026-05-29T12:00:00.000Z",
-    "updatedAt": "2026-05-29T12:00:00.000Z"
+    "updatedAt": "2026-12-11T00:00:00.000Z"
   },
   {
     "id": "own-batch-005-movilidad-personal-002",
     "license": "B",
     "status": "draft",
     "topic": "movilidad-personal",
-    "subtopic": "ciclomotor-equipo",
-    "question": "Además del casco, el conductor de ciclomotor debe llevar...",
+    "subtopic": "guantes-calzado-ciclomotor",
+    "question": "Además del casco, ¿qué debe llevar quien conduce un ciclomotor convencional por una vía interurbana?",
     "answers": [
       {
         "id": "A",
-        "text": "chaqueta o chaleco reflectante homologado según normativa."
+        "text": "Guantes de protección y calzado cerrado."
       },
       {
         "id": "B",
-        "text": "solo gafas de sol."
+        "text": "Guantes solo de noche y cualquier calzado de día."
       },
       {
         "id": "C",
-        "text": "cinturón de tres puntos obligatorio."
+        "text": "Calzado cerrado, pero los guantes solo son necesarios en vías urbanas."
       }
     ],
     "correctAnswerId": "A",
-    "explanation": "Ciclomotor exige casco y prenda reflectante para ser visible. No lleva cinturón como un turismo porque no tiene carrocería cerrada.",
+    "explanation": "Desde el 1 de octubre de 2026 se exige calzado cerrado en todo tipo de vías y guantes en interurbanas. Para determinados cascos de ciclomotor existe un período transitorio distinto.",
     "difficulty": "easy",
     "tags": [
       "ciclomotor",
       "equipo",
       "movilidad-personal"
     ],
-    "sourceType": "manual",
+    "sourceType": "law",
     "source": {
-      "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
-      "note": "Usado como fuente pedagógica. Pregunta redactada con texto propio; no copia literal del manual."
+      "title": "Real Decreto 518/2026",
+      "url": "https://www.boe.es/eli/es/rd/2026/06/24/518",
+      "article": "RGC art. 118.1 y disposición transitoria primera",
+      "note": "Verificado el 2026-12-11."
     },
     "createdAt": "2026-05-29T12:00:00.000Z",
-    "updatedAt": "2026-05-29T12:00:00.000Z"
+    "updatedAt": "2026-12-11T00:00:00.000Z"
   },
   {
     "id": "own-batch-005-movilidad-personal-003",
@@ -745,36 +751,38 @@
     "status": "draft",
     "topic": "movilidad-personal",
     "subtopic": "vmp-peatones",
-    "question": "Circular con VMP por acera debe hacerse...",
+    "question": "Una ordenanza permite usar VMP en una zona peatonal distinta de la acera. ¿Puede usarse también la acera contigua?",
     "answers": [
       {
         "id": "A",
-        "text": "a velocidad muy reducida y sin poner en peligro a peatones."
+        "text": "No. La autorización para la otra zona no habilita a circular por la acera."
       },
       {
         "id": "B",
-        "text": "a la misma velocidad que los coches."
+        "text": "Sí, siempre que se circule a paso de persona."
       },
       {
         "id": "C",
-        "text": "solo en sentido contrario al tráfico."
+        "text": "Sí, si nadie camina por la acera en ese momento."
       }
     ],
     "correctAnswerId": "A",
-    "explanation": "Acera es espacio peatonal. VMP solo donde se permita y siempre cediendo prioridad y reduciendo velocidad al máximo.",
+    "explanation": "La regulación en vigor desde el 1 de octubre de 2026 reserva la acera a peatones. Una ordenanza puede permitir la convivencia en otras zonas peatonales, respetando la prioridad de quienes van a pie.",
     "difficulty": "easy",
     "tags": [
       "vmp",
       "convivencia",
       "movilidad-personal"
     ],
-    "sourceType": "manual",
+    "sourceType": "law",
     "source": {
-      "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
-      "note": "Usado como fuente pedagógica. Pregunta redactada con texto propio; no copia literal del manual."
+      "title": "Real Decreto 518/2026",
+      "url": "https://www.boe.es/eli/es/rd/2026/06/24/518",
+      "article": "RGC arts. 152.1 y 155.1",
+      "note": "Verificado el 2026-12-11."
     },
     "createdAt": "2026-05-29T12:00:00.000Z",
-    "updatedAt": "2026-05-29T12:00:00.000Z"
+    "updatedAt": "2026-12-11T00:00:00.000Z"
   },
   {
     "id": "own-batch-005-movilidad-personal-004",
@@ -782,73 +790,77 @@
     "status": "draft",
     "topic": "movilidad-personal",
     "subtopic": "bici-sentido",
-    "question": "En calzada, el ciclista debe circular...",
+    "question": "En una calle con un carril por sentido, ¿por qué parte de su carril circula preferentemente una bicicleta?",
     "answers": [
       {
         "id": "A",
-        "text": "por el lado derecho, en el sentido de la marcha."
+        "text": "Por el centro, si la seguridad de los usuarios lo permite."
       },
       {
         "id": "B",
-        "text": "siempre en sentido contrario para ver los coches."
+        "text": "Lo más pegada posible al bordillo, aunque haya coches estacionados."
       },
       {
         "id": "C",
-        "text": "por el centro obligatoriamente."
+        "text": "Por el lateral izquierdo del carril, aunque quede cerca del sentido contrario."
       }
     ],
     "correctAnswerId": "A",
-    "explanation": "Bici en calzada sigue el sentido del tráfico, generalmente por la derecha. Ir en contra aumenta mucho el riesgo de colisión frontal.",
+    "explanation": "En vías urbanas el Reglamento indica circular preferentemente por el centro del carril cuando sea seguro para la persona que pedalea y para los demás.",
     "difficulty": "medium",
     "tags": [
       "bicicleta",
       "sentido",
       "movilidad-personal"
     ],
-    "sourceType": "manual",
+    "sourceType": "law",
     "source": {
-      "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
-      "note": "Usado como fuente pedagógica. Pregunta redactada con texto propio; no copia literal del manual."
+      "title": "Real Decreto 518/2026",
+      "url": "https://www.boe.es/eli/es/rd/2026/06/24/518",
+      "article": "RGC art. 153.3",
+      "note": "Verificado el 2026-12-11."
     },
     "createdAt": "2026-05-29T12:00:00.000Z",
-    "updatedAt": "2026-05-29T12:00:00.000Z"
+    "updatedAt": "2026-12-11T00:00:00.000Z"
   },
   {
     "id": "own-batch-005-movilidad-personal-005",
     "license": "B",
     "status": "draft",
     "topic": "movilidad-personal",
-    "subtopic": "patinete-luces",
-    "question": "De noche, un VMP debe llevar elementos que lo hagan visible, como...",
+    "subtopic": "alumbrado-diurno-vmp",
+    "question": "¿Cuándo empieza a exigirse llevar encendido de día el alumbrado del VMP?",
     "answers": [
       {
         "id": "A",
-        "text": "luces delantera y trasera o reflectantes reglamentarios."
+        "text": "El 1 de octubre de 2027, un año después de la entrada en vigor del real decreto."
       },
       {
         "id": "B",
-        "text": "solo ropa de color oscuro."
+        "text": "El 1 de octubre de 2026, junto con la edad mínima."
       },
       {
         "id": "C",
-        "text": "luces de carretera de camión."
+        "text": "El 22 de enero de 2027, al terminar la moratoria de los VMP sin certificar."
       }
     ],
     "correctAnswerId": "A",
-    "explanation": "VMP pequeño y silencioso es difícil de ver sin luces. Reflectantes y luces delanteras/rojas traseras reducen atropellos nocturnos.",
+    "explanation": "El RD 518/2026 entró en vigor el 1 de octubre de 2026 y aplazó un año la exigencia del alumbrado diurno. Este plazo es distinto de la moratoria de certificación.",
     "difficulty": "easy",
     "tags": [
       "vmp",
       "luces",
       "movilidad-personal"
     ],
-    "sourceType": "manual",
+    "sourceType": "law",
     "source": {
-      "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
-      "note": "Usado como fuente pedagógica. Pregunta redactada con texto propio; no copia literal del manual."
+      "title": "Real Decreto 518/2026",
+      "url": "https://www.boe.es/eli/es/rd/2026/06/24/518",
+      "article": "RGC arts. 118.3 y 155.5 y disposición transitoria tercera",
+      "note": "Verificado el 2026-12-11."
     },
     "createdAt": "2026-05-29T12:00:00.000Z",
-    "updatedAt": "2026-05-29T12:00:00.000Z"
+    "updatedAt": "2026-12-11T00:00:00.000Z"
   },
   {
     "id": "own-batch-005-vehiculo-001",
@@ -929,37 +941,39 @@
     "license": "B",
     "status": "draft",
     "topic": "vehiculo",
-    "subtopic": "pedal-freno",
-    "question": "El pedal de freno acciona principalmente sobre...",
+    "subtopic": "pedal-freno-anomalia",
+    "question": "Durante la marcha, el pedal de freno se hunde más de lo normal y el coche frena peor. ¿Cómo debe actuar?",
     "answers": [
       {
         "id": "A",
-        "text": "el sistema de frenado del vehículo."
+        "text": "Detener el vehículo con seguridad y solicitar asistencia."
       },
       {
         "id": "B",
-        "text": "el acelerador electrónico."
+        "text": "Seguir despacio hasta el taller si el pedal aún ofrece algo de resistencia."
       },
       {
         "id": "C",
-        "text": "el limpiaparabrisas trasero."
+        "text": "Continuar circulando y usar el freno de estacionamiento para compensar."
       }
     ],
     "correctAnswerId": "A",
-    "explanation": "Frenar es reducir velocidad o detenerse. Pedal blando o que baja mucho indica posible fallo que debe revisarse de inmediato.",
+    "explanation": "Un pedal anormalmente blando puede indicar un problema en el sistema de frenos. Evite continuar el trayecto con una anomalía de frenado.",
     "difficulty": "easy",
     "tags": [
       "freno",
       "mandos",
       "vehiculo"
     ],
-    "sourceType": "manual",
+    "sourceType": "dgt_public",
     "source": {
-      "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
-      "note": "Usado como fuente pedagógica. Pregunta redactada con texto propio; no copia literal del manual."
+      "title": "DGT · Frenos, un elemento clave para la seguridad",
+      "url": "https://revista.dgt.es/es/motor/tecnologia-seguridad/2025/1015-N275-vehiculo-al-dia-frenos.shtml",
+      "article": "Apartado de anomalías del pedal",
+      "note": "Verificado el 2026-12-11."
     },
     "createdAt": "2026-05-29T12:00:00.000Z",
-    "updatedAt": "2026-05-29T12:00:00.000Z"
+    "updatedAt": "2026-12-11T00:00:00.000Z"
   },
   {
     "id": "own-batch-005-vehiculo-004",
@@ -1041,73 +1055,77 @@
     "status": "draft",
     "topic": "personas-cargas",
     "subtopic": "menor-altura",
-    "question": "Un niño de baja estatura debe ir en asiento infantil homologado hasta que...",
+    "question": "Un menor de edad mide exactamente 135 cm y viaja en un turismo particular. ¿Qué necesita?",
     "answers": [
       {
         "id": "A",
-        "text": "el cinturón de tres puntos le sujete correctamente sin el elevador."
+        "text": "Un sistema de retención infantil homologado y adaptado a su talla y peso."
       },
       {
         "id": "B",
-        "text": "cumpla dieciocho años siempre."
+        "text": "Solo el cinturón de adulto, porque el umbral excluye los 135 cm."
       },
       {
         "id": "C",
-        "text": "viaje solo en el asiento delantero."
+        "text": "Un sistema de retención únicamente si ocupa el asiento delantero."
       }
     ],
     "correctAnswerId": "A",
-    "explanation": "Cinturón mal posicionado en el cuello no protege. Sistema de retención infantil hasta altura adecuada evita lesiones graves en choque.",
+    "explanation": "La obligación de utilizar un SRI incluye a menores de 135 cm o menos. Como regla general viajan en los asientos traseros.",
     "difficulty": "easy",
     "tags": [
       "menores",
       "sri",
       "personas-cargas"
     ],
-    "sourceType": "manual",
+    "sourceType": "law",
     "source": {
-      "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
-      "note": "Usado como fuente pedagógica. Pregunta redactada con texto propio; no copia literal del manual."
+      "title": "Reglamento General de Circulación",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+      "article": "Art. 117.1–3",
+      "note": "Verificado el 2026-12-11."
     },
     "createdAt": "2026-05-29T12:00:00.000Z",
-    "updatedAt": "2026-05-29T12:00:00.000Z"
+    "updatedAt": "2026-12-11T00:00:00.000Z"
   },
   {
     "id": "own-batch-005-personas-cargas-002",
     "license": "B",
     "status": "draft",
     "topic": "personas-cargas",
-    "subtopic": "carga-proyeccion",
-    "question": "Si la carga sobresale por detrás del vehículo, debe...",
+    "subtopic": "carga-indivisible-limite",
+    "question": "En un turismo, ¿qué porcentaje máximo de la longitud del propio vehículo puede sobresalir por detrás una carga indivisible?",
     "answers": [
       {
         "id": "A",
-        "text": "señalizarse según reglamento para que otros usuarios la vean."
+        "text": "Un 15 %."
       },
       {
         "id": "B",
-        "text": "ocultarse con una manta oscura sin señal."
+        "text": "Un 10 %."
       },
       {
         "id": "C",
-        "text": "no señalizarse si el trayecto es corto."
+        "text": "Un 20 %."
       }
     ],
     "correctAnswerId": "A",
-    "explanation": "Carga que sobresale reduce visibilidad para otros. Señalización reglamentaria y velocidad moderada evitan alcances y colisiones.",
+    "explanation": "En vehículos no destinados exclusivamente a mercancías, el máximo posterior es el 10 %, o el 15 % si la carga es indivisible. La carga saliente debe señalizarse.",
     "difficulty": "easy",
     "tags": [
       "carga",
       "seguridad",
       "personas-cargas"
     ],
-    "sourceType": "manual",
+    "sourceType": "law",
     "source": {
-      "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
-      "note": "Usado como fuente pedagógica. Pregunta redactada con texto propio; no copia literal del manual."
+      "title": "Reglamento General de Circulación",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+      "article": "Art. 15.3",
+      "note": "Verificado el 2026-12-11."
     },
     "createdAt": "2026-05-29T12:00:00.000Z",
-    "updatedAt": "2026-05-29T12:00:00.000Z"
+    "updatedAt": "2026-12-11T00:00:00.000Z"
   },
   {
     "id": "own-batch-005-personas-cargas-003",
@@ -1225,37 +1243,39 @@
     "license": "B",
     "status": "draft",
     "topic": "conduccion-segura",
-    "subtopic": "lluvia-velocidad",
-    "question": "Con lluvia intensa, además de encender luces, conviene...",
+    "subtopic": "aquaplaning-reaccion",
+    "question": "Con lluvia, nota que el turismo pierde contacto con el asfalto al pasar por agua acumulada. ¿Cómo debe reaccionar?",
     "answers": [
       {
         "id": "A",
-        "text": "reducir velocidad y aumentar distancia de seguridad."
+        "text": "Soltar suavemente el acelerador y evitar maniobras bruscas hasta recuperar adherencia."
       },
       {
         "id": "B",
-        "text": "mantener la velocidad máxima permitida siempre."
+        "text": "Frenar a fondo y girar hacia el arcén en el mismo momento."
       },
       {
         "id": "C",
-        "text": "apagar luces para no reflejar en el asfalto."
+        "text": "Acelerar para atravesar más deprisa la zona con agua acumulada."
       }
     ],
     "correctAnswerId": "A",
-    "explanation": "Lluvia reduce adherencia y visibilidad. Moderar velocidad y dejar más espacio compensa mayor distancia de frenado.",
+    "explanation": "Al producirse aquaplaning, reduzca suavemente la demanda a los neumáticos y evite frenazos o volantazos hasta recuperar el control.",
     "difficulty": "easy",
     "tags": [
       "lluvia",
       "velocidad",
       "conduccion-segura"
     ],
-    "sourceType": "manual",
+    "sourceType": "dgt_public",
     "source": {
-      "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
-      "note": "Usado como fuente pedagógica. Pregunta redactada con texto propio; no copia literal del manual."
+      "title": "DGT · Conducción preventiva",
+      "url": "https://www.dgt.es/muevete-con-seguridad/conviertete-en-un-buen-conductor/consejos-generales/conduccion-preventiva/index.html",
+      "article": "RGC art. 45 y orientación DGT sobre adherencia",
+      "note": "Verificado el 2026-12-11."
     },
     "createdAt": "2026-05-29T12:00:00.000Z",
-    "updatedAt": "2026-05-29T12:00:00.000Z"
+    "updatedAt": "2026-12-11T00:00:00.000Z"
   },
   {
     "id": "own-batch-005-conduccion-segura-002",
@@ -1337,36 +1357,38 @@
     "status": "draft",
     "topic": "conduccion-segura",
     "subtopic": "adelanto-ciclista-urbano",
-    "question": "Al adelantar a un ciclista en calle estrecha de ciudad, debe...",
+    "question": "En una calle con un solo carril por sentido, ¿puede adelantar a una bicicleta si no puede separarse al menos 1,5 m?",
     "answers": [
       {
         "id": "A",
-        "text": "esperar hueco suficiente y dejar separación lateral amplia."
+        "text": "No. Debe esperar a disponer del espacio necesario para hacerlo con seguridad."
       },
       {
         "id": "B",
-        "text": "rozarlo para que se aparte al arcén."
+        "text": "Sí, si lo hace a paso de peatón."
       },
       {
         "id": "C",
-        "text": "tocar la bocina sin reducir velocidad."
+        "text": "Sí, si la bicicleta circula junto al bordillo."
       }
     ],
     "correctAnswerId": "A",
-    "explanation": "Ciclista necesita espacio lateral. Adelantar sin margen en calle estrecha puede provocar caída o colisión con espejos.",
+    "explanation": "La protección lateral también es necesaria en ciudad. Si hay más de un carril por sentido, debe cambiar por completo al carril contiguo para adelantar.",
     "difficulty": "medium",
     "tags": [
       "ciclista",
       "adelantamiento",
       "conduccion-segura"
     ],
-    "sourceType": "manual",
+    "sourceType": "law",
     "source": {
-      "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
-      "note": "Usado como fuente pedagógica. Pregunta redactada con texto propio; no copia literal del manual."
+      "title": "Ley sobre Tráfico, Circulación de Vehículos a Motor y Seguridad Vial",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722",
+      "article": "Art. 35.4",
+      "note": "Verificado el 2026-12-11."
     },
     "createdAt": "2026-05-29T12:00:00.000Z",
-    "updatedAt": "2026-05-29T12:00:00.000Z"
+    "updatedAt": "2026-12-11T00:00:00.000Z"
   },
   {
     "id": "own-batch-005-definiciones-001",
@@ -1410,111 +1432,117 @@
     "license": "B",
     "status": "draft",
     "topic": "definiciones",
-    "subtopic": "tramo-recto",
-    "question": "Un tramo recto de vía es aquel en el que...",
+    "subtopic": "paso-a-nivel-definicion",
+    "question": "¿Qué diferencia un paso a nivel de un puente sobre la vía del tren?",
     "answers": [
       {
         "id": "A",
-        "text": "no hay curvas pronunciadas en un intervalo apreciable."
+        "text": "En un paso a nivel, la vía férrea y la carretera se cruzan a la misma altura."
       },
       {
         "id": "B",
-        "text": "solo circulan autobuses."
+        "text": "En un paso a nivel, la carretera pasa por encima de la vía férrea."
       },
       {
         "id": "C",
-        "text": "está prohibido adelantar siempre."
+        "text": "La diferencia depende de si hay barreras, aunque las vías estén a alturas distintas."
       }
     ],
     "correctAnswerId": "A",
-    "explanation": "Tramo recto ofrece mejor visibilidad para adelantar con seguridad, pero sigue habiendo límites y señales que pueden prohibirlo.",
+    "explanation": "La característica de un paso a nivel es el cruce a la misma altura. Puede haber pasos con barreras y sin barreras.",
     "difficulty": "easy",
     "tags": [
       "tramo",
       "via",
       "definiciones"
     ],
-    "sourceType": "manual",
+    "sourceType": "law",
     "source": {
-      "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
-      "note": "Usado como fuente pedagógica. Pregunta redactada con texto propio; no copia literal del manual."
+      "title": "Ley sobre Tráfico, Circulación de Vehículos a Motor y Seguridad Vial",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722",
+      "article": "Anexo I, definiciones de intersección y paso a nivel",
+      "note": "Verificado el 2026-12-11."
     },
     "createdAt": "2026-05-29T12:00:00.000Z",
-    "updatedAt": "2026-05-29T12:00:00.000Z"
+    "updatedAt": "2026-12-11T00:00:00.000Z"
   },
   {
     "id": "own-batch-005-via-001",
     "license": "B",
     "status": "draft",
     "topic": "via",
-    "subtopic": "travesia",
-    "question": "Una travesía es...",
+    "subtopic": "via-urbana-travesia",
+    "question": "Una calle discurre dentro de poblado y no forma parte de una carretera. ¿Cómo se clasifica?",
     "answers": [
       {
         "id": "A",
-        "text": "tramo de carretera que atraviesa un núcleo urbano."
+        "text": "Como vía urbana."
       },
       {
         "id": "B",
-        "text": "solo una autopista de peaje."
+        "text": "Como travesía por el hecho de estar dentro de poblado."
       },
       {
         "id": "C",
-        "text": "el arcén de una autovía."
+        "text": "Como vía interurbana si enlaza con una carretera."
       }
     ],
     "correctAnswerId": "A",
-    "explanation": "En travesía rigen normas urbanas aunque la vía sea interurbana. Límites reducidos y más peatones exigen precaución extra.",
+    "explanation": "Las vías públicas dentro de poblado son urbanas salvo las travesías. Una travesía es un tramo de carretera que pasa por poblado.",
     "difficulty": "easy",
     "tags": [
       "travesia",
       "poblado",
       "via"
     ],
-    "sourceType": "manual",
+    "sourceType": "law",
     "source": {
-      "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
-      "note": "Usado como fuente pedagógica. Pregunta redactada con texto propio; no copia literal del manual."
+      "title": "Ley sobre Tráfico, Circulación de Vehículos a Motor y Seguridad Vial",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722",
+      "article": "Anexo I, definiciones de vía urbana y travesía",
+      "note": "Verificado el 2026-12-11."
     },
     "createdAt": "2026-05-29T12:00:00.000Z",
-    "updatedAt": "2026-05-29T12:00:00.000Z"
+    "updatedAt": "2026-12-11T00:00:00.000Z"
   },
   {
     "id": "own-batch-005-via-002",
     "license": "B",
     "status": "draft",
     "topic": "via",
-    "subtopic": "via-estrecha",
-    "question": "En un tramo estrecho sin señal de prioridad, si dos vehículos no caben a la vez...",
+    "subtopic": "pendiente-apartadero",
+    "question": "En un estrechamiento sin señal con pendiente del 7 %, el vehículo que sube puede llegar antes a un apartadero. ¿Rige en ese caso su preferencia por subir?",
     "answers": [
       {
         "id": "A",
-        "text": "debe ceder quien tenga mayor dificultad o según la señalización de obstáculo."
+        "text": "No. Poder llegar antes al apartadero es la excepción a esa preferencia."
       },
       {
         "id": "B",
-        "text": "avanza siempre el más grande."
+        "text": "Sí. El que sube mantiene la preferencia aunque disponga antes de apartadero."
       },
       {
         "id": "C",
-        "text": "ambos deben acelerar."
+        "text": "Sí, pero solo porque la pendiente supera el 6 %."
       }
     ],
     "correctAnswerId": "A",
-    "explanation": "Sin señal, rigen reglas de encuentro o la marca de obstáculo en el lado. Forzar el paso aumenta riesgo de roce.",
+    "explanation": "En pendientes mínimas del 7 % tiene preferencia quien sube, salvo que pueda alcanzar antes un apartadero.",
     "difficulty": "medium",
     "tags": [
       "via-estrecha",
       "encuentro",
       "via"
     ],
-    "sourceType": "manual",
+    "sourceType": "law",
     "source": {
-      "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
-      "note": "Usado como fuente pedagógica. Pregunta redactada con texto propio; no copia literal del manual."
+      "title": "Reglamento General de Circulación",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+      "article": "Art. 63",
+      "note": "Verificado el 2026-12-11."
     },
     "createdAt": "2026-05-29T12:00:00.000Z",
-    "updatedAt": "2026-05-29T12:00:00.000Z"
+    "updatedAt": "2026-12-11T00:00:00.000Z"
   },
   {
     "id": "own-batch-005-via-003",
@@ -1558,37 +1586,39 @@
     "license": "B",
     "status": "draft",
     "topic": "accidentes",
-    "subtopic": "triangulos-distancia",
-    "question": "En autopista, al señalizar un vehículo averiado con triángulos, ¿dónde conviene colocarlos?",
+    "subtopic": "senalizacion-circulacion-internacional",
+    "question": "Un turismo extranjero circula por España en régimen de circulación internacional. ¿Puede usar los triángulos conforme a la normativa de su país?",
     "answers": [
       {
         "id": "A",
-        "text": "A suficiente distancia por detrás para que quien se acerque tenga tiempo de frenar."
+        "text": "Sí, la DGT admite ese dispositivo para vehículos en circulación internacional."
       },
       {
         "id": "B",
-        "text": "Pegados al parachoques delantero."
+        "text": "Sí, pero solo si no han transcurrido 30 días desde su entrada en España."
       },
       {
         "id": "C",
-        "text": "Solo dentro del habitáculo."
+        "text": "No, es obligatorio sustituirlos por una baliza española al cruzar la frontera."
       }
     ],
     "correctAnswerId": "A",
-    "explanation": "En vías rápidas la distancia de aviso debe ser mayor que en ciudad. Triángulos mal colocados no dan tiempo de reacción y aumentan riesgo de alcance.",
+    "explanation": "Los vehículos extranjeros en circulación internacional pueden usar los triángulos. La regla de la V-16 conectada desde 2026 se aplica a los turismos matriculados en España.",
     "difficulty": "easy",
     "tags": [
       "triangulos",
       "senalizacion",
       "accidentes"
     ],
-    "sourceType": "manual",
+    "sourceType": "dgt_public",
     "source": {
-      "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
-      "note": "Usado como fuente pedagógica. Pregunta redactada con texto propio; no copia literal del manual."
+      "title": "DGT · Dispositivos de preseñalización V-16",
+      "url": "https://www.dgt.es/muevete-con-seguridad/tecnologia-e-innovacion-en-carretera/Dispositivos-de-presenalizacion-V16/",
+      "article": "RGV anexo XI y DGT: circulación internacional",
+      "note": "Verificado el 2026-12-11."
     },
     "createdAt": "2026-05-29T12:00:00.000Z",
-    "updatedAt": "2026-05-29T12:00:00.000Z"
+    "updatedAt": "2026-12-11T00:00:00.000Z"
   },
   {
     "id": "own-batch-005-accidentes-002",
@@ -1632,36 +1662,38 @@
     "license": "B",
     "status": "draft",
     "topic": "accidentes",
-    "subtopic": "pas-proteger",
-    "question": "En un accidente con heridos, la primera prioridad en la escena es...",
+    "subtopic": "socorrer-seguir-112",
+    "question": "Ya ha avisado al 112 y atiende a un herido en un lugar seguro. ¿Qué conviene hacer mientras llega la ayuda?",
     "answers": [
       {
         "id": "A",
-        "text": "proteger la zona para evitar nuevos siniestros."
+        "text": "Seguir las indicaciones del 112 y evitar intervenciones que puedan agravar las lesiones."
       },
       {
         "id": "B",
-        "text": "mover a todos los heridos al arcén de inmediato."
+        "text": "Trasladar por su cuenta a la persona para ahorrar tiempo aunque el 112 le diga que espere."
       },
       {
         "id": "C",
-        "text": "hacer fotos antes de ayudar."
+        "text": "Dar de beber al herido para comprobar si puede tragar."
       }
     ],
     "correctAnswerId": "A",
-    "explanation": "Proteger (P de PAS) evita un segundo impacto. Señalizar, encender luces de emergencia y apartarse con seguridad precede a socorrer.",
+    "explanation": "La atención inicial se ajusta a lo que indique el 112 y a lo que pueda hacerse con seguridad. Evite medidas que puedan empeorar las lesiones.",
     "difficulty": "medium",
     "tags": [
       "pas",
       "seguridad",
       "accidentes"
     ],
-    "sourceType": "manual",
+    "sourceType": "dgt_public",
     "source": {
-      "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
-      "note": "Usado como fuente pedagógica. Pregunta redactada con texto propio; no copia literal del manual."
+      "title": "DGT · En caso de emergencia",
+      "url": "https://www.dgt.es/muevete-con-seguridad/viaja-seguro/consejos-extranjeros/en-caso-de-emergencia/index.html",
+      "article": "RGC art. 129 y orientación DGT sobre PAS",
+      "note": "Verificado el 2026-12-11."
     },
     "createdAt": "2026-05-29T12:00:00.000Z",
-    "updatedAt": "2026-05-29T12:00:00.000Z"
+    "updatedAt": "2026-12-11T00:00:00.000Z"
   }
 ]

@@ -78,37 +78,39 @@
     "license": "B",
     "status": "draft",
     "topic": "definiciones",
-    "subtopic": "peaton",
-    "question": "En circulación, un peatón es...",
+    "subtopic": "peaton-movilidad-reducida",
+    "question": "¿Cómo se considera a una persona con movilidad reducida que usa un VMP al paso de una persona?",
     "answers": [
       {
         "id": "A",
-        "text": "cualquier persona que circula a pie o con silla de ruedas sin motor."
+        "text": "Peatón, a efectos del Reglamento General de Circulación."
       },
       {
         "id": "B",
-        "text": "solo quien cruza un paso de cebra."
+        "text": "Conductor de ciclomotor si el VMP lleva motor eléctrico."
       },
       {
         "id": "C",
-        "text": "quien va en patinete eléctrico siempre."
+        "text": "Ciclista si el VMP tiene dos ruedas."
       }
     ],
     "correctAnswerId": "A",
-    "explanation": "Peatón incluye a quien va a pie y a quien usa silla de ruedas sin motor. No confundir con otros usuarios que pueden tener normas distintas.",
+    "explanation": "Desde el 1 de octubre de 2026 el Reglamento contempla expresamente ese caso como peatón. La condición depende del supuesto descrito.",
     "difficulty": "easy",
     "tags": [
       "peaton",
       "usuario-vulnerable",
       "definiciones"
     ],
-    "sourceType": "manual",
+    "sourceType": "law",
     "source": {
-      "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
-      "note": "Usado como fuente pedagógica. Pregunta redactada con texto propio; no copia literal del manual."
+      "title": "Real Decreto 518/2026",
+      "url": "https://www.boe.es/eli/es/rd/2026/06/24/518",
+      "article": "RGC art. 155.6 y Ley de Tráfico anexo I",
+      "note": "Verificado el 2026-12-11."
     },
     "createdAt": "2026-05-29T00:00:00.000Z",
-    "updatedAt": "2026-05-29T00:00:00.000Z"
+    "updatedAt": "2026-12-11T00:00:00.000Z"
   },
   {
     "id": "own-batch-004-definiciones-004",
@@ -929,37 +931,39 @@
     "license": "B",
     "status": "draft",
     "topic": "via",
-    "subtopic": "glorieta",
-    "question": "En una glorieta, la norma general es que...",
+    "subtopic": "via-glorieta-partida",
+    "question": "Una vía atraviesa directamente la isleta central de una intersección. ¿Es esa intersección una glorieta en sentido reglamentario?",
     "answers": [
       {
         "id": "A",
-        "text": "quien circula dentro tiene prioridad sobre quien accede."
+        "text": "No. En una glorieta los tramos se comunican mediante un anillo alrededor de la isleta."
       },
       {
         "id": "B",
-        "text": "quien entra siempre tiene prioridad absoluta."
+        "text": "Sí, siempre que haya una isleta en medio del cruce."
       },
       {
         "id": "C",
-        "text": "todos deben detenerse siempre antes de acceder."
+        "text": "Sí, si alguno de los accesos tiene una señal de ceda el paso."
       }
     ],
     "correctAnswerId": "A",
-    "explanation": "En la glorieta quien ya circula por ella tiene prioridad. Quien accede debe ceder el paso y elegir el carril de salida con antelación.",
+    "explanation": "En las glorietas la circulación gira alrededor de una isleta central. Una vía que cruza directamente la isleta corresponde a otro diseño.",
     "difficulty": "medium",
     "tags": [
       "glorieta",
       "interseccion",
       "via"
     ],
-    "sourceType": "manual",
+    "sourceType": "law",
     "source": {
-      "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
-      "note": "Usado como fuente pedagógica. Pregunta redactada con texto propio; no copia literal del manual."
+      "title": "Ley sobre Tráfico, Circulación de Vehículos a Motor y Seguridad Vial",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722",
+      "article": "Anexo I, definición de glorieta",
+      "note": "Verificado el 2026-12-11."
     },
     "createdAt": "2026-05-29T00:00:00.000Z",
-    "updatedAt": "2026-05-29T00:00:00.000Z"
+    "updatedAt": "2026-12-11T00:00:00.000Z"
   },
   {
     "id": "own-batch-004-via-010",
@@ -1115,36 +1119,38 @@
     "status": "draft",
     "topic": "via",
     "subtopic": "estrechamiento",
-    "question": "En un estrechamiento sin señal de prioridad, si dos vehículos no pueden pasar a la vez...",
+    "question": "Dos vehículos llegan a un estrechamiento llano y sin señalizar. Si no se sabe cuál entró primero, ¿qué determina la preferencia?",
     "answers": [
       {
         "id": "A",
-        "text": "avanza siempre el más rápido."
+        "text": "Cuál tiene un obstáculo pegado al lado derecho de su carril."
       },
       {
         "id": "B",
-        "text": "debe ceder el paso quien tenga obstáculo en su lado o según la norma general de prioridad."
+        "text": "Cuál tiene mayor dificultad para dar marcha atrás, según el orden reglamentario."
       },
       {
         "id": "C",
-        "text": "tiene prioridad quien lleva remolque."
+        "text": "Cuál se encuentra a menor distancia del final del estrechamiento."
       }
     ],
     "correctAnswerId": "B",
-    "explanation": "Sin señal, rigen reglas de prioridad o la señalización de obstáculo en el lado. Forzar el paso aumenta el riesgo de roce o colisión.",
+    "explanation": "En caso de duda se aplica el orden por dificultad de maniobra. Si se sabe cuál entró primero, esa entrada determina la preferencia en un tramo llano.",
     "difficulty": "hard",
     "tags": [
       "estrechamiento",
       "prioridad",
       "via"
     ],
-    "sourceType": "manual",
+    "sourceType": "law",
     "source": {
-      "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
-      "note": "Usado como fuente pedagógica. Pregunta redactada con texto propio; no copia literal del manual."
+      "title": "Reglamento General de Circulación",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+      "article": "Arts. 60 y 62",
+      "note": "Verificado el 2026-12-11."
     },
     "createdAt": "2026-05-29T00:00:00.000Z",
-    "updatedAt": "2026-05-29T00:00:00.000Z"
+    "updatedAt": "2026-12-11T00:00:00.000Z"
   },
   {
     "id": "own-batch-004-via-015",
@@ -1891,37 +1897,39 @@
     "license": "B",
     "status": "draft",
     "topic": "personas-cargas",
-    "subtopic": "ninos-sri",
-    "question": "Un niño de estatura inferior a 135 cm debe viajar en...",
+    "subtopic": "sri-excepcion-delantera",
+    "question": "Un turismo lleva a un menor de 125 cm y ya tiene todos los asientos traseros ocupados por otros menores en sus sistemas de retención. ¿Puede ir delante?",
     "answers": [
       {
         "id": "A",
-        "text": "el asiento delantero sin restricción si va con un adulto."
+        "text": "No, nunca puede viajar delante si mide menos de 135 cm."
       },
       {
         "id": "B",
-        "text": "sistema de retención infantil homologado adaptado a su talla y peso."
+        "text": "Sí, como excepción, con un sistema de retención homologado y adecuado."
       },
       {
         "id": "C",
-        "text": "los brazos del conductor en trayectos cortos."
+        "text": "Sí, pero basta el cinturón del asiento delantero."
       }
     ],
     "correctAnswerId": "B",
-    "explanation": "El cinturón adulto no sujeta bien a un niño bajo. El SRI homologado reparte fuerzas del impacto sobre zonas resistentes del cuerpo infantil.",
+    "explanation": "La ocupación de los asientos traseros por otros menores en esa situación permite usar el asiento delantero con un SRI. Si el SRI va a contramarcha, el airbag frontal debe estar desactivado.",
     "difficulty": "medium",
     "tags": [
       "sri",
       "menores",
       "personas-cargas"
     ],
-    "sourceType": "manual",
+    "sourceType": "law",
     "source": {
-      "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
-      "note": "Usado como fuente pedagógica. Pregunta redactada con texto propio; no copia literal del manual."
+      "title": "Reglamento General de Circulación",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+      "article": "Art. 117.3",
+      "note": "Verificado el 2026-12-11."
     },
     "createdAt": "2026-05-29T00:00:00.000Z",
-    "updatedAt": "2026-05-29T00:00:00.000Z"
+    "updatedAt": "2026-12-11T00:00:00.000Z"
   },
   {
     "id": "own-batch-004-personas-cargas-003",
@@ -2298,37 +2306,39 @@
     "license": "B",
     "status": "draft",
     "topic": "personas-cargas",
-    "subtopic": "proyeccion-trasera",
-    "question": "Si la carga sobresale por detrás del vehículo de forma visible...",
+    "subtopic": "carga-dos-v20",
+    "question": "Una carga sobresale por detrás ocupando toda la anchura del vehículo. ¿Cómo se colocan los paneles V-20?",
     "answers": [
       {
         "id": "A",
-        "text": "no hace falta señalizar de día."
+        "text": "Un panel, en el centro de la carga."
       },
       {
         "id": "B",
-        "text": "debe señalizarse según la normativa con elemento visible."
+        "text": "Dos paneles, uno en cada extremo, con sus franjas formando una V invertida."
       },
       {
         "id": "C",
-        "text": "basta circular a alta velocidad."
+        "text": "Dos paneles superpuestos en el centro de la carga."
       }
     ],
     "correctAnswerId": "B",
-    "explanation": "Carga que sobresale debe hacerse visible para evitar alcances. Hay reglas sobre longitud y señalización según cuánto sobresalga.",
+    "explanation": "Cuando la carga saliente ocupa toda la anchura posterior, se señalizan sus dos extremos según la orientación reglamentaria.",
     "difficulty": "medium",
     "tags": [
       "carga",
       "senalizacion",
       "personas-cargas"
     ],
-    "sourceType": "manual",
+    "sourceType": "law",
     "source": {
-      "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
-      "note": "Usado como fuente pedagógica. Pregunta redactada con texto propio; no copia literal del manual."
+      "title": "Reglamento General de Circulación",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+      "article": "Art. 15.6",
+      "note": "Verificado el 2026-12-11."
     },
     "createdAt": "2026-05-29T00:00:00.000Z",
-    "updatedAt": "2026-05-29T00:00:00.000Z"
+    "updatedAt": "2026-12-11T00:00:00.000Z"
   },
   {
     "id": "own-batch-004-personas-cargas-014",
@@ -2817,36 +2827,38 @@
     "status": "draft",
     "topic": "conduccion-segura",
     "subtopic": "ciclistas-adelantamiento",
-    "question": "Al adelantar a un ciclista debe dejar...",
+    "question": "En carretera, solo dispone de un metro lateral para adelantar a un ciclista. ¿Qué debe hacer?",
     "answers": [
       {
         "id": "A",
-        "text": "separación lateral suficiente, al menos 1,5 m fuera de poblado cuando sea posible."
+        "text": "Esperar hasta poder dejar al menos 1,5 m y cumplir las demás condiciones."
       },
       {
         "id": "B",
-        "text": "rocesarlo para indicar que acelere."
+        "text": "Adelantar a una velocidad muy baja, pues un metro basta en ese caso."
       },
       {
         "id": "C",
-        "text": "tocar la bocina de forma continuada."
+        "text": "Tocar el claxon para que el ciclista se aparte y adelantar sin esperar."
       }
     ],
     "correctAnswerId": "A",
-    "explanation": "Separación lateral protege al ciclista de ráfagas y errores. En vía estrecha conviene esperar visibilidad y espacio adecuados.",
+    "explanation": "La separación mínima no depende de la facilidad de la maniobra. Fuera de poblado también hay que ir al menos 20 km/h por debajo del límite antes y durante el adelantamiento.",
     "difficulty": "medium",
     "tags": [
       "ciclista",
       "distancia-lateral",
       "conduccion-segura"
     ],
-    "sourceType": "manual",
+    "sourceType": "law",
     "source": {
-      "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
-      "note": "Usado como fuente pedagógica. Pregunta redactada con texto propio; no copia literal del manual."
+      "title": "Real Decreto 518/2026",
+      "url": "https://www.boe.es/eli/es/rd/2026/06/24/518",
+      "article": "RGC art. 85.4 y Ley de Tráfico art. 35.4",
+      "note": "Verificado el 2026-12-11."
     },
     "createdAt": "2026-05-29T00:00:00.000Z",
-    "updatedAt": "2026-05-29T00:00:00.000Z"
+    "updatedAt": "2026-12-11T00:00:00.000Z"
   },
   {
     "id": "own-batch-004-conduccion-segura-012",
@@ -3039,36 +3051,38 @@
     "status": "draft",
     "topic": "obligaciones",
     "subtopic": "documentacion",
-    "question": "El conductor debe llevar y mostrar cuando se le requiera...",
+    "question": "¿Qué tres documentos debe poder mostrar ante un control el conductor de un turismo particular?",
     "answers": [
       {
         "id": "A",
-        "text": "permiso de conducción, permiso de circulación y seguro en vigor."
+        "text": "Permiso de conducción, permiso de circulación y tarjeta ITV."
       },
       {
         "id": "B",
-        "text": "solo el DNI del acompañante."
+        "text": "Permiso de conducción, permiso de circulación y recibo del seguro."
       },
       {
         "id": "C",
-        "text": "factura de compra del vehículo únicamente."
+        "text": "Permiso de circulación, tarjeta ITV y póliza del seguro."
       }
     ],
     "correctAnswerId": "A",
-    "explanation": "Sin documentación en regla puede haber sanción e inmovilización. El seguro debe cubrir la responsabilidad civil obligatoria.",
+    "explanation": "El seguro obligatorio debe estar en vigor, pero la póliza y el recibo no sustituyen ninguno de los tres documentos obligatorios.",
     "difficulty": "easy",
     "tags": [
       "documentos",
       "conductor",
       "obligaciones"
     ],
-    "sourceType": "manual",
+    "sourceType": "dgt_public",
     "source": {
-      "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
-      "note": "Usado como fuente pedagógica. Pregunta redactada con texto propio; no copia literal del manual."
+      "title": "DGT · Documentación obligatoria del vehículo",
+      "url": "https://www.dgt.es/nuestros-servicios/tu-vehiculo/documentacion-de-un-vehiculo/que-documentacion-debes-llevar-en-tu-vehiculo/",
+      "article": "Documentación obligatoria y Ley de Tráfico art. 59.2",
+      "note": "Verificado el 2026-12-11."
     },
     "createdAt": "2026-05-29T00:00:00.000Z",
-    "updatedAt": "2026-05-29T00:00:00.000Z"
+    "updatedAt": "2026-12-11T00:00:00.000Z"
   },
   {
     "id": "own-batch-004-obligaciones-002",
@@ -3112,37 +3126,39 @@
     "license": "B",
     "status": "draft",
     "topic": "obligaciones",
-    "subtopic": "seguro",
-    "question": "El seguro obligatorio de un vehículo cubre principalmente...",
+    "subtopic": "recibo-seguro",
+    "question": "¿Es obligatorio llevar en el turismo el recibo del último pago del seguro?",
     "answers": [
       {
         "id": "A",
-        "text": "la responsabilidad civil por daños causados a terceros."
+        "text": "No, aunque el vehículo debe tener un seguro obligatorio vigente."
       },
       {
         "id": "B",
-        "text": "solo daños propios del vehículo asegurado siempre."
+        "text": "Sí, si la póliza se ha contratado por internet."
       },
       {
         "id": "C",
-        "text": "multas de tráfico del conductor."
+        "text": "Sí, salvo que el permiso de circulación indique que está asegurado."
       }
     ],
     "correctAnswerId": "A",
-    "explanation": "El seguro de responsabilidad civil obligatoria indemniza daños a otros. Daños propios dependen de coberturas adicionales.",
+    "explanation": "La póliza y el recibo no son de porte obligatorio. La obligación de estar asegurado es independiente de los documentos que hay que llevar.",
     "difficulty": "easy",
     "tags": [
       "seguro",
       "rc",
       "obligaciones"
     ],
-    "sourceType": "manual",
+    "sourceType": "dgt_public",
     "source": {
-      "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
-      "note": "Usado como fuente pedagógica. Pregunta redactada con texto propio; no copia literal del manual."
+      "title": "DGT · Documentación obligatoria del vehículo",
+      "url": "https://www.dgt.es/nuestros-servicios/tu-vehiculo/documentacion-de-un-vehiculo/que-documentacion-debes-llevar-en-tu-vehiculo/",
+      "article": "Documentación obligatoria del vehículo",
+      "note": "Verificado el 2026-12-11."
     },
     "createdAt": "2026-05-29T00:00:00.000Z",
-    "updatedAt": "2026-05-29T00:00:00.000Z"
+    "updatedAt": "2026-12-11T00:00:00.000Z"
   },
   {
     "id": "own-batch-004-obligaciones-004",
@@ -3261,36 +3277,38 @@
     "status": "draft",
     "topic": "obligaciones",
     "subtopic": "alcohol-control",
-    "question": "Negarse a someterse a prueba de alcoholemia cuando es legalmente requerida...",
+    "question": "Si un agente requiere legalmente una prueba de alcohol o drogas al conductor de un turismo, ¿qué implica negarse?",
     "answers": [
       {
         "id": "A",
-        "text": "carece de consecuencias."
+        "text": "Solo constituye infracción si después se confirma un resultado positivo."
       },
       {
         "id": "B",
-        "text": "constituye infracción muy grave con sanciones equivalentes o superiores a dar positivo."
+        "text": "Puede constituir un delito por la negativa a someterse a la prueba."
       },
       {
         "id": "C",
-        "text": "solo implica advertencia verbal."
+        "text": "Es equivalente a un resultado negativo mientras no haya medición."
       }
     ],
     "correctAnswerId": "B",
-    "explanation": "Rehusar la prueba se sanciona duramente porque impide comprobar el estado. Es comparable o peor que un positivo alto.",
+    "explanation": "La negativa tiene consecuencias propias y puede ser delito. No depende de obtener un resultado positivo.",
     "difficulty": "hard",
     "tags": [
       "alcohol",
       "control",
       "obligaciones"
     ],
-    "sourceType": "manual",
+    "sourceType": "law",
     "source": {
-      "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
-      "note": "Usado como fuente pedagógica. Pregunta redactada con texto propio; no copia literal del manual."
+      "title": "Código Penal",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1995-25444",
+      "article": "Art. 383 y Ley de Tráfico arts. 14 y 77",
+      "note": "Verificado el 2026-12-11."
     },
     "createdAt": "2026-05-29T00:00:00.000Z",
-    "updatedAt": "2026-05-29T00:00:00.000Z"
+    "updatedAt": "2026-12-11T00:00:00.000Z"
   },
   {
     "id": "own-batch-004-obligaciones-008",
@@ -3446,36 +3464,38 @@
     "status": "draft",
     "topic": "obligaciones",
     "subtopic": "menores-alcohol",
-    "question": "Los conductores en periodo de permiso por puntos o noveles tienen...",
+    "question": "Para un conductor adulto, ¿qué antigüedad del permiso se usa para la tasa reducida de alcohol de conductor novel?",
     "answers": [
       {
         "id": "A",
-        "text": "tasa de alcohol permitida más estricta que la general."
+        "text": "Los dos primeros años."
       },
       {
         "id": "B",
-        "text": "permiso de beber una cerveza siempre."
+        "text": "El primer año, mientras se lleva la placa L."
       },
       {
         "id": "C",
-        "text": "la misma tasa que un conductor profesional de larga experiencia sin más."
+        "text": "Los tres primeros años, mientras es novel a efectos de puntos."
       }
     ],
     "correctAnswerId": "A",
-    "explanation": "Novatos y ciertos permisos tienen tasa de alcohol reducida o nula. La norma trata con más rigor a quien acumula experiencia.",
+    "explanation": "La tasa reducida de alcohol de los conductores noveles se aplica durante dos años. El plazo de la placa L y el régimen de puntos tienen reglas propias.",
     "difficulty": "hard",
     "tags": [
       "menores",
       "alcohol",
       "obligaciones"
     ],
-    "sourceType": "manual",
+    "sourceType": "law",
     "source": {
-      "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
-      "note": "Usado como fuente pedagógica. Pregunta redactada con texto propio; no copia literal del manual."
+      "title": "Reglamento General de Circulación",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+      "article": "Art. 20 y Ley de Tráfico art. 14",
+      "note": "Verificado el 2026-12-11."
     },
     "createdAt": "2026-05-29T00:00:00.000Z",
-    "updatedAt": "2026-05-29T00:00:00.000Z"
+    "updatedAt": "2026-12-11T00:00:00.000Z"
   },
   {
     "id": "own-batch-004-obligaciones-013",
@@ -3519,37 +3539,39 @@
     "license": "B",
     "status": "draft",
     "topic": "obligaciones",
-    "subtopic": "uso-cascos",
-    "question": "Conducir motocicleta o ciclomotor exige llevar...",
+    "subtopic": "autoproteccion-cinturon",
+    "question": "Su motocicleta tiene estructura de autoprotección y cinturones que constan en la tarjeta ITV. ¿Qué deben usar sus ocupantes?",
     "answers": [
       {
         "id": "A",
-        "text": "casco homologado abrochado correctamente."
+        "text": "Los cinturones de seguridad en todo tipo de vías."
       },
       {
         "id": "B",
-        "text": "solo casco en carretera."
+        "text": "Los cinturones solo fuera de poblado."
       },
       {
         "id": "C",
-        "text": "casco opcional en ciudad."
+        "text": "El casco únicamente si se circula por poblado."
       }
     ],
     "correctAnswerId": "A",
-    "explanation": "Casco homologado y bien abrochado reduce lesiones en cabeza. Es obligatorio en moto y ciclomotor.",
+    "explanation": "Si se cumplen las condiciones documentales y de equipamiento, los ocupantes están exentos de casco, guantes y calzado cerrado, y deben usar el cinturón.",
     "difficulty": "medium",
     "tags": [
       "casco",
       "motocicleta",
       "obligaciones"
     ],
-    "sourceType": "manual",
+    "sourceType": "law",
     "source": {
-      "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
-      "note": "Usado como fuente pedagógica. Pregunta redactada con texto propio; no copia literal del manual."
+      "title": "Real Decreto 518/2026",
+      "url": "https://www.boe.es/eli/es/rd/2026/06/24/518",
+      "article": "RGC art. 118.1",
+      "note": "Verificado el 2026-12-11."
     },
     "createdAt": "2026-05-29T00:00:00.000Z",
-    "updatedAt": "2026-05-29T00:00:00.000Z"
+    "updatedAt": "2026-12-11T00:00:00.000Z"
   },
   {
     "id": "own-batch-004-obligaciones-015",
@@ -3743,36 +3765,38 @@
     "status": "draft",
     "topic": "mecanica",
     "subtopic": "liquido-frenos",
-    "question": "El líquido de frenos absorbe humedad con el tiempo, lo que puede...",
+    "question": "¿Qué efecto tiene la humedad acumulada en el líquido de frenos al calentarse mucho?",
     "answers": [
       {
         "id": "A",
-        "text": "reducir la eficacia del frenado y elevar el punto de ebullición."
+        "text": "Reduce su punto de ebullición y puede reducir la eficacia del frenado."
       },
       {
         "id": "B",
-        "text": "aumentar la potencia del motor."
+        "text": "Eleva su punto de ebullición y retrasa la pérdida de eficacia."
       },
       {
         "id": "C",
-        "text": "no tener efecto alguno."
+        "text": "Puede cambiar su aspecto, pero no afecta al frenado en caliente."
       }
     ],
     "correctAnswerId": "A",
-    "explanation": "Líquido envejecido puede hervir en frenadas fuertes y fallar el circuito. Hay intervalos de cambio recomendados por fabricante.",
+    "explanation": "El líquido con humedad puede hervir a menor temperatura. El vapor se comprime y reduce la capacidad de transmitir la presión de frenado.",
     "difficulty": "hard",
     "tags": [
       "frenos",
       "liquido",
       "mecanica"
     ],
-    "sourceType": "manual",
+    "sourceType": "dgt_public",
     "source": {
-      "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
-      "note": "Usado como fuente pedagógica. Pregunta redactada con texto propio; no copia literal del manual."
+      "title": "DGT · Frenos, un elemento clave para la seguridad",
+      "url": "https://revista.dgt.es/es/motor/tecnologia-seguridad/2025/1015-N275-vehiculo-al-dia-frenos.shtml",
+      "article": "Líquido de frenos y humedad",
+      "note": "Verificado el 2026-12-11."
     },
     "createdAt": "2026-05-29T00:00:00.000Z",
-    "updatedAt": "2026-05-29T00:00:00.000Z"
+    "updatedAt": "2026-12-11T00:00:00.000Z"
   },
   {
     "id": "own-batch-004-mecanica-005",
@@ -4816,73 +4840,77 @@
     "status": "draft",
     "topic": "movilidad-personal",
     "subtopic": "vmp-prohibiciones",
-    "question": "¿Por qué vías está prohibido circular con un VMP?",
+    "question": "¿Puede un VMP circular por un túnel urbano abierto al tráfico a motor y sin vía ciclista?",
     "answers": [
       {
         "id": "A",
-        "text": "Por autopistas, autovías, túneles urbanos y vías interurbanas salvo excepción señalizada."
+        "text": "No, si el túnel está abierto a vehículos a motor y no circula por una vía ciclista habilitada."
       },
       {
         "id": "B",
-        "text": "Solo por aceras peatonales."
+        "text": "Sí, si lleva encendido el alumbrado y tiene casco."
       },
       {
         "id": "C",
-        "text": "Por ninguna: puede ir en cualquier vía como un turismo."
+        "text": "Sí, cuando no haya un itinerario alternativo."
       }
     ],
     "correctAnswerId": "A",
-    "explanation": "Los VMP tienen velocidad limitada y poca protección. Autopistas y tramos de alta velocidad los excluyen por seguridad salvo señal que indique lo contrario.",
+    "explanation": "El Reglamento exceptúa determinadas vías ciclistas y vías cerradas a vehículos a motor, siempre que la señalización no prohíba el paso de VMP.",
     "difficulty": "easy",
     "tags": [
       "vmp",
       "autopista",
       "movilidad-personal"
     ],
-    "sourceType": "manual",
+    "sourceType": "law",
     "source": {
-      "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
-      "note": "Usado como fuente pedagógica. Pregunta redactada con texto propio; no copia literal del manual."
+      "title": "Reglamento General de Circulación",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+      "article": "Arts. 38.4 y 155.1",
+      "note": "Verificado el 2026-12-11."
     },
     "createdAt": "2026-05-29T00:00:00.000Z",
-    "updatedAt": "2026-05-29T00:00:00.000Z"
+    "updatedAt": "2026-12-11T00:00:00.000Z"
   },
   {
     "id": "own-batch-004-movilidad-personal-002",
     "license": "B",
     "status": "draft",
     "topic": "movilidad-personal",
-    "subtopic": "vmp-via",
-    "question": "Los VMP deben circular generalmente...",
+    "subtopic": "registro-seguro-vmp",
+    "question": "Un VMP sin certificado está amparado por la moratoria de certificación. ¿Puede circular durante ella sin inscripción ni seguro?",
     "answers": [
       {
         "id": "A",
-        "text": "por aceras a cualquier velocidad."
+        "text": "Sí. Ambas obligaciones comienzan al terminar la moratoria."
       },
       {
         "id": "B",
-        "text": "por vías urbanas donde la normativa local lo permita, respetando límites y seguridad."
+        "text": "No. La moratoria no exime de inscribirlo ni de tener seguro obligatorio."
       },
       {
         "id": "C",
-        "text": "por autopista si llevan luces."
+        "text": "Puede circular sin inscripción si ya tiene contratado un seguro."
       }
     ],
     "correctAnswerId": "B",
-    "explanation": "VMP no van por autopista ni arcenes de alta velocidad. Municipio puede regular calzada, ciclo vía o zonas permitidas.",
+    "explanation": "La moratoria de certificación finaliza el 22 de enero de 2027. Para circular durante la transición, la inscripción y el seguro obligatorio también son exigibles.",
     "difficulty": "medium",
     "tags": [
       "vmp",
       "circulacion",
       "movilidad-personal"
     ],
-    "sourceType": "manual",
+    "sourceType": "dgt_public",
     "source": {
-      "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
-      "note": "Usado como fuente pedagógica. Pregunta redactada con texto propio; no copia literal del manual."
+      "title": "DGT · Fin de la moratoria de certificación de VMP",
+      "url": "https://www.dgt.es/comunicacion/notas-de-prensa/20261210-finalizacion-moratoria-vmp-sin-certificacion/",
+      "article": "RGV art. 22 bis, RD 52/2026 y Ley 5/2025",
+      "note": "Verificado el 2026-12-11."
     },
     "createdAt": "2026-05-29T00:00:00.000Z",
-    "updatedAt": "2026-05-29T00:00:00.000Z"
+    "updatedAt": "2026-12-11T00:00:00.000Z"
   },
   {
     "id": "own-batch-004-movilidad-personal-003",
@@ -4890,73 +4918,77 @@
     "status": "draft",
     "topic": "movilidad-personal",
     "subtopic": "casco-vmp",
-    "question": "El uso de casco en VMP...",
+    "question": "Desde el 1 de octubre de 2026, ¿qué casco debe llevar quien conduce un VMP?",
     "answers": [
       {
         "id": "A",
-        "text": "está recomendado y puede ser obligatorio según normativa aplicable."
+        "text": "Uno de protección homologado o certificado, correctamente abrochado."
       },
       {
         "id": "B",
-        "text": "está prohibido siempre."
+        "text": "Uno de cualquier tipo, si el trayecto es urbano."
       },
       {
         "id": "C",
-        "text": "solo aplica a menores de 10 años."
+        "text": "Solo el que ofrezca la empresa de alquiler, si el VMP es alquilado."
       }
     ],
     "correctAnswerId": "A",
-    "explanation": "Casco reduce lesión en caída. Normativa estatal y local puede exigirlo, especialmente a menores.",
+    "explanation": "El casco de protección homologado o certificado es obligatorio para conducir un VMP, incluido uno de alquiler.",
     "difficulty": "easy",
     "tags": [
       "casco",
       "vmp",
       "movilidad-personal"
     ],
-    "sourceType": "manual",
+    "sourceType": "law",
     "source": {
-      "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
-      "note": "Usado como fuente pedagógica. Pregunta redactada con texto propio; no copia literal del manual."
+      "title": "Real Decreto 518/2026",
+      "url": "https://www.boe.es/eli/es/rd/2026/06/24/518",
+      "article": "RGC art. 118.3 y disposición final tercera",
+      "note": "Verificado el 2026-12-11."
     },
     "createdAt": "2026-05-29T00:00:00.000Z",
-    "updatedAt": "2026-05-29T00:00:00.000Z"
+    "updatedAt": "2026-12-11T00:00:00.000Z"
   },
   {
     "id": "own-batch-004-movilidad-personal-004",
     "license": "B",
     "status": "draft",
     "topic": "movilidad-personal",
-    "subtopic": "bicicleta-carril",
-    "question": "Cuando existe carril bici, el ciclista debe...",
+    "subtopic": "bicicleta-carril-urbano",
+    "question": "Una persona va en bicicleta por una calle con dos carriles para su sentido. ¿Qué carril debe usar normalmente?",
     "answers": [
       {
         "id": "A",
-        "text": "usarlo salvo obstáculo u orden contraria."
+        "text": "El de la derecha."
       },
       {
         "id": "B",
-        "text": "circular siempre por la acera."
+        "text": "El de la izquierda, para protegerse de las puertas de coches aparcados."
       },
       {
         "id": "C",
-        "text": "ir en sentido contrario al tráfico."
+        "text": "Cualquiera de los dos, sin atender a la maniobra prevista."
       }
     ],
     "correctAnswerId": "A",
-    "explanation": "Carril bici ordena flujo de ciclistas. Salir de él solo cuando sea necesario y señalizando maniobras.",
+    "explanation": "La regla general urbana es usar el carril derecho si hay al menos dos por sentido. Puede usar otros al cambiar de dirección o por razones de seguridad.",
     "difficulty": "easy",
     "tags": [
       "bicicleta",
       "carril-bici",
       "movilidad-personal"
     ],
-    "sourceType": "manual",
+    "sourceType": "law",
     "source": {
-      "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
-      "note": "Usado como fuente pedagógica. Pregunta redactada con texto propio; no copia literal del manual."
+      "title": "Real Decreto 518/2026",
+      "url": "https://www.boe.es/eli/es/rd/2026/06/24/518",
+      "article": "RGC art. 153.3",
+      "note": "Verificado el 2026-12-11."
     },
     "createdAt": "2026-05-29T00:00:00.000Z",
-    "updatedAt": "2026-05-29T00:00:00.000Z"
+    "updatedAt": "2026-12-11T00:00:00.000Z"
   },
   {
     "id": "own-batch-004-movilidad-personal-005",
@@ -5075,36 +5107,38 @@
     "status": "draft",
     "topic": "movilidad-personal",
     "subtopic": "un-ocupante-vmp",
-    "question": "Transportar pasajero en VMP no preparado para ello...",
+    "question": "¿Puede llevar a otro adulto como pasajero en un VMP diseñado para una persona?",
     "answers": [
       {
         "id": "A",
-        "text": "puede estar prohibido y alterar estabilidad del vehículo."
+        "text": "No, el VMP es de una única plaza."
       },
       {
         "id": "B",
-        "text": "mejora siempre el equilibrio."
+        "text": "Sí, si los dos llevan casco."
       },
       {
         "id": "C",
-        "text": "es obligatorio en pendiente."
+        "text": "Sí, si el peso conjunto está por debajo del límite del fabricante."
       }
     ],
     "correctAnswerId": "A",
-    "explanation": "VMP diseñados para un usuario pierden estabilidad con pasajero. Normativa puede prohibir acompañante y sobrecarga.",
+    "explanation": "El VMP es un vehículo de una sola plaza. Cumplir una carga máxima o usar casco no permite transportar un pasajero.",
     "difficulty": "hard",
     "tags": [
       "vmp",
       "ocupantes",
       "movilidad-personal"
     ],
-    "sourceType": "manual",
+    "sourceType": "law",
     "source": {
-      "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
-      "note": "Usado como fuente pedagógica. Pregunta redactada con texto propio; no copia literal del manual."
+      "title": "Reglamento General de Vehículos",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1999-1826",
+      "article": "Anexo II, definición de vehículo de movilidad personal",
+      "note": "Verificado el 2026-12-11."
     },
     "createdAt": "2026-05-29T00:00:00.000Z",
-    "updatedAt": "2026-05-29T00:00:00.000Z"
+    "updatedAt": "2026-12-11T00:00:00.000Z"
   },
   {
     "id": "own-batch-004-movilidad-personal-009",
@@ -5223,36 +5257,38 @@
     "status": "draft",
     "topic": "movilidad-personal",
     "subtopic": "edad-vmp",
-    "question": "Circular en VMP puede tener requisitos de edad mínima según...",
+    "question": "Desde el 1 de octubre de 2026, ¿cuál es la edad mínima estatal para conducir un VMP?",
     "answers": [
       {
         "id": "A",
-        "text": "normativa estatal y ordenanzas municipales."
+        "text": "15 años."
       },
       {
         "id": "B",
-        "text": "solo color del patinete."
+        "text": "14 años."
       },
       {
         "id": "C",
-        "text": "marca del casco únicamente."
+        "text": "16 años."
       }
     ],
     "correctAnswerId": "A",
-    "explanation": "Edad mínima y dónde circular varían por norma local y estatal. Conviene conocer ordenanza del municipio.",
+    "explanation": "El Reglamento prohíbe conducir vehículos de movilidad personal a menores de quince años. También se aplican las condiciones municipales de circulación.",
     "difficulty": "easy",
     "tags": [
       "vmp",
       "menores",
       "movilidad-personal"
     ],
-    "sourceType": "manual",
+    "sourceType": "law",
     "source": {
-      "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
-      "note": "Usado como fuente pedagógica. Pregunta redactada con texto propio; no copia literal del manual."
+      "title": "Real Decreto 518/2026",
+      "url": "https://www.boe.es/eli/es/rd/2026/06/24/518",
+      "article": "RGC art. 155.3 y disposición final tercera",
+      "note": "Verificado el 2026-12-11."
     },
     "createdAt": "2026-05-29T00:00:00.000Z",
-    "updatedAt": "2026-05-29T00:00:00.000Z"
+    "updatedAt": "2026-12-11T00:00:00.000Z"
   },
   {
     "id": "own-batch-004-movilidad-personal-013",
@@ -5297,36 +5333,38 @@
     "status": "draft",
     "topic": "movilidad-personal",
     "subtopic": "ciclomotor-casco",
-    "question": "En ciclomotor es obligatorio usar...",
+    "question": "Durante el periodo transitorio que acaba el 1 de octubre de 2027, ¿puede un conductor de ciclomotor convencional usar un casco certificado?",
     "answers": [
       {
         "id": "A",
-        "text": "casco homologado abrochado."
+        "text": "Sí, si cumple la certificación aplicable y está abrochado correctamente."
       },
       {
         "id": "B",
-        "text": "solo guantes."
+        "text": "No, desde octubre de 2026 todo casco de ciclomotor debe estar homologado."
       },
       {
         "id": "C",
-        "text": "cinturón de tres puntos."
+        "text": "Sí, aunque no esté abrochado si circula dentro de poblado."
       }
     ],
     "correctAnswerId": "A",
-    "explanation": "Casco es obligatorio en ciclomotor como en moto. Protege en caída, frecuente en colisiones urbanas.",
+    "explanation": "El RD 518/2026 concede un año para la exigencia de casco homologado en ciclomotor. La obligación de usar casco de protección correctamente abrochado se mantiene.",
     "difficulty": "easy",
     "tags": [
       "ciclomotor",
       "casco",
       "movilidad-personal"
     ],
-    "sourceType": "manual",
+    "sourceType": "law",
     "source": {
-      "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
-      "note": "Usado como fuente pedagógica. Pregunta redactada con texto propio; no copia literal del manual."
+      "title": "Real Decreto 518/2026",
+      "url": "https://www.boe.es/eli/es/rd/2026/06/24/518",
+      "article": "RGC art. 118.1 y disposición transitoria primera",
+      "note": "Verificado el 2026-12-11."
     },
     "createdAt": "2026-05-29T00:00:00.000Z",
-    "updatedAt": "2026-05-29T00:00:00.000Z"
+    "updatedAt": "2026-12-11T00:00:00.000Z"
   },
   {
     "id": "own-batch-004-movilidad-personal-015",
@@ -5334,36 +5372,38 @@
     "status": "draft",
     "topic": "movilidad-personal",
     "subtopic": "vmp-aparcamiento",
-    "question": "Aparcar VMP en acera debe hacerse...",
+    "question": "Antes de dejar estacionado un VMP en una calle, ¿qué debe comprobar?",
     "answers": [
       {
         "id": "A",
-        "text": "sin obstaculizar paso de peatones, especialmente personas con movilidad reducida."
+        "text": "Que la ordenanza municipal permite estacionarlo en el lugar elegido."
       },
       {
         "id": "B",
-        "text": "en medio del paso de cebra."
+        "text": "Que es posible dejarlo en la acera si otros VMP ya están allí."
       },
       {
         "id": "C",
-        "text": "solo en autopista."
+        "text": "Que el VMP queda junto a un cruce y se puede ver desde la calzada."
       }
     ],
     "correctAnswerId": "A",
-    "explanation": "VMP mal aparcados bloquean acera. Deben dejarse en zonas permitidas sin entorpecer tránsito peatonal.",
+    "explanation": "Los ayuntamientos regulan la parada y el estacionamiento en vías urbanas. Use los espacios permitidos y respete la accesibilidad peatonal.",
     "difficulty": "medium",
     "tags": [
       "vmp",
       "estacionamiento",
       "movilidad-personal"
     ],
-    "sourceType": "manual",
+    "sourceType": "law",
     "source": {
-      "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
-      "note": "Usado como fuente pedagógica. Pregunta redactada con texto propio; no copia literal del manual."
+      "title": "Real Decreto 518/2026",
+      "url": "https://www.boe.es/eli/es/rd/2026/06/24/518",
+      "article": "RGC art. 156",
+      "note": "Verificado el 2026-12-11."
     },
     "createdAt": "2026-05-29T00:00:00.000Z",
-    "updatedAt": "2026-05-29T00:00:00.000Z"
+    "updatedAt": "2026-12-11T00:00:00.000Z"
   },
   {
     "id": "own-batch-004-movilidad-personal-016",
@@ -5963,36 +6003,38 @@
     "status": "draft",
     "topic": "accidentes",
     "subtopic": "pas-proteger",
-    "question": "En el protocolo PAS, la P inicial significa...",
+    "question": "Al llegar a un siniestro, ¿qué busca la primera fase de la conducta PAS?",
     "answers": [
       {
         "id": "A",
-        "text": "Proteger la zona del accidente para evitar nuevos siniestros."
+        "text": "Proteger a las personas y evitar un nuevo siniestro."
       },
       {
         "id": "B",
-        "text": "Pasar de largo si hay tráfico."
+        "text": "Avisar al servicio de asistencia antes de valorar el peligro."
       },
       {
         "id": "C",
-        "text": "Pedir fotos antes de ayudar."
+        "text": "Mover de inmediato a los heridos para despejar la vía."
       }
     ],
     "correctAnswerId": "A",
-    "explanation": "Proteger incluye señalizar, encender luces de emergencia y colocar triángulos. Evita alcances que agraven el siniestro.",
+    "explanation": "Primero se evita aumentar el peligro. Si su propio turismo matriculado en España queda inmovilizado, señalícelo con una V-16 conectada conforme a la normativa.",
     "difficulty": "easy",
     "tags": [
       "pas",
       "accidente",
       "accidentes"
     ],
-    "sourceType": "manual",
+    "sourceType": "dgt_public",
     "source": {
-      "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
-      "note": "Usado como fuente pedagógica. Pregunta redactada con texto propio; no copia literal del manual."
+      "title": "DGT · En caso de emergencia",
+      "url": "https://www.dgt.es/muevete-con-seguridad/viaja-seguro/consejos-extranjeros/en-caso-de-emergencia/index.html",
+      "article": "RGC arts. 129 y 130",
+      "note": "Verificado el 2026-12-11."
     },
     "createdAt": "2026-05-29T00:00:00.000Z",
-    "updatedAt": "2026-05-29T00:00:00.000Z"
+    "updatedAt": "2026-12-11T00:00:00.000Z"
   },
   {
     "id": "own-batch-004-accidentes-002",
@@ -6073,37 +6115,39 @@
     "license": "B",
     "status": "draft",
     "topic": "accidentes",
-    "subtopic": "triangulos",
-    "question": "Los triángulos de preseñalización de peligro deben colocarse...",
+    "subtopic": "colocacion-v16",
+    "question": "¿Dónde se coloca la baliza V-16 conectada en un turismo inmovilizado?",
     "answers": [
       {
         "id": "A",
-        "text": "a distancia suficiente para avisar a quien se aproxima."
+        "text": "En la parte más alta posible, de forma que sea lo más visible posible."
       },
       {
         "id": "B",
-        "text": "debajo del vehículo."
+        "text": "Junto al vehículo, en el borde del arcén."
       },
       {
         "id": "C",
-        "text": "solo de noche en ciudad."
+        "text": "En el interior, junto a la luneta trasera."
       }
     ],
     "correctAnswerId": "A",
-    "explanation": "Distancia depende de velocidad de la vía. Visible con antelación da tiempo a frenar y desviarse.",
+    "explanation": "Lo habitual es colocarla en el techo si puede alcanzarse con seguridad. No hay que caminar por la calzada para instalarla.",
     "difficulty": "medium",
     "tags": [
       "triangulos",
       "senalizacion",
       "accidentes"
     ],
-    "sourceType": "manual",
+    "sourceType": "dgt_public",
     "source": {
-      "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
-      "note": "Usado como fuente pedagógica. Pregunta redactada con texto propio; no copia literal del manual."
+      "title": "DGT · Dispositivos de preseñalización V-16",
+      "url": "https://www.dgt.es/muevete-con-seguridad/tecnologia-e-innovacion-en-carretera/Dispositivos-de-presenalizacion-V16/",
+      "article": "RGV anexo XI, señal V-16",
+      "note": "Verificado el 2026-12-11."
     },
     "createdAt": "2026-05-29T00:00:00.000Z",
-    "updatedAt": "2026-05-29T00:00:00.000Z"
+    "updatedAt": "2026-12-11T00:00:00.000Z"
   },
   {
     "id": "own-batch-004-accidentes-005",
@@ -6148,36 +6192,38 @@
     "status": "draft",
     "topic": "accidentes",
     "subtopic": "averia-autopista",
-    "question": "Si su vehículo avería en autopista debe...",
+    "question": "Su turismo se avería en autopista y hay un lugar seguro fuera de la plataforma de circulación. ¿Cómo deben salir los ocupantes?",
     "answers": [
       {
         "id": "A",
-        "text": "salir del vehículo por lado seguro y situarse fuera de calzada si es posible."
+        "text": "Por el lado contrario al flujo de tráfico, sin transitar ni permanecer en los carriles o el arcén."
       },
       {
         "id": "B",
-        "text": "permanecer sentado dentro en el carril."
+        "text": "Por el lado del conductor, aunque dé al tráfico, para reunirse junto al vehículo."
       },
       {
         "id": "C",
-        "text": "caminar por la calzada hacia atrás."
+        "text": "Por cualquier lado, para esperar en el arcén junto al automóvil."
       }
     ],
     "correctAnswerId": "A",
-    "explanation": "Dentro del carril hay riesgo de alcance. Salir por lado opuesto al tráfico y alejarse tras poner triángulos reduce peligro.",
+    "explanation": "Tras señalizar la inmovilización, los ocupantes deben salir si tienen un lugar seguro fuera de la plataforma. El conductor debe usar chaleco si al salir ocupa la calzada o el arcén de una vía interurbana.",
     "difficulty": "medium",
     "tags": [
       "averia",
       "autopista",
       "accidentes"
     ],
-    "sourceType": "manual",
+    "sourceType": "law",
     "source": {
-      "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
-      "note": "Usado como fuente pedagógica. Pregunta redactada con texto propio; no copia literal del manual."
+      "title": "Reglamento General de Circulación",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+      "article": "Art. 130.3",
+      "note": "Verificado el 2026-12-11."
     },
     "createdAt": "2026-05-29T00:00:00.000Z",
-    "updatedAt": "2026-05-29T00:00:00.000Z"
+    "updatedAt": "2026-12-11T00:00:00.000Z"
   },
   {
     "id": "own-batch-004-accidentes-007",
@@ -6185,36 +6231,38 @@
     "status": "draft",
     "topic": "accidentes",
     "subtopic": "botiquin",
-    "question": "El botiquín del vehículo debe usarse para...",
+    "question": "Tiene un botiquín, pero hay un herido grave. ¿Cómo debe actuar?",
     "answers": [
       {
         "id": "A",
-        "text": "curas menores mientras llega ayuda profesional."
+        "text": "Avisar al 112 y usar el material solo según su capacidad y las indicaciones recibidas."
       },
       {
         "id": "B",
-        "text": "sustituir atención médica en heridas graves."
+        "text": "Completar primero las curas con el botiquín y llamar solo si no mejoran."
       },
       {
         "id": "C",
-        "text": "guardar documentación del seguro."
+        "text": "Usar el material para mover a la persona antes de valorar el peligro del lugar."
       }
     ],
     "correctAnswerId": "A",
-    "explanation": "Botiquín complementa primeros auxilios leves. Heridas graves requieren 112 y personal sanitario.",
+    "explanation": "El botiquín puede ser útil, pero en un siniestro grave deben activarse los servicios de emergencia y seguir sus indicaciones.",
     "difficulty": "easy",
     "tags": [
       "botiquin",
       "material",
       "accidentes"
     ],
-    "sourceType": "manual",
+    "sourceType": "dgt_public",
     "source": {
-      "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
-      "note": "Usado como fuente pedagógica. Pregunta redactada con texto propio; no copia literal del manual."
+      "title": "DGT · En caso de emergencia",
+      "url": "https://www.dgt.es/muevete-con-seguridad/viaja-seguro/consejos-extranjeros/en-caso-de-emergencia/index.html",
+      "article": "RGC art. 129 y orientación DGT sobre PAS",
+      "note": "Verificado el 2026-12-11."
     },
     "createdAt": "2026-05-29T00:00:00.000Z",
-    "updatedAt": "2026-05-29T00:00:00.000Z"
+    "updatedAt": "2026-12-11T00:00:00.000Z"
   },
   {
     "id": "own-batch-004-accidentes-008",
@@ -6259,37 +6307,38 @@
     "status": "draft",
     "topic": "puntos-sanciones",
     "subtopic": "saldo-inicial",
-    "question": "El permiso de conducción por puntos suele iniciarse con un saldo de...",
+    "question": "Un conductor obtiene por primera vez el permiso B y parte de ocho puntos. ¿Cuándo pasa a doce si no recibe sanciones firmes que resten puntos?",
     "answers": [
       {
         "id": "A",
-        "text": "8 puntos para conductores noveles y 12 para el resto en condiciones normales."
+        "text": "Tras dos años en esas condiciones."
       },
       {
         "id": "B",
-        "text": "20 puntos para todos."
+        "text": "Tras el primer año, al quitar la placa de novel."
       },
       {
         "id": "C",
-        "text": "4 puntos sin recuperación posible."
+        "text": "En el momento de la primera renovación, aunque hayan pasado dos años sin sanciones."
       }
     ],
     "correctAnswerId": "A",
-    "explanation": "Saldo inicial depende de antigüedad y gravedad previa. Perder todos los puntos implica pérdida de validez del permiso.",
+    "explanation": "El plazo para pasar de ocho a doce puntos es de dos años sin sanción firme por infracciones que descuenten puntos.",
     "difficulty": "easy",
     "tags": [
       "puntos",
       "saldo",
-      "needs-review",
       "puntos-sanciones"
     ],
-    "sourceType": "manual",
+    "sourceType": "law",
     "source": {
-      "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
-      "note": "Usado como fuente pedagógica. Pregunta redactada con texto propio; no copia literal del manual."
+      "title": "Ley sobre Tráfico, Circulación de Vehículos a Motor y Seguridad Vial",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722",
+      "article": "Arts. 63.2 y 65.2",
+      "note": "Verificado el 2026-12-11."
     },
     "createdAt": "2026-05-29T00:00:00.000Z",
-    "updatedAt": "2026-05-29T00:00:00.000Z"
+    "updatedAt": "2026-12-11T00:00:00.000Z"
   },
   {
     "id": "own-batch-004-puntos-sanciones-002",
@@ -6297,75 +6346,77 @@
     "status": "draft",
     "topic": "puntos-sanciones",
     "subtopic": "perdida-total",
-    "question": "Si un conductor agota su saldo de puntos...",
+    "question": "Un conductor no profesional pierde la vigencia del permiso por puntos por segunda vez en los tres años siguientes a obtener el nuevo permiso. ¿Qué plazo se aplica?",
     "answers": [
       {
         "id": "A",
-        "text": "pierde la validez del permiso y debe seguir trámite de recuperación."
+        "text": "Doce meses desde la notificación."
       },
       {
         "id": "B",
-        "text": "solo recibe carta informativa."
+        "text": "Seis meses desde la notificación."
       },
       {
         "id": "C",
-        "text": "puede seguir conduciendo seis meses sin límite."
+        "text": "Tres meses desde la notificación."
       }
     ],
     "correctAnswerId": "A",
-    "explanation": "Agotar puntos paraliza legalmente la conducción hasta cumplir curso, pruebas y plazos que marca la normativa.",
+    "explanation": "En este supuesto de segunda pérdida dentro del plazo legal, se requiere esperar doce meses. Para los conductores profesionales, el plazo es de seis meses.",
     "difficulty": "medium",
     "tags": [
       "puntos",
       "perdida",
-      "needs-review",
       "puntos-sanciones"
     ],
-    "sourceType": "manual",
+    "sourceType": "law",
     "source": {
-      "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
-      "note": "Usado como fuente pedagógica. Pregunta redactada con texto propio; no copia literal del manual."
+      "title": "Ley sobre Tráfico, Circulación de Vehículos a Motor y Seguridad Vial",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722",
+      "article": "Art. 71.1",
+      "note": "Verificado el 2026-12-11."
     },
     "createdAt": "2026-05-29T00:00:00.000Z",
-    "updatedAt": "2026-05-29T00:00:00.000Z"
+    "updatedAt": "2026-12-11T00:00:00.000Z"
   },
   {
     "id": "own-batch-004-puntos-sanciones-003",
     "license": "B",
     "status": "draft",
     "topic": "puntos-sanciones",
-    "subtopic": "recuperacion",
-    "question": "Recuperar puntos puede lograrse, entre otras vías, mediante...",
+    "subtopic": "bonificacion-curso-conduccion-segura",
+    "question": "¿Qué bonificación puede aportar un curso de conducción segura y eficiente a un conductor con puntos y que reúne los requisitos?",
     "answers": [
       {
         "id": "A",
-        "text": "curso en centro autorizado y plazos sin nuevas infracciones graves."
+        "text": "Dos puntos, sin superar el máximo de quince."
       },
       {
         "id": "B",
-        "text": "solo pagar el doble de la multa."
+        "text": "Cuatro puntos, aunque se supere el máximo de quince."
       },
       {
         "id": "C",
-        "text": "conducir sin seguro durante un mes."
+        "text": "La recuperación automática del saldo inicial de doce puntos."
       }
     ],
     "correctAnswerId": "A",
-    "explanation": "Cursos de sensibilización y conducción segura permiten recuperar puntos dentro de límites legales. Reincidencia complica el proceso.",
+    "explanation": "La ley prevé una bonificación de dos puntos, con límite total de quince. Este curso tiene una finalidad distinta de los cursos de recuperación de puntos.",
     "difficulty": "medium",
     "tags": [
       "puntos",
       "recuperacion",
-      "needs-review",
       "puntos-sanciones"
     ],
-    "sourceType": "manual",
+    "sourceType": "law",
     "source": {
-      "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
-      "note": "Usado como fuente pedagógica. Pregunta redactada con texto propio; no copia literal del manual."
+      "title": "Ley sobre Tráfico, Circulación de Vehículos a Motor y Seguridad Vial",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722",
+      "article": "Art. 63.5",
+      "note": "Verificado el 2026-12-11."
     },
     "createdAt": "2026-05-29T00:00:00.000Z",
-    "updatedAt": "2026-05-29T00:00:00.000Z"
+    "updatedAt": "2026-12-11T00:00:00.000Z"
   },
   {
     "id": "own-batch-004-puntos-sanciones-004",
@@ -6373,37 +6424,38 @@
     "status": "draft",
     "topic": "puntos-sanciones",
     "subtopic": "infraccion-grave",
-    "question": "Las infracciones graves y muy graves suelen conllevar...",
+    "question": "¿Toda infracción grave de tráfico descuenta puntos del permiso?",
     "answers": [
       {
         "id": "A",
-        "text": "multa económica y retirada de puntos según tabla legal."
+        "text": "No. Solo se descuentan puntos en los supuestos previstos legalmente."
       },
       {
         "id": "B",
-        "text": "solo llamada telefónica de advertencia."
+        "text": "Sí. Todas las infracciones graves quitan al menos dos puntos."
       },
       {
         "id": "C",
-        "text": "puntos extra a favor del conductor."
+        "text": "Sí, salvo que se pague la multa en el plazo de pronto pago."
       }
     ],
     "correctAnswerId": "A",
-    "explanation": "Gravedad determina multa y puntos retirados. Infracciones muy graves restan más y pueden acercar a pérdida de permiso.",
+    "explanation": "La clasificación como grave no implica por sí sola un descuento. Por ejemplo, incumplir las restricciones de una ZBE es una infracción grave y no aparece como detracción en el anexo II.",
     "difficulty": "hard",
     "tags": [
       "infraccion",
       "puntos",
-      "needs-review",
       "puntos-sanciones"
     ],
-    "sourceType": "manual",
+    "sourceType": "law",
     "source": {
-      "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
-      "note": "Usado como fuente pedagógica. Pregunta redactada con texto propio; no copia literal del manual."
+      "title": "Ley sobre Tráfico, Circulación de Vehículos a Motor y Seguridad Vial",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722",
+      "article": "Arts. 65.3, 76.z3 y anexo II",
+      "note": "Verificado el 2026-12-11."
     },
     "createdAt": "2026-05-29T00:00:00.000Z",
-    "updatedAt": "2026-05-29T00:00:00.000Z"
+    "updatedAt": "2026-12-11T00:00:00.000Z"
   },
   {
     "id": "own-batch-004-puntos-sanciones-005",
@@ -6411,37 +6463,38 @@
     "status": "draft",
     "topic": "puntos-sanciones",
     "subtopic": "alcohol-puntos",
-    "question": "Conducir con alcohol por encima de la tasa permitida conlleva...",
+    "question": "Un conductor de turismo supera la tasa de alcohol permitida y se tramita como infracción administrativa. ¿Qué puede imponerse además de la multa?",
     "answers": [
       {
         "id": "A",
-        "text": "sanción económica y retirada de puntos, además de otras medidas posibles."
+        "text": "La pérdida de puntos, según el supuesto del anexo II."
       },
       {
         "id": "B",
-        "text": "solo multa sin puntos."
+        "text": "Una obligación automática de repetir todo el examen B."
       },
       {
         "id": "C",
-        "text": "ninguna sanción en primera vez."
+        "text": "Una advertencia que sustituye cualquier descuento de puntos."
       }
     ],
     "correctAnswerId": "A",
-    "explanation": "Alcohol combina sanción, puntos y puede incluir retirada de permiso o dispositivo alcoholímetro según tasa y reincidencia.",
+    "explanation": "Las infracciones administrativas de alcoholemia previstas en el anexo II llevan pérdida de puntos. La detracción concreta depende de la tasa y del tipo de conductor.",
     "difficulty": "hard",
     "tags": [
       "alcohol",
       "puntos",
-      "needs-review",
       "puntos-sanciones"
     ],
-    "sourceType": "manual",
+    "sourceType": "law",
     "source": {
-      "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
-      "note": "Usado como fuente pedagógica. Pregunta redactada con texto propio; no copia literal del manual."
+      "title": "Ley sobre Tráfico, Circulación de Vehículos a Motor y Seguridad Vial",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722",
+      "article": "Arts. 76–77 y anexo II",
+      "note": "Verificado el 2026-12-11."
     },
     "createdAt": "2026-05-29T00:00:00.000Z",
-    "updatedAt": "2026-05-29T00:00:00.000Z"
+    "updatedAt": "2026-12-11T00:00:00.000Z"
   },
   {
     "id": "own-batch-004-puntos-sanciones-006",
@@ -6449,37 +6502,38 @@
     "status": "draft",
     "topic": "puntos-sanciones",
     "subtopic": "velocidad-puntos",
-    "question": "Excesos de velocidad relevantes pueden suponer...",
+    "question": "¿Dónde se comprueba si un exceso de velocidad sancionado por vía administrativa lleva pérdida de puntos?",
     "answers": [
       {
         "id": "A",
-        "text": "multa y pérdida de puntos proporcional a la gravedad."
+        "text": "En la tabla que cruza el límite de la vía con la velocidad medida."
       },
       {
         "id": "B",
-        "text": "solo aviso sin sanción en autopista."
+        "text": "En una tabla que aplica los mismos puntos a cualquier exceso."
       },
       {
         "id": "C",
-        "text": "retirada automática del vehículo para siempre."
+        "text": "En una tabla basada en la potencia y la masa del vehículo."
       }
     ],
     "correctAnswerId": "A",
-    "explanation": "Velocidad es causa frecuente de sanción con puntos. Cuanto mayor el exceso, mayor la multa y puntos retirados.",
+    "explanation": "El anexo IV de la Ley de Tráfico fija multa y puntos en función del límite aplicable y de la velocidad a la que se circulaba.",
     "difficulty": "medium",
     "tags": [
       "velocidad",
       "puntos",
-      "needs-review",
       "puntos-sanciones"
     ],
-    "sourceType": "manual",
+    "sourceType": "law",
     "source": {
-      "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
-      "note": "Usado como fuente pedagógica. Pregunta redactada con texto propio; no copia literal del manual."
+      "title": "Ley sobre Tráfico, Circulación de Vehículos a Motor y Seguridad Vial",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722",
+      "article": "Arts. 80–81 y anexo IV",
+      "note": "Verificado el 2026-12-11."
     },
     "createdAt": "2026-05-29T00:00:00.000Z",
-    "updatedAt": "2026-05-29T00:00:00.000Z"
+    "updatedAt": "2026-12-11T00:00:00.000Z"
   },
   {
     "id": "own-batch-004-luces-001",
@@ -6487,72 +6541,76 @@
     "status": "draft",
     "topic": "luces",
     "subtopic": "cruce-carretera",
-    "question": "Fuera de poblado, con buena visibilidad y sin riesgo de deslumbrar, debe usarse...",
+    "question": "De noche, en carretera insuficientemente iluminada, circula a 60 km/h y no puede deslumbrar. Su turismo tiene luz de carretera. ¿Qué debe hacer?",
     "answers": [
       {
         "id": "A",
-        "text": "luz de carretera cuando no haya vehículo precedente o contrario cercano."
+        "text": "Usar el alumbrado de carretera mientras se mantengan esas condiciones."
       },
       {
         "id": "B",
-        "text": "solo luz de posición."
+        "text": "Usar solo la luz de posición mientras no se acerque ningún vehículo."
       },
       {
         "id": "C",
-        "text": "luz antiniebla delantera siempre."
+        "text": "Usar siempre el alumbrado de cruce, por circular fuera de poblado."
       }
     ],
     "correctAnswerId": "A",
-    "explanation": "Carretera ilumina más lejos en vías sin alumbrado. Debe pasarse a cruce al acercarse a otro usuario para no deslumbrar.",
+    "explanation": "En esas condiciones se exige la luz de carretera. En cuanto exista posibilidad de deslumbrar a otros usuarios, debe pasar a la luz de cruce.",
     "difficulty": "easy",
     "tags": [
       "luces",
       "carretera"
     ],
-    "sourceType": "manual",
+    "sourceType": "law",
     "source": {
-      "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
-      "note": "Usado como fuente pedagógica. Pregunta redactada con texto propio; no copia literal del manual."
+      "title": "Reglamento General de Circulación",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+      "article": "Arts. 100–102",
+      "note": "Verificado el 2026-12-11."
     },
     "createdAt": "2026-05-29T00:00:00.000Z",
-    "updatedAt": "2026-05-29T00:00:00.000Z"
+    "updatedAt": "2026-12-11T00:00:00.000Z"
   },
   {
     "id": "own-batch-004-luces-002",
     "license": "B",
     "status": "draft",
     "topic": "luces",
-    "subtopic": "antiniebla-trasera",
-    "question": "¿Cuándo conviene encender la luz antiniebla trasera de un turismo?",
+    "subtopic": "apagar-antiniebla-trasero",
+    "question": "Sale de un banco de niebla densa y vuelve a ver con claridad, aunque queda llovizna. ¿Qué hace con el antiniebla trasero?",
     "answers": [
       {
         "id": "A",
-        "text": "Con niebla densa, nevada intensa o lluvia muy fuerte que reduzca mucho la visibilidad."
+        "text": "Lo apaga al dejar de darse las condiciones especialmente desfavorables."
       },
       {
         "id": "B",
-        "text": "Siempre que circule de noche en ciudad."
+        "text": "Lo mantiene hasta que deje de llover por completo."
       },
       {
         "id": "C",
-        "text": "En cualquier día lluvioso, aunque se vea bien."
+        "text": "Lo mantiene siempre que use el limpiaparabrisas."
       }
     ],
     "correctAnswerId": "A",
-    "explanation": "Es una luz muy potente que deslumbra a quien va detrás si no hay niebla o lluvia intensa. Actívela solo cuando realmente cueste ver y apáguela en cuanto mejore.",
+    "explanation": "El antiniebla trasero solo debe usarse en las condiciones especialmente desfavorables que lo requieren. Mantenerlo sin motivo puede deslumbrar.",
     "difficulty": "medium",
     "tags": [
       "antiniebla",
       "visibilidad",
       "luces"
     ],
-    "sourceType": "manual",
+    "sourceType": "law",
     "source": {
-      "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
-      "note": "Usado como fuente pedagógica. Pregunta redactada con texto propio; no copia literal del manual."
+      "title": "Reglamento General de Circulación",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+      "article": "Art. 106.2",
+      "note": "Verificado el 2026-12-11."
     },
     "createdAt": "2026-05-29T00:00:00.000Z",
-    "updatedAt": "2026-05-29T00:00:00.000Z"
+    "updatedAt": "2026-12-11T00:00:00.000Z"
   },
   {
     "id": "own-batch-004-luces-003",
