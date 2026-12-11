@@ -1,22 +1,27 @@
 @import "tailwindcss";
 
 :root {
-  /* Cero Fallos palette — Option B / Equilibrada */
+  /* Cero Fallos palette — Option B / Equilibrada.
+     Accents: Sanzo Wada, A Dictionary of Color Combinations, No. 313
+     (Carmine #CC1236, Yellow #FFF200, Diamine Green #1A7444, Black #111314).
+     Warm neutral backgrounds, surfaces and borders are unchanged.
+     -soft and -deep values are mixes of a palette colour, never substitutes:
+     -soft = 10–30% of the colour over --cf-surface, -deep = 88% Yellow + 12% Black. */
   --cf-bg: #f6f3ec;
   --cf-surface: #fffdf8;
   --cf-surface-soft: #f2eee5;
-  --cf-text: #111111;
+  --cf-text: #111314;
   --cf-text-muted: #5f5a53;
   --cf-border: #d7d0c3;
   --cf-border-strong: #bfb6a6;
-  --cf-yellow: #f4c400;
-  --cf-yellow-soft: #f8edb2;
-  --cf-yellow-deep: #e0b000;
-  --cf-success: #2e8b57;
-  --cf-success-soft: #e4f1e8;
-  --cf-danger: #d84c3e;
-  --cf-danger-soft: #fbe8e4;
-  --cf-road-red: #d74632;
+  --cf-yellow: #fff200;
+  --cf-yellow-soft: #fffaae;
+  --cf-yellow-deep: #e2d702;
+  --cf-success: #1a7444;
+  --cf-success-soft: #e8efe6;
+  --cf-danger: #cc1236;
+  --cf-danger-soft: #fae6e5;
+  --cf-road-red: #cc1236;
 
   /* Semantic tokens (mapped to the palette) */
   --background: var(--cf-bg);
