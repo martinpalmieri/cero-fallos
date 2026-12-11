@@ -281,7 +281,14 @@ test("Every sheet fits the screen, scrolls and survives the on-screen keyboard",
   });
   await test.step("Detail and edit sheets for a saved record", async () => {
     await page
-      .getByRole("button", { name: /12,50\s?€/ })
+      .getByRole("navigation", { name: "Secciones de Mi carnet" })
+      .getByRole("button", { name: "Historial", exact: true })
+      .locator("visible=true")
+      .first()
+      .click();
+    await page
+      .getByRole("listitem")
+      .getByRole("button", { name: /Matrícula.*12,50/ })
       .locator("visible=true")
       .first()
       .click();

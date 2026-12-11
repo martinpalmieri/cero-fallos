@@ -1,4 +1,4 @@
-import { expect, type Page } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 
 /**
  * Lets a test shrink `window.visualViewport` the way the iOS keyboard does:
@@ -123,6 +123,13 @@ export async function expectUsableSheet(page: Page, label: string) {
     expect(g.bodyClient, msg("short sheet cut")).toBeGreaterThanOrEqual(g.bodyScroll - 1);
   }
   // Every control can be scrolled to and actually receives the tap.
+  const report = (what: string, data: unknown) =>
+    // Layout numbers and the app's own control labels only: no user data.
+    test.info().annotations.push({
+      type: "safe-diagnostic",
+      description: JSON.stringify({ sheet: label, what, data }),
+    });
+  report("geometry", g);
   const unreachable = await page.evaluate(() => {
     const sheets = document.querySelectorAll("dialog[open][data-sheet]");
     const sheet = sheets[sheets.length - 1];
@@ -132,7 +139,7 @@ export async function expectUsableSheet(page: Page, label: string) {
         "button, input:not(.sr-only), select, textarea, summary, label:has(> input.sr-only)",
       ),
     ].filter((el) => el.getClientRects().length > 0);
-    const missed: string[] = [];
+    const missed: unknown[] = [];
     for (const el of controls) {
       el.scrollIntoView({ block: "nearest" });
       const r = el.getBoundingClientRect();
@@ -141,15 +148,17 @@ export async function expectUsableSheet(page: Page, label: string) {
       const y = Math.min(Math.max(r.top + Math.min(r.height / 2, 20), b.top + 1), b.bottom - 1);
       const hit = document.elementFromPoint(x, y);
       if (!hit || !(el === hit || el.contains(hit) || hit.contains(el)))
-        missed.push(
-          (el.getAttribute("aria-label") || el.textContent || el.id || el.tagName)
-            .trim()
-            .slice(0, 40),
-        );
+        missed.push({
+          control: (el.getAttribute("aria-label") || el.tagName).slice(0, 40),
+          rect: [r.left, r.top, r.width, r.height].map(Math.round),
+          body: [b.left, b.top, b.width, b.height].map(Math.round),
+          hit: hit ? `${hit.tagName}.${String(hit.className).slice(0, 60)}` : null,
+        });
     }
     body.scrollTop = 0;
     return missed;
   });
+  if (unreachable.length) report("unreachable", unreachable);
   expect(unreachable, `${label}: controls that cannot be reached`).toEqual([]);
   return g;
 }

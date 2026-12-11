@@ -47,9 +47,11 @@ const focus =
    4. Touch devices never get automatic focus in a text field: a sheet that
       opened the keyboard by itself hid the form it belonged to. */
 
+/** Phones and tablets, including iPads that report a fine pointer. */
+const TOUCH_QUERY = "(hover: none), (pointer: coarse), (any-pointer: coarse)";
 const touchOnly = () =>
   typeof window !== "undefined" &&
-  window.matchMedia?.("(hover: none), (pointer: coarse)").matches;
+  (window.matchMedia?.(TOUCH_QUERY).matches || navigator.maxTouchPoints > 0);
 
 let openModals = 0;
 function lockPage() {
@@ -68,11 +70,11 @@ function followVisualViewport(d: HTMLDialogElement) {
   // Phones and touch tablets get an on-screen keyboard; desktop pinch-zoom
   // also moves the visual viewport, and there the dialog stays as it was.
   const phone = window.matchMedia("(max-width: 639px)");
-  const touch = window.matchMedia("(hover: none), (pointer: coarse)");
+  const touch = window.matchMedia(TOUCH_QUERY);
   let frame = 0;
   const apply = () => {
     frame = 0;
-    if (!phone.matches && !touch.matches) {
+    if (!phone.matches && !touchOnly()) {
       d.style.removeProperty("top");
       d.style.removeProperty("height");
       return;
