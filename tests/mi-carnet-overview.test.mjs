@@ -4,6 +4,7 @@ import { emptyJourney, validateJourney } from "../lib/mi-carnet/schema.ts";
 import {
   dependents,
   headline,
+  isPast,
   items,
   nextStep,
   packs,
@@ -216,4 +217,123 @@ test("Spanish formatting never invents a day for month-only dates", () => {
   assert.equal(plain(money(9405)), "94,05 €");
   assert.equal(plain(money(123456)), "1.234,56 €");
   assert.equal(hours(450), "7 h 30 min");
+});
+
+const period = (n = 1) => ({
+  id: id(30 + n),
+  private_label: "Autoescuela",
+  province: null,
+  municipality: null,
+  start: unknown(),
+  end: unknown(),
+});
+const scheduledExam = (kind, scheduled, extra = {}) => ({
+  id: id(40),
+  school_period_id: null,
+  kind,
+  status: "scheduled",
+  scheduled,
+  taken: unknown(),
+  result: null,
+  payment_id: null,
+  ...extra,
+});
+
+test("a month-only exam date is not overdue until that whole month has ended", () => {
+  assert.equal(isPast(month("2026-12"), "2026-12-11"), false);
+  assert.equal(isPast(month("2026-12"), "2026-12-31"), false);
+  assert.equal(isPast(month("2026-12"), "2027-01-01"), true);
+  assert.equal(isPast(month("2026-11"), "2026-12-01"), true);
+  assert.equal(isPast(unknown(), "2030-01-01"), false);
+  assert.equal(isPast(exact("2026-12-10"), "2026-12-11"), true);
+  assert.equal(isPast(exact("2026-12-11"), "2026-12-11"), false);
+
+  const j = emptyJourney();
+  j.exams.push(passedTheory(exact("2026-10-01")));
+  // Late in the month, past the 15th: still no reminder for a month-only date.
+  j.exams.push(scheduledExam("practical", month("2026-12")));
+  valid(j);
+  const late = "2026-12-28";
+  assert.notEqual(nextStep(j, late)?.title, "Anota el resultado");
+  assert.doesNotMatch(headline(j, late).title, /¿Cómo te fue/);
+  assert.equal(items(j, late).find((i) => i.entry.id === id(40)).future, true);
+  // Once the month is over, ask for the result.
+  const after = "2027-01-02";
+  assert.equal(nextStep(j, after)?.title, "Anota el resultado");
+  assert.match(headline(j, after).title, /¿Cómo te fue en el práctico/);
+});
+
+test("practical passed but licence not marked: suggest completing, never more exams", () => {
+  const j = emptyJourney();
+  j.exams.push(passedTheory(exact("2026-09-01")));
+  j.exams.push({
+    ...passedTheory(exact("2026-12-01")),
+    id: id(11),
+    kind: "practical",
+  });
+  valid(j);
+  assert.equal(j.status, "active");
+  const st = stages(j, today);
+  assert.deepEqual(
+    st.map((s) => s.state),
+    ["done", "done", "done", "current"],
+  );
+  assert.equal(st[3].detail, "Falta marcarlo como conseguido");
+  assert.equal(st[2].action, undefined);
+  assert.equal(headline(j, today).title, "Has aprobado el práctico");
+  const next = nextStep(j, today);
+  assert.equal(next.title, "¿Ya tienes el carnet?");
+  assert.deepEqual(next.target, { complete: true });
+
+  // A practical_pass milestone alone is the same state.
+  const m = emptyJourney();
+  m.milestones.push({ ...theoryMilestone(exact("2026-09-01")) });
+  m.milestones.push({
+    ...theoryMilestone(exact("2026-12-01")),
+    id: id(21),
+    kind: "practical_pass",
+  });
+  valid(m);
+  assert.deepEqual(nextStep(m, today).target, { complete: true });
+});
+
+test("booking the practical exam does not end the wait", () => {
+  const j = emptyJourney();
+  j.mode = "school";
+  j.periods.push(period());
+  j.exams.push(passedTheory(exact("2026-09-01")));
+  j.waits.push({
+    id: id(50),
+    school_period_id: id(31),
+    kind: "practical_exam",
+    ready: unknown(),
+    requested: exact("2026-11-01"),
+    quoted_from: unknown(),
+    quoted_to: unknown(),
+    status: "active",
+    service_id: null,
+    as_of: exact("2026-11-01"),
+  });
+  valid(j);
+  const before = nextStep(j, today);
+  assert.deepEqual(before.target, { kind: "exams", preset: "practical" });
+  assert.match(before.body, /termina el día que hagas el examen/);
+  assert.doesNotMatch(before.body, /cerraremos/);
+
+  j.exams.push(
+    scheduledExam("practical", exact("2027-01-20"), {
+      school_period_id: id(31),
+    }),
+  );
+  valid(j);
+  const booked = nextStep(j, today);
+  assert.equal(booked.title, "La espera sigue abierta");
+  assert.deepEqual(booked.target, { kind: "waits", entryId: id(50) });
+  assert.equal(j.waits[0].status, "active");
+
+  // The first-lesson wait ends with a lesson, not with a booking either.
+  j.waits[0].kind = "first_practice";
+  j.exams.pop();
+  valid(j);
+  assert.deepEqual(nextStep(j, today).target, { kind: "lessons" });
 });

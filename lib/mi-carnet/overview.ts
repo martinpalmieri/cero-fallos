@@ -30,6 +30,29 @@ export type Stage = {
 const cmp = (a: string | null, b: string | null) =>
   (a ?? "").localeCompare(b ?? "");
 
+/**
+ * Whether a recorded date is already over, at its own precision. A month-only
+ * date is over only once that whole month has ended: no day is invented. An
+ * unknown date is never over.
+ */
+export function isPast(d: EvidenceDate, today: string): boolean {
+  if (!d.value || d.precision === "unknown") return false;
+  if (d.precision === "month") return d.value.slice(0, 7) < today.slice(0, 7);
+  return d.value < today;
+}
+
+/** Practical exam passed, but the journey is not yet marked as completed. */
+export function practicalPassed(j: Journey): boolean {
+  return (
+    j.exams.some(
+      (e) =>
+        e.kind === "practical" &&
+        e.status === "completed" &&
+        e.result === "pass",
+    ) || j.milestones.some((m) => m.kind === "practical_pass")
+  );
+}
+
 export function stages(j: Journey, today: string): Stage[] {
   const theoryPass = j.milestones.find((m) => m.kind === "theory_pass") ?? null;
   const theoryExamPass = j.exams.find(
@@ -105,12 +128,14 @@ export function stages(j: Journey, today: string): Stage[] {
     {
       key: "licence",
       label: "Carnet",
-      state: done ? "done" : "todo",
+      state: done ? "done" : practicalDone ? "current" : "todo",
       detail: done
         ? j.obtained.value
           ? `Conseguido · ${fmtDate(j.obtained, today)}`
           : "Conseguido"
-        : "Pendiente",
+        : practicalDone
+          ? "Falta marcarlo como conseguido"
+          : "Pendiente",
     },
   ];
   if (!done && list[0].state === "todo" && !theoryScheduled)
@@ -159,8 +184,7 @@ export function headline(j: Journey, today: string): Headline {
     .sort((a, b) => cmp(sortKey(a.scheduled), sortKey(b.scheduled)))[0];
   if (pending) {
     const kind = pending.kind === "practical" ? "práctico" : "teórico";
-    const key = sortKey(pending.scheduled);
-    if (key && key < today)
+    if (isPast(pending.scheduled, today))
       return {
         title: `¿Cómo te fue en el ${kind}?`,
         detail: `Tenías el examen ${fmtDate(pending.scheduled, today, true).replace(/^(\d)/, "el $1")}`,
@@ -181,6 +205,11 @@ export function headline(j: Journey, today: string): Headline {
     }
     return { title: `Tienes el examen ${kind} pendiente`, detail: context };
   }
+  if (practicalPassed(j))
+    return {
+      title: "Has aprobado el práctico",
+      detail: context || "Te falta marcar que ya tienes el carnet",
+    };
   const wait = j.waits.find((w) => w.status === "active");
   if (wait) {
     const what =
@@ -251,7 +280,8 @@ export type Next = {
   target:
     | { kind: EntryKind; preset?: string; entryId?: string }
     | { review: true }
-    | { journey: true };
+    | { journey: true }
+    | { complete: true };
 };
 
 /** ONE suggestion, from records that exist. Never asks to invent a record. */
@@ -275,7 +305,7 @@ export function nextStep(j: Journey, today: string): Next | null {
     return null;
   }
   const overdue = j.exams.find(
-    (e) => e.status === "scheduled" && (sortKey(e.scheduled) ?? "9999") < today,
+    (e) => e.status === "scheduled" && isPast(e.scheduled, today),
   );
   if (overdue)
     return {
@@ -297,20 +327,41 @@ export function nextStep(j: Journey, today: string): Next | null {
       action: "Anotar examen teórico",
       target: { kind: "exams", preset: "theory" },
     };
-  const wait = j.waits.find((w) => w.status === "active");
-  if (wait)
+  if (practicalPassed(j))
     return {
-      title: "Cuando llegue, anótalo",
-      body:
-        wait.kind === "first_practice"
-          ? "Al anotar tu primera clase podrás cerrar la espera y ver cuánto tardó."
-          : "Cuando tengas fecha de examen, anótala y cerraremos la espera.",
-      action: wait.kind === "first_practice" ? "Añadir clase" : "Añadir examen",
-      target: {
-        kind: wait.kind === "first_practice" ? "lessons" : "exams",
-        preset: "practical",
-      },
+      title: "¿Ya tienes el carnet?",
+      body: "Has aprobado el práctico. Cuando lo tengas, márcalo y cerraremos tu recorrido.",
+      action: "Ya tengo el carnet",
+      target: { complete: true },
     };
+  const wait = j.waits.find((w) => w.status === "active");
+  if (wait) {
+    // A wait only ends with the service itself: the first single lesson, or
+    // the practical exam actually taken. Booking a date does not end it.
+    if (wait.kind === "first_practice")
+      return {
+        title: "Cuando llegue, anótalo",
+        body: "Cuando hagas tu primera clase, anótala y cierra con ella la espera para ver cuánto tardó.",
+        action: "Añadir clase",
+        target: { kind: "lessons" },
+      };
+    const booked = j.exams.some(
+      (e) => e.kind === "practical" && e.status === "scheduled",
+    );
+    return booked
+      ? {
+          title: "La espera sigue abierta",
+          body: "Ya tienes fecha, pero la espera termina el día del examen. Cuando lo hagas, anota el resultado y cierra la espera con él.",
+          action: "Ver la espera",
+          target: { kind: "waits", entryId: wait.id },
+        }
+      : {
+          title: "Cuando te den fecha, anótala",
+          body: "La espera termina el día que hagas el examen. Entonces anota el resultado y cierra la espera con él.",
+          action: "Añadir examen",
+          target: { kind: "exams", preset: "practical" },
+        };
+  }
   const pack = packs(j).find((p) => p.remaining && p.remaining > 0);
   if (pack) {
     const per =
@@ -545,7 +596,7 @@ export function items(j: Journey, today: string): Item[] {
       kind: "exams",
       entry: e,
       key,
-      future: e.status === "scheduled" && (key ?? "") >= today,
+      future: e.status === "scheduled" && key !== null && !isPast(date, today),
       group: "exams",
       icon: e.kind === "theory" ? "theory" : "exam",
       title: `Examen ${e.kind === "theory" ? "teórico" : "práctico"}`,
