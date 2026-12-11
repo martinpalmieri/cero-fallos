@@ -247,6 +247,37 @@ Do not alias an aggregate as `person_id` in the inner query: PostHog then reject
 
 Attribution of an attempt to an SEO control is separate: `study_session_activated` with `entry_point = 'seo'`. `seo_cta_clicked` by `page`/`target` gives the CTA view.
 
+### 8b. Foreign licence guides (section of the SEO view, not a new dashboard)
+
+Mapping (see [analytics.md](analytics.md) "Foreign licence guides"): 42 editions under `/carnet-extranjero/`, `/en/foreign-driving-licence/`, `/uk/inozemne-vodiiske-posvidchennia/`, `/ar/foreign-driving-licence/`. `seo_landing_viewed` with `page_type = 'guide'` and `slug = '<guide id>-<locale>'` (for example `exchange-cost-en`, `ukraine-uk`). Tools: `tool_started` / `tool_completed` with `tool_id IN ('exchange_document_checklist', 'exchange_cost_calculator')`, `entry_point = 'seo'`. Official CTA: `foreign_guide_official_link_clicked` (`guide_id`, `locale`, `source_id`). Guide family and language come from the slug or the sanitised `$pathname`; they describe the page, not the visitor.
+
+1. **Consented landings by guide and language.** First `$pageview` of the session whose `$pathname` is a foreign guide path, by `pathname` (guide family = last path segment, language = path prefix). Use landings, not raw event counts.
+2. **Discovery by channel and landing → study.** Reuse §8's query with the foreign guide prefixes in place of the Organic/AI filter if all channels are wanted (`$channel_type`: Organic Search, Direct, AI, Referral). Report the 24 h first-answer rate separately for the no-agreement and Venezuela guides (where studying is the next step) and for the exchange guides (where most visitors should not need to study).
+3. **Tools.** Per `tool_id`: starts, completions (joined on `tool_attempt_id`), completion rate, and median `duration_seconds` only once there are 20 or more completions.
+
+```sql
+SELECT toString(s.properties.tool_id) AS tool,
+  count() AS starts,
+  countIf(c.id != '') AS completions,
+  round(completions / starts, 3) AS completion_rate,
+  quantileIf(0.5)(c.duration, c.id != '') AS median_seconds
+FROM events AS s
+LEFT JOIN (
+  SELECT toString(properties.tool_attempt_id) AS id, any(toFloat(properties.duration_seconds)) AS duration
+  FROM events WHERE event = 'tool_completed' AND /* v2 */ GROUP BY id
+) AS c ON c.id = toString(s.properties.tool_attempt_id)
+WHERE s.event = 'tool_started' AND /* v2 */
+  AND toString(s.properties.tool_id) IN ('exchange_document_checklist', 'exchange_cost_calculator')
+GROUP BY tool
+```
+
+This query was not run against PostHog for this change (the events do not exist in production yet); check its syntax before saving the insight.
+
+4. **Official CTA clicks** by `guide_id` and `source_id`. A click is not a completed exchange or appointment.
+5. **Rules.** v2 production data after the cutover only, test-account cohort excluded; no comparison with pre-consent history. Search Console impressions and clicks are not consent-dependent; PostHog counts are the consented subset, so do not divide one by the other as a rate. At low volume show counts next to every percentage and draw no conclusions from one or two visitors. No retention or plan change is needed.
+
+Synthetic test counts from `e2e/analytics/foreign-guides.spec.ts` (local collector, test build): checklist 2 starts / 2 completions over two attempts after a reset; calculator 1 start / 1 completion (invalid input never completes, later edits in the same attempt do not complete again); 0 events without consent, after withdrawal and under GPC/DNT; 1 official CTA click.
+
 ## 9. Referral conversion
 
 Per challenge link (`referral_id`): available → shared → opened, started, completed **by someone other than the origin device**.

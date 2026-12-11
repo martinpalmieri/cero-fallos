@@ -1,7 +1,10 @@
 import Link from "next/link";
+import { SeoTrackedLink } from "@/components/SeoTrackedLink";
+import { TrackSeoLanding } from "@/components/TrackSeoLanding";
 import { GuideCountryPicker } from "@/components/foreign-licence/GuideCountryPicker";
+import { OfficialCtaLink } from "@/components/foreign-licence/OfficialCtaLink";
 import { GuideLanguageSwitcher } from "@/components/foreign-licence/GuideLanguageSwitcher";
-import { BidiLabel, GuideBlocks } from "@/components/foreign-licence/GuideRichText";
+import { BidiLabel, GuideBlocks, sourceHrefLang } from "@/components/foreign-licence/GuideRichText";
 import { formatGuideDate, GUIDES_REVIEWED_AT } from "@/lib/foreign-licences/facts";
 import { editionSources, getEdition, requireEdition } from "@/lib/foreign-licences/registry";
 import { guidePath } from "@/lib/foreign-licences/routes";
@@ -73,22 +76,45 @@ function Breadcrumbs({ items, locale }: { items: Crumb[]; locale: GuideLocale })
   );
 }
 
-function CtaLink({ cta, locale, variant }: { cta: GuideCta; locale: GuideLocale; variant: "primary" | "secondary" }) {
+function CtaLink({
+  cta,
+  edition,
+  variant,
+}: {
+  cta: GuideCta;
+  edition: GuideEdition;
+  variant: "primary" | "secondary";
+}) {
+  const { guide, locale } = edition;
   const className = `${buttonClass({ variant, size: "lg" })} w-full text-center sm:w-auto`;
   const ui = GUIDE_UI[locale];
   switch (cta.kind) {
     case "official":
       return (
-        <a href={sourceUrl(cta.source, locale)} className={className}>
-          {ui.dgtProcedure}
-        </a>
+        <OfficialCtaLink
+          href={sourceUrl(cta.source, locale)}
+          hrefLang={sourceHrefLang(cta.source, locale)}
+          className={className}
+          guide={guide}
+          locale={locale}
+          source={cta.source}
+        >
+          {cta.label ?? ui.dgtProcedure}
+        </OfficialCtaLink>
       );
     case "practice":
       // The study app is Spanish only; the label says so in every language.
+      // Same SEO entry-point attribution as other editorial pages.
       return (
-        <Link href="/practice" hrefLang="es" className={className}>
+        <SeoTrackedLink
+          href="/practice"
+          hrefLang={locale === "es" ? undefined : "es"}
+          page={guidePath(guide, locale) as string}
+          position="hero"
+          className={className}
+        >
           {ui.practiceCta}
-        </Link>
+        </SeoTrackedLink>
       );
   }
 }
@@ -108,6 +134,7 @@ function RelatedGuides({ edition }: { edition: GuideEdition }) {
       continue;
     }
     for (const fallback of ["en", "es"] as const) {
+      if (fallback === locale) continue;
       links.push({
         href: guidePath(guide, fallback) as string,
         title: requireEdition(guide, fallback).title,
@@ -133,6 +160,11 @@ function RelatedGuides({ edition }: { edition: GuideEdition }) {
               className="inline-flex min-h-11 items-center font-semibold text-foreground underline decoration-primary decoration-2 underline-offset-4 hover:decoration-foreground"
             >
               {link.title}
+              {link.lang === locale ? null : (
+                <span className="ms-2 text-sm font-normal text-muted-foreground no-underline">
+                  ({GUIDE_UI[link.lang].languageName})
+                </span>
+              )}
             </Link>
           </li>
         ))}
@@ -153,6 +185,7 @@ function OfficialSources({ edition }: { edition: GuideEdition }) {
           <li key={id} className="text-sm leading-relaxed">
             <a
               href={sourceUrl(id, locale)}
+              hrefLang={sourceHrefLang(id, locale)}
               className="font-semibold text-foreground underline decoration-primary decoration-2 underline-offset-4 hover:decoration-foreground"
             >
               <BidiLabel text={sourceLabel(id, locale)} locale={locale} />
@@ -169,7 +202,8 @@ function OfficialSources({ edition }: { edition: GuideEdition }) {
 
 /**
  * Shared layout for every foreign licence guide in every language. Server
- * rendered, no client JavaScript. The page language and direction are set
+ * rendered; client islands only for the landing view, CTA clicks and the
+ * two practical tools. The page language and direction are set
  * on <main>: the root layout, header and footer stay Spanish (header and
  * footer carry lang="es"). <html lang> remains "es"; see
  * docs/foreign-licence-guides.md, "Future accessibility work".
@@ -191,6 +225,8 @@ export function ForeignLicenceGuide({
 
   return (
     <main lang={locale} dir={GUIDE_DIR[locale]} className={`foreign-guide flex flex-1 flex-col font-sans ${fontClassName}`}>
+      {/* Consented landing view: public guide id and page language only. */}
+      <TrackSeoLanding pageType="guide" slug={`${guide}-${locale}`} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd(crumbs)) }}
@@ -218,9 +254,9 @@ export function ForeignLicenceGuide({
 
         {edition.primaryCta ? (
           <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-            <CtaLink cta={edition.primaryCta} locale={locale} variant="primary" />
+            <CtaLink cta={edition.primaryCta} edition={edition} variant="primary" />
             {edition.secondaryCta ? (
-              <CtaLink cta={edition.secondaryCta} locale={locale} variant="secondary" />
+              <CtaLink cta={edition.secondaryCta} edition={edition} variant="secondary" />
             ) : null}
           </div>
         ) : null}

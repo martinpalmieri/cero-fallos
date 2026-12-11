@@ -73,6 +73,6 @@ export const UK_EDITIONS: { ukraine: GuideEdition } = {
       { kind: "cite", refs: [{ id: "EU-UA", articles: "5–6" }] },
     ],
     primaryCta: { kind: "official", source: "DGT-UA" },
-    related: ["hub", "exchange"],
+    related: ["ukraine-verification", "exchange-appointment", "provisional-licence", "exchange-status", "hub", "exchange"],
   },
 };

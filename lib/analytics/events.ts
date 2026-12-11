@@ -11,8 +11,12 @@ import { normalizePublicPath, toRouteLabel } from "@/lib/analytics/sanitize";
 import type {
   EntryPoint,
   ExamSummaryCta,
+  FOREIGN_GUIDE_IDS,
+  FOREIGN_GUIDE_LOCALES,
+  FOREIGN_GUIDE_SOURCE_IDS,
   ShareFailureCategory,
   StudyMode,
+  ToolId,
 } from "@/lib/analytics/registry";
 import type { StudyContext } from "@/lib/analytics/studyAttempt";
 
@@ -470,7 +474,7 @@ export function trackStudyRecommendationClicked(args: {
 }
 
 export function trackToolStarted(args: {
-  tool_id: "trailer_eligibility";
+  tool_id: ToolId;
   entry_point: EntryPoint;
   tool_attempt_id: string;
 }): void {
@@ -478,11 +482,25 @@ export function trackToolStarted(args: {
 }
 
 export function trackToolCompleted(args: {
-  tool_id: "trailer_eligibility";
+  tool_id: ToolId;
   tool_attempt_id: string;
   duration_seconds: number;
 }): void {
   captureEvent("tool_completed", args);
+}
+
+// ---------- Foreign licence guides ----------
+
+/**
+ * Primary or secondary official CTA on a foreign licence guide. Fixed enums
+ * only: never the href, a query string or anything the visitor typed.
+ */
+export function trackForeignGuideOfficialLinkClicked(args: {
+  guide_id: (typeof FOREIGN_GUIDE_IDS)[number];
+  locale: (typeof FOREIGN_GUIDE_LOCALES)[number];
+  source_id: (typeof FOREIGN_GUIDE_SOURCE_IDS)[number];
+}): void {
+  captureEvent("foreign_guide_official_link_clicked", args);
 }
 
 // ---------- Challenges ----------

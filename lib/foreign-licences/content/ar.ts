@@ -89,6 +89,6 @@ export const AR_EDITIONS: { morocco: GuideEdition } = {
       { kind: "cite", refs: [{ id: "DGT-MACO" }, { id: "DGT-DIGITAL" }, { id: "DGT-SEDE" }] },
     ],
     primaryCta: { kind: "official", source: "DGT-MACO" },
-    related: ["hub", "exchange"],
+    related: ["hub", "exchange", "exchange-appointment", "exchange-documents", "exchange-cost", "medical-examination"],
   },
 };

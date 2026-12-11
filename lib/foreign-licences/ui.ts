@@ -101,7 +101,8 @@ export const HUB_STATUS_LABELS: Record<"es" | "en", Record<Exclude<ExchangeStatu
   },
 };
 
-export const HUB_HEADINGS: Record<"es" | "en", { general: string; countries: string }> = {
-  es: { general: "Guías generales", countries: "Por país emisor" },
-  en: { general: "General guides", countries: "By issuing country" },
+/** `practical` was added with the Wave 2 guides (not in a brief table). */
+export const HUB_HEADINGS: Record<"es" | "en", { general: string; countries: string; practical: string }> = {
+  es: { general: "Guías generales", countries: "Por país emisor", practical: "Guías prácticas del canje" },
+  en: { general: "General guides", countries: "By issuing country", practical: "Practical exchange guides" },
 };

@@ -2,9 +2,11 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { formatFact } from "@/lib/foreign-licences/facts";
 import { guidePath } from "@/lib/foreign-licences/routes";
-import { citationLabel, sourceUrl } from "@/lib/foreign-licences/sources";
-import type { Block, GuideLocale, Inline } from "@/lib/foreign-licences/types";
-import { GUIDE_UI } from "@/lib/foreign-licences/ui";
+import { ExchangeChecklist } from "@/components/foreign-licence/ExchangeChecklist";
+import { ExchangeCostCalculator } from "@/components/foreign-licence/ExchangeCostCalculator";
+import { citationLabel, sourceLanguage, sourceUrl } from "@/lib/foreign-licences/sources";
+import type { Block, GuideLocale, GuideToolId, Inline, SourceId } from "@/lib/foreign-licences/types";
+import { GUIDE_DIR, GUIDE_UI } from "@/lib/foreign-licences/ui";
 import { textLinkClass } from "@/lib/ui/layout";
 
 const h2Class =
@@ -22,7 +24,14 @@ function renderInline(inline: Inline, locale: GuideLocale, key: number): ReactNo
   // Fees, dates and Latin terms are isolated so they keep their own
   // direction inside Arabic text (and cost nothing elsewhere).
   if ("fact" in inline) return <bdi key={key}>{formatFact(inline.fact, locale)}</bdi>;
-  if ("term" in inline) return <bdi key={key}>{inline.term}</bdi>;
+  if ("term" in inline) {
+    const foreign = inline.lang && inline.lang !== locale ? inline.lang : undefined;
+    return (
+      <bdi key={key} lang={foreign} dir={foreign ? GUIDE_DIR[foreign] : undefined}>
+        {inline.term}
+      </bdi>
+    );
+  }
   if ("guide" in inline) {
     const href = guidePath(inline.guide, locale);
     if (!href) return inline.text;
@@ -33,10 +42,27 @@ function renderInline(inline: Inline, locale: GuideLocale, key: number): ReactNo
     );
   }
   return (
-    <a key={key} href={sourceUrl(inline.source, locale)} className={textLinkClass}>
+    <a key={key} href={sourceUrl(inline.source, locale)} hrefLang={sourceHrefLang(inline.source, locale)} className={textLinkClass}>
       {inline.text}
     </a>
   );
+}
+
+/** hreflang on an official link whose page is in another language. */
+export function sourceHrefLang(id: SourceId, locale: GuideLocale): string | undefined {
+  const language = sourceLanguage(id, locale);
+  return language === locale ? undefined : language;
+}
+
+function GuideTool({ tool, locale }: { tool: GuideToolId; locale: GuideLocale }) {
+  // Tools exist in Spanish and English only (brief §3).
+  if (locale !== "es" && locale !== "en") return null;
+  switch (tool) {
+    case "exchange-checklist":
+      return <ExchangeChecklist locale={locale} />;
+    case "exchange-cost-calculator":
+      return <ExchangeCostCalculator locale={locale} />;
+  }
 }
 
 /**
@@ -82,6 +108,7 @@ function Citation({ block, locale }: { block: Extract<Block, { kind: "cite" }>; 
           {index > 0 ? <span aria-hidden> · </span> : null}
           <a
             href={sourceUrl(ref.id, locale)}
+            hrefLang={sourceHrefLang(ref.id, locale)}
             className="underline decoration-border-strong underline-offset-4 hover:text-foreground hover:decoration-foreground"
           >
             <BidiLabel text={citationLabel(ref, locale)} locale={locale} />
@@ -131,6 +158,23 @@ export function GuideBlocks({ blocks, locale }: { blocks: Block[]; locale: Guide
             );
           case "cite":
             return <Citation key={index} block={block} locale={locale} />;
+          case "dl":
+            return (
+              <dl key={index} className="flex flex-col gap-3">
+                {block.items.map((item) => (
+                  <div key={item.term} className="border-s-2 border-border-strong ps-3">
+                    <dt className="font-bold" lang={locale === "es" ? undefined : "es"} dir="ltr">
+                      {item.term}
+                    </dt>
+                    <dd className="text-muted-foreground">
+                      <GuideInline parts={item.definition} locale={locale} />
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            );
+          case "tool":
+            return <GuideTool key={index} tool={block.tool} locale={locale} />;
         }
       })}
     </>
