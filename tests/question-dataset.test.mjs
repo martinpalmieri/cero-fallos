@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { cpSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
+import { cpSync, mkdtempSync, readdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -24,8 +24,17 @@ function fixture(t) {
     });
     return { status, output: stdout + stderr };
   };
-  return { directory, read, write, run };
+  const generatedFiles = () =>
+    readdirSync(join(directory, "data/dgt")).filter((file) => generatedBatchFile.test(file));
+  const generatedCount = () => generatedFiles().reduce((total, file) => total + read(file).length, 0);
+  const unusedBatch = () => {
+    const highest = Math.max(...generatedFiles().map((file) => Number(file.match(generatedBatchFile)[1])));
+    return `batch-${String(highest + 1).padStart(3, "0")}`;
+  };
+  return { directory, read, write, run, generatedCount, unusedBatch };
 }
+
+const generatedBatchFile = /^questions\.generated\.batch-(\d{3,})\.json$/;
 
 function expectSuccess(result, pattern) {
   assert.equal(result.status, 0, result.output);
@@ -44,25 +53,32 @@ const audit = "audit-dgt-dataset.mjs";
 const rebuild = "rebuild-combined-seed.mjs";
 
 test("future runtime batches are discovered, while staged and similarly named files are skipped", (t) => {
-  const { directory, read, write, run } = fixture(t);
+  const { directory, read, write, run, generatedCount, unusedBatch } = fixture(t);
+  const total = generatedCount();
+  const future = unusedBatch();
   const questions = read(batch);
   const futureQuestion = questions.shift();
   write(batch, questions);
-  write("questions.generated.batch-010.json", [futureQuestion]);
-  write("questions.generated.batch-006.candidates.json", [futureQuestion]);
-  cpSync(join(directory, "data/dgt", batch), join(directory, "docs/sources/private/question-candidates/questions.generated.batch-006.json"));
-  expectSuccess(run("audit-question-coverage.mjs"), /batch-010: 1/);
+  write(`questions.generated.${future}.json`, [futureQuestion]);
+  write(`questions.generated.${future}.candidates.json`, [futureQuestion]);
+  cpSync(
+    join(directory, "data/dgt", batch),
+    join(directory, `docs/sources/private/question-candidates/questions.generated.${future}.json`),
+  );
+  expectSuccess(run("audit-question-coverage.mjs"), new RegExp(`${future}: 1\\b`));
   expectFailure(run(validate), /generatedQuestions: differs from source/);
-  expectSuccess(run(rebuild), /596 generated/);
+  expectSuccess(run(rebuild), new RegExp(`\\b${total} generated`));
   assert.deepEqual(read(combined).generatedQuestions.at(-1), futureQuestion);
   expectSuccess(run(validate));
-  expectSuccess(run(audit), /batch-010: 1/);
+  expectSuccess(run(audit), new RegExp(`${future}: 1\\b`));
 });
 
 test("a missing batch leaves detectable drift and reference records cannot enter a generated batch", (t) => {
-  const { directory, read, write, run } = fixture(t);
+  const { directory, read, write, run, generatedCount } = fixture(t);
+  const total = generatedCount();
+  const remaining = total - read(batch).length;
   rmSync(join(directory, "data/dgt", batch));
-  expectFailure(run(validate), /generatedQuestions: expected 551 records, found 596/);
+  expectFailure(run(validate), new RegExp(`generatedQuestions: expected ${remaining} records, found ${total}\\b`));
 
   const seed = read(combined);
   const reference = { ...seed.referenceQuestions[0], id: seed.generatedQuestions.at(-1).id };
@@ -109,8 +125,8 @@ test("duplicate IDs and broken answer keys are rejected before rebuild writes th
 });
 
 test("malformed future batches fail loudly and coverage reports the filename", (t) => {
-  const { directory, run } = fixture(t);
-  const file = "questions.generated.batch-006.json";
+  const { directory, run, unusedBatch } = fixture(t);
+  const file = `questions.generated.${unusedBatch()}.json`;
   writeFileSync(join(directory, "data/dgt", file), "{");
   for (const script of [validate, audit, rebuild, "audit-question-coverage.mjs"]) {
     expectFailure(run(script), new RegExp(file.replaceAll(".", "\\.")));

@@ -62,6 +62,7 @@ Generated questions must use **original Cero Fallos wording** based on approved 
 | batch-004 | Manual del Permiso B en Lectura Fácil | Weak-topic fill toward ≥25 usable questions per topic |
 | batch-005 | Manual del Permiso B en Lectura Fácil | 45 questions for weak-topic coverage |
 | batch-006 | Consolidated BOE (RGC, RGV, Traffic Act) + DGT official pages | Wave A pilot, 30 questions. Each record has a URL, article and 11 Dec 2026 verification date, with editorial approval recorded in `source.note`. One VMP candidate is deferred for review on or after 23 Jan 2027. |
+| batch-007 | Consolidated BOE (RGC, RGV) + DGT official pages (V-16 FAQ, 112 guidance) | Wave A tranche 2, 52 questions. Each record has a URL, article and 11 Dec 2026 verification date, with editorial approval in `source.note`. RGC articles amended by RD 518/2026 were checked as in force since 1 Oct 2026. |
 
 ## Local source storage
 

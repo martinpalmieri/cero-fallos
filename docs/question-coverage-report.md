@@ -24,6 +24,22 @@ Gaps closed in the pilot:
 
 **Audit heuristics after promotion.** Dataset audit warnings went from 308 to 316. All eight new warnings pair a batch-006 stem with a short existing stem such as "El arcén es…" that it fully contains. Editorial review found no duplicate learning objectives in these pairs.
 
+## Update · batch 007 (Wave A, tranche 2), 11 December 2026
+
+The runtime seed now contains **648 exam questions** (32 + 159 + 150 + 180 + 45 + 30 + **52**), all public-eligible. The 596 existing records, the 25 reference records and the 50 game prompts are unchanged. Batch 007 completes Wave A (82 additions): accidentes 33 → 43, movilidad-personal 32 → 42, velocidad-distancias 40 → 50, prioridad 44 → 54 and maniobras 40 → 52. All 52 passed editorial review, with final corrections applied before promotion. Each one records its official source URL, article and verification date, with approval noted in `source.note`. Stored answer keys are A 18, B 18 and C 16. Difficulty labels are easy 4, medium 37 and hard 11.
+
+Gaps closed:
+
+- **accidentes.** V-16 placement when the roof is out of reach, lights for a vehicle immobilized at night (arts. 130.4 and 105.1), fire inside a tunnel (art. 97.3), removing a movable vehicle from the carriageway, 112 location for the opposite carriageway, dangerous goods, when agents need not be called, preserving evidence, witnesses when agents are present, and assessing a multi-vehicle scene under PAS.
+- **movilidad-personal.** Cyclists two abreast on the shoulder, single file in poor visibility, long descents, the 14-year minimum on autovía shoulders, cycle lanes as preferred but not compulsory, advanced stop lines, carrying a child, children on pavements, VMP on interurban cycle paths and helmets for under-16s.
+- **velocidad-distancias.** One-way streets with two lanes, limits for derivados de turismo, furgonetas and light autocaravanas outside built-up areas, the minimum speed on conventional roads, exceptions to the 50 m rule, cycling-group separation, the 45 km/h bicycle exception, unpaved roads and driving below the minimum speed.
+- **prioridad.** Reversing between a bus and a furgón, gradients where the 7 % threshold is uncertain, cyclists when a vehicle turns, pedestrians on a shoulder, blocked cycle crossings, leaving a blocked junction, non-priority vehicles on urgent service, bus passengers and buses leaving stops, and the general rule for cyclists outside their priority cases.
+- **maniobras.** Overtaking limits with poor visibility, VMP in town, pedestrians, aborting an overtake, passing immobilized service vehicles versus queues, prohibited stops (cycle crossings, tram rails, less than 3 m), missed turns, and acceleration-lane merges from both sides.
+
+**Not covered in Wave A.** Reaction, braking and stopping distance were not expanded, because the bank already covers them and the Manual chapter was not verified. VMP registration and the 2027 deadlines depend on future dates. The deferred VMP pilot item still has a review date of **23 January 2027**. Tunnel following distance is in RGC art. 95.6 for future drafting.
+
+**Audit heuristics after promotion.** Dataset audit warnings went from 316 to 337. All 21 new warnings are high word-overlap flags. Most pair a batch-007 stem with a short existing stem such as "El arcén es…" or "La calzada es…". The others pair deliberate contrasts, such as the derivado and furgoneta speed questions. Editorial review compared learning objectives across the whole bank and found no duplicate objectives.
+
 ## Highest-priority editorial fixes
 
 - **Immobilized vehicles and triangles.** `own-batch-004-accidentes-004` and `own-batch-005-accidentes-001` teach triangle placement for ordinary Spanish vehicles. `own-batch-002-accidentes-002` has a broken stem that mixes devices. Triangle wording remains in `own-batch-004-accidentes-001`, `own-batch-004-accidentes-006`, `own-batch-003-maniobras-008` and `own-batch-003-luces-014`. Specify the connected V-16 rule from 1 January 2026, the exception for foreign vehicles in international circulation, and the decision about whether occupants can safely leave the vehicle. [DGT V-16](https://www.dgt.es/muevete-con-seguridad/tecnologia-e-innovacion-en-carretera/Dispositivos-de-presenalizacion-V16/) · [RGC art. 130](https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a130)
