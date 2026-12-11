@@ -3,7 +3,18 @@
 Last checked: 2026-12-04. Baseline: `9973fde5c5d8360a6ddae8766e91dcc286e3da98`.
 Branch: `codex/security-hardening`. **Not deployed to production.** PR #13 automatically triggered a successful Vercel preview; this does not establish that production is patched.
 
-## Approach and production risk checklist
+## 2026-12-11 — private-beta enrollment (feedback #008, PR A)
+
+Checked: invitation/redirect flow, OTP routes, profile provisioning, new table/functions grants and RLS, URL-borne tokens, analytics exposure. Applied AGENTS.md security, production-risk and API checklists and `skills/tdd.md`.
+
+| Finding / priority | Status | Change / evidence | Residual risk / owner action |
+| --- | --- | --- | --- |
+| P0 invited collaborator cannot activate | FIXED in code | Owner-approved `beta_enrollments` + OTP; atomic `activate_beta_enrollment`; `/acceder/activar`; route and disposable-Postgres tests | Apply migration and deploy with approval |
+| P0 exposed invitation session tokens | OPEN (owner action) | Read-only check: two invited identities without profile, three live sessions. Tokens were in a URL fragment | Revoke sessions per [runbook](mi-carnet-private-beta-enrollment.md#resolve-the-current-collaborator-identities) |
+| P1 URL-borne sessions | FIXED | Browser client `detectSessionInUrl:false`; `AuthLinkCleanup` drops auth params unused; analytics already strips query/fragment | Set Site URL to `/acceder`; replace Invite template |
+| P1 email verification granting access | PASS | Profile requires approval + verified OTP + declarations in the same request; new table/functions denied to anon/authenticated | Keep approvals ≤ 30 days; purge expired rows |
+
+
 
 Applied `skills/tdd.md`, AGENTS.md security, production-risk, API/rate-limit, server/client boundary and data-access checklists, plus the Supabase skill. Changes target dependencies, defensive API boundaries, bounded throttling and prevention. Existing public draft/published visibility, scoring, anonymous study, challenge format, UI copy/layout, analytics event shapes and PWA logic are preserved.
 

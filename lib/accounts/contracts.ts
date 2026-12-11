@@ -20,6 +20,12 @@ export const deleteRequestSchema = z
     confirmation: z.literal("ELIMINAR"),
   })
   .strict();
+export const activationRequestSchema = z
+  .object({
+    eligible: z.literal(true),
+    noticeAccepted: z.literal(true),
+  })
+  .strict();
 export const emptyRequestSchema = z.object({}).strict();
 /** "local" ends this browser's session; "global" (the default) every session. */
 export const logoutRequestSchema = z

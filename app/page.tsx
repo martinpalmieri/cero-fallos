@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { AuthLinkCleanup } from "@/components/accounts/AuthLinkCleanup";
 import { FinalCta } from "@/components/home/FinalCta";
 import { HomeHero } from "@/components/home/HomeHero";
 import { HomePreparation } from "@/components/home/HomePreparation";
@@ -41,6 +42,8 @@ export default function Home() {
 
   return (
     <main className="flex flex-1 flex-col">
+      {/* Supabase email links land on the Site URL; send them to the OTP screen. */}
+      <AuthLinkCleanup />
       <HomeHero />
       <HomePreparation questions={readinessQuestions} />
       <PracticeModes />
