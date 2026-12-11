@@ -107,10 +107,8 @@ export async function login(page: Page, email: string) {
     );
     await page.getByRole("button", { name: "Verificar y entrar" }).click();
     expect((await response).status()).toBe(200);
-    await expect(page).toHaveURL(/\/cuenta$/);
-    await expect(
-      page.getByRole("heading", { name: "Mi cuenta", exact: true }),
-    ).toBeVisible();
+    await expect(page).toHaveURL(/\/mi-carnet$/);
+    await expect(page.locator("[data-mi-carnet]")).toBeVisible();
     expect(
       (
         await page.request.get("/api/account/export", { timeout: 10_000 })

@@ -8,6 +8,13 @@ import {
   isSave,
   createJourney,
 } from "./tracker-helpers";
+import {
+  installViewportProbe,
+  keyboard,
+  expectUsableSheet,
+  sheetGeometry,
+  reportsTouch,
+} from "./sheet-helpers";
 import { emptyJourney, unknownDate } from "../lib/mi-carnet/schema";
 import { randomUUID } from "node:crypto";
 import { mkdir } from "node:fs/promises";
@@ -121,8 +128,12 @@ test("OTP and responsive tracker entry, totals and keyboard controls", async ({
     await expect(
       page.getByRole("heading", { name: "Añadir gasto", exact: true }),
     ).toBeVisible();
-    // The amount is focused so it can be typed straight away.
-    await expect(dialog(page).getByLabel("¿Cuánto pagaste?")).toBeFocused();
+    // Desktop: the amount is focused so it can be typed straight away.
+    // Touch screens: no automatic keyboard over the form.
+    if (await reportsTouch(page))
+      await expect(dialog(page).getByLabel("¿Cuánto pagaste?")).not.toBeFocused();
+    else
+      await expect(dialog(page).getByLabel("¿Cuánto pagaste?")).toBeFocused();
     await page.keyboard.press("Escape");
     await expect(dialog(page)).toHaveCount(0);
     await mkdir("acceptance-artifacts", { recursive: true });
@@ -130,6 +141,156 @@ test("OTP and responsive tracker entry, totals and keyboard controls", async ({
       path: `acceptance-artifacts/${info.project.name}-dashboard.png`,
       fullPage: true,
     });
+  });
+});
+
+test("Every sheet fits the screen, scrolls and survives the on-screen keyboard", async ({
+  page,
+  account,
+}, info) => {
+  const touch = !!info.project.use.hasTouch;
+  await installViewportProbe(page);
+  await login(page, account.email);
+  await createJourney(page);
+  const closeSheet = async () => {
+    await dialog(page).getByRole("button", { name: "Cerrar" }).first().click();
+    await expect(dialog(page)).toHaveCount(0);
+  };
+  await test.step("Menus open with their content visible", async () => {
+    await page
+      .getByRole("button", { name: "Añadir", exact: true })
+      .locator("visible=true")
+      .first()
+      .click();
+    await expectUsableSheet(page, "Añadir menu");
+    await closeSheet();
+    await page
+      .getByRole("button", { name: "Cambiar o gestionar recorrido" })
+      .click();
+    await expectUsableSheet(page, "Tus recorridos");
+    await closeSheet();
+  });
+  await test.step("Entry forms show every field and keep the page still", async () => {
+    for (const kind of ["Gasto", "Clase", "Examen"] as const) {
+      await quick(page, kind);
+      const before = (await sheetGeometry(page)).pageScrollY;
+      await expectUsableSheet(page, `Añadir ${kind}`);
+      if (await reportsTouch(page))
+        expect(
+          await page.evaluate(() =>
+            document.activeElement?.matches("input, textarea, select"),
+          ),
+          `${kind}: no keyboard opens by itself`,
+        ).toBe(false);
+      // Playwright's mobile WebKit has no wheel events; the others try to
+      // scroll the page behind the sheet.
+      if (info.project.use.browserName !== "webkit")
+        await page.mouse.wheel(0, 600);
+      await dialog(page).locator("[data-sheet-body]").evaluate((b) => {
+        b.scrollTop = b.scrollHeight;
+      });
+      expect((await sheetGeometry(page)).pageScrollY, `${kind}: page behind moved`).toBe(before);
+      await closeSheet();
+    }
+  });
+  await test.step("Keyboard opens and closes over Añadir gasto; dot decimals save", async () => {
+    await quick(page, "Gasto");
+    const open = await expectUsableSheet(page, "Gasto before keyboard");
+    const amount = dialog(page).getByLabel("¿Cuánto pagaste?");
+    await amount.click();
+    await page.keyboard.type("12.50");
+    if (touch) {
+      // iOS: the layout viewport stays, the visible area shrinks to ~45 %.
+      await keyboard(page, 0.45);
+      const shrunk = await expectUsableSheet(page, "Gasto with keyboard");
+      expect(shrunk.footerBottom!).toBeLessThanOrEqual(shrunk.visibleBottom + 1);
+      // The last field is still reachable above the keyboard.
+      // A field further down: iOS re-measures as the keyboard moves to it,
+      // and the sheet must bring that field into view above the keyboard.
+      await dialog(page).getByText("Pack de clases", { exact: true }).click();
+      const last = dialog(page).locator("#pack-min");
+      await last.focus();
+      await keyboard(page, 0.45);
+      const box = (await last.boundingBox())!;
+      expect(box.y + box.height).toBeLessThanOrEqual(shrunk.footerTop! + 1);
+      expect(box.y).toBeGreaterThanOrEqual(shrunk.headerBottom - 1);
+      await keyboard(page, null);
+      const restored = await expectUsableSheet(page, "Gasto after keyboard");
+      // Full height again (the form grew with the pack fields, so compare
+      // with the visible area rather than the first measurement).
+      expect(restored.panelBottom).toBeGreaterThanOrEqual(restored.visibleBottom - 1);
+      expect(restored.bodyClient).toBeGreaterThan(shrunk.bodyClient);
+      expect(restored.panelBottom - restored.panelTop).toBeGreaterThanOrEqual(
+        open.panelBottom - open.panelTop - 1,
+      );
+    }
+    await expect(amount).toHaveValue("12.50");
+    await dialog(page).getByText("Matrícula", { exact: true }).click();
+    await save(page);
+    const payments = (await current(page)).document.payments;
+    expect(payments[payments.length - 1].amount_cents).toBe(1250);
+  });
+  await test.step("Ambiguous amounts are questioned, not guessed", async () => {
+    await quick(page, "Gasto");
+    const amount = dialog(page).getByLabel("¿Cuánto pagaste?");
+    await dialog(page).getByText("Matrícula", { exact: true }).click();
+    const saves: string[] = [];
+    page.on("request", (r) => {
+      if (isSave({ url: () => r.url(), request: () => r })) saves.push(r.url());
+    });
+    for (const bad of ["1,250", "1.250", "-50", "1e3"]) {
+      await amount.fill(bad);
+      await expect(amount, `${bad} is kept as typed`).toHaveValue(bad);
+      await expect(dialog(page).getByText(/No entendemos ese importe/)).toBeVisible();
+      await dialog(page).getByRole("button", { name: "Guardar", exact: true }).click();
+      await expect(dialog(page).getByLabel("¿Cuánto pagaste?")).toBeVisible();
+    }
+    expect(saves, "an unreadable amount is never sent").toEqual([]);
+    await amount.fill("1.250,50");
+    await expect(dialog(page).getByText(/No entendemos ese importe/)).toHaveCount(0);
+  });
+  await test.step("Nested discard confirmation stays on screen above the keyboard", async () => {
+    if (touch) await keyboard(page, 0.45);
+    await dialog(page).getByRole("button", { name: "Cerrar" }).first().click();
+    const confirm = page.getByRole("alertdialog");
+    await expect(confirm).toBeVisible();
+    const box = (await confirm.locator(":scope > div").boundingBox())!;
+    const bottom = await page.evaluate(
+      () => window.visualViewport!.offsetTop + window.visualViewport!.height,
+    );
+    expect(box.y).toBeGreaterThanOrEqual(0);
+    expect(box.y + box.height).toBeLessThanOrEqual(bottom + 1);
+    await page.getByRole("button", { name: "Seguir editando" }).click();
+    await expect(dialog(page).getByLabel("¿Cuánto pagaste?")).toHaveValue("1.250,50");
+    if (touch) await keyboard(page, null);
+    await dialog(page).getByRole("button", { name: "Cerrar" }).first().click();
+    await page.getByRole("button", { name: "Descartar cambios" }).click();
+    await expect(dialog(page)).toHaveCount(0);
+    expect(
+      await page.evaluate(() =>
+        document.documentElement.classList.contains("modal-open"),
+      ),
+      "page scroll is released after the last dialog closes",
+    ).toBe(false);
+  });
+  await test.step("Detail and edit sheets for a saved record", async () => {
+    await page
+      .getByRole("navigation", { name: "Secciones de Mi carnet" })
+      .getByRole("button", { name: "Historial", exact: true })
+      .locator("visible=true")
+      .first()
+      .click();
+    await page
+      .getByRole("listitem")
+      .getByRole("button", { name: /Matrícula.*12,50/ })
+      .locator("visible=true")
+      .first()
+      .click();
+    await expectUsableSheet(page, "Detalle");
+    await dialog(page).getByRole("button", { name: "Editar" }).click();
+    await expectUsableSheet(page, "Editar gasto");
+    await expect(dialog(page).getByLabel("¿Cuánto pagaste?")).toHaveValue("12,50");
+    await closeSheet();
   });
 });
 

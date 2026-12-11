@@ -27,6 +27,8 @@ import {
   Field,
   LocationPicker,
   MoneyField,
+  INVALID_AMOUNT,
+  type MoneyValue,
   Notice,
   NumberField,
   btn,
@@ -133,10 +135,11 @@ export function ExpenseForm({
   const [type, setType] = useState<"payment" | "refund" | "quote">(
     entry.kind === "quote" ? "quote" : entry.direction,
   );
-  const [amount, setAmount] = useState({
+  const [amount, setAmount] = useState<MoneyValue>({
     cents: entry.amount_cents,
     unknown: !isNew && entry.amount_cents === null,
     approx: entry.precision === "estimated",
+    invalid: false,
   });
   const [category, setCategory] = useState<Category | null>(
     isNew ? null : entry.category,
@@ -188,6 +191,8 @@ export function ExpenseForm({
     if (!category) e.category = "Elige qué has pagado.";
     if (!amount.unknown && amount.cents === null)
       e.amount = "Escribe el importe o marca «No sé el importe».";
+    if (!amount.unknown && amount.invalid)
+      e.amount = INVALID_AMOUNT;
     if (!amount.unknown && amount.cents === 0)
       e.amount = "Si no pagaste nada, no hace falta anotarlo.";
     if (
@@ -1306,10 +1311,11 @@ export function SummaryForm({
   void today;
   const [dimension, setDimension] = useState(entry.dimension);
   const [period, setPeriod] = useState<string | null>(entry.school_period_id);
-  const [amount, setAmount] = useState({
+  const [amount, setAmount] = useState<MoneyValue>({
     cents: entry.amount_cents,
     unknown: !isNew && entry.amount_cents === null,
     approx: entry.amount_precision === "estimated",
+    invalid: false,
   });
   const [count, setCount] = useState<number | null>(entry.count);
   const [countApprox, setCountApprox] = useState(
@@ -1350,6 +1356,8 @@ export function SummaryForm({
     if (dimension === "cost" && !amount.unknown && amount.cents === null)
       e.amount =
         "Escribe el total, 0 si no gastaste nada, o marca «No sé el importe».";
+    if (dimension === "cost" && !amount.unknown && amount.invalid)
+      e.amount = INVALID_AMOUNT;
     if (dimension === "practice" && !countUnknown && count === null)
       e.count =
         "Escribe el número de clases, 0 si no diste ninguna, o marca «No lo sé».";
