@@ -343,3 +343,7 @@ The TDD and architecture audit skills guided the CLI-only changes. The structura
 ### Remediation PR
 
 The TDD and production-risk checklists were applied to the question-selection, feedback and progress paths. The original options and correct-answer IDs remain the basis for scoring, reporting and recorded progress. The seeded challenge uses the existing ordered public question IDs and the same token format. The server sends only the selected questions for each attempt. Reference records stay outside the public question surfaces. The PR adds no endpoint, dependency, database operation, credential, analytics property or free-text payload. Topic and mini-test rendering remain dynamic and static respectively. The earlier workflow section documents the pre-remediation audit. The [remediation register](question-bank-remediation.md) records the approved correction scope and official sources.
+
+### Wave B integration
+
+The production-risk review covered batch discovery, public eligibility, canonical IDs, source metadata and the combined data boundary. The owner approved all 84 additions for runtime. All 647 other existing exam records were compared against main field by field. The 25 reference records, game bank and runtime loader were preserved. The change adds no code, API write, credentials, database operation, analytics fields or dependencies. The private candidate manifest stays outside Git and the runtime dataset.
