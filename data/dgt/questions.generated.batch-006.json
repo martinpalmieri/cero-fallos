@@ -1,0 +1,1172 @@
+[
+  {
+    "id": "own-batch-006-accidentes-001",
+    "license": "B",
+    "status": "draft",
+    "topic": "accidentes",
+    "subtopic": "v16-certificacion",
+    "question": "Va a comprar una baliza V-16 conectada para su turismo. ¿Cómo puede comprobar que el modelo es válido para señalizar una inmovilización?",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Comprobando que emite luz amarilla visible en 360 grados."
+      },
+      {
+        "id": "B",
+        "text": "Comprobando que su marca y modelo figuran en el listado de V-16 certificadas de la DGT."
+      },
+      {
+        "id": "C",
+        "text": "Comprobando que funciona vinculada a una aplicación del teléfono móvil."
+      }
+    ],
+    "correctAnswerId": "B",
+    "explanation": "Solo son válidos los modelos certificados, cuya marca y modelo publica la DGT. La luz en 360 grados es una característica técnica, pero no demuestra la certificación. La baliza tampoco puede depender de una aplicación del móvil, porque debe llevar integradas sus comunicaciones.",
+    "difficulty": "medium",
+    "tags": [
+      "accidentes",
+      "v16-certificacion",
+      "wave-a"
+    ],
+    "sourceType": "own_generated",
+    "source": {
+      "title": "Reglamento General de Vehículos (RD 2822/1998, texto consolidado)",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1999-1826",
+      "article": "Anexo XI, señal V-16, apartados 6 y 7",
+      "note": "Verificado el 2026-12-11. Aprobación editorial: 2026-12-11 (revisión 3, Wave A piloto)."
+    },
+    "createdAt": "2026-12-11T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z"
+  },
+  {
+    "id": "own-batch-006-accidentes-002",
+    "license": "B",
+    "status": "draft",
+    "topic": "accidentes",
+    "subtopic": "carga-caida",
+    "question": "Circula por una carretera convencional y parte de la carga de su remolque cae sobre la calzada. Su vehículo puede seguir circulando. ¿Qué debe hacer?",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Continuar hasta la próxima salida y avisar allí, porque su vehículo no está inmovilizado."
+      },
+      {
+        "id": "B",
+        "text": "Bajar enseguida a retirar la carga, antes de señalizarla, para despejar la calzada."
+      },
+      {
+        "id": "C",
+        "text": "Señalizar el obstáculo y procurar que se retire cuanto antes, sin poner en peligro a nadie."
+      }
+    ],
+    "correctAnswerId": "C",
+    "explanation": "Si la carga obstaculiza la calzada, el conductor debe señalizar el obstáculo y procurar que se retire en el menor tiempo posible, sin crear un nuevo peligro para sí mismo ni para los demás. La V-16 sirve tanto para un vehículo inmovilizado como para una carga caída sobre la calzada.",
+    "difficulty": "medium",
+    "tags": [
+      "accidentes",
+      "carga-caida",
+      "wave-a"
+    ],
+    "sourceType": "own_generated",
+    "source": {
+      "title": "Reglamento General de Circulación (RD 1428/2003, texto consolidado)",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+      "article": "Art. 130.1; RGV anexo XI, señal V-16, apartado 1",
+      "note": "Verificado el 2026-12-11. Aprobación editorial: 2026-12-11 (revisión 3, Wave A piloto)."
+    },
+    "createdAt": "2026-12-11T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z"
+  },
+  {
+    "id": "own-batch-006-accidentes-003",
+    "license": "B",
+    "status": "draft",
+    "topic": "accidentes",
+    "subtopic": "tunel-averia",
+    "question": "Su turismo queda inmovilizado por una avería dentro de un túnel y no puede seguir. Ya ha apagado el motor, encendido la señal de emergencia y las luces de posición, y colocado la V-16. ¿Qué deben hacer después los ocupantes?",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Pedir auxilio por el poste SOS, si existe, y dirigirse al refugio o salida más próximos."
+      },
+      {
+        "id": "B",
+        "text": "Permanecer dentro del vehículo con el cinturón abrochado hasta que llegue la ayuda."
+      },
+      {
+        "id": "C",
+        "text": "Esperar junto al vehículo, en el lado derecho de la calzada, para indicar la avería."
+      }
+    ],
+    "correctAnswerId": "A",
+    "explanation": "En una inmovilización de emergencia dentro de un túnel, se pide auxilio por el poste SOS más próximo, si existe, y se siguen las instrucciones que se reciban a través de él. Todos los ocupantes abandonan el vehículo y se dirigen rápidamente al refugio o salida más próximos, sin transitar por la calzada si hay zonas excluidas a la circulación.",
+    "difficulty": "medium",
+    "tags": [
+      "accidentes",
+      "tunel-averia",
+      "wave-a"
+    ],
+    "sourceType": "own_generated",
+    "source": {
+      "title": "Reglamento General de Circulación (RD 1428/2003, texto consolidado)",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+      "article": "Art. 97.3",
+      "note": "Verificado el 2026-12-11. Aprobación editorial: 2026-12-11 (revisión 3, Wave A piloto)."
+    },
+    "createdAt": "2026-12-11T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z"
+  },
+  {
+    "id": "own-batch-006-accidentes-004",
+    "license": "B",
+    "status": "draft",
+    "topic": "accidentes",
+    "subtopic": "tunel-retencion",
+    "question": "Dentro de un túnel, el tráfico se detiene por una retención y su vehículo queda parado sin avería. ¿Cómo debe actuar?",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Bajar del vehículo y dirigirse a la salida de emergencia más próxima."
+      },
+      {
+        "id": "B",
+        "text": "Permanecer dentro, apagar el motor y mantener encendidas las luces de posición."
+      },
+      {
+        "id": "C",
+        "text": "Mantener el motor en marcha y acercarse al vehículo de delante para ahorrar espacio."
+      }
+    ],
+    "correctAnswerId": "B",
+    "explanation": "Si el vehículo queda parado en un túnel por necesidades de la circulación, conductor y pasajeros no deben abandonarlo. Se conecta temporalmente la señal de emergencia, se mantienen las luces de posición, se apaga el motor y se deja la mayor distancia posible con el vehículo precedente.",
+    "difficulty": "medium",
+    "tags": [
+      "accidentes",
+      "tunel-retencion",
+      "wave-a"
+    ],
+    "sourceType": "own_generated",
+    "source": {
+      "title": "Reglamento General de Circulación (RD 1428/2003, texto consolidado)",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+      "article": "Art. 97.3, último párrafo",
+      "note": "Verificado el 2026-12-11. Aprobación editorial: 2026-12-11 (revisión 3, Wave A piloto)."
+    },
+    "createdAt": "2026-12-11T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z"
+  },
+  {
+    "id": "own-batch-006-accidentes-005",
+    "license": "B",
+    "status": "draft",
+    "topic": "accidentes",
+    "subtopic": "averia-continuar",
+    "question": "En una autovía, su turismo sufre una avería leve que le permite seguir circulando con seguridad, pero necesitará asistencia. ¿Qué debe hacer?",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Detenerse de inmediato en el arcén derecho y esperar allí al servicio de auxilio."
+      },
+      {
+        "id": "B",
+        "text": "Seguir por el carril derecho con la señal de emergencia hasta la primera salida."
+      },
+      {
+        "id": "C",
+        "text": "Dejar cuanto antes los carriles y dirigirse por el arcén derecho a la primera salida."
+      }
+    ],
+    "correctAnswerId": "C",
+    "explanation": "Si el vehículo averiado puede seguir pero precisa auxilio, debe abandonar lo antes posible los carriles de circulación y dirigirse a la primera salida por el arcén derecho. Solo si no es posible se detiene en el arcén derecho o donde cause menos obstáculo.",
+    "difficulty": "medium",
+    "tags": [
+      "accidentes",
+      "averia-continuar",
+      "wave-a"
+    ],
+    "sourceType": "own_generated",
+    "source": {
+      "title": "Reglamento General de Circulación (RD 1428/2003, texto consolidado)",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+      "article": "Art. 130.2",
+      "note": "Verificado el 2026-12-11. Aprobación editorial: 2026-12-11 (revisión 3, Wave A piloto)."
+    },
+    "createdAt": "2026-12-11T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z"
+  },
+  {
+    "id": "own-batch-006-accidentes-006",
+    "license": "B",
+    "status": "draft",
+    "topic": "accidentes",
+    "subtopic": "parte-accidente",
+    "question": "Tras un alcance leve sin heridos en una carretera, los dos conductores quieren rellenar el parte de accidente. ¿Dónde deben hacerlo?",
+    "answers": [
+      {
+        "id": "A",
+        "text": "En un lugar seguro fuera de la vía."
+      },
+      {
+        "id": "B",
+        "text": "En el arcén, junto a los vehículos, con el chaleco puesto."
+      },
+      {
+        "id": "C",
+        "text": "En la calzada, junto a los vehículos señalizados."
+      }
+    ],
+    "correctAnswerId": "A",
+    "explanation": "Está prohibido cumplimentar el parte de accidente en la plataforma de circulación, que incluye calzada y arcenes. Debe hacerse en un lugar seguro fuera de la vía, después de retirar los vehículos si obstaculizan.",
+    "difficulty": "easy",
+    "tags": [
+      "accidentes",
+      "parte-accidente",
+      "wave-a"
+    ],
+    "sourceType": "own_generated",
+    "source": {
+      "title": "Reglamento General de Circulación (RD 1428/2003, texto consolidado)",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+      "article": "Art. 130.1 y 130.5",
+      "note": "Verificado el 2026-12-11. Aprobación editorial: 2026-12-11 (revisión 3, Wave A piloto)."
+    },
+    "createdAt": "2026-12-11T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z"
+  },
+  {
+    "id": "own-batch-006-movilidad-personal-001",
+    "license": "B",
+    "status": "draft",
+    "topic": "movilidad-personal",
+    "subtopic": "vmp-certificacion",
+    "question": "Quiere comprobar si un patinete eléctrico (VMP) está certificado. ¿Qué elemento del propio vehículo debe revisar?",
+    "answers": [
+      {
+        "id": "A",
+        "text": "La placa de marcado del fabricante, con los números de certificación y de serie."
+      },
+      {
+        "id": "B",
+        "text": "La etiqueta de inscripción colocada en la parte trasera del VMP."
+      },
+      {
+        "id": "C",
+        "text": "El justificante del seguro obligatorio de responsabilidad civil."
+      }
+    ],
+    "correctAnswerId": "A",
+    "explanation": "La certificación se comprueba en la placa de marcado de fábrica, única y permanente, que muestra el número de certificación y el de serie. La DGT también publica los modelos certificados. La etiqueta trasera corresponde a la inscripción y el seguro cubre la responsabilidad civil, pero ninguno acredita la certificación.",
+    "difficulty": "medium",
+    "tags": [
+      "movilidad-personal",
+      "vmp-certificacion",
+      "wave-a"
+    ],
+    "sourceType": "own_generated",
+    "source": {
+      "title": "DGT · Fin de la moratoria de VMP sin certificación",
+      "url": "https://www.dgt.es/comunicacion/notas-de-prensa/20261210-finalizacion-moratoria-vmp-sin-certificacion/",
+      "article": "RGV art. 22 bis; nota de la DGT de 10/12/2026",
+      "note": "Verificado el 2026-12-11. Aprobación editorial: 2026-12-11 (revisión 3, Wave A piloto)."
+    },
+    "createdAt": "2026-12-11T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z"
+  },
+  {
+    "id": "own-batch-006-movilidad-personal-003",
+    "license": "B",
+    "status": "draft",
+    "topic": "movilidad-personal",
+    "subtopic": "vmp-visibilidad-noche",
+    "question": "Conduce un VMP por una calle urbana de noche, con el alumbrado del vehículo encendido. ¿Qué equipamiento adicional de visibilidad debe llevar?",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Ninguno, porque el elemento reflectante solo se exige en vías interurbanas."
+      },
+      {
+        "id": "B",
+        "text": "Un elemento reflectante, pero solo si la calle no tiene alumbrado público."
+      },
+      {
+        "id": "C",
+        "text": "Un elemento luminoso o reflectante visible al menos a 150 metros."
+      }
+    ],
+    "correctAnswerId": "C",
+    "explanation": "Quien conduce un VMP entre el ocaso y la salida del sol, o con poca visibilidad, debe llevar al menos un elemento luminoso o reflectante visible a 150 metros, en cualquier vía. Para la bicicleta, esa obligación se limita a las vías interurbanas.",
+    "difficulty": "medium",
+    "tags": [
+      "movilidad-personal",
+      "vmp-visibilidad-noche",
+      "wave-a"
+    ],
+    "sourceType": "own_generated",
+    "source": {
+      "title": "Reglamento General de Circulación (RD 1428/2003, texto consolidado)",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+      "article": "Art. 118.3",
+      "note": "Verificado el 2026-12-11. En vigor desde el 01/10/2026 (RD 518/2026). Aprobación editorial: 2026-12-11 (revisión 3, Wave A piloto)."
+    },
+    "createdAt": "2026-12-11T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z"
+  },
+  {
+    "id": "own-batch-006-movilidad-personal-004",
+    "license": "B",
+    "status": "draft",
+    "topic": "movilidad-personal",
+    "subtopic": "ciclista-profesional",
+    "question": "Una persona reparte pedidos en bicicleta por la ciudad, de día. ¿Qué equipamiento de protección le exige la norma mientras trabaja?",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Casco homologado o certificado y chaleco reflectante de alta visibilidad."
+      },
+      {
+        "id": "B",
+        "text": "Solo casco, porque el chaleco se exige únicamente de noche."
+      },
+      {
+        "id": "C",
+        "text": "Ninguno en vía urbana, porque el casco solo es obligatorio fuera de poblado."
+      }
+    ],
+    "correctAnswerId": "A",
+    "explanation": "Quien circula en bicicleta por su actividad profesional debe llevar casco homologado o certificado también en vías urbanas y travesías. Además, debe usar chaleco reflectante de alta visibilidad en todo tipo de vías, de día o de noche.",
+    "difficulty": "medium",
+    "tags": [
+      "movilidad-personal",
+      "ciclista-profesional",
+      "wave-a"
+    ],
+    "sourceType": "own_generated",
+    "source": {
+      "title": "Reglamento General de Circulación (RD 1428/2003, texto consolidado)",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+      "article": "Art. 118.2, párrafo segundo, y 118.4, párrafo segundo",
+      "note": "Verificado el 2026-12-11. En vigor desde el 01/10/2026 (RD 518/2026). Aprobación editorial: 2026-12-11 (revisión 3, Wave A piloto)."
+    },
+    "createdAt": "2026-12-11T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z"
+  },
+  {
+    "id": "own-batch-006-movilidad-personal-005",
+    "license": "B",
+    "status": "draft",
+    "topic": "movilidad-personal",
+    "subtopic": "vmp-senal-brazo",
+    "question": "Conduce un VMP que tiene intermitentes y va a girar a la izquierda. ¿Cómo debe advertir la maniobra?",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Solo con los intermitentes, porque sustituyen la señal con el brazo."
+      },
+      {
+        "id": "B",
+        "text": "Con el brazo solo si circula de noche o con poca visibilidad."
+      },
+      {
+        "id": "C",
+        "text": "Con el brazo, en la forma prevista para las señales de maniobra."
+      }
+    ],
+    "correctAnswerId": "C",
+    "explanation": "Quien conduce un VMP debe usar siempre el brazo para advertir de sus maniobras, en la forma que establece el artículo 109. Tener intermitentes no elimina esta obligación.",
+    "difficulty": "easy",
+    "tags": [
+      "movilidad-personal",
+      "vmp-senal-brazo",
+      "wave-a"
+    ],
+    "sourceType": "own_generated",
+    "source": {
+      "title": "Reglamento General de Circulación (RD 1428/2003, texto consolidado)",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+      "article": "Art. 155.4",
+      "note": "Verificado el 2026-12-11. En vigor desde el 01/10/2026 (RD 518/2026). Aprobación editorial: 2026-12-11 (revisión 3, Wave A piloto)."
+    },
+    "createdAt": "2026-12-11T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z"
+  },
+  {
+    "id": "own-batch-006-movilidad-personal-006",
+    "license": "B",
+    "status": "draft",
+    "topic": "movilidad-personal",
+    "subtopic": "vmp-zona-peatonal",
+    "question": "Una ordenanza permite circular con VMP por un paseo peatonal que no es acera. Hay peatones caminando por delante. ¿Quién tiene prioridad?",
+    "answers": [
+      {
+        "id": "A",
+        "text": "El VMP, porque la ordenanza le autoriza a circular por ese paseo."
+      },
+      {
+        "id": "B",
+        "text": "Los peatones, aunque el VMP esté autorizado en esa zona."
+      },
+      {
+        "id": "C",
+        "text": "Quien llegue primero, porque ambos usuarios están autorizados."
+      }
+    ],
+    "correctAnswerId": "B",
+    "explanation": "La autoridad municipal puede permitir que ciclistas y VMP compartan zonas peatonales distintas de las aceras, pero siempre respetando la prioridad de los peatones.",
+    "difficulty": "easy",
+    "tags": [
+      "movilidad-personal",
+      "vmp-zona-peatonal",
+      "wave-a"
+    ],
+    "sourceType": "own_generated",
+    "source": {
+      "title": "Reglamento General de Circulación (RD 1428/2003, texto consolidado)",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+      "article": "Art. 152.1",
+      "note": "Verificado el 2026-12-11. En vigor desde el 01/10/2026 (RD 518/2026). Aprobación editorial: 2026-12-11 (revisión 3, Wave A piloto)."
+    },
+    "createdAt": "2026-12-11T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z"
+  },
+  {
+    "id": "own-batch-006-movilidad-personal-007",
+    "license": "B",
+    "status": "draft",
+    "topic": "movilidad-personal",
+    "subtopic": "vmp-separacion-detras",
+    "question": "En una calle urbana autorizada para VMP, conduce un turismo detrás de un patinete eléctrico que circula por su mismo carril. No va a adelantarlo. ¿Qué separación mínima debe mantener?",
+    "answers": [
+      {
+        "id": "A",
+        "text": "La necesaria para frenar a tiempo, sin un mínimo fijado en metros."
+      },
+      {
+        "id": "B",
+        "text": "1,5 metros, la misma distancia que se exige al adelantarlo."
+      },
+      {
+        "id": "C",
+        "text": "Al menos 5 metros."
+      }
+    ],
+    "correctAnswerId": "C",
+    "explanation": "En las vías donde se autoriza su circulación, a los VMP se les aplican las mismas reglas que a las bicicletas. Los conductores de vehículos a motor deben dejar al menos 5 metros con el VMP o ciclista que les precede en el mismo carril. Los 5 metros son el mínimo reglamentario: si la velocidad o la adherencia lo exigen, hay que dejar más distancia para poder detenerse con seguridad. Los 1,5 metros son la separación lateral al adelantar.",
+    "difficulty": "medium",
+    "tags": [
+      "movilidad-personal",
+      "vmp-separacion-detras",
+      "wave-a"
+    ],
+    "sourceType": "own_generated",
+    "source": {
+      "title": "Reglamento General de Circulación (RD 1428/2003, texto consolidado)",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+      "article": "Arts. 155.2 y 153.4",
+      "note": "Verificado el 2026-12-11. En vigor desde el 01/10/2026 (RD 518/2026). Regla sin periodo transitorio. Aprobación editorial: 2026-12-11 (revisión 3, Wave A piloto)."
+    },
+    "createdAt": "2026-12-11T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z"
+  },
+  {
+    "id": "own-batch-006-velocidad-distancias-001",
+    "license": "B",
+    "status": "draft",
+    "topic": "velocidad-distancias",
+    "subtopic": "limite-urbano-senalizado",
+    "question": "Circula por una calle urbana con un único carril por sentido y aceras a distinto nivel que la calzada. Una señal de la autoridad municipal fija un límite de 50 km/h. ¿Cuál es la velocidad máxima de un turismo?",
+    "answers": [
+      {
+        "id": "A",
+        "text": "50 km/h, porque la señal específica eleva el límite genérico."
+      },
+      {
+        "id": "B",
+        "text": "30 km/h, porque el límite genérico de la calle prevalece sobre la señal."
+      },
+      {
+        "id": "C",
+        "text": "30 km/h, porque la autoridad municipal solo puede rebajar el límite genérico."
+      }
+    ],
+    "correctAnswerId": "A",
+    "explanation": "El límite genérico en una vía urbana de un único carril por sentido es de 30 km/h. Excepcionalmente, la autoridad municipal puede aumentarlo hasta 50 km/h con señalización específica.",
+    "difficulty": "medium",
+    "tags": [
+      "velocidad-distancias",
+      "limite-urbano-senalizado",
+      "wave-a"
+    ],
+    "sourceType": "own_generated",
+    "source": {
+      "title": "Reglamento General de Circulación (RD 1428/2003, texto consolidado)",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+      "article": "Art. 50.1.b y 50.3",
+      "note": "Verificado el 2026-12-11. Aprobación editorial: 2026-12-11 (revisión 3, Wave A piloto)."
+    },
+    "createdAt": "2026-12-11T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z"
+  },
+  {
+    "id": "own-batch-006-velocidad-distancias-002",
+    "license": "B",
+    "status": "draft",
+    "topic": "velocidad-distancias",
+    "subtopic": "clasificar-travesia",
+    "question": "Una carretera atraviesa un pueblo, pero existe una variante accesible que lo rodea. ¿Cómo se clasifica el tramo que pasa por el pueblo?",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Como travesía, porque es un tramo de carretera que discurre por poblado."
+      },
+      {
+        "id": "B",
+        "text": "Como vía urbana, porque al existir una variante accesible no se considera travesía."
+      },
+      {
+        "id": "C",
+        "text": "Como vía interurbana, porque sigue formando parte de la carretera."
+      }
+    ],
+    "correctAnswerId": "B",
+    "explanation": "Una travesía es el tramo de carretera que discurre por poblado, salvo cuando existe una variante accesible. Ese tramo es una vía urbana, por lo que se aplican los límites urbanos según los carriles y no el genérico de 50 km/h de travesía.",
+    "difficulty": "hard",
+    "tags": [
+      "velocidad-distancias",
+      "clasificar-travesia",
+      "wave-a"
+    ],
+    "sourceType": "own_generated",
+    "source": {
+      "title": "Texto refundido de la Ley sobre Tráfico (RDL 6/2015)",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722",
+      "article": "Anexo I, conceptos 71 y 73; RGC art. 50",
+      "note": "Verificado el 2026-12-11. Aprobación editorial: 2026-12-11 (revisión 3, Wave A piloto)."
+    },
+    "createdAt": "2026-12-11T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z"
+  },
+  {
+    "id": "own-batch-006-velocidad-distancias-003",
+    "license": "B",
+    "status": "draft",
+    "topic": "velocidad-distancias",
+    "subtopic": "remolque-convencional",
+    "question": "Conduce un turismo con remolque por una carretera convencional sin señal de velocidad. ¿Cuál es su velocidad máxima?",
+    "answers": [
+      {
+        "id": "A",
+        "text": "90 km/h, el mismo límite que el turismo sin remolque."
+      },
+      {
+        "id": "B",
+        "text": "70 km/h, porque el remolque obliga a reducir 20 km/h."
+      },
+      {
+        "id": "C",
+        "text": "80 km/h, el límite de los automóviles con remolque en esa vía."
+      }
+    ],
+    "correctAnswerId": "C",
+    "explanation": "Fuera de poblado, los automóviles con remolque tienen un límite de 90 km/h en autopista y autovía y de 80 km/h en carretera convencional.",
+    "difficulty": "medium",
+    "tags": [
+      "velocidad-distancias",
+      "remolque-convencional",
+      "wave-a"
+    ],
+    "sourceType": "own_generated",
+    "source": {
+      "title": "Reglamento General de Circulación (RD 1428/2003, texto consolidado)",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+      "article": "Art. 48.1.a",
+      "note": "Verificado el 2026-12-11. Aprobación editorial: 2026-12-11 (revisión 3, Wave A piloto)."
+    },
+    "createdAt": "2026-12-11T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z"
+  },
+  {
+    "id": "own-batch-006-velocidad-distancias-004",
+    "license": "B",
+    "status": "draft",
+    "topic": "velocidad-distancias",
+    "subtopic": "velocidad-minima-excepcion",
+    "question": "En una autovía hay niebla densa y circular a más de 40 km/h sería peligroso. ¿Puede circular por debajo de la velocidad mínima de 60 km/h?",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Sí, porque las circunstancias impiden mantener la mínima sin riesgo."
+      },
+      {
+        "id": "B",
+        "text": "No, en autovía nunca se puede circular por debajo de 60 km/h."
+      },
+      {
+        "id": "C",
+        "text": "Solo si circula por el arcén con la señal de emergencia encendida."
+      }
+    ],
+    "correctAnswerId": "A",
+    "explanation": "En autopistas y autovías la velocidad mínima es de 60 km/h. Se puede circular por debajo cuando las circunstancias del tráfico, del vehículo o de la vía impiden mantenerla sin riesgo. Si existe peligro de alcance, se usa la señal de emergencia.",
+    "difficulty": "medium",
+    "tags": [
+      "velocidad-distancias",
+      "velocidad-minima-excepcion",
+      "wave-a"
+    ],
+    "sourceType": "own_generated",
+    "source": {
+      "title": "Reglamento General de Circulación (RD 1428/2003, texto consolidado)",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+      "article": "Art. 49.1 a 49.3",
+      "note": "Verificado el 2026-12-11. Aprobación editorial: 2026-12-11 (revisión 3, Wave A piloto)."
+    },
+    "createdAt": "2026-12-11T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z"
+  },
+  {
+    "id": "own-batch-006-velocidad-distancias-005",
+    "license": "B",
+    "status": "draft",
+    "topic": "velocidad-distancias",
+    "subtopic": "separacion-conjunto-largo",
+    "question": "Conduce un turismo con caravana; el conjunto mide 11 metros. Sigue a un camión por una carretera convencional con un carril por sentido, donde se permite adelantar y el tráfico es fluido. No va a adelantar. ¿Qué separación mínima debe dejar?",
+    "answers": [
+      {
+        "id": "A",
+        "text": "La necesaria para frenar, sin una separación mínima en metros."
+      },
+      {
+        "id": "B",
+        "text": "50 metros, para que quien le sigue pueda adelantarle con seguridad."
+      },
+      {
+        "id": "C",
+        "text": "100 metros, la misma que se exige en los túneles."
+      }
+    ],
+    "correctAnswerId": "B",
+    "explanation": "Los conjuntos de más de 10 metros que no señalan su intención de adelantar deben dejar al menos 50 metros, para que otros puedan adelantarles. Esos 50 metros no sustituyen la obligación de mantener una distancia que permita detenerse sin chocar, que puede ser mayor según la velocidad y la adherencia. No se aplica en poblado, donde se prohíbe adelantar, con más de un carril en su sentido o con tráfico saturado.",
+    "difficulty": "hard",
+    "tags": [
+      "velocidad-distancias",
+      "separacion-conjunto-largo",
+      "wave-a"
+    ],
+    "sourceType": "own_generated",
+    "source": {
+      "title": "Reglamento General de Circulación (RD 1428/2003, texto consolidado)",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+      "article": "Art. 54.2 y 54.3",
+      "note": "Verificado el 2026-12-11. Aprobación editorial: 2026-12-11 (revisión 3, Wave A piloto)."
+    },
+    "createdAt": "2026-12-11T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z"
+  },
+  {
+    "id": "own-batch-006-velocidad-distancias-007",
+    "license": "B",
+    "status": "draft",
+    "topic": "velocidad-distancias",
+    "subtopic": "limite-autovia-poblado",
+    "question": "Circula por un tramo de autovía que transcurre dentro de poblado y no hay ninguna señal de velocidad. ¿Cuál es el límite genérico para un turismo?",
+    "answers": [
+      {
+        "id": "A",
+        "text": "80 km/h, salvo que se haya ampliado con señalización específica."
+      },
+      {
+        "id": "B",
+        "text": "120 km/h, porque sigue siendo una autovía."
+      },
+      {
+        "id": "C",
+        "text": "50 km/h, porque se aplica el límite de las vías urbanas de varios carriles."
+      }
+    ],
+    "correctAnswerId": "A",
+    "explanation": "El límite genérico en autopistas y autovías que transcurren dentro de poblado es de 80 km/h. La autoridad municipal y el titular de la vía pueden ampliarlo con señalización, sin superar el límite que tendría la vía fuera de poblado.",
+    "difficulty": "medium",
+    "tags": [
+      "velocidad-distancias",
+      "limite-autovia-poblado",
+      "wave-a"
+    ],
+    "sourceType": "own_generated",
+    "source": {
+      "title": "Reglamento General de Circulación (RD 1428/2003, texto consolidado)",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+      "article": "Art. 50.6",
+      "note": "Verificado el 2026-12-11. Aprobación editorial: 2026-12-11 (revisión 3, Wave A piloto)."
+    },
+    "createdAt": "2026-12-11T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z"
+  },
+  {
+    "id": "own-batch-006-prioridad-001",
+    "license": "B",
+    "status": "draft",
+    "topic": "prioridad",
+    "subtopic": "marcha-atras-jerarquia",
+    "question": "En un estrechamiento llano y sin señalizar, un turismo y otro turismo con un remolque de 600 kg de MMA circulan en sentidos opuestos y no pueden cruzarse. No se sabe cuál entró primero. ¿Cuál debe dar marcha atrás?",
+    "answers": [
+      {
+        "id": "A",
+        "text": "El turismo sin remolque, porque el que lleva remolque tiene preferencia."
+      },
+      {
+        "id": "B",
+        "text": "El turismo con remolque, porque ocupa más espacio en el estrechamiento."
+      },
+      {
+        "id": "C",
+        "text": "El que circule cuesta abajo, sea cual sea el vehículo."
+      }
+    ],
+    "correctAnswerId": "A",
+    "explanation": "Si no se sabe quién entró primero, se aplica el orden de preferencia entre tipos de vehículos. Los turismos que arrastran remolques de hasta 750 kg van por delante de los turismos, así que retrocede el turismo sin remolque. La regla de la pendiente solo rige en tramos de gran pendiente.",
+    "difficulty": "hard",
+    "tags": [
+      "prioridad",
+      "marcha-atras-jerarquia",
+      "wave-a"
+    ],
+    "sourceType": "own_generated",
+    "source": {
+      "title": "Reglamento General de Circulación (RD 1428/2003, texto consolidado)",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+      "article": "Arts. 60.1 y 62.1.d y g",
+      "note": "Verificado el 2026-12-11. Aprobación editorial: 2026-12-11 (revisión 3, Wave A piloto)."
+    },
+    "createdAt": "2026-12-11T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z"
+  },
+  {
+    "id": "own-batch-006-prioridad-002",
+    "license": "B",
+    "status": "draft",
+    "topic": "prioridad",
+    "subtopic": "marcha-atras-distancia",
+    "question": "En un estrechamiento llano y sin señalizar, dos turismos que circulan en sentidos opuestos no pueden cruzarse y no se sabe cuál entró primero. Uno tendría que retroceder 40 metros y el otro, 10 metros. ¿Cuál tiene preferencia?",
+    "answers": [
+      {
+        "id": "A",
+        "text": "El que tendría que retroceder 10 metros, porque su maniobra es más corta."
+      },
+      {
+        "id": "B",
+        "text": "El que tendría que retroceder 40 metros, por ser la mayor distancia."
+      },
+      {
+        "id": "C",
+        "text": "El de mayor anchura o longitud, aunque tuviera que retroceder menos."
+      }
+    ],
+    "correctAnswerId": "B",
+    "explanation": "Entre vehículos del mismo tipo, la preferencia es para el que tendría que dar marcha atrás una distancia mayor. La anchura, la longitud o la masa solo deciden si las distancias son iguales.",
+    "difficulty": "hard",
+    "tags": [
+      "prioridad",
+      "marcha-atras-distancia",
+      "wave-a"
+    ],
+    "sourceType": "own_generated",
+    "source": {
+      "title": "Reglamento General de Circulación (RD 1428/2003, texto consolidado)",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+      "article": "Arts. 60.1 y 62.1, párrafo final",
+      "note": "Verificado el 2026-12-11. Aprobación editorial: 2026-12-11 (revisión 3, Wave A piloto)."
+    },
+    "createdAt": "2026-12-11T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z"
+  },
+  {
+    "id": "own-batch-006-prioridad-003",
+    "license": "B",
+    "status": "draft",
+    "topic": "prioridad",
+    "subtopic": "giro-peatones",
+    "question": "Gira a la derecha para entrar en otra calle y hay peatones cruzándola por un punto sin paso para peatones. ¿Qué debe hacer?",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Continuar, porque fuera de un paso señalizado la prioridad es del vehículo."
+      },
+      {
+        "id": "B",
+        "text": "Avisar con el claxon para que terminen de cruzar antes de que llegue."
+      },
+      {
+        "id": "C",
+        "text": "Dejarles pasar, deteniéndose si es necesario."
+      }
+    ],
+    "correctAnswerId": "C",
+    "explanation": "Cuando un vehículo gira para entrar en otra vía y hay peatones cruzándola, los peatones tienen prioridad aunque no exista paso para ellos. Es una excepción a la regla general de prioridad del vehículo en la calzada.",
+    "difficulty": "easy",
+    "tags": [
+      "prioridad",
+      "giro-peatones",
+      "wave-a"
+    ],
+    "sourceType": "own_generated",
+    "source": {
+      "title": "Reglamento General de Circulación (RD 1428/2003, texto consolidado)",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+      "article": "Arts. 64.1 y 65.1.b",
+      "note": "Verificado el 2026-12-11. Aprobación editorial: 2026-12-11 (revisión 3, Wave A piloto)."
+    },
+    "createdAt": "2026-12-11T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z"
+  },
+  {
+    "id": "own-batch-006-prioridad-004",
+    "license": "B",
+    "status": "draft",
+    "topic": "prioridad",
+    "subtopic": "grupo-ciclistas",
+    "question": "Va a entrar en una glorieta y un grupo de ciclistas está entrando en ella; el primero ya está dentro. ¿Qué debe hacer?",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Ceder el paso a todo el grupo, que se considera una única unidad."
+      },
+      {
+        "id": "B",
+        "text": "Ceder el paso solo a los ciclistas que ya estén dentro de la glorieta."
+      },
+      {
+        "id": "C",
+        "text": "Entrar entre dos ciclistas si queda un hueco suficiente."
+      }
+    ],
+    "correctAnswerId": "A",
+    "explanation": "Los ciclistas que circulan en grupo tienen prioridad cuando el primero ya ha iniciado el cruce o ha entrado en la glorieta. El grupo se trata como una única unidad, por lo que no se debe cortar.",
+    "difficulty": "medium",
+    "tags": [
+      "prioridad",
+      "grupo-ciclistas",
+      "wave-a"
+    ],
+    "sourceType": "own_generated",
+    "source": {
+      "title": "Reglamento General de Circulación (RD 1428/2003, texto consolidado)",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+      "article": "Arts. 64.2.c y 85.4",
+      "note": "Verificado el 2026-12-11. Aprobación editorial: 2026-12-11 (revisión 3, Wave A piloto)."
+    },
+    "createdAt": "2026-12-11T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z"
+  },
+  {
+    "id": "own-batch-006-prioridad-005",
+    "license": "B",
+    "status": "draft",
+    "topic": "prioridad",
+    "subtopic": "policia-luz-roja",
+    "question": "Un coche de policía con luces y sirena se coloca detrás de usted y activa además una luz roja intermitente hacia delante. ¿Qué debe hacer?",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Apartarse a la derecha sin detenerse, para dejarle adelantar."
+      },
+      {
+        "id": "B",
+        "text": "Detenerse con precaución a la derecha, delante del vehículo policial, y permanecer dentro."
+      },
+      {
+        "id": "C",
+        "text": "Detenerse en el primer lugar posible y salir del vehículo para atender al agente."
+      }
+    ],
+    "correctAnswerId": "B",
+    "explanation": "Si un vehículo policial en servicio se sitúa detrás y activa una luz roja intermitente hacia delante, hay que detenerse con precaución en el lado derecho, delante de él, donde no genere riesgos. El conductor permanece dentro y sigue las instrucciones del agente.",
+    "difficulty": "medium",
+    "tags": [
+      "prioridad",
+      "policia-luz-roja",
+      "wave-a"
+    ],
+    "sourceType": "own_generated",
+    "source": {
+      "title": "Reglamento General de Circulación (RD 1428/2003, texto consolidado)",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+      "article": "Art. 69, párrafo segundo",
+      "note": "Verificado el 2026-12-11. Aprobación editorial: 2026-12-11 (revisión 3, Wave A piloto)."
+    },
+    "createdAt": "2026-12-11T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z"
+  },
+  {
+    "id": "own-batch-006-prioridad-006",
+    "license": "B",
+    "status": "draft",
+    "topic": "prioridad",
+    "subtopic": "ciclista-doble-sentido",
+    "question": "En una calle urbana de un solo carril limitada a 30 km/h, una señal permite a las bicicletas circular en ambos sentidos. Usted conduce en el sentido de la calle y se acerca un ciclista de frente. Si no caben los dos, ¿quién tiene prioridad?",
+    "answers": [
+      {
+        "id": "A",
+        "text": "El ciclista, por ser un usuario vulnerable."
+      },
+      {
+        "id": "B",
+        "text": "El que haya entrado antes en la calle."
+      },
+      {
+        "id": "C",
+        "text": "El turismo, porque circula en el sentido establecido para la vía."
+      }
+    ],
+    "correctAnswerId": "C",
+    "explanation": "En estas calles ambos deben arrimarse a su derecha para cruzarse con seguridad. Si no es posible, tienen prioridad los vehículos que circulan en el sentido propio de la vía, sin dejar de extremar la precaución con el ciclista.",
+    "difficulty": "hard",
+    "tags": [
+      "prioridad",
+      "ciclista-doble-sentido",
+      "wave-a"
+    ],
+    "sourceType": "own_generated",
+    "source": {
+      "title": "Reglamento General de Circulación (RD 1428/2003, texto consolidado)",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+      "article": "Art. 153.6",
+      "note": "Verificado el 2026-12-11. En vigor desde el 01/10/2026 (RD 518/2026). Aprobación editorial: 2026-12-11 (revisión 3, Wave A piloto)."
+    },
+    "createdAt": "2026-12-11T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z"
+  },
+  {
+    "id": "own-batch-006-maniobras-001",
+    "license": "B",
+    "status": "draft",
+    "topic": "maniobras",
+    "subtopic": "adelantar-grupo-ciclistas",
+    "question": "En una carretera convencional con un carril por sentido y línea continua, quiere adelantar a un grupo de ciclistas. La visibilidad es buena, pero se acerca un vehículo en sentido contrario y no queda espacio para adelantar con seguridad antes de que llegue. ¿Qué debe hacer?",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Esperar detrás del grupo hasta poder adelantar sin poner en peligro a nadie."
+      },
+      {
+        "id": "B",
+        "text": "Adelantar dejando 1,5 metros con los ciclistas, aunque el otro vehículo deba frenar."
+      },
+      {
+        "id": "C",
+        "text": "Adelantar en dos fases, rebasando primero a una parte del grupo."
+      }
+    ],
+    "correctAnswerId": "A",
+    "explanation": "Puede rebasarse la línea continua para adelantar a ciclistas solo si se hace sin peligro. Está prohibido adelantar poniendo en peligro o entorpeciendo a quien circula en sentido contrario. El grupo ciclista es una única unidad, por lo que no se adelanta por partes. Cuando pueda adelantar, deberá ocupar parte o la totalidad del carril contrario, según sea necesario para dejar una separación lateral de al menos 1,5 metros. Fuera de poblado, deberá además reducir la velocidad al menos 20 km/h por debajo del límite de la vía antes y durante la maniobra.",
+    "difficulty": "medium",
+    "tags": [
+      "maniobras",
+      "adelantar-grupo-ciclistas",
+      "wave-a"
+    ],
+    "sourceType": "own_generated",
+    "source": {
+      "title": "Reglamento General de Circulación (RD 1428/2003, texto consolidado)",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+      "article": "Arts. 85.4 y 88.2",
+      "note": "Verificado el 2026-12-11. Aprobación editorial: 2026-12-11 (revisión 3, Wave A piloto)."
+    },
+    "createdAt": "2026-12-11T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z"
+  },
+  {
+    "id": "own-batch-006-maniobras-003",
+    "license": "B",
+    "status": "draft",
+    "topic": "maniobras",
+    "subtopic": "clasificar-parada",
+    "question": "Detiene su turismo un minuto junto a un vado, sin bajarse y sin impedir la entrada ni la salida. Ninguna señal ni ordenanza lo prohíbe. ¿Cómo se clasifica esta inmovilización?",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Como estacionamiento, porque se produce delante de un vado."
+      },
+      {
+        "id": "B",
+        "text": "Como detención, porque dura menos de dos minutos."
+      },
+      {
+        "id": "C",
+        "text": "Como parada, porque dura menos de dos minutos y no abandona el vehículo."
+      }
+    ],
+    "correctAnswerId": "C",
+    "explanation": "Una inmovilización voluntaria de menos de dos minutos sin que el conductor abandone el vehículo es una parada. La detención es la impuesta por la circulación, una emergencia o una norma. Delante de un vado señalizado el reglamento prohíbe estacionar, pero la parada también puede estar prohibida si obstaculiza el uso del vado o si lo indica una señal o una ordenanza municipal.",
+    "difficulty": "hard",
+    "tags": [
+      "maniobras",
+      "clasificar-parada",
+      "wave-a"
+    ],
+    "sourceType": "own_generated",
+    "source": {
+      "title": "Texto refundido de la Ley sobre Tráfico (RDL 6/2015)",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722",
+      "article": "Anexo I, conceptos 80 a 82; RGC arts. 91.2.c y 94.2.f",
+      "note": "Verificado el 2026-12-11. Sujeto a señalización y ordenanzas municipales. Aprobación editorial: 2026-12-11 (revisión 3, Wave A piloto)."
+    },
+    "createdAt": "2026-12-11T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z"
+  },
+  {
+    "id": "own-batch-006-maniobras-004",
+    "license": "B",
+    "status": "draft",
+    "topic": "maniobras",
+    "subtopic": "salida-pasada-autovia",
+    "question": "En una autovía se pasa la salida que quería tomar. ¿Qué debe hacer?",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Seguir hasta la siguiente salida o un lugar habilitado para cambiar de sentido."
+      },
+      {
+        "id": "B",
+        "text": "Detenerse en el arcén y retroceder con precaución hasta la salida."
+      },
+      {
+        "id": "C",
+        "text": "Cambiar de sentido por un paso de la mediana si no viene nadie."
+      }
+    ],
+    "correctAnswerId": "A",
+    "explanation": "En autopistas y autovías está prohibida la marcha atrás. El cambio de sentido solo se permite en los lugares habilitados. Hay que continuar hasta la siguiente salida.",
+    "difficulty": "easy",
+    "tags": [
+      "maniobras",
+      "salida-pasada-autovia",
+      "wave-a"
+    ],
+    "sourceType": "own_generated",
+    "source": {
+      "title": "Reglamento General de Circulación (RD 1428/2003, texto consolidado)",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+      "article": "Arts. 79.1 y 80.3",
+      "note": "Verificado el 2026-12-11. Aprobación editorial: 2026-12-11 (revisión 3, Wave A piloto)."
+    },
+    "createdAt": "2026-12-11T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z"
+  },
+  {
+    "id": "own-batch-006-maniobras-005",
+    "license": "B",
+    "status": "draft",
+    "topic": "maniobras",
+    "subtopic": "adelantar-derecha-giro",
+    "question": "En una carretera con un carril por sentido, el vehículo de delante señaliza que va a girar a la izquierda y se ha desplazado hacia ese lado. Hay espacio suficiente a su derecha dentro de la calzada, sin usar el arcén. ¿Cómo puede adelantarlo?",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Por la izquierda, porque es la norma general en todos los casos."
+      },
+      {
+        "id": "B",
+        "text": "Por la derecha, con las máximas precauciones."
+      },
+      {
+        "id": "C",
+        "text": "No puede adelantarlo hasta que termine el giro."
+      }
+    ],
+    "correctAnswerId": "B",
+    "explanation": "Como excepción, se adelanta por la derecha cuando el conductor de delante indica claramente que va a girar a la izquierda o parar en ese lado, si hay espacio suficiente y con las máximas precauciones.",
+    "difficulty": "medium",
+    "tags": [
+      "maniobras",
+      "adelantar-derecha-giro",
+      "wave-a"
+    ],
+    "sourceType": "own_generated",
+    "source": {
+      "title": "Reglamento General de Circulación (RD 1428/2003, texto consolidado)",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+      "article": "Art. 82.2",
+      "note": "Verificado el 2026-12-11. Aprobación editorial: 2026-12-11 (revisión 3, Wave A piloto)."
+    },
+    "createdAt": "2026-12-11T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z"
+  },
+  {
+    "id": "own-batch-006-maniobras-006",
+    "license": "B",
+    "status": "draft",
+    "topic": "maniobras",
+    "subtopic": "circulacion-densa-carriles",
+    "question": "Circula por el carril izquierdo de una autovía con dos carriles por sentido. El tráfico es tan denso que ocupa ambos carriles y cada vehículo depende del que le precede. El carril derecho avanza algo más rápido. ¿Qué debe hacer?",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Pasar al carril derecho para avanzar más rápido, porque no se considera adelantamiento."
+      },
+      {
+        "id": "B",
+        "text": "Reducir la velocidad del carril derecho cuando pase a él, para no adelantar por la derecha."
+      },
+      {
+        "id": "C",
+        "text": "Mantenerse en el carril izquierdo, salvo para preparar una salida, un giro o tomar una dirección."
+      }
+    ],
+    "correctAnswerId": "C",
+    "explanation": "Con esta densidad, que un carril avance más rápido que otro no se considera adelantamiento. Sin embargo, no se debe cambiar de carril para adelantar ni para otra maniobra que no sea prepararse para girar, salir o tomar una dirección.",
+    "difficulty": "hard",
+    "tags": [
+      "maniobras",
+      "circulacion-densa-carriles",
+      "wave-a"
+    ],
+    "sourceType": "own_generated",
+    "source": {
+      "title": "Reglamento General de Circulación (RD 1428/2003, texto consolidado)",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+      "article": "Art. 83.2",
+      "note": "Verificado el 2026-12-11. Aprobación editorial: 2026-12-11 (revisión 3, Wave A piloto)."
+    },
+    "createdAt": "2026-12-11T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z"
+  },
+  {
+    "id": "own-batch-006-maniobras-007",
+    "license": "B",
+    "status": "draft",
+    "topic": "maniobras",
+    "subtopic": "parada-carril-bus",
+    "question": "En una calle urbana, quiere dejar a un pasajero deteniéndose 20 segundos en el carril reservado al transporte público urbano, sin bajarse del coche. ¿Está permitido?",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Sí, porque es una parada de menos de dos minutos."
+      },
+      {
+        "id": "B",
+        "text": "Sí, si enciende la señal de emergencia mientras baja el pasajero."
+      },
+      {
+        "id": "C",
+        "text": "No, en ese carril está prohibido incluso parar."
+      }
+    ],
+    "correctAnswerId": "C",
+    "explanation": "En los carriles destinados al uso exclusivo del transporte público urbano está prohibido parar, no solo estacionar. Que la inmovilización sea breve y el conductor no se baje no la convierte en permitida.",
+    "difficulty": "medium",
+    "tags": [
+      "maniobras",
+      "parada-carril-bus",
+      "wave-a"
+    ],
+    "sourceType": "own_generated",
+    "source": {
+      "title": "Reglamento General de Circulación (RD 1428/2003, texto consolidado)",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+      "article": "Art. 94.1.h y 94.3",
+      "note": "Verificado el 2026-12-11. Aprobación editorial: 2026-12-11 (revisión 3, Wave A piloto)."
+    },
+    "createdAt": "2026-12-11T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z"
+  }
+]
