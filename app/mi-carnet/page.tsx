@@ -8,6 +8,7 @@ import {
 } from "@/components/accounts/AccountShell";
 import { getAccountState } from "@/lib/accounts/identity";
 import { SessionSync } from "@/components/accounts/SessionSync";
+import { Suspense } from "react";
 export const dynamic = "force-dynamic";
 export const metadata = {
   title: "Mi carnet",
@@ -16,13 +17,14 @@ export const metadata = {
 export default async function MiCarnetPage() {
   const account = await getAccountState(true);
   if (account?.profile && (await trackerAvailable(account.client))) {
+    // Suspense: the tracker reads ?vista= on the client (useSearchParams).
     return (
-      <AccountShell title="Mi carnet">
+      <Suspense>
         <Tracker
           initial={await listJourneys(account.client)}
           today={todayInSpain()}
         />
-      </AccountShell>
+      </Suspense>
     );
   }
   return (

@@ -1,23 +1,39 @@
 import { expect, type Page } from "@playwright/test";
-export async function save(page: Page) {
-  const response = page.waitForResponse(
-    (r) =>
-      r.url().endsWith("/api/account/tracker") &&
-      r.request().method() === "POST",
-  );
-  await page.getByRole("button", { name: "Guardar", exact: true }).click();
-  expect((await response).status()).toBe(200);
-  await expect(
-    page.getByText("Guardado en tu cuenta.", { exact: false }),
-  ).toBeVisible();
+const isSave = (r: { url(): string; request(): { method(): string } }) =>
+  new URL(r.url()).pathname === "/api/account/tracker" &&
+  r.request().method() === "POST";
+/** Opens one of the quick "Anotar" actions on Resumen. */
+export async function quick(page: Page, name: "Clase" | "Gasto" | "Examen") {
+  await page
+    .getByRole("region", { name: "Anotar rápido" })
+    .getByRole("button", { name, exact: true })
+    .click();
+  await expect(page.locator("dialog[open]")).toBeVisible();
 }
+export function dialog(page: Page) {
+  return page.locator("dialog[open]");
+}
+export async function save(page: Page) {
+  const response = page.waitForResponse(isSave);
+  await dialog(page)
+    .getByRole("button", { name: "Guardar", exact: true })
+    .click();
+  expect((await response).status()).toBe(200);
+  await expect(dialog(page)).toHaveCount(0);
+}
+/** A lesson pack (10 × 45 min) or a refund, with an exact amount. */
 export async function expense(page: Page, amount: string, refund = false) {
-  await page.getByRole("button", { name: "Añadir gasto", exact: true }).click();
-  await page.locator("[name=amount_cents]").fill(amount);
-  await page.locator("[name=precision]").selectOption("exact");
-  await page.locator("[name=category]").selectOption("lesson_pack");
-  if (refund) await page.locator("[name=direction]").selectOption("refund");
-  else await page.locator("[name=purchased_minutes]").fill("450");
+  await quick(page, "Gasto");
+  if (refund) {
+    await dialog(page).locator("summary", { hasText: "Más opciones" }).click();
+    await dialog(page).getByText("Devolución", { exact: true }).click();
+    await dialog(page).getByLabel("¿Cuánto te devolvieron?").fill(amount);
+  } else await dialog(page).getByLabel("¿Cuánto pagaste?").fill(amount);
+  await dialog(page).getByText("Pack de clases", { exact: true }).click();
+  if (!refund) {
+    await dialog(page).locator("#pack-count").fill("10");
+    await dialog(page).locator("#pack-min").fill("45");
+  }
   await save(page);
 }
 export async function current(page: Page) {
@@ -25,3 +41,4 @@ export async function current(page: Page) {
   expect(response.status()).toBe(200);
   return (await response.json()).journeys[0];
 }
+export { isSave };

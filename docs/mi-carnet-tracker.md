@@ -79,3 +79,11 @@ Full authenticated mobile/browser acceptance remains pending. Normal CI must pas
 No hosted migration is authorized by this implementation. After review and approval, apply additive migrations in order with both rollout gates closed. Verify RLS/real integration first, then enable only for controlled acceptance. Signup remains separately disabled until its prerequisites pass. Roll back behavior by setting the app flag false **and** DB rollout false; preserve rows and migration. Export/deletion remain operational. Do not drop tables to roll back the UI.
 
 Final local checks: 53 automated tests, lint, typecheck, structural security audit, dependency audit, source secret scan, supplemental PostgreSQL checks and built HTTP regression smoke passed. Webpack production build passed (existing Phaser warnings). Standard Turbopack build remains blocked by local worker-port permissions. Real Supabase and authenticated mobile/browser acceptance remain open as described above.
+
+## Interface (feedback #001–#005)
+
+The signed-in screen follows the approved prototype: guided onboarding for a first journey, then Resumen, Historial and Gastos tabs (`?vista=` keeps the tab in the URL and in browser history), quick actions for Clase, Gasto and Examen, and sheets for every edit. Components live in `components/mi-carnet/` (`Tracker` for state and saving, `screens`, `forms`, `onboarding`, `parts`, `ui`, `icons`); display logic is in `lib/mi-carnet/overview.ts` and `format.ts`. Saving still goes through POST `/api/account/tracker` with the same revision and mutation-ID rules: a lost session, a conflict, rate limiting and network errors each keep the user's input and explain what to do.
+
+The history merges a passed exam with its milestone only when both dates are known and agree (same day, or same month when either is month-precision) and the schools do not differ. Unknown dates alone never merge two records.
+
+Places use the full INE municipality list (8,132 municipalities, 52 provinces, period 2026-07, CC BY 4.0) in `lib/mi-carnet/municipalities.json`, loaded as a separate chunk only when a place field opens. Regenerate with `node scripts/build-ine-municipalities.mjs <path-to-data.js>`. Values typed before this list existed are kept and shown as typed.
