@@ -326,6 +326,7 @@ Checked: `SessionSync`, `/cuenta`, `/mi-carnet`, `POST /api/account/logout`, rou
 - Fixed (UX, no security loss): tab return, history restore and `online` now revalidate with `router.refresh()` (server `getUser()` per request, `Cache-Control: private, no-store` unchanged) instead of `location.reload()`. Revocation from another device is still detected on return (browser test). Unsaved input is never revalidated away.
 - Kept as full navigations on purpose: sign-out (this tab, other tabs via broadcast, Supabase `SIGNED_OUT`), sign-in in another tab (possible account switch), 401 on save, 409 "Cargar versión guardada". These purge the in-memory router cache of private pages.
 - Broadcast messages carry only `{ type, from }` with a random per-tab id; no account identifier. Own-tab messages are ignored (a tab used to reload itself after its own logout or deletion).
+- The history-cache privacy mask is released only after the restore check. A refresh triggered by an ordinary tab return or by discarding a draft cannot unmask a cached page.
 - Logout accepts an optional strict `scope` enum (`local` | `global`); missing scope keeps the old global behaviour; unknown keys or values answer 400. Same origin check and rate limit.
 - Tracker is keyed by account id in the private RSC payload; nothing new reaches analytics (private routes stay excluded).
 - Low residual: between a revocation and the next tab return, an open page keeps showing what it already showed (as before). No shared caching added; no `staleTimes` change.

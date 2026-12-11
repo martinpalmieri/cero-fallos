@@ -95,10 +95,11 @@ export function SessionSync({
   hasUnsavedChanges?: boolean;
 }) {
   const router = useRouter();
-  const [checking, startCheck] = useTransition();
+  const [checkingRestore, startRestoreCheck] = useTransition();
   const unsaved = useRef(hasUnsavedChanges);
   const deferred = useRef(false);
   const hidden = useRef(false);
+  const restoreInProgress = useRef(false);
   const revalidate = useRef<(reason: RevalidateReason) => void>(() => {});
 
   useEffect(() => {
@@ -114,7 +115,8 @@ export function SessionSync({
       if (decision !== "now") return;
       deferred.current = false;
       last = Date.now();
-      startCheck(() => router.refresh());
+      if (reason === "restored") startRestoreCheck(() => router.refresh());
+      else router.refresh();
     };
   }, [router]);
 
@@ -124,15 +126,17 @@ export function SessionSync({
     if (!hasUnsavedChanges && deferred.current) revalidate.current("deferred");
   }, [hasUnsavedChanges]);
 
-  // The server answered the check of a restored page: show it again. If it
+  // Only the restore check can reveal a hidden page. An ordinary refresh
+  // can finish just as the document enters the history cache. If the check
   // redirected or dropped the private content, this component is gone and
   // the cleanup below shows the new page instead.
   useEffect(() => {
-    if (!checking && hidden.current) {
+    if (!checkingRestore && restoreInProgress.current) {
+      restoreInProgress.current = false;
       hidden.current = false;
       setHidden(false);
     }
-  }, [checking]);
+  }, [checkingRestore]);
 
   useEffect(() => {
     const leave = () => window.location.replace("/acceder");
@@ -163,12 +167,15 @@ export function SessionSync({
       fallback = setTimeout(() => {
         if (hidden.current) window.location.reload();
       }, RESTORE_TIMEOUT_MS);
+      restoreInProgress.current = true;
       revalidate.current("restored");
     };
     const pagehide = (event: PageTransitionEvent) => {
       // Entering the back/forward cache: hide now, so the snapshot shown on
       // restore holds no private content.
       if (!event.persisted) return;
+      restoreStarted = 0;
+      restoreInProgress.current = false;
       hidden.current = true;
       setHidden(true);
     };
