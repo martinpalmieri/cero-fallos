@@ -209,7 +209,10 @@ test("Every sheet fits the screen, scrolls and survives the on-screen keyboard",
           ),
           `${kind}: no keyboard opens by itself`,
         ).toBe(false);
-      await page.mouse.wheel(0, 600);
+      // Playwright's mobile WebKit has no wheel events; the others try to
+      // scroll the page behind the sheet.
+      if (info.project.use.browserName !== "webkit")
+        await page.mouse.wheel(0, 600);
       await dialog(page).locator("[data-sheet-body]").evaluate((b) => {
         b.scrollTop = b.scrollHeight;
       });
@@ -229,9 +232,25 @@ test("Every sheet fits the screen, scrolls and survives the on-screen keyboard",
       const shrunk = await expectUsableSheet(page, "Gasto with keyboard");
       expect(shrunk.footerBottom!).toBeLessThanOrEqual(shrunk.visibleBottom + 1);
       // The last field is still reachable above the keyboard.
-      const last = dialog(page).locator("[data-sheet-body] input").last();
+      // The last control a person can see (not hidden in a closed section).
+      await dialog(page)
+        .locator("[data-sheet-body]")
+        .evaluate((body) => {
+          const visible = [
+            ...body.querySelectorAll<HTMLElement>(
+              "input:not(.sr-only), label:has(> input.sr-only)",
+            ),
+          ].filter(
+            (el) =>
+              el.getClientRects().length > 0 &&
+              !el.closest("details:not([open]) > :not(summary)"),
+          );
+          visible[visible.length - 1].setAttribute("data-test-last", "");
+        });
+      const last = dialog(page).locator("[data-test-last]");
       await last.scrollIntoViewIfNeeded();
       await last.focus();
+      await last.evaluate((el) => el.scrollIntoView({ block: "nearest" }));
       await keyboard(page, 0.45);
       const box = (await last.boundingBox())!;
       expect(box.y + box.height).toBeLessThanOrEqual(shrunk.footerTop! + 1);
