@@ -1,8 +1,26 @@
 import { JUGAR_PUBLIC_LINKS } from "@/lib/features/jugar";
+import { requireEdition } from "@/lib/foreign-licences/registry";
+import { guideLocales, guidePath } from "@/lib/foreign-licences/routes";
+import { PRACTICAL_GUIDE_IDS, type GuideId, type GuideLocale } from "@/lib/foreign-licences/types";
 import { SEO_PAGE_LLM_DESCRIPTIONS } from "@/lib/seo/internalLinks";
 import { siteConfig } from "@/lib/site";
 import { SEO_PAGE_LABELS, SEO_PAGE_SLUGS } from "@/lib/seo/permisoBPages";
 import { getStudyPages } from "@/lib/seo/studyPages";
+
+const LANGUAGE_NAMES: Record<GuideLocale, string> = {
+  es: "español",
+  en: "inglés",
+  uk: "ucraniano",
+  ar: "árabe",
+};
+
+/** One line per edition of a foreign licence guide, from the route registry. */
+function foreignGuideLines(guide: GuideId, indent: string): string[] {
+  return guideLocales(guide).map((locale) => {
+    const edition = requireEdition(guide, locale);
+    return `${indent}- ${edition.title} (${LANGUAGE_NAMES[locale]}): ${siteConfig.url}${guidePath(guide, locale)}`;
+  });
+}
 
 function buildContent(): string {
   const studyLines = getStudyPages()
@@ -13,6 +31,9 @@ function buildContent(): string {
     (slug) =>
       `- ${SEO_PAGE_LABELS[slug]}: ${SEO_PAGE_LLM_DESCRIPTIONS[slug]}. ${siteConfig.url}/${slug}`,
   ).join("\n");
+
+  const foreignHubLines = foreignGuideLines("hub", "  ").join("\n");
+  const foreignPracticalLines = PRACTICAL_GUIDE_IDS.flatMap((guide) => foreignGuideLines(guide, "  ")).join("\n");
 
   const introLine = JUGAR_PUBLIC_LINKS
     ? "Cero Fallos es una web gratuita en español para practicar el examen teórico del permiso B en España. Incluye práctica rápida, simulacros con temporizador, repaso de fallos, práctica por temas, guías, y un modo de juego llamado Ruta de autoescuela."
@@ -70,6 +91,10 @@ ${seoLines}
 - Cómo aprobar el teórico: ${siteConfig.url}/guias/como-aprobar-teorico-permiso-b
 - Fallos permitidos: ${siteConfig.url}/guias/cuantos-fallos-examen-teorico
 - Duración del examen: ${siteConfig.url}/guias/cuanto-dura-examen-teorico
+- Carné de conducir extranjero en España:
+${foreignHubLines}
+- Guías prácticas del canje:
+${foreignPracticalLines}
 - Sobre el producto: ${siteConfig.url}/sobre
 - Fuentes y transparencia: ${siteConfig.url}/fuentes
 

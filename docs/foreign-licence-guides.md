@@ -24,7 +24,9 @@ is in [foreign-licence-url-manifest.json](foreign-licence-url-manifest.json).
 - Open Graph images: `app/og/foreign-licence/[locale]/[guide]/route.tsx`
   renders one static 1200×630 PNG per edition with
   `lib/og/foreignGuideOgImage.tsx` (next/og). Fonts are vendored under
-  `lib/og/fonts` (OFL, see README there).
+  `lib/og/fonts` (SIL OFL 1.1; copyright notices and licence text in
+  `OFL.txt`). Colours are the No. 313 tokens from `app/globals.css`
+  (Yellow `#FFF200`, Black `#111314`).
 - Tests: `tests/foreign-licences.test.mjs`, `tests/foreign-licences-wave2.test.mjs`,
   browser analytics tests in `e2e/analytics/foreign-guides.spec.ts`.
 

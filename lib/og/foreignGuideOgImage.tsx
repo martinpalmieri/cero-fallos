@@ -10,8 +10,9 @@ import { GUIDE_UI } from "@/lib/foreign-licences/ui";
  * Open Graph card for every foreign licence guide, in the guide's language.
  * One template, rendered at build time (see app/og/foreign-licence).
  *
- * Palette: the site's No. 313 tokens (app/globals.css). Fonts are bundled
- * OFL files (lib/og/fonts/README.md): Inter for Latin and Cyrillic, IBM Plex
+ * Palette: the site's No. 313 tokens (app/globals.css): Yellow #FFF200 and
+ * Black #111314 over the warm neutrals. Fonts are bundled OFL files
+ * (notices in lib/og/fonts/OFL.txt): Inter for Latin and Cyrillic, IBM Plex
  * Sans Arabic for Arabic. next/og does not lay out Arabic text runs
  * reliably (word order and spacing), so the Arabic card shows one Arabic
  * word, the guide's short label, instead of the full title.
@@ -21,10 +22,10 @@ export const OG_SIZE = { width: 1200, height: 630 } as const;
 const COLORS = {
   background: "#f6f3ec",
   surface: "#fffdf8",
-  text: "#111111",
+  text: "#111314",
   muted: "#5f5a53",
   border: "#d7d0c3",
-  yellow: "#f4c400",
+  yellow: "#fff200",
 } as const;
 
 type Font = { name: string; data: Buffer; weight: 600 | 700 | 800; style: "normal" };

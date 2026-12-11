@@ -86,11 +86,24 @@ export const CHECKLIST_COPY: Record<
   },
 };
 
-/** Plain text for the clipboard: one line per item, ✓ for prepared, ☐ for not yet. */
+/**
+ * Plain text for the clipboard: one line per item, ✓ for prepared, ☐ for
+ * not yet, then the country and procedure reminders, so the warnings travel
+ * with the copied list.
+ */
 export function checklistPlainText(locale: ToolLocale, checked: ReadonlySet<ChecklistItemId>): string {
   const copy = CHECKLIST_COPY[locale];
   const lines = CHECKLIST_ITEM_IDS.map((id) => `${checked.has(id) ? "✓" : "☐"} ${copy.items[id]}`);
-  return [copy.title, copy.progress(checked.size, CHECKLIST_ITEM_IDS.length), "", ...lines].join("\n");
+  const reminders = copy.reminders.map((reminder) => `- ${reminder}`);
+  return [
+    copy.title,
+    copy.progress(checked.size, CHECKLIST_ITEM_IDS.length),
+    "",
+    ...lines,
+    "",
+    `${copy.remindersTitle}:`,
+    ...reminders,
+  ].join("\n");
 }
 
 /** Completion means every common item is marked prepared, not that DGT accepted anything. */

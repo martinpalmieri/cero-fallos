@@ -240,6 +240,14 @@ test("checklist: progress counts, completion needs all six, plain text has ✓ a
   assert.match(text, /✓ Documento de identidad válido/);
   assert.match(text, /☐ Solicitud y forma de pago o justificante de tasa/);
   assert.match(checklistPlainText("en", new Set()), /0 of 6 prepared/);
+  // The country and procedure reminders travel with the copied list.
+  for (const locale of ["es", "en"]) {
+    const copied = checklistPlainText(locale, some);
+    const { remindersTitle, reminders } = tools.CHECKLIST_COPY[locale];
+    assert.ok(reminders.length > 0);
+    assert.ok(copied.includes(`\n\n${remindersTitle}:\n`), locale);
+    for (const reminder of reminders) assert.ok(copied.includes(`- ${reminder}`), reminder);
+  }
 });
 
 test("calculator: integer cents, comma or dot, blank/zero/invalid handling", () => {
@@ -333,4 +341,16 @@ test("the Search Console URL manifest matches the route registry", async () => {
   for (const url of [...manifest.priority_inspection_urls, ...manifest.materially_updated_wave1_pages.map((p) => p.url)]) {
     assert.ok(expected.includes(url), url);
   }
+});
+
+test("llms.txt lists the foreign licence hubs and every practical guide edition", async () => {
+  const { GET } = await import("../app/llms.txt/route.ts");
+  const text = await GET().text();
+  const expected = allGuideRoutes().filter((r) => r.guide === "hub" || PRACTICAL_GUIDE_IDS.includes(r.guide));
+  assert.equal(expected.length, 20);
+  for (const route of expected) {
+    const line = `${requireEdition(route.guide, route.locale).title}`;
+    assert.ok(text.includes(`${line} (`) && text.includes(`https://www.cerofallos.es${route.path}\n`), route.path);
+  }
+  assert.ok(text.includes("- Guías prácticas del canje:\n"));
 });
