@@ -270,12 +270,12 @@ export function SeoLandingPage({ config }: SeoLandingPageProps) {
                 "Elige el modo que mejor encaje con tu objetivo de hoy."}
             </p>
           </div>
-          <div className="mt-4 flex flex-col gap-3 sm:mt-0 sm:flex-row sm:items-center">
+          <div className="mt-4 flex flex-col gap-3 sm:mt-0 sm:shrink-0 sm:flex-row sm:items-center">
             <SeoTrackedLink
               href={config.primaryCta.href}
               page={config.slug}
               position="footer"
-              className={`${primaryButtonBaseClass} w-full sm:w-auto`}
+              className={`${primaryButtonBaseClass} w-full whitespace-nowrap sm:w-auto`}
             >
               {config.primaryCta.label}
             </SeoTrackedLink>
@@ -283,7 +283,7 @@ export function SeoLandingPage({ config }: SeoLandingPageProps) {
               href={config.secondaryCta.href}
               page={config.slug}
               position="footer"
-              className={secondaryLinkClass}
+              className={`${secondaryLinkClass} whitespace-nowrap`}
             >
               {config.secondaryCta.label}
             </SeoTrackedLink>
