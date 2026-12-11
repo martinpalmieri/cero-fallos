@@ -4,13 +4,18 @@ import { accountButton, accountInput } from "./AccountShell";
 import { notifyAccountChange } from "./SessionSync";
 import { send, useCooldown, CodeInput } from "./formHelpers";
 import Link from "next/link";
+import { toAccountNext } from "@/lib/accounts/paths";
 const subscribeToHydration = () => () => {};
 const clientReady = () => true;
 const serverReady = () => false;
 
 export function SignInForm({ signup }: { signup: boolean }) {
   // Server-rendered controls must not accept input before React handles changes.
-  const ready = useSyncExternalStore(subscribeToHydration, clientReady, serverReady);
+  const ready = useSyncExternalStore(
+    subscribeToHydration,
+    clientReady,
+    serverReady,
+  );
   const [email, setEmail] = useState("");
   const [eligible, setEligible] = useState(false);
   const [noticeAccepted, setNoticeAccepted] = useState(false);
@@ -51,9 +56,19 @@ export function SignInForm({ signup }: { signup: boolean }) {
         setBusy(true);
         setMessage("");
         try {
-          await send("verify", { email, eligible, noticeAccepted, token });
+          const result = await send("verify", {
+            email,
+            eligible,
+            noticeAccepted,
+            token,
+          });
           notifyAccountChange();
-          window.location.replace("/cuenta");
+          // Full navigation: the new session cookies must reach the server render.
+          const next =
+            result && typeof result === "object" && "next" in result
+              ? result.next
+              : undefined;
+          window.location.replace(toAccountNext(next));
         } catch (error) {
           setMessage(
             error instanceof Error ? error.message : "No se ha podido acceder.",
@@ -66,7 +81,7 @@ export function SignInForm({ signup }: { signup: boolean }) {
         <p>
           {signup
             ? "Crea tu cuenta o entra con tu correo, sin contraseña."
-            : "Las nuevas altas están cerradas. Si ya tienes cuenta, puedes acceder para gestionarla."}
+            : "Mi carnet está en beta privada. Si te han invitado, escribe el correo en el que recibiste la invitación y te enviaremos un código. No hace falta contraseña."}
         </p>
         <label className="block space-y-2">
           <span className="font-semibold">Correo electrónico</span>
@@ -111,7 +126,11 @@ export function SignInForm({ signup }: { signup: boolean }) {
         </label>
         {sent && <CodeInput />}
         <button className={accountButton} disabled={busy} type="submit">
-          {busy ? "Un momento…" : sent ? "Verificar y entrar" : "Recibir código"}
+          {busy
+            ? "Un momento…"
+            : sent
+              ? "Verificar y entrar"
+              : "Recibir código"}
         </button>
         {sent && (
           <div className="flex flex-wrap gap-4">

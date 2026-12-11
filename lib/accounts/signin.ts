@@ -12,6 +12,8 @@ import {
   guardAccountMutation,
 } from "@/lib/accounts/http";
 import { readJsonBody } from "@/lib/http/readJsonBody";
+import { activateEnrollment, isEmailApproved } from "@/lib/accounts/enrollment";
+import type { AccountNext } from "@/lib/accounts/paths";
 
 export async function handleSignIn(request: Request, verify: boolean) {
   const rejected = guardAccountMutation(request, verify ? "verify" : "code");
@@ -26,11 +28,13 @@ export async function handleSignIn(request: Request, verify: boolean) {
     if (!client) return accountError(503);
     const { email, token } = parsed.data;
     if (!verify) {
-      if (signupEnabled()) {
+      // Public GoTrue signup MUST be disabled in Auth configuration. Only this
+      // server path creates accounts: when acquisition is open, or for an email
+      // the owner explicitly approved for the private beta. Existing-email
+      // failures stay generic.
+      if (signupEnabled() || (await isEmailApproved(email))) {
         const admin = getSupabaseAdmin();
         if (!admin) return accountError(503);
-        // Public GoTrue signup MUST be disabled in Auth configuration. Only this
-        // flagged path creates accounts. Existing-email failures stay generic.
         await admin.auth.admin.createUser({
           email,
           email_confirm: false,
@@ -56,13 +60,15 @@ export async function handleSignIn(request: Request, verify: boolean) {
       data.user.is_anonymous
     )
       return accountError(400);
+    // RLS hides pending-deletion rows, so "no row" covers missing and pending.
     const { data: profile, error: profileError } = await client
       .from("profiles")
       .select("*")
       .eq("user_id", data.user.id)
       .maybeSingle();
     if (profileError) return accountError(503);
-    if (!profile && signupEnabled()) {
+    if (profile) return verified("/mi-carnet");
+    if (signupEnabled()) {
       const admin = getSupabaseAdmin();
       if (!admin) return accountError(503);
       const timestamp = new Date().toISOString();
@@ -76,11 +82,23 @@ export async function handleSignIn(request: Request, verify: boolean) {
         { onConflict: "user_id", ignoreDuplicates: true },
       );
       if (insertError) return accountError(503);
+      return verified("/mi-carnet");
     }
-    // Missing/pending profiles may still access export/delete, never the tracker.
-    return accountJson({ ok: true, next: "/cuenta" });
+    // Private beta: both declarations were received and validated in this same
+    // request, and the OTP was just verified, so the approval can be consumed.
+    const result = await activateEnrollment(data.user.id);
+    if (result === "activated" || result === "active")
+      return verified("/mi-carnet");
+    if (result === "pending_deletion") return verified("/cuenta");
+    // Verified but not (or no longer) approved: a session exists, but there is
+    // no profile, so the tracker stays closed. Explain and offer recovery.
+    return verified("/acceder/activar");
   } catch {
     console.error("[account] Sign-in unavailable");
     return accountError(503);
   }
+}
+
+function verified(next: AccountNext) {
+  return accountJson({ ok: true, next });
 }

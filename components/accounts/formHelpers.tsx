@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { accountInput } from "./AccountShell";
-export async function send(action: string, body: unknown) {
+export async function send(action: string, body: unknown): Promise<unknown> {
   const response = await fetch(`/api/account/${action}`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -14,6 +14,7 @@ export async function send(action: string, body: unknown) {
         ? "Demasiados intentos. Espera unos minutos antes de volver a intentarlo."
         : "No se ha podido completar. Comprueba el código o solicita uno nuevo. Si continúa, inténtalo más tarde.",
     );
+  return response.json().catch(() => null);
 }
 export function useCooldown() {
   const [seconds, setSeconds] = useState(0);
