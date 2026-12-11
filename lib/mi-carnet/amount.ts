@@ -3,10 +3,11 @@
  *
  * Spanish keyboards give "12,50"; many iPhones set to English, and people
  * copying from receipts, give "12.50". Both mean 12.50 €. Thousands
- * separators are accepted when they are unambiguous ("1.250", "1.250,50",
- * "1,250.50"). Anything that could mean two different amounts, such as
- * "1,250" (1,25 € or 1250 €?), is rejected so the form can ask again instead
- * of silently saving the wrong figure.
+ * separators are accepted only when they are unambiguous ("1.250,50",
+ * "1,250.50", "1.250.000"). Anything that could mean two different amounts,
+ * such as "1,250" or "1.250" (1,25 € or 1250 €?), is rejected so the form can
+ * ask again instead of silently saving the wrong figure. Nothing is stripped
+ * except spaces and the euro sign: "-50" and "1e3" are invalid, not 50 or 13.
  */
 export type EuroInput =
   | { status: "empty" }
@@ -42,10 +43,9 @@ export function parseEuroInput(raw: string): EuroInput {
     if (count > 1) {
       thousands = sep;
       integer = value;
-    } else if (sep === "." && last.length === 3 && /^\d{1,3}$/.test(parts[0])) {
-      // Spanish thousands: "1.250" is one thousand two hundred and fifty.
-      thousands = ".";
-      integer = value;
+    } else if (last.length === 3) {
+      // "1.250" or "1,250": 1250 € in one convention, 1,25 € in the other.
+      return { status: "invalid" };
     } else {
       integer = parts[0];
       fraction = last;
@@ -67,4 +67,12 @@ export function parseEuroInput(raw: string): EuroInput {
   const cents = Number(digits) * 100 + Number(fraction.padEnd(2, "0") || 0);
   if (!Number.isSafeInteger(cents)) return { status: "invalid" };
   return { status: "ok", cents };
+}
+
+/** Editable text for a stored amount: no thousands separators, comma
+ *  decimals, so it always parses back to the same cents ("1250", "12,50"). */
+export function formatEuroInput(cents: number): string {
+  const euros = Math.trunc(cents / 100);
+  const rest = Math.abs(cents % 100);
+  return rest ? `${euros},${String(rest).padStart(2, "0")}` : String(euros);
 }

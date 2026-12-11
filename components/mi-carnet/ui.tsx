@@ -4,7 +4,7 @@ import { buttonClass } from "@/lib/ui/buttonClasses";
 import type { EvidenceDate } from "@/lib/mi-carnet/schema";
 import { Icon } from "./icons";
 import { addDays, fmtDate } from "@/lib/mi-carnet/format";
-import { parseEuroInput } from "@/lib/mi-carnet/amount";
+import { formatEuroInput, parseEuroInput } from "@/lib/mi-carnet/amount";
 import {
   isKnownMunicipality,
   isKnownProvince,
@@ -483,6 +483,16 @@ export function Check({
   );
 }
 
+export const INVALID_AMOUNT =
+  "No entendemos ese importe. Escríbelo solo con cifras y, si hace falta, coma para los céntimos: por ejemplo 1250 o 12,50.";
+
+export type MoneyValue = {
+  cents: number | null;
+  unknown: boolean;
+  approx: boolean;
+  invalid: boolean;
+};
+
 /** Big Monzo-like amount input with an explicit "I don't know" escape. */
 export function MoneyField({
   label,
@@ -501,27 +511,22 @@ export function MoneyField({
   cents: number | null;
   unknown: boolean;
   approx: boolean;
-  onChange: (v: {
-    cents: number | null;
-    unknown: boolean;
-    approx: boolean;
-  }) => void;
+  /** `invalid`: text was typed that is not one clear amount; never save it. */
+  onChange: (v: MoneyValue) => void;
   error?: string;
   allowUnknown?: boolean;
 }) {
   const id = useId();
+  // Stored amounts are shown without thousands separators so that editing
+  // and saving them again never turns them into ambiguous text.
   const [text, setText] = useState(
-    cents === null
-      ? ""
-      : (cents / 100).toLocaleString("es-ES", {
-          minimumFractionDigits: cents % 100 ? 2 : 0,
-        }),
+    cents === null ? "" : formatEuroInput(cents),
   );
   // Text that cannot be read as one amount ("1,250") gets a precise message,
   // which takes precedence over the form's generic "write the amount".
   const unreadable =
     !unknown && parseEuroInput(text).status === "invalid"
-      ? "No entendemos ese importe. Usa coma o punto solo para los céntimos, por ejemplo 12,50."
+      ? INVALID_AMOUNT
       : undefined;
   const shown = unreadable ?? error;
   return (
@@ -543,13 +548,16 @@ export function MoneyField({
           aria-invalid={!!shown}
           aria-describedby={shown ? `${id}-error` : undefined}
           onChange={(e) => {
-            const raw = e.target.value.replace(/[^\d.,\s]/g, "");
+            // Keep exactly what was typed: "-50" must stay "-50" and be
+            // rejected, not quietly become 50.
+            const raw = e.target.value;
             setText(raw);
             const parsed = parseEuroInput(raw);
             onChange({
               cents: parsed.status === "ok" ? parsed.cents : null,
               unknown,
               approx,
+              invalid: parsed.status === "invalid",
             });
           }}
           className="stat-number min-w-0 flex-1 bg-transparent text-[2.25rem] font-bold leading-tight tracking-tight outline-none placeholder:text-border-strong"
@@ -571,7 +579,9 @@ export function MoneyField({
           <Check
             label="Es una cantidad aproximada"
             checked={approx}
-            onChange={(v) => onChange({ cents, unknown, approx: v })}
+            onChange={(v) =>
+              onChange({ cents, unknown, approx: v, invalid: !!unreadable })
+            }
           />
         )}
         {allowUnknown && (
@@ -583,6 +593,8 @@ export function MoneyField({
                 cents: v ? null : cents,
                 unknown: v,
                 approx: v ? false : approx,
+                // "No sé el importe" sets the typed text aside.
+                invalid: v ? false : parseEuroInput(text).status === "invalid",
               })
             }
           />

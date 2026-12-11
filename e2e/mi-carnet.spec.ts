@@ -259,9 +259,21 @@ test("Every sheet fits the screen, scrolls and survives the on-screen keyboard",
   });
   await test.step("Ambiguous amounts are questioned, not guessed", async () => {
     await quick(page, "Gasto");
-    await dialog(page).getByLabel("¿Cuánto pagaste?").fill("1,250");
-    await expect(dialog(page).getByText(/No entendemos ese importe/)).toBeVisible();
-    await dialog(page).getByLabel("¿Cuánto pagaste?").fill("1.250,50");
+    const amount = dialog(page).getByLabel("¿Cuánto pagaste?");
+    await dialog(page).getByText("Matrícula", { exact: true }).click();
+    const saves: string[] = [];
+    page.on("request", (r) => {
+      if (isSave({ url: () => r.url(), request: () => r })) saves.push(r.url());
+    });
+    for (const bad of ["1,250", "1.250", "-50", "1e3"]) {
+      await amount.fill(bad);
+      await expect(amount, `${bad} is kept as typed`).toHaveValue(bad);
+      await expect(dialog(page).getByText(/No entendemos ese importe/)).toBeVisible();
+      await dialog(page).getByRole("button", { name: "Guardar", exact: true }).click();
+      await expect(dialog(page).getByLabel("¿Cuánto pagaste?")).toBeVisible();
+    }
+    expect(saves, "an unreadable amount is never sent").toEqual([]);
+    await amount.fill("1.250,50");
     await expect(dialog(page).getByText(/No entendemos ese importe/)).toHaveCount(0);
   });
   await test.step("Nested discard confirmation stays on screen above the keyboard", async () => {
