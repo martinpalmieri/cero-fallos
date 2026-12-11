@@ -14,6 +14,8 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     // Isolated build used by the analytics browser tests (pnpm test:analytics:e2e).
     ".next-analytics-e2e/**",
+    // Generated single-file build of the Mi carnet design prototype.
+    "prototypes/**/dist/**",
   ]),
 ]);
 

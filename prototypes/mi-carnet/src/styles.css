@@ -1,0 +1,34 @@
+/* Prototype styles: the production tokens from app/globals.css, unchanged,
+   plus the Inter font the app loads through next/font. */
+@import "../../../app/globals.css";
+@source "./";
+@source "../../../lib/ui";
+@source "../../../components/brand";
+
+:root {
+  --font-body: "Inter";
+}
+html,
+body {
+  -webkit-tap-highlight-color: transparent;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+@keyframes sheet-in {
+  from {
+    transform: translateY(24px);
+    opacity: 0;
+  }
+}
+.sheet-in {
+  animation: sheet-in 180ms ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sheet-in {
+    animation: none;
+  }
+}
