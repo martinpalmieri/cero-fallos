@@ -4439,7 +4439,7 @@
       }
     ],
     "correctAnswerId": "A",
-    "explanation": "En turismos la carga no puede sobresalir lateralmente. Lo que sí se admite, con condiciones, es que sobresalga por la parte delantera o trasera y vaya señalizada.",
+    "explanation": "En un turismo, que no es un vehículo destinado exclusivamente al transporte de mercancías, la carga no puede sobresalir de la proyección en planta del vehículo, ni por los laterales ni por delante. La única excepción es la parte posterior: hasta un 10 % de la longitud del vehículo, o un 15 % si la carga es indivisible, señalizada con la V-20 y, entre la puesta y la salida del sol o cuando la visibilidad esté sensiblemente reducida, con una luz roja.",
     "difficulty": "hard",
     "tags": [
       "personas-cargas",
@@ -4448,11 +4448,13 @@
     ],
     "sourceType": "law",
     "source": {
-      "title": "Reglamento General de Circulación",
-      "note": "Pregunta redactada con texto propio a partir de la normativa."
+      "title": "Reglamento General de Circulación (RD 1428/2003, texto consolidado)",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+      "article": "Art. 15.1, 15.3 y 15.6",
+      "note": "Verificado el 2026-12-11. Corrección aprobada en la revisión editorial de Wave B."
     },
     "createdAt": "2026-05-19T00:00:00.000Z",
-    "updatedAt": "2026-05-19T00:00:00.000Z"
+    "updatedAt": "2026-12-11T00:00:00.000Z"
   },
   {
     "id": "own-batch-002-conduccion-segura-001",

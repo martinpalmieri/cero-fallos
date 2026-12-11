@@ -63,6 +63,9 @@ Generated questions must use **original Cero Fallos wording** based on approved 
 | batch-005 | Manual del Permiso B en Lectura Fácil | 45 questions for weak-topic coverage |
 | batch-006 | Consolidated BOE (RGC, RGV, Traffic Act) + DGT official pages | Wave A pilot, 30 questions. Each record has a URL, article and 11 Dec 2026 verification date, with editorial approval recorded in `source.note`. One VMP candidate is deferred for review on or after 23 Jan 2027. |
 | batch-007 | Consolidated BOE (RGC, RGV) + DGT official pages (V-16 FAQ, 112 guidance) | Wave A tranche 2, 52 questions. Each record has a URL, article and 11 Dec 2026 verification date, with editorial approval in `source.note`. RGC articles amended by RD 518/2026 were checked as in force since 1 Oct 2026. |
+| batch-008 | Consolidated BOE (RGC, RGV, Traffic Act, Código Penal, licensing, ITV and insurance) + DGT official guidance | Wave B, 84 approved questions. Official URL, article or section, verification date and editorial approval are recorded per item. The ADAS recalibration item follows the manufacturer’s instructions, as discussed in DGT guidance. |
+
+The approved Wave B correction to `own-batch-002-personas-cargas-006` cites RGC arts. 15.1, 15.3 and 15.6, verified on 11 December 2026. [Consolidated regulation](https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a15)
 
 ## Local source storage
 

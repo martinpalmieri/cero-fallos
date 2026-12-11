@@ -6711,7 +6711,7 @@
         }
       ],
       "correctAnswerId": "A",
-      "explanation": "En turismos la carga no puede sobresalir lateralmente. Lo que sí se admite, con condiciones, es que sobresalga por la parte delantera o trasera y vaya señalizada.",
+      "explanation": "En un turismo, que no es un vehículo destinado exclusivamente al transporte de mercancías, la carga no puede sobresalir de la proyección en planta del vehículo, ni por los laterales ni por delante. La única excepción es la parte posterior: hasta un 10 % de la longitud del vehículo, o un 15 % si la carga es indivisible, señalizada con la V-20 y, entre la puesta y la salida del sol o cuando la visibilidad esté sensiblemente reducida, con una luz roja.",
       "difficulty": "hard",
       "tags": [
         "personas-cargas",
@@ -6720,11 +6720,13 @@
       ],
       "sourceType": "law",
       "source": {
-        "title": "Reglamento General de Circulación",
-        "note": "Pregunta redactada con texto propio a partir de la normativa."
+        "title": "Reglamento General de Circulación (RD 1428/2003, texto consolidado)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+        "article": "Art. 15.1, 15.3 y 15.6",
+        "note": "Verificado el 2026-12-11. Corrección aprobada en la revisión editorial de Wave B."
       },
       "createdAt": "2026-05-19T00:00:00.000Z",
-      "updatedAt": "2026-05-19T00:00:00.000Z"
+      "updatedAt": "2026-12-11T00:00:00.000Z"
     },
     {
       "id": "own-batch-002-conduccion-segura-001",
@@ -25343,6 +25345,3282 @@
         "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
         "article": "Art. 73.1; art. 72.1",
         "note": "Verificado el 2026-12-11. Aprobación editorial: 2026-12-11 (Wave A, tramo 2, con correcciones finales)."
+      },
+      "createdAt": "2026-12-11T00:00:00.000Z",
+      "updatedAt": "2026-12-11T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-008-senales-001",
+      "license": "B",
+      "status": "draft",
+      "topic": "senales",
+      "subtopic": "semaforo-carril-y-ceda",
+      "question": "Circula por un carril con un semáforo cuadrado que muestra una flecha verde apuntando hacia abajo. Al final del carril, en la intersección, hay una señal vertical de ceda el paso. ¿Qué debe hacer?",
+      "answers": [
+        {
+          "id": "A",
+          "text": "Pasar sin ceder, porque el semáforo prevalece sobre la señal vertical según el orden de preferencia."
+        },
+        {
+          "id": "B",
+          "text": "Ceder el paso igualmente: la flecha verde solo autoriza a circular por ese carril."
+        },
+        {
+          "id": "C",
+          "text": "Detenerse siempre por completo, porque la combinación de ambas señales equivale a un STOP."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "La flecha verde hacia abajo de un semáforo de carril solo indica que está permitido circular por ese carril. El anexo I establece expresamente que esa autorización no exime de detenerse ante una luz roja circular ni de obedecer otra señal o marca que obligue a ceder el paso o detenerse, por excepción al orden de preferencia del artículo 133. Por eso no basta con aplicar «el semáforo manda más que la señal», y tampoco se convierte en un STOP.",
+      "difficulty": "hard",
+      "tags": [
+        "senales",
+        "semaforo-carril-y-ceda",
+        "wave-b"
+      ],
+      "sourceType": "own_generated",
+      "source": {
+        "title": "Reglamento General de Circulación (RD 1428/2003, texto consolidado)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+        "article": "Anexo I, apartado 4.3 b); art. 133",
+        "note": "Verificado el 2026-12-11. Anexo I en la redacción dada por el RD 465/2025, en vigor desde el 01/07/2025. Aprobación editorial: 2026-12-11 (Wave B, con aclaraciones finales)."
+      },
+      "createdAt": "2026-12-11T00:00:00.000Z",
+      "updatedAt": "2026-12-11T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-008-senales-002",
+      "license": "B",
+      "status": "draft",
+      "topic": "senales",
+      "subtopic": "senales-mismo-tipo-contradictorias",
+      "question": "En el mismo punto de una carretera ve dos señales verticales permanentes de velocidad máxima que se contradicen: una de 80 km/h y otra de 60 km/h, ambas referidas a su carril. ¿Cuál debe respetar?",
+      "answers": [
+        {
+          "id": "A",
+          "text": "La de 80 km/h, porque la señal más permisiva es la que se ha colocado más recientemente."
+        },
+        {
+          "id": "B",
+          "text": "La que esté situada más cerca del borde derecho de la calzada, sea cual sea su valor."
+        },
+        {
+          "id": "C",
+          "text": "La de 60 km/h, porque entre señales del mismo tipo prevalece la más restrictiva."
+        }
+      ],
+      "correctAnswerId": "C",
+      "explanation": "El artículo 133.2 resuelve las contradicciones de dos formas: entre tipos distintos manda el de mayor preferencia (agentes, circunstancial, semáforos, verticales, marcas); entre señales del mismo tipo prevalece la más restrictiva. Aquí ambas son verticales, así que rige la de 60 km/h. Ni la posición ni una supuesta fecha de colocación deciden.",
+      "difficulty": "medium",
+      "tags": [
+        "senales",
+        "senales-mismo-tipo-contradictorias",
+        "wave-b"
+      ],
+      "sourceType": "own_generated",
+      "source": {
+        "title": "Reglamento General de Circulación (RD 1428/2003, texto consolidado)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+        "article": "Art. 133.2",
+        "note": "Verificado el 2026-12-11. Aprobación editorial: 2026-12-11 (Wave B, con aclaraciones finales)."
+      },
+      "createdAt": "2026-12-11T00:00:00.000Z",
+      "updatedAt": "2026-12-11T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-008-senales-003",
+      "license": "B",
+      "status": "draft",
+      "topic": "senales",
+      "subtopic": "senales-izquierda-derecha",
+      "question": "Se acerca a una intersección para girar a la izquierda. El semáforo situado a su derecha está en rojo y el situado inmediatamente a su izquierda muestra verde para su movimiento. ¿A cuál debe obedecer?",
+      "answers": [
+        {
+          "id": "A",
+          "text": "Al de su izquierda, porque quien gira a la izquierda solo debe obedecer el situado a ese lado."
+        },
+        {
+          "id": "B",
+          "text": "Al de su derecha, porque las señales situadas a la derecha prevalecen siempre."
+        },
+        {
+          "id": "C",
+          "text": "Al que esté en rojo, porque ante dos indicaciones distintas prevalece la más restrictiva."
+        }
+      ],
+      "correctAnswerId": "A",
+      "explanation": "El artículo 132.3 indica que, si hay semáforos o señales con indicaciones distintas a la derecha y a la izquierda, quien pretenda girar a la izquierda o seguir de frente solo debe obedecer los situados inmediatamente a su izquierda. La regla de la más restrictiva (art. 133.2) es para señales contradictorias del mismo tipo dirigidas al mismo usuario, no para este reparto por lados.",
+      "difficulty": "hard",
+      "tags": [
+        "senales",
+        "senales-izquierda-derecha",
+        "wave-b"
+      ],
+      "sourceType": "own_generated",
+      "source": {
+        "title": "Reglamento General de Circulación (RD 1428/2003, texto consolidado)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+        "article": "Art. 132.3",
+        "note": "Verificado el 2026-12-11. Aprobación editorial: 2026-12-11 (Wave B, con aclaraciones finales)."
+      },
+      "createdAt": "2026-12-11T00:00:00.000Z",
+      "updatedAt": "2026-12-11T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-008-senales-004",
+      "license": "B",
+      "status": "draft",
+      "topic": "senales",
+      "subtopic": "senal-fondo-naranja",
+      "question": "En un tramo sin obras encuentra una señal de velocidad máxima con fondo naranja, distinta del límite que marca la señal permanente de fondo blanco. ¿Qué significa y cuál debe respetar?",
+      "answers": [
+        {
+          "id": "A",
+          "text": "Es una señal de obras; si no ve obras, debe seguir la señal permanente de fondo blanco."
+        },
+        {
+          "id": "B",
+          "text": "Es señalización circunstancial por causas distintas de obras y prevalece sobre la permanente."
+        },
+        {
+          "id": "C",
+          "text": "Es una señal informativa sin carácter obligatorio que solo recomienda una velocidad orientativa."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "El Catálogo del anexo I reserva el fondo amarillo para obras o tareas de conservación y el naranja para la señalización circunstancial que modifica el régimen normal de la vía por otras causas. Según el artículo 133.1, la señalización circunstancial tiene preferencia sobre las señales verticales permanentes, así que debe respetar la de fondo naranja.",
+      "difficulty": "medium",
+      "tags": [
+        "senales",
+        "senal-fondo-naranja",
+        "wave-b"
+      ],
+      "sourceType": "own_generated",
+      "source": {
+        "title": "Reglamento General de Circulación (RD 1428/2003, texto consolidado)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+        "article": "Anexo I, apartado 5, Catálogo, tomo I, apartados 2.5 y 2.6; art. 133.1 b) y d)",
+        "note": "Verificado el 2026-12-11. Anexo I en la redacción dada por el RD 465/2025, en vigor desde el 01/07/2025. Aprobación editorial: 2026-12-11 (Wave B, con aclaraciones finales)."
+      },
+      "createdAt": "2026-12-11T00:00:00.000Z",
+      "updatedAt": "2026-12-11T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-008-senales-005",
+      "license": "B",
+      "status": "draft",
+      "topic": "senales",
+      "subtopic": "flecha-verde-semaforo-circular",
+      "question": "Un semáforo circular está en rojo, pero a la vez se enciende una flecha verde hacia la derecha sobre fondo negro. ¿Qué indica?",
+      "answers": [
+        {
+          "id": "A",
+          "text": "Que puede girar a la derecha, cediendo el paso a quien circule por el carril al que se incorpora y a los peatones que crucen."
+        },
+        {
+          "id": "B",
+          "text": "Que puede girar a la derecha con prioridad sobre peatones y vehículos, porque la flecha verde anula la luz roja."
+        },
+        {
+          "id": "C",
+          "text": "Nada mientras la luz roja siga encendida: debe esperar a que el semáforo cambie a verde para todos."
+        }
+      ],
+      "correctAnswerId": "A",
+      "explanation": "La flecha verde sobre fondo circular negro permite tomar la dirección indicada, sea cual sea la luz encendida en ese u otro semáforo. Pero el anexo I exige avanzar con precaución, dejando pasar a los vehículos del carril al que se incorpora y sin poner en peligro a quien cruce la calzada. No otorga prioridad absoluta.",
+      "difficulty": "medium",
+      "tags": [
+        "senales",
+        "flecha-verde-semaforo-circular",
+        "wave-b"
+      ],
+      "sourceType": "own_generated",
+      "source": {
+        "title": "Reglamento General de Circulación (RD 1428/2003, texto consolidado)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+        "article": "Anexo I, apartado 4.2 g)",
+        "note": "Verificado el 2026-12-11. Anexo I en la redacción dada por el RD 465/2025, en vigor desde el 01/07/2025. Aprobación editorial: 2026-12-11 (Wave B, con aclaraciones finales)."
+      },
+      "createdAt": "2026-12-11T00:00:00.000Z",
+      "updatedAt": "2026-12-11T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-008-senales-006",
+      "license": "B",
+      "status": "draft",
+      "topic": "senales",
+      "subtopic": "flecha-verde-carril-reservado",
+      "question": "Está detenido en un carril reservado exclusivamente para girar a la izquierda. Se enciende la flecha verde hacia la izquierda mientras la luz circular sigue en rojo. ¿Qué debe hacer?",
+      "answers": [
+        {
+          "id": "A",
+          "text": "Esperar a la luz verde circular, porque la flecha solo permite avanzar a quien circula de frente."
+        },
+        {
+          "id": "B",
+          "text": "Puede quedarse detenido si prefiere esperar al verde circular, ya que la flecha solo es una opción."
+        },
+        {
+          "id": "C",
+          "text": "Avanzar en esa dirección con precaución, porque quien ocupa ese carril está obligado a hacerlo."
+        }
+      ],
+      "correctAnswerId": "C",
+      "explanation": "El anexo I indica que cualquier vehículo que, al encenderse la flecha verde, esté en un carril reservado exclusivamente a la dirección de la flecha (o que sea el que esa circulación tiene que usar) deberá avanzar en dicha dirección. Debe hacerlo con precaución respecto al carril al que se incorpora y a quienes crucen.",
+      "difficulty": "hard",
+      "tags": [
+        "senales",
+        "flecha-verde-carril-reservado",
+        "wave-b"
+      ],
+      "sourceType": "own_generated",
+      "source": {
+        "title": "Reglamento General de Circulación (RD 1428/2003, texto consolidado)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+        "article": "Anexo I, apartado 4.2 g), segundo párrafo",
+        "note": "Verificado el 2026-12-11. Anexo I en la redacción dada por el RD 465/2025, en vigor desde el 01/07/2025. Aprobación editorial: 2026-12-11 (Wave B, con aclaraciones finales)."
+      },
+      "createdAt": "2026-12-11T00:00:00.000Z",
+      "updatedAt": "2026-12-11T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-008-senales-007",
+      "license": "B",
+      "status": "draft",
+      "topic": "senales",
+      "subtopic": "flecha-oblicua-semaforo-carril",
+      "question": "En una autovía, sobre su carril, un semáforo cuadrado muestra una flecha amarilla intermitente apuntando hacia abajo en diagonal, hacia el carril de la derecha. ¿Qué indica?",
+      "answers": [
+        {
+          "id": "A",
+          "text": "Que el carril está cerrado de inmediato y debe detenerse en él hasta que se abra."
+        },
+        {
+          "id": "B",
+          "text": "Que debe ir incorporándose con seguridad al carril de la derecha, porque el suyo se cerrará en poco espacio."
+        },
+        {
+          "id": "C",
+          "text": "Que puede seguir por su carril, pero a una velocidad reducida, porque hay un peligro más adelante."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "En los semáforos de carril, una flecha blanca o amarilla, fija o intermitente, apuntada hacia abajo en forma oblicua indica a quienes circulan por ese carril que deben irse incorporando con seguridad al carril hacia el que apunta, porque el suyo va a quedar cerrado en corto espacio. El aspa roja es la que prohíbe ocupar el carril.",
+      "difficulty": "medium",
+      "tags": [
+        "senales",
+        "flecha-oblicua-semaforo-carril",
+        "wave-b"
+      ],
+      "sourceType": "own_generated",
+      "source": {
+        "title": "Reglamento General de Circulación (RD 1428/2003, texto consolidado)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+        "article": "Anexo I, apartado 4.3 c)",
+        "note": "Verificado el 2026-12-11. Anexo I en la redacción dada por el RD 465/2025, en vigor desde el 01/07/2025. Aprobación editorial: 2026-12-11 (Wave B, con aclaraciones finales)."
+      },
+      "createdAt": "2026-12-11T00:00:00.000Z",
+      "updatedAt": "2026-12-11T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-008-senales-008",
+      "license": "B",
+      "status": "draft",
+      "topic": "senales",
+      "subtopic": "flecha-negra-sobre-rojo",
+      "question": "En un semáforo para vehículos, la luz roja fija lleva dibujada una flecha negra hacia la izquierda. Usted quiere seguir de frente. ¿Qué indica esa luz roja?",
+      "answers": [
+        {
+          "id": "A",
+          "text": "Prohíbe todos los movimientos, porque una luz roja fija siempre detiene a todo el tráfico del acceso."
+        },
+        {
+          "id": "B",
+          "text": "Permite seguir de frente con precaución, porque cualquier luz roja con flecha equivale a un ceda el paso."
+        },
+        {
+          "id": "C",
+          "text": "Prohíbe solo el giro a la izquierda; para seguir de frente debe atender a la indicación que lo regule."
+        }
+      ],
+      "correctAnswerId": "C",
+      "explanation": "Según el anexo I, una flecha negra sobre una luz roja fija o amarilla no cambia el significado de la luz, pero lo limita exclusivamente al movimiento indicado por la flecha. Esa luz roja prohíbe girar a la izquierda; para seguir de frente debe atender a la luz o señal que regule ese movimiento.",
+      "difficulty": "medium",
+      "tags": [
+        "senales",
+        "flecha-negra-sobre-rojo",
+        "wave-b"
+      ],
+      "sourceType": "own_generated",
+      "source": {
+        "title": "Reglamento General de Circulación (RD 1428/2003, texto consolidado)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+        "article": "Anexo I, apartado 4.2 f)",
+        "note": "Verificado el 2026-12-11. Anexo I en la redacción dada por el RD 465/2025, en vigor desde el 01/07/2025. Aprobación editorial: 2026-12-11 (Wave B, con aclaraciones finales)."
+      },
+      "createdAt": "2026-12-11T00:00:00.000Z",
+      "updatedAt": "2026-12-11T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-008-senales-009",
+      "license": "B",
+      "status": "draft",
+      "topic": "senales",
+      "subtopic": "alcance-prohibicion-entrada",
+      "question": "Una señal de prohibición de entrada está colocada mirando hacia los vehículos que vienen en sentido contrario. Usted la ve por detrás, desde su sentido de marcha. ¿Le afecta?",
+      "answers": [
+        {
+          "id": "A",
+          "text": "No: estas señales rigen para quienes se las encuentran de frente en su sentido de marcha, a partir del lugar en que están."
+        },
+        {
+          "id": "B",
+          "text": "Sí: una señal de prohibición de entrada afecta a todos los vehículos que pasen por ese punto, en ambos sentidos."
+        },
+        {
+          "id": "C",
+          "text": "Solo de noche, cuando no pueda comprobar visualmente si la vía es de sentido único."
+        }
+      ],
+      "correctAnswerId": "A",
+      "explanation": "El artículo 145.2 b) define las señales de prohibición de entrada como señales que, para quienes se las encuentran de frente en el sentido de su marcha y a partir del lugar en que están situadas, prohíben el acceso. Si la ve por detrás, está dirigida al otro sentido.",
+      "difficulty": "medium",
+      "tags": [
+        "senales",
+        "alcance-prohibicion-entrada",
+        "wave-b"
+      ],
+      "sourceType": "own_generated",
+      "source": {
+        "title": "Reglamento General de Circulación (RD 1428/2003, texto consolidado)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+        "article": "Art. 145.2 b)",
+        "note": "Verificado el 2026-12-11. Aprobación editorial: 2026-12-11 (Wave B, con aclaraciones finales)."
+      },
+      "createdAt": "2026-12-11T00:00:00.000Z",
+      "updatedAt": "2026-12-11T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-008-senales-010",
+      "license": "B",
+      "status": "draft",
+      "topic": "senales",
+      "subtopic": "reglamentacion-junto-nombre-poblado",
+      "question": "Al entrar en un pueblo, bajo el cartel con su nombre hay una señal de velocidad máxima de 30 km/h. Más adelante, en una avenida, otra señal fija 50 km/h. ¿Qué límite rige en esa avenida?",
+      "answers": [
+        {
+          "id": "A",
+          "text": "30 km/h, porque la señal junto al nombre del poblado se aplica sin excepción a todas sus calles."
+        },
+        {
+          "id": "B",
+          "text": "50 km/h en la avenida: la señal del nombre rige en todo el poblado salvo donde otras señales fijan otra regla."
+        },
+        {
+          "id": "C",
+          "text": "El límite genérico de la vía urbana, porque una señal junto al nombre del poblado solo informa."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "El artículo 145.3 establece que las señales de reglamentación colocadas al lado o en la vertical del nombre de un poblado se aplican a todo el poblado, excepto si en ciertos tramos se indica otra reglamentación con otras señales. Por eso el 30 km/h es la regla general del pueblo y la avenida señalizada a 50 km/h es la excepción específica.",
+      "difficulty": "hard",
+      "tags": [
+        "senales",
+        "reglamentacion-junto-nombre-poblado",
+        "wave-b"
+      ],
+      "sourceType": "own_generated",
+      "source": {
+        "title": "Reglamento General de Circulación (RD 1428/2003, texto consolidado)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+        "article": "Art. 145.3",
+        "note": "Verificado el 2026-12-11. Aprobación editorial: 2026-12-11 (Wave B, con aclaraciones finales)."
+      },
+      "createdAt": "2026-12-11T00:00:00.000Z",
+      "updatedAt": "2026-12-11T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-008-senales-011",
+      "license": "B",
+      "status": "draft",
+      "topic": "senales",
+      "subtopic": "inicio-reglamentacion-panel-distancia",
+      "question": "En una carretera convencional ve una señal de adelantamiento prohibido con un panel complementario de distancia que indica «500 m» hasta el punto donde empieza a regir. Si la vía y el tráfico lo permiten, ¿puede adelantar en los 300 m siguientes a la señal?",
+      "answers": [
+        {
+          "id": "A",
+          "text": "No, porque la prohibición rige desde la propia señal y el panel indica que dura 500 m."
+        },
+        {
+          "id": "B",
+          "text": "Sí, porque la prohibición empieza a regir unos 500 m más adelante."
+        },
+        {
+          "id": "C",
+          "text": "No, porque una señal de prohibición rige siempre desde donde está, lleve el panel que lleve."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "El artículo 145.4 establece que una señal de reglamentación rige desde la sección donde está colocada, salvo que un panel complementario debajo indique la distancia hasta la sección donde empieza a regir. Un panel de distancia al comienzo («500 m») anuncia dónde empieza la prohibición; no debe confundirse con el panel de longitud del tramo, que indica a lo largo de cuántos metros se aplica la prescripción a partir de la señal. En los 300 m previos sigue rigiendo la norma general del adelantamiento.",
+      "difficulty": "hard",
+      "tags": [
+        "senales",
+        "inicio-reglamentacion-panel-distancia",
+        "wave-b"
+      ],
+      "sourceType": "own_generated",
+      "source": {
+        "title": "Reglamento General de Circulación (RD 1428/2003, texto consolidado)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+        "article": "Art. 145.4",
+        "note": "Verificado el 2026-12-11. Los paneles de distancia y de longitud de tramo se definen en el Catálogo (fichas en imagen); la pregunta se apoya en el art. 145.4. Aprobación editorial: 2026-12-11 (Wave B, con aclaraciones finales)."
+      },
+      "createdAt": "2026-12-11T00:00:00.000Z",
+      "updatedAt": "2026-12-11T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-008-senales-012",
+      "license": "B",
+      "status": "draft",
+      "topic": "senales",
+      "subtopic": "linea-continua-adosada-discontinua",
+      "question": "En una carretera de doble sentido, la marca del eje es una línea continua adosada a otra discontinua. Por su lado está la discontinua, ha iniciado un adelantamiento y, al terminarlo, la línea de su lado pasa a ser continua. ¿Puede volver a su carril atravesándola?",
+      "answers": [
+        {
+          "id": "A",
+          "text": "Sí: si inició el adelantamiento desde el lado de la discontinua, puede atravesar la continua para volver a su carril."
+        },
+        {
+          "id": "B",
+          "text": "No: debe permanecer en el carril contrario hasta que reaparezca una línea discontinua por su lado."
+        },
+        {
+          "id": "C",
+          "text": "Solo si no viene nadie de frente; en otro caso debe detenerse en el carril contrario."
+        }
+      ],
+      "correctAnswerId": "A",
+      "explanation": "El Catálogo de marcas viales indica que, ante una continua adosada a una discontinua, cada conductor atiende a la línea de su lado. Cuando separa sentidos opuestos, quien inició el adelantamiento desde el carril contiguo a la discontinua puede atravesar la continua para volver a su carril, tras adelantar o al desistir.",
+      "difficulty": "hard",
+      "tags": [
+        "senales",
+        "linea-continua-adosada-discontinua",
+        "wave-b"
+      ],
+      "sourceType": "own_generated",
+      "source": {
+        "title": "Reglamento General de Circulación (RD 1428/2003, texto consolidado)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+        "article": "Anexo I, Catálogo de marcas viales, apartado 4.1 (M-3.1 a M-3.3)",
+        "note": "Verificado el 2026-12-11. Anexo I en la redacción dada por el RD 465/2025, en vigor desde el 01/07/2025. Aprobación editorial: 2026-12-11 (Wave B, con aclaraciones finales)."
+      },
+      "createdAt": "2026-12-11T00:00:00.000Z",
+      "updatedAt": "2026-12-11T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-008-senales-013",
+      "license": "B",
+      "status": "draft",
+      "topic": "senales",
+      "subtopic": "linea-separacion-sin-regular-adelantamiento",
+      "question": "En un puerto de montaña, el catálogo de 2025 permite pintar en el eje una línea de separación de sentidos que no regula el adelantamiento (M-1.13). ¿Qué le indica esa línea?",
+      "answers": [
+        {
+          "id": "A",
+          "text": "Que adelantar está permitido en todo el tramo, porque la línea no es continua ni tiene preaviso."
+        },
+        {
+          "id": "B",
+          "text": "Solo marca el eje de sentidos; no le indica si hay visibilidad para adelantar."
+        },
+        {
+          "id": "C",
+          "text": "Que adelantar está prohibido en todo el tramo, porque equivale a una línea continua."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "El catálogo de marcas viales describe la M-1.13 como una línea con el único fin de guiar el tráfico estableciendo el eje de separación de sentidos en tramos con visibilidad de adelantamiento reducida por el trazado. No informa sobre la regulación del adelantamiento según la visibilidad disponible, así que se aplican las normas generales del adelantamiento.",
+      "difficulty": "hard",
+      "tags": [
+        "senales",
+        "linea-separacion-sin-regular-adelantamiento",
+        "wave-b"
+      ],
+      "sourceType": "own_generated",
+      "source": {
+        "title": "Reglamento General de Circulación (RD 1428/2003, texto consolidado)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+        "article": "Anexo I, Catálogo de marcas viales, apartado 4.1 (M-1.13)",
+        "note": "Verificado el 2026-12-11. Anexo I en la redacción dada por el RD 465/2025, en vigor desde el 01/07/2025. Aprobación editorial: 2026-12-11 (Wave B, con aclaraciones finales)."
+      },
+      "createdAt": "2026-12-11T00:00:00.000Z",
+      "updatedAt": "2026-12-11T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-008-senales-014",
+      "license": "B",
+      "status": "draft",
+      "topic": "senales",
+      "subtopic": "panel-excepto",
+      "question": "Bajo una señal de entrada prohibida hay un panel complementario con el dibujo de una bicicleta y la palabra «EXCEPTO». Usted conduce un turismo. ¿Puede entrar?",
+      "answers": [
+        {
+          "id": "A",
+          "text": "Sí, porque el panel indica que la señal solo afecta a las bicicletas."
+        },
+        {
+          "id": "B",
+          "text": "Sí, siempre que circule a la velocidad de una bicicleta y les ceda el paso."
+        },
+        {
+          "id": "C",
+          "text": "No: la prohibición afecta a todos los vehículos salvo a las bicicletas."
+        }
+      ],
+      "correctAnswerId": "C",
+      "explanation": "El Catálogo de 2025 explica que el panel de tipo de vehículo indica normalmente que la señal solo afecta a ese vehículo. Con la palabra «EXCEPTO» sobre el pictograma, significa lo contrario: la señal afecta a todos los vehículos salvo al representado. Por eso el turismo no puede entrar.",
+      "difficulty": "medium",
+      "tags": [
+        "senales",
+        "panel-excepto",
+        "wave-b"
+      ],
+      "sourceType": "own_generated",
+      "source": {
+        "title": "Reglamento General de Circulación (RD 1428/2003, texto consolidado)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+        "article": "Anexo I, Catálogo, tomo I, apartado 2.3 (paneles S-880 con «EXCEPTO»)",
+        "note": "Verificado el 2026-12-11. Anexo I en la redacción dada por el RD 465/2025, en vigor desde el 01/07/2025. Aprobación editorial: 2026-12-11 (Wave B, con aclaraciones finales)."
+      },
+      "createdAt": "2026-12-11T00:00:00.000Z",
+      "updatedAt": "2026-12-11T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-008-luces-001",
+      "license": "B",
+      "status": "draft",
+      "topic": "luces",
+      "subtopic": "paso-inferior-mal-iluminado",
+      "question": "A las 12:00 entra a 70 km/h en un paso inferior largo y mal iluminado, sin nadie delante ni de frente. ¿Qué alumbrado debe llevar?",
+      "answers": [
+        {
+          "id": "A",
+          "text": "Solo las luces de posición, porque es de día."
+        },
+        {
+          "id": "B",
+          "text": "Las de largo alcance o carretera, salvo que deba usar las de cruce para no deslumbrar."
+        },
+        {
+          "id": "C",
+          "text": "Las de cruce siempre, porque las de carretera están prohibidas en pasos inferiores."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "El artículo 100.1 obliga a llevar encendida la luz de largo alcance a cualquier hora del día en túneles, pasos inferiores y tramos con señal de túnel insuficientemente iluminados, si se circula a más de 40 km/h, salvo cuando deba usarse la de cruce para evitar deslumbramientos. El artículo 99.1 exige además las de posición.",
+      "difficulty": "hard",
+      "tags": [
+        "luces",
+        "paso-inferior-mal-iluminado",
+        "wave-b"
+      ],
+      "sourceType": "own_generated",
+      "source": {
+        "title": "Reglamento General de Circulación (RD 1428/2003, texto consolidado)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+        "article": "Arts. 99.1, 100.1 y 101.2",
+        "note": "Verificado el 2026-12-11. Aprobación editorial: 2026-12-11 (Wave B, con aclaraciones finales)."
+      },
+      "createdAt": "2026-12-11T00:00:00.000Z",
+      "updatedAt": "2026-12-11T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-008-luces-002",
+      "license": "B",
+      "status": "draft",
+      "topic": "luces",
+      "subtopic": "paso-inferior-mal-iluminado-lento",
+      "question": "A mediodía, en un atasco, avanza a 20 km/h por un paso inferior mal iluminado con otro turismo justo delante. ¿Qué alumbrado debe llevar, además del de posición?",
+      "answers": [
+        {
+          "id": "A",
+          "text": "El de largo alcance, porque el paso inferior está insuficientemente iluminado."
+        },
+        {
+          "id": "B",
+          "text": "El de corto alcance o cruce."
+        },
+        {
+          "id": "C",
+          "text": "Ninguno más, porque es de día y circula muy despacio."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "En túneles y pasos inferiores insuficientemente iluminados, el artículo 101.2 exige la luz de cruce a cualquier hora cuando se circula a 40 km/h o menos sin usar la de largo alcance, o cuando esta podría deslumbrar a otros usuarios, por ejemplo al conductor de delante a través del retrovisor (art. 102.2). La luz de largo alcance solo es obligatoria por encima de 40 km/h y si no deslumbra (art. 100.1).",
+      "difficulty": "hard",
+      "tags": [
+        "luces",
+        "paso-inferior-mal-iluminado-lento",
+        "wave-b"
+      ],
+      "sourceType": "own_generated",
+      "source": {
+        "title": "Reglamento General de Circulación (RD 1428/2003, texto consolidado)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+        "article": "Arts. 99.1, 100.1, 101.2 y 102.2",
+        "note": "Verificado el 2026-12-11. Aprobación editorial: 2026-12-11 (Wave B, con aclaraciones finales)."
+      },
+      "createdAt": "2026-12-11T00:00:00.000Z",
+      "updatedAt": "2026-12-11T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-008-luces-003",
+      "license": "B",
+      "status": "draft",
+      "topic": "luces",
+      "subtopic": "carril-adicional-circunstancial",
+      "question": "De día y con buena visibilidad circula por un carril adicional circunstancial habilitado con conos en una carretera. ¿Qué alumbrado debe llevar?",
+      "answers": [
+        {
+          "id": "A",
+          "text": "El de corto alcance o cruce, aunque sea de día."
+        },
+        {
+          "id": "B",
+          "text": "Solo el de posición, porque hay buena visibilidad."
+        },
+        {
+          "id": "C",
+          "text": "Ninguno, salvo que el carril esté reservado a su sentido."
+        }
+      ],
+      "correctAnswerId": "A",
+      "explanation": "El artículo 104 b) obliga a llevar la luz de cruce durante el día a todos los vehículos que circulen por un carril reversible, por un carril adicional circunstancial o por un carril habilitado en sentido contrario al habitual, tanto si les está reservado como si se ha abierto excepcionalmente.",
+      "difficulty": "medium",
+      "tags": [
+        "luces",
+        "carril-adicional-circunstancial",
+        "wave-b"
+      ],
+      "sourceType": "own_generated",
+      "source": {
+        "title": "Reglamento General de Circulación (RD 1428/2003, texto consolidado)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+        "article": "Art. 104 b)",
+        "note": "Verificado el 2026-12-11. Aprobación editorial: 2026-12-11 (Wave B, con aclaraciones finales)."
+      },
+      "createdAt": "2026-12-11T00:00:00.000Z",
+      "updatedAt": "2026-12-11T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-008-luces-004",
+      "license": "B",
+      "status": "draft",
+      "topic": "luces",
+      "subtopic": "antiniebla-delantera-aislada",
+      "question": "Circula por una carretera con niebla. Su turismo tiene luces antiniebla delanteras. ¿Cómo puede usarlas?",
+      "answers": [
+        {
+          "id": "A",
+          "text": "Solo junto con las de cruce; usarlas sin las de cruce está prohibido en cualquier caso."
+        },
+        {
+          "id": "B",
+          "text": "Sin las de cruce (con las de posición encendidas), con las de cruce o incluso con las de carretera."
+        },
+        {
+          "id": "C",
+          "text": "Solo si además lleva encendida la antiniebla trasera, que es la que las habilita."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "El artículo 106.2 permite cumplir la obligación de alumbrado en esas condiciones con la luz antiniebla delantera o con la de corto o largo alcance, y precisa que la antiniebla delantera puede usarse aislada o junto con la de corto alcance, o incluso con la de largo alcance. En todos los casos siguen encendidas las luces de posición, obligatorias con visibilidad reducida (art. 99.1). La trasera tiene su propio requisito de condiciones especialmente desfavorables.",
+      "difficulty": "medium",
+      "tags": [
+        "luces",
+        "antiniebla-delantera-aislada",
+        "wave-b"
+      ],
+      "sourceType": "own_generated",
+      "source": {
+        "title": "Reglamento General de Circulación (RD 1428/2003, texto consolidado)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+        "article": "Arts. 99.1 y 106.2",
+        "note": "Verificado el 2026-12-11. Aprobación editorial: 2026-12-11 (Wave B, con aclaraciones finales)."
+      },
+      "createdAt": "2026-12-11T00:00:00.000Z",
+      "updatedAt": "2026-12-11T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-008-luces-005",
+      "license": "B",
+      "status": "draft",
+      "topic": "luces",
+      "subtopic": "visibilidad-reducida-dia",
+      "question": "A mediodía empieza una lluvia intensa que reduce mucho la visibilidad. Lleva encendidas solo las luces de posición. ¿Cumple la norma?",
+      "answers": [
+        {
+          "id": "A",
+          "text": "Sí, porque de día basta con hacerse visible con las luces de posición."
+        },
+        {
+          "id": "B",
+          "text": "Sí, siempre que además encienda las luces de emergencia."
+        },
+        {
+          "id": "C",
+          "text": "No: debe llevar la antiniebla delantera o la luz de cruce o de carretera."
+        }
+      ],
+      "correctAnswerId": "C",
+      "explanation": "El artículo 106 obliga a usar el alumbrado cuando las condiciones meteorológicas disminuyan sensiblemente la visibilidad, como con lluvia intensa, y en esos casos exige la antiniebla delantera o la luz de corto o largo alcance. Las de posición solas no bastan y las de emergencia no sustituyen a ese alumbrado.",
+      "difficulty": "medium",
+      "tags": [
+        "luces",
+        "visibilidad-reducida-dia",
+        "wave-b"
+      ],
+      "sourceType": "own_generated",
+      "source": {
+        "title": "Reglamento General de Circulación (RD 1428/2003, texto consolidado)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+        "article": "Art. 106.1 y 106.2",
+        "note": "Verificado el 2026-12-11. Aprobación editorial: 2026-12-11 (Wave B, con aclaraciones finales)."
+      },
+      "createdAt": "2026-12-11T00:00:00.000Z",
+      "updatedAt": "2026-12-11T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-008-luces-006",
+      "license": "B",
+      "status": "draft",
+      "topic": "luces",
+      "subtopic": "via-insuficientemente-iluminada",
+      "question": "¿Cuándo se considera que una vía está insuficientemente iluminada a efectos de alumbrado?",
+      "answers": [
+        {
+          "id": "A",
+          "text": "Cuando no hay farolas en al menos uno de sus márgenes, se vea o no con claridad."
+        },
+        {
+          "id": "B",
+          "text": "Cuando en algún punto no se lee una matrícula a 10 m o no se distingue un vehículo oscuro a 50 m."
+        },
+        {
+          "id": "C",
+          "text": "Cuando no se lee una matrícula a 50 m o no se distingue un vehículo oscuro a 100 m."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "El artículo 100.3 define la vía insuficientemente iluminada como aquella en la que, con vista normal y en algún punto de la calzada, no puede leerse una placa de matrícula a 10 metros o no se distingue un vehículo pintado de oscuro a 50 metros.",
+      "difficulty": "hard",
+      "tags": [
+        "luces",
+        "via-insuficientemente-iluminada",
+        "wave-b"
+      ],
+      "sourceType": "own_generated",
+      "source": {
+        "title": "Reglamento General de Circulación (RD 1428/2003, texto consolidado)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+        "article": "Art. 100.3",
+        "note": "Verificado el 2026-12-11. Aprobación editorial: 2026-12-11 (Wave B, con aclaraciones finales)."
+      },
+      "createdAt": "2026-12-11T00:00:00.000Z",
+      "updatedAt": "2026-12-11T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-008-luces-007",
+      "license": "B",
+      "status": "draft",
+      "topic": "luces",
+      "subtopic": "restablecer-largas-cruce",
+      "question": "De noche, fuera de poblado, cambia a luces de cruce porque se acerca un vehículo de frente. ¿Cuándo puede volver a poner las de carretera?",
+      "answers": [
+        {
+          "id": "A",
+          "text": "Cuando el otro vehículo esté a unos 50 m, para recuperar visibilidad antes del cruce."
+        },
+        {
+          "id": "B",
+          "text": "Cuando haya rebasado la posición del vehículo con el que se cruza."
+        },
+        {
+          "id": "C",
+          "text": "En cuanto el otro conductor cambie también a sus luces de cruce."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "El artículo 102.1 indica que no se restablecerá el alumbrado de carretera hasta rebasar, en el cruce, la posición del vehículo cruzado. Volver a ponerlas antes deslumbraría al otro conductor en el momento más crítico.",
+      "difficulty": "medium",
+      "tags": [
+        "luces",
+        "restablecer-largas-cruce",
+        "wave-b"
+      ],
+      "sourceType": "own_generated",
+      "source": {
+        "title": "Reglamento General de Circulación (RD 1428/2003, texto consolidado)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+        "article": "Art. 102.1",
+        "note": "Verificado el 2026-12-11. Aprobación editorial: 2026-12-11 (Wave B, con aclaraciones finales)."
+      },
+      "createdAt": "2026-12-11T00:00:00.000Z",
+      "updatedAt": "2026-12-11T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-008-luces-008",
+      "license": "B",
+      "status": "draft",
+      "topic": "luces",
+      "subtopic": "otro-no-cambia-luces",
+      "question": "De noche, un vehículo que viene de frente no cambia sus luces de carretera aunque le está deslumbrando. ¿Qué debe hacer con las suyas?",
+      "answers": [
+        {
+          "id": "A",
+          "text": "Mantener las de carretera para compensar el deslumbramiento y ver mejor."
+        },
+        {
+          "id": "B",
+          "text": "Hacer destellos repetidos con las largas hasta que el otro cambie."
+        },
+        {
+          "id": "C",
+          "text": "Cambiar a las de cruce igualmente, aunque el otro no cumpla."
+        }
+      ],
+      "correctAnswerId": "C",
+      "explanation": "El artículo 102.1 obliga a sustituir las largas por las de cruce ante los vehículos que circulan en sentido contrario, aunque éstos no cumplan esta prescripción. Además, el artículo 100.2 prohíbe alternar largas y cortas en destellos con fines distintos de los previstos en el Reglamento. Si sufre deslumbramiento, debe reducir la velocidad lo necesario (art. 102.3).",
+      "difficulty": "medium",
+      "tags": [
+        "luces",
+        "otro-no-cambia-luces",
+        "wave-b"
+      ],
+      "sourceType": "own_generated",
+      "source": {
+        "title": "Reglamento General de Circulación (RD 1428/2003, texto consolidado)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+        "article": "Arts. 100.2, 102.1 y 102.3",
+        "note": "Verificado el 2026-12-11. Aprobación editorial: 2026-12-11 (Wave B, con aclaraciones finales)."
+      },
+      "createdAt": "2026-12-11T00:00:00.000Z",
+      "updatedAt": "2026-12-11T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-008-luces-009",
+      "license": "B",
+      "status": "draft",
+      "topic": "luces",
+      "subtopic": "largas-parado-y-placa",
+      "question": "De noche, para unos minutos en el arcén de una carretera sin iluminar. ¿Qué afirmación sobre su alumbrado es correcta?",
+      "answers": [
+        {
+          "id": "A",
+          "text": "Debe dejar encendidas las largas para que lo vean desde lejos quienes se acercan."
+        },
+        {
+          "id": "B",
+          "text": "No puede usar las largas parado y la matrícula trasera debe ir iluminada."
+        },
+        {
+          "id": "C",
+          "text": "Basta con apagar todas las luces si activa el freno de mano y las de emergencia."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "El artículo 100.2 prohíbe usar la luz de largo alcance siempre que el vehículo esté parado o estacionado. El artículo 103 exige llevar iluminada la placa posterior de matrícula en las mismas circunstancias en que son obligatorias las luces de posición (art. 99). El artículo 105 exige el alumbrado de posición para inmovilizaciones nocturnas en calzada o arcén.",
+      "difficulty": "medium",
+      "tags": [
+        "luces",
+        "largas-parado-y-placa",
+        "wave-b"
+      ],
+      "sourceType": "own_generated",
+      "source": {
+        "title": "Reglamento General de Circulación (RD 1428/2003, texto consolidado)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+        "article": "Arts. 100.2, 103 y 105",
+        "note": "Verificado el 2026-12-11. Aprobación editorial: 2026-12-11 (Wave B, con aclaraciones finales)."
+      },
+      "createdAt": "2026-12-11T00:00:00.000Z",
+      "updatedAt": "2026-12-11T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-008-luces-010",
+      "license": "B",
+      "status": "draft",
+      "topic": "luces",
+      "subtopic": "galibo-vehiculo-ancho",
+      "question": "De noche conduce con permiso B una autocaravana de 2,30 m de anchura. Además de las luces de posición, ¿qué alumbrado de señalización debe llevar encendido?",
+      "answers": [
+        {
+          "id": "A",
+          "text": "Las luces antiniebla traseras, para marcar su anchura a quien circula detrás."
+        },
+        {
+          "id": "B",
+          "text": "Las luces de gálibo, porque su anchura supera los 2,10 m."
+        },
+        {
+          "id": "C",
+          "text": "Ninguno más: las luces de gálibo solo son obligatorias en camiones y autobuses."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "El artículo 99.1 obliga a llevar encendidas las luces de posición entre el ocaso y la salida del sol, con visibilidad reducida y en túneles y pasos inferiores, y, si la anchura del vehículo excede de 2,10 metros, también las de gálibo. El criterio es la anchura, no el tipo de vehículo.",
+      "difficulty": "medium",
+      "tags": [
+        "luces",
+        "galibo-vehiculo-ancho",
+        "wave-b"
+      ],
+      "sourceType": "own_generated",
+      "source": {
+        "title": "Reglamento General de Circulación (RD 1428/2003, texto consolidado)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+        "article": "Art. 99.1",
+        "note": "Verificado el 2026-12-11. Aprobación editorial: 2026-12-11 (Wave B, con aclaraciones finales)."
+      },
+      "createdAt": "2026-12-11T00:00:00.000Z",
+      "updatedAt": "2026-12-11T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-008-seguridad-001",
+      "license": "B",
+      "status": "draft",
+      "topic": "seguridad",
+      "subtopic": "aeb-sensores-limitaciones",
+      "question": "El frenado de emergencia autónomo (AEB) de su coche utiliza cámara y radar. ¿Qué puede ocurrir con lluvia muy intensa o con los sensores sucios?",
+      "answers": [
+        {
+          "id": "A",
+          "text": "Que el sistema deje de funcionar; normalmente lo avisa con un testigo o un mensaje."
+        },
+        {
+          "id": "B",
+          "text": "Nada: el AEB está diseñado para funcionar siempre igual, haga el tiempo que haga."
+        },
+        {
+          "id": "C",
+          "text": "Que el sistema frene más fuerte para compensar la falta de visibilidad."
+        }
+      ],
+      "correctAnswerId": "A",
+      "explanation": "La revista de la DGT explica que, con condiciones climatológicas adversas o sensores sucios, el sistema puede dejar de funcionar y avisa al conductor con un testigo o un mensaje en el cuadro. Por eso el conductor no puede contar con el AEB en esas condiciones y debe adaptar su conducción.",
+      "difficulty": "medium",
+      "tags": [
+        "seguridad",
+        "aeb-sensores-limitaciones",
+        "wave-b"
+      ],
+      "sourceType": "own_generated",
+      "source": {
+        "title": "Revista DGT · Otro paso más hacia la visión 0 (20/06/2024)",
+        "url": "https://revista.dgt.es/es/motor/tecnologia-seguridad/2024/0620-N270-vehiculo-al-dia-DDR-ADR_AEB-PCD.shtml",
+        "article": "Apartado sobre el AEB con detección de peatones y ciclistas",
+        "note": "Verificado el 2026-12-11. Aprobación editorial: 2026-12-11 (Wave B, con aclaraciones finales)."
+      },
+      "createdAt": "2026-12-11T00:00:00.000Z",
+      "updatedAt": "2026-12-11T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-008-seguridad-002",
+      "license": "B",
+      "status": "draft",
+      "topic": "seguridad",
+      "subtopic": "aeb-dos-fases",
+      "question": "¿Cómo actúa normalmente un sistema de frenado de emergencia autónomo (AEB) al detectar un peligro inminente?",
+      "answers": [
+        {
+          "id": "A",
+          "text": "Frena siempre a fondo desde el primer momento, sin avisar al conductor."
+        },
+        {
+          "id": "B",
+          "text": "Solo avisa al conductor; nunca puede accionar los frenos por sí mismo."
+        },
+        {
+          "id": "C",
+          "text": "Primero avisa al conductor y, si no reacciona, frena para evitar o mitigar el choque."
+        }
+      ],
+      "correctAnswerId": "C",
+      "explanation": "La DGT describe el AEB en dos fases: primero advierte del peligro y, si el aviso es ignorado, realiza la frenada de emergencia. El conductor sigue siendo quien debe reaccionar primero.",
+      "difficulty": "medium",
+      "tags": [
+        "seguridad",
+        "aeb-dos-fases",
+        "wave-b"
+      ],
+      "sourceType": "own_generated",
+      "source": {
+        "title": "DGT · Instrucción COND 2024/12, ADAS en las pruebas de aptitud (actualización)",
+        "url": "https://www.dgt.es/export/sites/web-DGT/.galleries/downloads/muevete-con-seguridad/normas-de-trafico/C-conductores/Instruccion-COND2024-12-Adas-en-pruebas-de-aptitud-Actualizacion.pdf",
+        "article": "Definición de frenado de emergencia autónomo (urbano e interurbano)",
+        "note": "Verificado el 2026-12-11. Instrucción de la DGT sobre ADAS en exámenes. Aprobación editorial: 2026-12-11 (Wave B, con aclaraciones finales)."
+      },
+      "createdAt": "2026-12-11T00:00:00.000Z",
+      "updatedAt": "2026-12-11T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-008-seguridad-003",
+      "license": "B",
+      "status": "draft",
+      "topic": "seguridad",
+      "subtopic": "ldw-frente-lka",
+      "question": "¿En qué se diferencia el aviso de salida de carril (LDW) del asistente de mantenimiento de carril (LKA)?",
+      "answers": [
+        {
+          "id": "A",
+          "text": "El LDW mantiene el coche centrado en las curvas y el LKA solo hace vibrar el volante."
+        },
+        {
+          "id": "B",
+          "text": "El LDW avisa de una salida involuntaria del carril; el LKA ayuda a mantenerse en él."
+        },
+        {
+          "id": "C",
+          "text": "No hay diferencia: son dos nombres comerciales distintos del mismo sistema de ayuda."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "La DGT define el LDW como un sistema que advierte al conductor de que el vehículo ha abandonado involuntariamente su carril, y el LKA como una ayuda para mantener una posición segura respecto a los límites del carril o de la carretera. Suelen ir combinados: primero actúa el aviso.",
+      "difficulty": "medium",
+      "tags": [
+        "seguridad",
+        "ldw-frente-lka",
+        "wave-b"
+      ],
+      "sourceType": "own_generated",
+      "source": {
+        "title": "DGT · Instrucción COND 2024/12, ADAS en las pruebas de aptitud (actualización)",
+        "url": "https://www.dgt.es/export/sites/web-DGT/.galleries/downloads/muevete-con-seguridad/normas-de-trafico/C-conductores/Instruccion-COND2024-12-Adas-en-pruebas-de-aptitud-Actualizacion.pdf",
+        "article": "Definiciones de LDW y LKA",
+        "note": "Verificado el 2026-12-11. Instrucción de la DGT sobre ADAS en exámenes. Aprobación editorial: 2026-12-11 (Wave B, con aclaraciones finales)."
+      },
+      "createdAt": "2026-12-11T00:00:00.000Z",
+      "updatedAt": "2026-12-11T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-008-seguridad-004",
+      "license": "B",
+      "status": "draft",
+      "topic": "seguridad",
+      "subtopic": "angulo-muerto-funcion",
+      "question": "Su coche tiene un sistema de vigilancia del ángulo muerto. ¿Qué hace este sistema?",
+      "answers": [
+        {
+          "id": "A",
+          "text": "Le informa de un posible choque con un vehículo o peatón situado en un ángulo muerto de su visión."
+        },
+        {
+          "id": "B",
+          "text": "Impide el cambio de carril bloqueando la dirección mientras haya un vehículo al lado."
+        },
+        {
+          "id": "C",
+          "text": "Sustituye a los retrovisores, que ya no necesita comprobar antes de cambiar de carril."
+        }
+      ],
+      "correctAnswerId": "A",
+      "explanation": "La DGT define este sistema como el que informa al conductor de una posible colisión con un peatón o vehículo situado en un ángulo muerto de su visión. Es una ayuda informativa: no bloquea la dirección ni sustituye la observación por los retrovisores antes de maniobrar.",
+      "difficulty": "medium",
+      "tags": [
+        "seguridad",
+        "angulo-muerto-funcion",
+        "wave-b"
+      ],
+      "sourceType": "own_generated",
+      "source": {
+        "title": "DGT · Instrucción COND 2024/12, ADAS en las pruebas de aptitud (actualización)",
+        "url": "https://www.dgt.es/export/sites/web-DGT/.galleries/downloads/muevete-con-seguridad/normas-de-trafico/C-conductores/Instruccion-COND2024-12-Adas-en-pruebas-de-aptitud-Actualizacion.pdf",
+        "article": "Definición del sistema de información de ángulo muerto (BSIS)",
+        "note": "Verificado el 2026-12-11. Instrucción de la DGT sobre ADAS en exámenes. Aprobación editorial: 2026-12-11 (Wave B, con aclaraciones finales)."
+      },
+      "createdAt": "2026-12-11T00:00:00.000Z",
+      "updatedAt": "2026-12-11T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-008-seguridad-005",
+      "license": "B",
+      "status": "draft",
+      "topic": "seguridad",
+      "subtopic": "adas-recalibrado-parabrisas",
+      "question": "Ha cambiado el parabrisas de un coche cuyo asistente de mantenimiento de carril usa una cámara situada tras el cristal. ¿Qué conviene hacer?",
+      "answers": [
+        {
+          "id": "A",
+          "text": "Nada, porque la cámara de un asistente se ajusta sola en el primer arranque."
+        },
+        {
+          "id": "B",
+          "text": "Comprobar si el fabricante exige recalibrar la cámara tras el cambio y, si es así, hacerlo."
+        },
+        {
+          "id": "C",
+          "text": "Desactivar el asistente para siempre, porque tras cambiar el cristal deja de ser fiable."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "La DGT recoge que una causa frecuente de mal funcionamiento de los ADAS es que cámaras y sensores no se hayan recalibrado tras sustituir el parabrisas. Si la cámara va tras el cristal, hay que seguir las instrucciones del fabricante del vehículo sobre su calibración; no todos los sensores ni todos los modelos lo requieren de la misma forma. Recalibrar, cuando procede, restablece el sistema; no hace falta desactivarlo.",
+      "difficulty": "medium",
+      "tags": [
+        "seguridad",
+        "adas-recalibrado-parabrisas",
+        "wave-b"
+      ],
+      "sourceType": "own_generated",
+      "source": {
+        "title": "DGT · ADAS y ARAS, asistentes para la seguridad (05/03/2026)",
+        "url": "https://www.dgt.es/comunicacion/noticias/20260305-adas-y-aras-asistentes-para-la-seguridad/",
+        "article": "Apartado sobre el mantenimiento de los ADAS",
+        "note": "Verificado el 2026-12-11. La afirmación procede de una empresa de lunas citada por la DGT; la respuesta remite a los requisitos del fabricante. Aprobación editorial: 2026-12-11 (Wave B, con aclaraciones finales)."
+      },
+      "createdAt": "2026-12-11T00:00:00.000Z",
+      "updatedAt": "2026-12-11T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-008-seguridad-006",
+      "license": "B",
+      "status": "draft",
+      "topic": "seguridad",
+      "subtopic": "esp-funcion",
+      "question": "¿Cómo ayuda el control de estabilidad (ESP) cuando el coche empieza a derrapar?",
+      "answers": [
+        {
+          "id": "A",
+          "text": "Frenando cada rueda de forma individual para corregir la trayectoria."
+        },
+        {
+          "id": "B",
+          "text": "Desconectando el motor para que el coche se detenga solo."
+        },
+        {
+          "id": "C",
+          "text": "Bloqueando las ruedas traseras para que el coche no gire sobre sí mismo."
+        }
+      ],
+      "correctAnswerId": "A",
+      "explanation": "La revista de la DGT explica que el ESP corrige las pérdidas de control producidas por derrapes frenando cada rueda de forma individual. No bloquea ruedas ni detiene el vehículo por sí mismo.",
+      "difficulty": "medium",
+      "tags": [
+        "seguridad",
+        "esp-funcion",
+        "wave-b"
+      ],
+      "sourceType": "own_generated",
+      "source": {
+        "title": "Revista DGT · Las tecnologías, al rescate (12/12/2016)",
+        "url": "https://revista.dgt.es/es/reportajes/2016/12DICIEMBRE/1212-Tecnologias-e-invierno.shtml",
+        "article": "Apartado sobre el ESP",
+        "note": "Verificado el 2026-12-11. Aprobación editorial: 2026-12-11 (Wave B, con aclaraciones finales)."
+      },
+      "createdAt": "2026-12-11T00:00:00.000Z",
+      "updatedAt": "2026-12-11T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-008-seguridad-007",
+      "license": "B",
+      "status": "draft",
+      "topic": "seguridad",
+      "subtopic": "esp-limites-fisica",
+      "question": "Toma una curva con hielo demasiado deprisa en un coche con ESP. ¿Qué es correcto?",
+      "answers": [
+        {
+          "id": "A",
+          "text": "El ESP impedirá siempre la salida de la vía, sea cual sea la velocidad."
+        },
+        {
+          "id": "B",
+          "text": "Puede ayudar, pero no puede superar los límites físicos si la velocidad es inadecuada."
+        },
+        {
+          "id": "C",
+          "text": "El ESP solo funciona sobre seco, así que en hielo es como si no lo tuviera."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "La DGT recuerda que las ayudas electrónicas no hacen milagros y no pueden superar los límites de la física si se conduce de forma inadecuada; tampoco evitan la pérdida de control si la maniobra es muy severa. Sí actúan en firme deslizante, pero dentro de esos límites.",
+      "difficulty": "medium",
+      "tags": [
+        "seguridad",
+        "esp-limites-fisica",
+        "wave-b"
+      ],
+      "sourceType": "own_generated",
+      "source": {
+        "title": "Revista DGT · No pierda el control (24/06/2026)",
+        "url": "https://revista.dgt.es/es/educacion-formacion/conducir-mejor/2026/0624-N278-CM-Reaccionar-en-emergencias.shtml",
+        "article": "Apartados sobre subviraje y sobreviraje",
+        "note": "Verificado el 2026-12-11. Confirmado también en Revista DGT, «Las tecnologías, al rescate» (2016). Aprobación editorial: 2026-12-11 (Wave B, con aclaraciones finales)."
+      },
+      "createdAt": "2026-12-11T00:00:00.000Z",
+      "updatedAt": "2026-12-11T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-008-seguridad-008",
+      "license": "B",
+      "status": "draft",
+      "topic": "seguridad",
+      "subtopic": "subviraje-reaccion",
+      "question": "En una curva, su coche de tracción delantera no gira lo suficiente y tiende a salirse por el exterior (subviraje). ¿Qué reacción recomienda la DGT?",
+      "answers": [
+        {
+          "id": "A",
+          "text": "Frenar fuerte y girar más el volante hacia el interior de la curva para cerrar la trazada."
+        },
+        {
+          "id": "B",
+          "text": "Acelerar con decisión para que las ruedas delanteras recuperen tracción y tiren del coche."
+        },
+        {
+          "id": "C",
+          "text": "Soltar el acelerador con suavidad, sin frenar bruscamente, y reducir un poco el giro."
+        }
+      ],
+      "correctAnswerId": "C",
+      "explanation": "Ante un subviraje, la revista de la DGT aconseja soltar el acelerador con suavidad, evitar frenazos y no girar más el volante, sino reducir ligeramente el giro para que las ruedas delanteras recuperen adherencia. Girar más o frenar fuerte agrava la pérdida de agarre.",
+      "difficulty": "hard",
+      "tags": [
+        "seguridad",
+        "subviraje-reaccion",
+        "wave-b"
+      ],
+      "sourceType": "own_generated",
+      "source": {
+        "title": "Revista DGT · No pierda el control (24/06/2026)",
+        "url": "https://revista.dgt.es/es/educacion-formacion/conducir-mejor/2026/0624-N278-CM-Reaccionar-en-emergencias.shtml",
+        "article": "Apartado sobre el subviraje",
+        "note": "Verificado el 2026-12-11. Aprobación editorial: 2026-12-11 (Wave B, con aclaraciones finales)."
+      },
+      "createdAt": "2026-12-11T00:00:00.000Z",
+      "updatedAt": "2026-12-11T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-008-seguridad-009",
+      "license": "B",
+      "status": "draft",
+      "topic": "seguridad",
+      "subtopic": "sobreviraje-reaccion",
+      "question": "En una curva sobre firme deslizante, la parte trasera del coche se desliza hacia el exterior (sobreviraje). ¿Qué debe hacer?",
+      "answers": [
+        {
+          "id": "A",
+          "text": "Mirar adonde quiere ir, girar en el sentido del derrape y soltar el acelerador con suavidad."
+        },
+        {
+          "id": "B",
+          "text": "Frenar a fondo y girar el volante hacia el interior de la curva para recuperar la trazada."
+        },
+        {
+          "id": "C",
+          "text": "Acelerar a fondo y mantener el volante recto hasta que el coche se estabilice."
+        }
+      ],
+      "correctAnswerId": "A",
+      "explanation": "La DGT aconseja, ante un sobreviraje, mirar hacia donde se quiere ir, contravolantear (girar en el sentido del derrape), soltar el acelerador con suavidad y no frenar bruscamente, enderezando el volante con suavidad cuando el coche se estabilice.",
+      "difficulty": "hard",
+      "tags": [
+        "seguridad",
+        "sobreviraje-reaccion",
+        "wave-b"
+      ],
+      "sourceType": "own_generated",
+      "source": {
+        "title": "Revista DGT · No pierda el control (24/06/2026)",
+        "url": "https://revista.dgt.es/es/educacion-formacion/conducir-mejor/2026/0624-N278-CM-Reaccionar-en-emergencias.shtml",
+        "article": "Apartado sobre el sobreviraje",
+        "note": "Verificado el 2026-12-11. Aprobación editorial: 2026-12-11 (Wave B, con aclaraciones finales)."
+      },
+      "createdAt": "2026-12-11T00:00:00.000Z",
+      "updatedAt": "2026-12-11T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-008-seguridad-010",
+      "license": "B",
+      "status": "draft",
+      "topic": "seguridad",
+      "subtopic": "reposacabezas-regulacion",
+      "question": "¿Cómo debe quedar regulado el reposacabezas del conductor?",
+      "answers": [
+        {
+          "id": "A",
+          "text": "Con la parte trasera de la cabeza ante su centro, a unos 4-5 cm, sin apoyarla."
+        },
+        {
+          "id": "B",
+          "text": "Con su borde superior a la altura del cuello, para sujetar bien la nuca en un choque."
+        },
+        {
+          "id": "C",
+          "text": "Lo más bajo posible y con la cabeza siempre apoyada en él durante la marcha."
+        }
+      ],
+      "correctAnswerId": "A",
+      "explanation": "La revista de la DGT indica que la parte trasera de la cabeza debe quedar sobre el centro del reposacabezas, a 4-5 centímetros, sin apoyarse. Así limita el movimiento de la cabeza en un alcance trasero y reduce el riesgo de latigazo cervical.",
+      "difficulty": "medium",
+      "tags": [
+        "seguridad",
+        "reposacabezas-regulacion",
+        "wave-b"
+      ],
+      "sourceType": "own_generated",
+      "source": {
+        "title": "Revista DGT · Conductor, un puesto «a medida» (01/10/2019)",
+        "url": "https://revista.dgt.es/es/formacion-educacion/conducir-mejor/2019/1001CM-Posicion-conductor.shtml",
+        "article": "Apartado sobre el reposacabezas",
+        "note": "Verificado el 2026-12-11. Aprobación editorial: 2026-12-11 (Wave B, con aclaraciones finales)."
+      },
+      "createdAt": "2026-12-11T00:00:00.000Z",
+      "updatedAt": "2026-12-11T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-008-seguridad-011",
+      "license": "B",
+      "status": "draft",
+      "topic": "seguridad",
+      "subtopic": "cinturon-recorrido-bandas",
+      "question": "¿Por dónde deben pasar las bandas del cinturón de seguridad?",
+      "answers": [
+        {
+          "id": "A",
+          "text": "La diagonal por el cuello y la horizontal por encima del abdomen."
+        },
+        {
+          "id": "B",
+          "text": "La diagonal por debajo del brazo y la horizontal sobre la cintura."
+        },
+        {
+          "id": "C",
+          "text": "La diagonal por el centro de la clavícula y la horizontal por debajo del abdomen."
+        }
+      ],
+      "correctAnswerId": "C",
+      "explanation": "La revista de la DGT indica que la banda diagonal debe pasar por el centro de la clavícula, entre el hombro y el cuello, y la horizontal por debajo del abdomen, nunca por encima. Pasarla por el cuello o bajo el brazo reduce la protección y puede causar lesiones.",
+      "difficulty": "medium",
+      "tags": [
+        "seguridad",
+        "cinturon-recorrido-bandas",
+        "wave-b"
+      ],
+      "sourceType": "own_generated",
+      "source": {
+        "title": "Revista DGT · Las seis reglas de oro para ponerse el cinturón (08/03/2017)",
+        "url": "https://revista.dgt.es/es/reportajes/2017/03MARZO/0308Reglas-de-oro-cinturon.shtml",
+        "article": "Reglas de colocación de las bandas",
+        "note": "Verificado el 2026-12-11. Aprobación editorial: 2026-12-11 (Wave B, con aclaraciones finales)."
+      },
+      "createdAt": "2026-12-11T00:00:00.000Z",
+      "updatedAt": "2026-12-11T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-008-seguridad-012",
+      "license": "B",
+      "status": "draft",
+      "topic": "seguridad",
+      "subtopic": "cinturon-holgura-ropa",
+      "question": "En invierno, lleva un abrigo grueso al volante. ¿Qué recomienda la DGT para que el cinturón proteja bien?",
+      "answers": [
+        {
+          "id": "A",
+          "text": "Dejar algo de holgura en la banda diagonal para estar más cómodo con el abrigo."
+        },
+        {
+          "id": "B",
+          "text": "Evitar prendas voluminosas y pinzas, y tirar de la banda diagonal para quitar holgura."
+        },
+        {
+          "id": "C",
+          "text": "Pasar la banda diagonal por fuera del brazo para que el abrigo no la desplace."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "La DGT recomienda no usar pinzas ni prendas demasiado voluminosas como abrigos, no poner nada debajo del cinturón y, tras colocar las bandas, tirar un poco hacia arriba de la diagonal para evitar holguras. La holgura retrasa la retención en un choque.",
+      "difficulty": "medium",
+      "tags": [
+        "seguridad",
+        "cinturon-holgura-ropa",
+        "wave-b"
+      ],
+      "sourceType": "own_generated",
+      "source": {
+        "title": "Revista DGT · Las seis reglas de oro para ponerse el cinturón (08/03/2017)",
+        "url": "https://revista.dgt.es/es/reportajes/2017/03MARZO/0308Reglas-de-oro-cinturon.shtml",
+        "article": "Reglas sobre holgura, pinzas y ropa voluminosa",
+        "note": "Verificado el 2026-12-11. Aprobación editorial: 2026-12-11 (Wave B, con aclaraciones finales)."
+      },
+      "createdAt": "2026-12-11T00:00:00.000Z",
+      "updatedAt": "2026-12-11T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-008-personas-cargas-001",
+      "license": "B",
+      "status": "draft",
+      "topic": "personas-cargas",
+      "subtopic": "sri-no-caben-detras",
+      "question": "En su turismo de cinco plazas no es posible instalar en los asientos traseros todos los sistemas de retención infantil que necesitan sus tres hijos menores, de menos de 135 cm. ¿Puede uno viajar delante?",
+      "answers": [
+        {
+          "id": "A",
+          "text": "No, nunca: si no caben todos detrás, deben viajar en otro vehículo."
+        },
+        {
+          "id": "B",
+          "text": "Sí, con cinturón de adulto, porque delante ya no hace falta el sistema de retención."
+        },
+        {
+          "id": "C",
+          "text": "Sí, como excepción, si usa un sistema de retención homologado adaptado a su talla y peso."
+        }
+      ],
+      "correctAnswerId": "C",
+      "explanation": "El artículo 117.3 obliga a los menores de 135 cm o menos a ir detrás, pero permite excepcionalmente el asiento delantero con un SRI homologado adecuado cuando no sea posible instalar en los asientos traseros todos los sistemas. Si el asiento tiene airbag frontal, un SRI orientado hacia atrás solo puede usarse con el airbag desactivado.",
+      "difficulty": "hard",
+      "tags": [
+        "personas-cargas",
+        "sri-no-caben-detras",
+        "wave-b"
+      ],
+      "sourceType": "own_generated",
+      "source": {
+        "title": "Reglamento General de Circulación (RD 1428/2003, texto consolidado)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+        "article": "Art. 117.3, supuesto 3.º",
+        "note": "Verificado el 2026-12-11. Aprobación editorial: 2026-12-11 (Wave B, con aclaraciones finales)."
+      },
+      "createdAt": "2026-12-11T00:00:00.000Z",
+      "updatedAt": "2026-12-11T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-008-personas-cargas-002",
+      "license": "B",
+      "status": "draft",
+      "topic": "personas-cargas",
+      "subtopic": "sri-sin-asientos-traseros",
+      "question": "Su coche solo tiene dos plazas, sin asientos traseros. ¿Puede llevar en el asiento del acompañante a un menor de 120 cm?",
+      "answers": [
+        {
+          "id": "A",
+          "text": "Sí, con un sistema de retención homologado adaptado a su talla y peso."
+        },
+        {
+          "id": "B",
+          "text": "No, porque los menores de 135 cm nunca pueden ir delante."
+        },
+        {
+          "id": "C",
+          "text": "Sí, con el cinturón de adulto, ya que no hay asientos traseros."
+        }
+      ],
+      "correctAnswerId": "A",
+      "explanation": "El artículo 117.3 permite que los menores de 135 cm o menos ocupen el asiento delantero cuando el vehículo no disponga de asientos traseros, siempre que usen un SRI homologado adecuado. Con airbag frontal activo no puede usarse un SRI orientado hacia atrás.",
+      "difficulty": "medium",
+      "tags": [
+        "personas-cargas",
+        "sri-sin-asientos-traseros",
+        "wave-b"
+      ],
+      "sourceType": "own_generated",
+      "source": {
+        "title": "Reglamento General de Circulación (RD 1428/2003, texto consolidado)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+        "article": "Art. 117.3, supuesto 1.º",
+        "note": "Verificado el 2026-12-11. Aprobación editorial: 2026-12-11 (Wave B, con aclaraciones finales)."
+      },
+      "createdAt": "2026-12-11T00:00:00.000Z",
+      "updatedAt": "2026-12-11T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-008-personas-cargas-003",
+      "license": "B",
+      "status": "draft",
+      "topic": "personas-cargas",
+      "subtopic": "sri-vehiculo-mas-nueve-plazas",
+      "question": "Un menor de 6 años y 120 cm viaja en un vehículo de más de nueve plazas con cinturones de seguridad en todos los asientos, pero sin sistemas de retención infantil. ¿Qué debe usar?",
+      "answers": [
+        {
+          "id": "A",
+          "text": "Nada: en estos vehículos los menores de 135 cm están exentos de cualquier sistema de retención."
+        },
+        {
+          "id": "B",
+          "text": "El cinturón de seguridad, siempre que sea adecuado a su talla y peso."
+        },
+        {
+          "id": "C",
+          "text": "Debe viajar sentado en el regazo de un adulto que lleve el cinturón abrochado."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "En vehículos de más de nueve plazas, el artículo 117.2 obliga a los ocupantes de 135 cm o menos y de tres o más años a usar SRI adaptados a su talla y peso. Si no se dispone de ellos, usarán los cinturones, siempre que sean adecuados a su talla y peso.",
+      "difficulty": "hard",
+      "tags": [
+        "personas-cargas",
+        "sri-vehiculo-mas-nueve-plazas",
+        "wave-b"
+      ],
+      "sourceType": "own_generated",
+      "source": {
+        "title": "Reglamento General de Circulación (RD 1428/2003, texto consolidado)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+        "article": "Art. 117.2",
+        "note": "Verificado el 2026-12-11. Aprobación editorial: 2026-12-11 (Wave B, con aclaraciones finales)."
+      },
+      "createdAt": "2026-12-11T00:00:00.000Z",
+      "updatedAt": "2026-12-11T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-008-personas-cargas-004",
+      "license": "B",
+      "status": "draft",
+      "topic": "personas-cargas",
+      "subtopic": "responsable-sri",
+      "question": "Un conductor particular lleva a su sobrino de 125 cm sin sistema de retención infantil. ¿Quién responde de la infracción?",
+      "answers": [
+        {
+          "id": "A",
+          "text": "El propio menor, porque es quien no lo utiliza."
+        },
+        {
+          "id": "B",
+          "text": "Solo los padres del menor, aunque no viajen en el vehículo."
+        },
+        {
+          "id": "C",
+          "text": "El conductor del vehículo."
+        }
+      ],
+      "correctAnswerId": "C",
+      "explanation": "El artículo 82 a) de la Ley hace responsable al conductor de la no utilización de los sistemas de retención infantil. La excepción del artículo 13.4 solo alcanza a los conductores profesionales que prestan servicio público a terceros.",
+      "difficulty": "medium",
+      "tags": [
+        "personas-cargas",
+        "responsable-sri",
+        "wave-b"
+      ],
+      "sourceType": "own_generated",
+      "source": {
+        "title": "Texto refundido de la Ley sobre Tráfico, Circulación de Vehículos a Motor y Seguridad Vial (RDL 6/2015, texto consolidado)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722",
+        "article": "Arts. 82 a) y 13.4",
+        "note": "Verificado el 2026-12-11. Aprobación editorial: 2026-12-11 (Wave B, con aclaraciones finales)."
+      },
+      "createdAt": "2026-12-11T00:00:00.000Z",
+      "updatedAt": "2026-12-11T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-008-personas-cargas-005",
+      "license": "B",
+      "status": "draft",
+      "topic": "personas-cargas",
+      "subtopic": "carga-saliente-noche",
+      "question": "De noche, su furgoneta lleva tubos que sobresalen por detrás, ya señalizados con el panel V-20. ¿Qué más necesita?",
+      "answers": [
+        {
+          "id": "A",
+          "text": "Nada más, porque el panel V-20 ya es reflectante."
+        },
+        {
+          "id": "B",
+          "text": "Una luz roja en la carga."
+        },
+        {
+          "id": "C",
+          "text": "Una luz blanca en la carga, igual que la de marcha atrás."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "El artículo 15.6 obliga a señalizar con la V-20 la carga que sobresale por detrás y añade que, entre la puesta y la salida del sol o con visibilidad sensiblemente reducida, la carga irá señalizada además con una luz roja. La luz blanca se exige cuando la carga sobresale por delante.",
+      "difficulty": "medium",
+      "tags": [
+        "personas-cargas",
+        "carga-saliente-noche",
+        "wave-b"
+      ],
+      "sourceType": "own_generated",
+      "source": {
+        "title": "Reglamento General de Circulación (RD 1428/2003, texto consolidado)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+        "article": "Art. 15.6, segundo párrafo",
+        "note": "Verificado el 2026-12-11. Aprobación editorial: 2026-12-11 (Wave B, con aclaraciones finales)."
+      },
+      "createdAt": "2026-12-11T00:00:00.000Z",
+      "updatedAt": "2026-12-11T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-008-personas-cargas-006",
+      "license": "B",
+      "status": "draft",
+      "topic": "personas-cargas",
+      "subtopic": "carga-saliente-delante",
+      "question": "De noche, unos tubos sobresalen por la parte delantera de su furgoneta destinada exclusivamente a mercancías, dentro de los límites permitidos. ¿Cómo debe señalizarse?",
+      "answers": [
+        {
+          "id": "A",
+          "text": "Con una luz blanca."
+        },
+        {
+          "id": "B",
+          "text": "Con una luz roja, igual que la que sobresale por detrás."
+        },
+        {
+          "id": "C",
+          "text": "Con una luz amarilla intermitente."
+        }
+      ],
+      "correctAnswerId": "A",
+      "explanation": "El artículo 15.6 establece que, cuando la carga sobresalga por delante, la señalización nocturna debe hacerse con una luz blanca. La roja es para la que sobresale por detrás. En un turismo no se admite carga saliente por delante (art. 15.1 y 15.3).",
+      "difficulty": "medium",
+      "tags": [
+        "personas-cargas",
+        "carga-saliente-delante",
+        "wave-b"
+      ],
+      "sourceType": "own_generated",
+      "source": {
+        "title": "Reglamento General de Circulación (RD 1428/2003, texto consolidado)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+        "article": "Art. 15.6, segundo párrafo",
+        "note": "Verificado el 2026-12-11. Aprobación editorial: 2026-12-11 (Wave B, con aclaraciones finales)."
+      },
+      "createdAt": "2026-12-11T00:00:00.000Z",
+      "updatedAt": "2026-12-11T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-008-personas-cargas-007",
+      "license": "B",
+      "status": "draft",
+      "topic": "personas-cargas",
+      "subtopic": "carga-saliente-lateral",
+      "question": "De noche, en su furgoneta de mercancías, una carga indivisible sobresale lateralmente y su extremo queda a más de 0,40 m del borde exterior de las luces de posición. ¿Cómo se señaliza?",
+      "answers": [
+        {
+          "id": "A",
+          "text": "Con un panel V-20 en el lateral saliente, sin necesidad de luces adicionales."
+        },
+        {
+          "id": "B",
+          "text": "Con una luz amarilla en cada extremo lateral, visible desde delante y desde detrás."
+        },
+        {
+          "id": "C",
+          "text": "En cada extremo: delante, luz y reflectante blancos; detrás, luz y reflectante rojos."
+        }
+      ],
+      "correctAnswerId": "C",
+      "explanation": "El artículo 15.7 exige que la carga cuyo extremo lateral quede a más de 0,40 m del borde de las luces de posición se señalice de noche, o con visibilidad reducida, en cada extremo lateral: hacia delante con luz blanca y reflectante blanco, y hacia atrás con luz roja y reflectante rojo.",
+      "difficulty": "hard",
+      "tags": [
+        "personas-cargas",
+        "carga-saliente-lateral",
+        "wave-b"
+      ],
+      "sourceType": "own_generated",
+      "source": {
+        "title": "Reglamento General de Circulación (RD 1428/2003, texto consolidado)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+        "article": "Art. 15.7",
+        "note": "Verificado el 2026-12-11. Aprobación editorial: 2026-12-11 (Wave B, con aclaraciones finales)."
+      },
+      "createdAt": "2026-12-11T00:00:00.000Z",
+      "updatedAt": "2026-12-11T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-008-personas-cargas-008",
+      "license": "B",
+      "status": "draft",
+      "topic": "personas-cargas",
+      "subtopic": "colocacion-v20",
+      "question": "¿Cómo debe colocarse el panel V-20 en una carga que sobresale por detrás?",
+      "answers": [
+        {
+          "id": "A",
+          "text": "En el extremo posterior de la carga, perpendicular al eje del vehículo."
+        },
+        {
+          "id": "B",
+          "text": "En la luna trasera del vehículo, donde sea más visible para quien circula detrás."
+        },
+        {
+          "id": "C",
+          "text": "Junto a la placa de matrícula, paralelo al eje del vehículo."
+        }
+      ],
+      "correctAnswerId": "A",
+      "explanation": "El artículo 15.6 indica que la señal V-20 debe colocarse en el extremo posterior de la carga, de forma que quede constantemente perpendicular al eje del vehículo. Si la carga ocupa toda la anchura, se usan dos paneles en V invertida.",
+      "difficulty": "medium",
+      "tags": [
+        "personas-cargas",
+        "colocacion-v20",
+        "wave-b"
+      ],
+      "sourceType": "own_generated",
+      "source": {
+        "title": "Reglamento General de Circulación (RD 1428/2003, texto consolidado)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+        "article": "Art. 15.6, primer párrafo",
+        "note": "Verificado el 2026-12-11. Aprobación editorial: 2026-12-11 (Wave B, con aclaraciones finales)."
+      },
+      "createdAt": "2026-12-11T00:00:00.000Z",
+      "updatedAt": "2026-12-11T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-008-personas-cargas-009",
+      "license": "B",
+      "status": "draft",
+      "topic": "personas-cargas",
+      "subtopic": "turismo-carga-divisible",
+      "question": "En un turismo de 4,50 m lleva en la baca una carga divisible, como varias tablas sueltas. ¿Cuánto puede sobresalir como máximo por detrás?",
+      "answers": [
+        {
+          "id": "A",
+          "text": "Hasta un 15 % de la longitud del turismo."
+        },
+        {
+          "id": "B",
+          "text": "Hasta un 10 % de la longitud del turismo."
+        },
+        {
+          "id": "C",
+          "text": "Nada: en turismos la carga divisible nunca puede sobresalir."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "El artículo 15.3 permite que, en vehículos no destinados exclusivamente a mercancías, la carga sobresalga por detrás hasta un 10 % de su longitud, y un 15 % si es indivisible. Con una carga divisible el límite es el 10 %, unos 45 cm en este turismo.",
+      "difficulty": "medium",
+      "tags": [
+        "personas-cargas",
+        "turismo-carga-divisible",
+        "wave-b"
+      ],
+      "sourceType": "own_generated",
+      "source": {
+        "title": "Reglamento General de Circulación (RD 1428/2003, texto consolidado)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+        "article": "Art. 15.3",
+        "note": "Verificado el 2026-12-11. Aprobación editorial: 2026-12-11 (Wave B, con aclaraciones finales)."
+      },
+      "createdAt": "2026-12-11T00:00:00.000Z",
+      "updatedAt": "2026-12-11T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-008-personas-cargas-010",
+      "license": "B",
+      "status": "draft",
+      "topic": "personas-cargas",
+      "subtopic": "furgoneta-corta-carga-larga",
+      "question": "Su furgoneta destinada exclusivamente a mercancías mide 4,80 m y lleva unos tubos de longitud indivisible. ¿Cuánto pueden sobresalir?",
+      "answers": [
+        {
+          "id": "A",
+          "text": "Dos metros por delante y tres metros por detrás, como cualquier vehículo de mercancías."
+        },
+        {
+          "id": "B",
+          "text": "Un 15 % de la longitud del vehículo, y solo por la parte trasera."
+        },
+        {
+          "id": "C",
+          "text": "Un tercio de la longitud del vehículo por cada extremo."
+        }
+      ],
+      "correctAnswerId": "C",
+      "explanation": "El artículo 15.2 a) permite, en vehículos exclusivamente de mercancías con cargas de longitud indivisible, que en los de longitud igual o inferior a 5 m sobresalga el tercio de la longitud por cada extremo. Los 2 m delante y 3 m detrás son para los de más de 5 m.",
+      "difficulty": "hard",
+      "tags": [
+        "personas-cargas",
+        "furgoneta-corta-carga-larga",
+        "wave-b"
+      ],
+      "sourceType": "own_generated",
+      "source": {
+        "title": "Reglamento General de Circulación (RD 1428/2003, texto consolidado)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+        "article": "Art. 15.2 a) 2.º",
+        "note": "Verificado el 2026-12-11. Aprobación editorial: 2026-12-11 (Wave B, con aclaraciones finales)."
+      },
+      "createdAt": "2026-12-11T00:00:00.000Z",
+      "updatedAt": "2026-12-11T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-008-personas-cargas-011",
+      "license": "B",
+      "status": "draft",
+      "topic": "personas-cargas",
+      "subtopic": "furgoneta-larga-carga-larga",
+      "question": "Un vehículo destinado exclusivamente a mercancías, de 6 m de longitud, transporta vigas de longitud indivisible. ¿Cuánto pueden sobresalir?",
+      "answers": [
+        {
+          "id": "A",
+          "text": "Hasta dos metros por delante y tres metros por detrás."
+        },
+        {
+          "id": "B",
+          "text": "Un tercio de la longitud del vehículo por cada extremo, es decir, 2 m."
+        },
+        {
+          "id": "C",
+          "text": "Hasta tres metros por delante y dos metros por detrás."
+        }
+      ],
+      "correctAnswerId": "A",
+      "explanation": "El artículo 15.2 a) 1.º fija, para vehículos exclusivamente de mercancías de más de cinco metros con cargas de longitud indivisible, un vuelo máximo de dos metros por delante y tres por detrás, siempre con estiba correcta.",
+      "difficulty": "hard",
+      "tags": [
+        "personas-cargas",
+        "furgoneta-larga-carga-larga",
+        "wave-b"
+      ],
+      "sourceType": "own_generated",
+      "source": {
+        "title": "Reglamento General de Circulación (RD 1428/2003, texto consolidado)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+        "article": "Art. 15.2 a) 1.º",
+        "note": "Verificado el 2026-12-11. Aprobación editorial: 2026-12-11 (Wave B, con aclaraciones finales)."
+      },
+      "createdAt": "2026-12-11T00:00:00.000Z",
+      "updatedAt": "2026-12-11T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-008-personas-cargas-012",
+      "license": "B",
+      "status": "draft",
+      "topic": "personas-cargas",
+      "subtopic": "carga-saliente-protegida",
+      "question": "Una carga sobresale por detrás de su vehículo dentro de los límites permitidos. Además de señalizarla, ¿qué exige el Reglamento?",
+      "answers": [
+        {
+          "id": "A",
+          "text": "Nada más, porque si está dentro de los límites no hay que tomar más precauciones."
+        },
+        {
+          "id": "B",
+          "text": "Proteger su extremo saliente para reducir los efectos de un posible roce o choque."
+        },
+        {
+          "id": "C",
+          "text": "Circular siempre con las luces de emergencia encendidas mientras dure el transporte."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "El artículo 15.5 exige, cuando la carga sobresalga dentro de los límites, adoptar todas las precauciones convenientes para evitar daños o peligros y llevarla resguardada en la extremidad saliente para aminorar los efectos de un roce o choque.",
+      "difficulty": "medium",
+      "tags": [
+        "personas-cargas",
+        "carga-saliente-protegida",
+        "wave-b"
+      ],
+      "sourceType": "own_generated",
+      "source": {
+        "title": "Reglamento General de Circulación (RD 1428/2003, texto consolidado)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+        "article": "Art. 15.5",
+        "note": "Verificado el 2026-12-11. Aprobación editorial: 2026-12-11 (Wave B, con aclaraciones finales)."
+      },
+      "createdAt": "2026-12-11T00:00:00.000Z",
+      "updatedAt": "2026-12-11T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-008-obligaciones-001",
+      "license": "B",
+      "status": "draft",
+      "topic": "obligaciones",
+      "subtopic": "seguro-comprobacion-fiva",
+      "question": "En un control, el agente quiere comprobar que su turismo tiene el seguro obligatorio en vigor y usted no lleva ningún papel del seguro. ¿Cómo lo comprueba normalmente?",
+      "answers": [
+        {
+          "id": "A",
+          "text": "No puede comprobarlo, así que le denunciará por circular sin seguro."
+        },
+        {
+          "id": "B",
+          "text": "Consultando el Fichero Informativo de Vehículos Asegurados (FIVA)."
+        },
+        {
+          "id": "C",
+          "text": "Llamando a su aseguradora para que le envíe la póliza en el momento."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "El artículo 14.2 del Reglamento del seguro obligatorio establece que los agentes constatan la vigencia del seguro consultando el FIVA. Solo en su defecto queda acreditada con el justificante de pago de la prima del periodo en curso. La DGT recuerda que desde 2008 no es obligatorio llevar en el coche la póliza ni el recibo; lo obligatorio es que el vehículo esté asegurado.",
+      "difficulty": "medium",
+      "tags": [
+        "obligaciones",
+        "seguro-comprobacion-fiva",
+        "wave-b"
+      ],
+      "sourceType": "own_generated",
+      "source": {
+        "title": "Reglamento del seguro obligatorio de responsabilidad civil en la circulación (RD 1507/2008, texto consolidado)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2008-14915",
+        "article": "Art. 14.2",
+        "note": "Verificado el 2026-12-11. Coherente con la guía de la DGT sobre documentación (actualizada el 04/04/2025): no es obligatorio llevar la póliza ni el recibo. Aprobación editorial: 2026-12-11 (Wave B, con aclaraciones finales)."
+      },
+      "createdAt": "2026-12-11T00:00:00.000Z",
+      "updatedAt": "2026-12-11T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-008-obligaciones-002",
+      "license": "B",
+      "status": "draft",
+      "topic": "obligaciones",
+      "subtopic": "seguro-justificante-contenido",
+      "question": "En un control no es posible consultar el FIVA. Aunque no es obligatorio llevarlo, ¿qué documento acreditaría la vigencia de su seguro obligatorio?",
+      "answers": [
+        {
+          "id": "A",
+          "text": "Cualquier factura reciente del taller en la que figure la matrícula del vehículo."
+        },
+        {
+          "id": "B",
+          "text": "El permiso de circulación, porque solo se expide a vehículos que están asegurados."
+        },
+        {
+          "id": "C",
+          "text": "El justificante de pago de la prima en curso, con aseguradora, matrícula, periodo y cobertura."
+        }
+      ],
+      "correctAnswerId": "C",
+      "explanation": "El artículo 14.2 establece que, en defecto de la consulta al FIVA, la vigencia queda acreditada con el justificante de pago de la prima del periodo en curso que contenga al menos la entidad aseguradora, la matrícula, el periodo de cobertura y la indicación de la cobertura del seguro obligatorio. Es un medio de prueba alternativo: la DGT recuerda que no es obligatorio llevarlo.",
+      "difficulty": "hard",
+      "tags": [
+        "obligaciones",
+        "seguro-justificante-contenido",
+        "wave-b"
+      ],
+      "sourceType": "own_generated",
+      "source": {
+        "title": "Reglamento del seguro obligatorio de responsabilidad civil en la circulación (RD 1507/2008, texto consolidado)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2008-14915",
+        "article": "Art. 14.2",
+        "note": "Verificado el 2026-12-11. Aprobación editorial: 2026-12-11 (Wave B, con aclaraciones finales)."
+      },
+      "createdAt": "2026-12-11T00:00:00.000Z",
+      "updatedAt": "2026-12-11T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-008-obligaciones-003",
+      "license": "B",
+      "status": "draft",
+      "topic": "obligaciones",
+      "subtopic": "matricula-legible-portabicicletas",
+      "question": "Monta en la bola de remolque de su turismo un portabicicletas cargado que tapa la placa de matrícula trasera. ¿Quién debe asegurarse de que la matrícula se pueda leer?",
+      "answers": [
+        {
+          "id": "A",
+          "text": "Nadie mientras el portabicicletas esté homologado, porque es un accesorio legal."
+        },
+        {
+          "id": "B",
+          "text": "Solo el titular del vehículo, aunque sea otra persona quien conduzca."
+        },
+        {
+          "id": "C",
+          "text": "El conductor, que debe verificar que nada impide leer o identificar las placas."
+        }
+      ],
+      "correctAnswerId": "C",
+      "explanation": "El artículo 10.2 de la Ley obliga al conductor a verificar que las placas de matrícula del vehículo no presentan obstáculos que impidan o dificulten su lectura e identificación. Que el portabicicletas sea un accesorio legal no le exime: si tapa la placa, no puede circular así.",
+      "difficulty": "medium",
+      "tags": [
+        "obligaciones",
+        "matricula-legible-portabicicletas",
+        "wave-b"
+      ],
+      "sourceType": "own_generated",
+      "source": {
+        "title": "Texto refundido de la Ley sobre Tráfico, Circulación de Vehículos a Motor y Seguridad Vial (RDL 6/2015, texto consolidado)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722",
+        "article": "Art. 10.2, segundo párrafo",
+        "note": "Verificado el 2026-12-11. Aprobación editorial: 2026-12-11 (Wave B, con aclaraciones finales)."
+      },
+      "createdAt": "2026-12-11T00:00:00.000Z",
+      "updatedAt": "2026-12-11T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-008-obligaciones-004",
+      "license": "B",
+      "status": "draft",
+      "topic": "obligaciones",
+      "subtopic": "danos-vehiculo-ausente",
+      "question": "Al aparcar golpea un coche estacionado y le causa daños. El dueño no está. ¿Qué debe hacer?",
+      "answers": [
+        {
+          "id": "A",
+          "text": "Marcharse, porque solo hay daños materiales y nadie le ha pedido sus datos."
+        },
+        {
+          "id": "B",
+          "text": "Dejar una nota con su matrícula en el parabrisas y marcharse, aunque no incluya su nombre."
+        },
+        {
+          "id": "C",
+          "text": "Tomar las medidas adecuadas para darle cuanto antes su nombre y dirección, directamente o a través de los agentes."
+        }
+      ],
+      "correctAnswerId": "C",
+      "explanation": "El artículo 129.2 f) obliga, cuando solo hay daños materiales y alguna parte afectada no está presente, a tomar las medidas adecuadas para proporcionarle cuanto antes su nombre y dirección, directamente o por medio de los agentes. Marcharse sin hacerlo incumple esa obligación.",
+      "difficulty": "medium",
+      "tags": [
+        "obligaciones",
+        "danos-vehiculo-ausente",
+        "wave-b"
+      ],
+      "sourceType": "own_generated",
+      "source": {
+        "title": "Reglamento General de Circulación (RD 1428/2003, texto consolidado)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+        "article": "Art. 129.2 f)",
+        "note": "Verificado el 2026-12-11. Aprobación editorial: 2026-12-11 (Wave B, con aclaraciones finales)."
+      },
+      "createdAt": "2026-12-11T00:00:00.000Z",
+      "updatedAt": "2026-12-11T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-008-obligaciones-005",
+      "license": "B",
+      "status": "draft",
+      "topic": "obligaciones",
+      "subtopic": "danos-materiales-presentes",
+      "question": "Tras un leve alcance en ciudad, solo hay daños materiales y la otra conductora le pide sus datos. ¿Qué debe facilitarle?",
+      "answers": [
+        {
+          "id": "A",
+          "text": "Solo su nombre: los datos del vehículo únicamente puede pedirlos un agente."
+        },
+        {
+          "id": "B",
+          "text": "Su identidad y los datos del vehículo, si se los pide."
+        },
+        {
+          "id": "C",
+          "text": "Nada: con daños materiales no hay obligación de identificarse."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "El artículo 129.2 f) y g) obliga a quien esté implicado en un accidente a comunicar su identidad a las demás personas implicadas y a facilitarles los datos del vehículo, si se lo piden.",
+      "difficulty": "medium",
+      "tags": [
+        "obligaciones",
+        "danos-materiales-presentes",
+        "wave-b"
+      ],
+      "sourceType": "own_generated",
+      "source": {
+        "title": "Reglamento General de Circulación (RD 1428/2003, texto consolidado)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+        "article": "Art. 129.2 f) y g)",
+        "note": "Verificado el 2026-12-11. Aprobación editorial: 2026-12-11 (Wave B, con aclaraciones finales)."
+      },
+      "createdAt": "2026-12-11T00:00:00.000Z",
+      "updatedAt": "2026-12-11T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-008-obligaciones-006",
+      "license": "B",
+      "status": "draft",
+      "topic": "obligaciones",
+      "subtopic": "restos-tras-choque-sin-heridos",
+      "question": "Tras un choque leve sin heridos, en el que solo hay daños materiales y no se ha avisado a los agentes, quedan en su carril restos de plástico de su paragolpes. ¿Qué debe hacer?",
+      "answers": [
+        {
+          "id": "A",
+          "text": "Retirarlos lo antes posible y, mientras tanto, señalizar el peligro para que los demás puedan advertirlo."
+        },
+        {
+          "id": "B",
+          "text": "Dejarlos en la calzada hasta que llegue un agente, porque son pruebas del accidente."
+        },
+        {
+          "id": "C",
+          "text": "Nada: retirar restos de la calzada es tarea exclusiva del servicio de conservación de la carretera."
+        }
+      ],
+      "correctAnswerId": "A",
+      "explanation": "El artículo 12.3 de la Ley obliga a quien haya creado sobre la vía un obstáculo o peligro a hacerlo desaparecer lo antes posible, adoptando mientras tanto las medidas necesarias para que pueda ser advertido. La obligación de no alterar restos y huellas (RGC art. 129.2 c) se aplica cuando aparentemente hay muertos o heridos graves o se ha avisado a la autoridad, lo que no ocurre aquí.",
+      "difficulty": "medium",
+      "tags": [
+        "obligaciones",
+        "restos-tras-choque-sin-heridos",
+        "wave-b"
+      ],
+      "sourceType": "own_generated",
+      "source": {
+        "title": "Texto refundido de la Ley sobre Tráfico, Circulación de Vehículos a Motor y Seguridad Vial (RDL 6/2015, texto consolidado)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722",
+        "article": "Art. 12.3; RGC art. 129.2 c)",
+        "note": "Verificado el 2026-12-11. Aprobación editorial: 2026-12-11 (Wave B, con aclaraciones finales)."
+      },
+      "createdAt": "2026-12-11T00:00:00.000Z",
+      "updatedAt": "2026-12-11T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-008-obligaciones-007",
+      "license": "B",
+      "status": "draft",
+      "topic": "obligaciones",
+      "subtopic": "conductor-habitual-comunicado",
+      "question": "La titular de un coche ha comunicado a la DGT que su hijo es el conductor habitual. ¿Qué efecto tiene esa comunicación?",
+      "answers": [
+        {
+          "id": "A",
+          "text": "La obligación de identificar al conductor infractor pasa de la titular al conductor habitual."
+        },
+        {
+          "id": "B",
+          "text": "Ninguno: la titular sigue siendo la única responsable de cualquier infracción del coche."
+        },
+        {
+          "id": "C",
+          "text": "El hijo pasa a ser el titular del vehículo a todos los efectos, incluido el seguro."
+        }
+      ],
+      "correctAnswerId": "A",
+      "explanation": "El artículo 11.2 permite al titular comunicar al Registro de Vehículos la identidad del conductor habitual; en ese caso, el titular queda exonerado de las obligaciones del apartado 1 (identificar al conductor e impedir que conduzca quien no tiene permiso), que se trasladan al conductor habitual. No cambia la titularidad.",
+      "difficulty": "medium",
+      "tags": [
+        "obligaciones",
+        "conductor-habitual-comunicado",
+        "wave-b"
+      ],
+      "sourceType": "own_generated",
+      "source": {
+        "title": "Texto refundido de la Ley sobre Tráfico, Circulación de Vehículos a Motor y Seguridad Vial (RDL 6/2015, texto consolidado)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722",
+        "article": "Art. 11.1 y 11.2",
+        "note": "Verificado el 2026-12-11. Aprobación editorial: 2026-12-11 (Wave B, con aclaraciones finales)."
+      },
+      "createdAt": "2026-12-11T00:00:00.000Z",
+      "updatedAt": "2026-12-11T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-008-obligaciones-008",
+      "license": "B",
+      "status": "draft",
+      "topic": "obligaciones",
+      "subtopic": "responsabilidad-sin-detencion",
+      "question": "Un radar fijo capta un exceso de velocidad sin detener el vehículo, que tiene designado un conductor habitual. ¿Quién responde?",
+      "answers": [
+        {
+          "id": "A",
+          "text": "Siempre el titular del vehículo, porque es quien figura en el registro."
+        },
+        {
+          "id": "B",
+          "text": "El conductor habitual, salvo que acredite que conducía otra persona o que el vehículo fue sustraído."
+        },
+        {
+          "id": "C",
+          "text": "Nadie, porque al no detenerse el vehículo no puede identificarse al infractor."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "El artículo 82 c) establece que, si no hay detención del vehículo y tiene designado un conductor habitual, la responsabilidad recae en éste, salvo que acredite que era otro el conductor o la sustracción del vehículo.",
+      "difficulty": "hard",
+      "tags": [
+        "obligaciones",
+        "responsabilidad-sin-detencion",
+        "wave-b"
+      ],
+      "sourceType": "own_generated",
+      "source": {
+        "title": "Texto refundido de la Ley sobre Tráfico, Circulación de Vehículos a Motor y Seguridad Vial (RDL 6/2015, texto consolidado)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722",
+        "article": "Art. 82 c)",
+        "note": "Verificado el 2026-12-11. Aprobación editorial: 2026-12-11 (Wave B, con aclaraciones finales)."
+      },
+      "createdAt": "2026-12-11T00:00:00.000Z",
+      "updatedAt": "2026-12-11T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-008-obligaciones-009",
+      "license": "B",
+      "status": "draft",
+      "topic": "obligaciones",
+      "subtopic": "responsable-estacionamiento",
+      "question": "Un coche sin conductor habitual designado es denunciado por estacionamiento indebido y nadie indica quién conducía. ¿Quién es responsable?",
+      "answers": [
+        {
+          "id": "A",
+          "text": "El titular del vehículo (o el arrendatario a largo plazo que conste en el registro)."
+        },
+        {
+          "id": "B",
+          "text": "La última persona que repostó el vehículo."
+        },
+        {
+          "id": "C",
+          "text": "Nadie, porque las infracciones de estacionamiento no tienen responsable."
+        }
+      ],
+      "correctAnswerId": "A",
+      "explanation": "El artículo 82 g) hace responsable de las infracciones por estacionamiento al titular o al arrendatario que conste en el Registro de Vehículos, salvo que el vehículo tenga designado un conductor habitual o se indique un conductor responsable del hecho.",
+      "difficulty": "hard",
+      "tags": [
+        "obligaciones",
+        "responsable-estacionamiento",
+        "wave-b"
+      ],
+      "sourceType": "own_generated",
+      "source": {
+        "title": "Texto refundido de la Ley sobre Tráfico, Circulación de Vehículos a Motor y Seguridad Vial (RDL 6/2015, texto consolidado)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722",
+        "article": "Art. 82 g)",
+        "note": "Verificado el 2026-12-11. Aprobación editorial: 2026-12-11 (Wave B, con aclaraciones finales)."
+      },
+      "createdAt": "2026-12-11T00:00:00.000Z",
+      "updatedAt": "2026-12-11T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-008-obligaciones-010",
+      "license": "B",
+      "status": "draft",
+      "topic": "obligaciones",
+      "subtopic": "alcoholemia-ciclista-control",
+      "question": "En un control preventivo de alcoholemia, un agente pide a un ciclista que se someta a la prueba. ¿Está obligado?",
+      "answers": [
+        {
+          "id": "A",
+          "text": "No, porque las pruebas solo son obligatorias para conductores de vehículos a motor."
+        },
+        {
+          "id": "B",
+          "text": "Solo si ha cometido una infracción o tiene síntomas evidentes de haber bebido."
+        },
+        {
+          "id": "C",
+          "text": "Sí, porque la obligación alcanza también a quienes conducen bicicletas."
+        }
+      ],
+      "correctAnswerId": "C",
+      "explanation": "El artículo 21 del Reglamento obliga a todos los conductores de vehículos y de bicicletas a someterse a las pruebas de detección de alcohol, y permite a los agentes realizarlas a quienes sean requeridos dentro de los controles preventivos ordenados por la autoridad.",
+      "difficulty": "medium",
+      "tags": [
+        "obligaciones",
+        "alcoholemia-ciclista-control",
+        "wave-b"
+      ],
+      "sourceType": "own_generated",
+      "source": {
+        "title": "Reglamento General de Circulación (RD 1428/2003, texto consolidado)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+        "article": "Art. 21 y 21 d)",
+        "note": "Verificado el 2026-12-11. Aprobación editorial: 2026-12-11 (Wave B, con aclaraciones finales)."
+      },
+      "createdAt": "2026-12-11T00:00:00.000Z",
+      "updatedAt": "2026-12-11T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-008-obligaciones-011",
+      "license": "B",
+      "status": "draft",
+      "topic": "obligaciones",
+      "subtopic": "alcoholemia-peaton-accidente",
+      "question": "Un peatón está implicado como posible responsable en un atropello. ¿Pueden los agentes someterlo a la prueba de alcohol?",
+      "answers": [
+        {
+          "id": "A",
+          "text": "Sí, porque los demás usuarios implicados en un accidente también están obligados."
+        },
+        {
+          "id": "B",
+          "text": "No, porque la prueba solo puede pedirse a quienes conducen un vehículo."
+        },
+        {
+          "id": "C",
+          "text": "Solo si el peatón lo acepta voluntariamente y firma su conformidad."
+        }
+      ],
+      "correctAnswerId": "A",
+      "explanation": "La Ley (art. 14.2) y el Reglamento (art. 21) obligan también a los demás usuarios de la vía cuando estén implicados en un accidente, y el artículo 21 a) permite a los agentes someter a la prueba a cualquier usuario implicado directamente como posible responsable.",
+      "difficulty": "medium",
+      "tags": [
+        "obligaciones",
+        "alcoholemia-peaton-accidente",
+        "wave-b"
+      ],
+      "sourceType": "own_generated",
+      "source": {
+        "title": "Texto refundido de la Ley sobre Tráfico, Circulación de Vehículos a Motor y Seguridad Vial (RDL 6/2015, texto consolidado)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722",
+        "article": "Art. 14.2; RGC art. 21 a)",
+        "note": "Verificado el 2026-12-11. Aprobación editorial: 2026-12-11 (Wave B, con aclaraciones finales)."
+      },
+      "createdAt": "2026-12-11T00:00:00.000Z",
+      "updatedAt": "2026-12-11T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-008-obligaciones-012",
+      "license": "B",
+      "status": "draft",
+      "topic": "obligaciones",
+      "subtopic": "pantallas-y-gps",
+      "question": "Con el vehículo en marcha, ¿cuál de estos usos del navegador o de las pantallas está permitido al conductor?",
+      "answers": [
+        {
+          "id": "A",
+          "text": "Introducir un nuevo destino en el navegador con la mano, si lo hace en un tramo recto."
+        },
+        {
+          "id": "B",
+          "text": "Seguir las indicaciones del navegador, sin manipularlo con la mano mientras conduce."
+        },
+        {
+          "id": "C",
+          "text": "Ver un vídeo en la pantalla central, siempre que no sujete el teléfono con la mano."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "El artículo 18.1 del Reglamento exceptúa el GPS de la prohibición de usar pantallas con el vehículo en movimiento, mientras que los reproductores de vídeo son incompatibles con la atención permanente. Pero la Ley (art. 13.3) prohíbe usar navegadores durante la conducción salvo que no se empleen las manos, y el anexo II asigna 3 puntos a utilizar manualmente navegadores. Seguir sus indicaciones está permitido; manipularlo conduciendo, no.",
+      "difficulty": "medium",
+      "tags": [
+        "obligaciones",
+        "pantallas-y-gps",
+        "wave-b"
+      ],
+      "sourceType": "own_generated",
+      "source": {
+        "title": "Reglamento General de Circulación (RD 1428/2003, texto consolidado)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+        "article": "Art. 18.1; Ley de Tráfico art. 13.3 y anexo II, ordinal 20",
+        "note": "Verificado el 2026-12-11. Aprobación editorial: 2026-12-11 (Wave B, con aclaraciones finales)."
+      },
+      "createdAt": "2026-12-11T00:00:00.000Z",
+      "updatedAt": "2026-12-11T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-008-documentacion-001",
+      "license": "B",
+      "status": "draft",
+      "topic": "documentacion",
+      "subtopic": "itv-defecto-leve",
+      "question": "En la ITV de su turismo solo se detecta un defecto leve. ¿Cuál es el resultado y qué debe hacer?",
+      "answers": [
+        {
+          "id": "A",
+          "text": "Favorable; debe reparar el defecto en un máximo de dos meses, sin volver a la ITV para comprobarlo."
+        },
+        {
+          "id": "B",
+          "text": "Desfavorable; debe volver a la ITV en dos meses para que comprueben la reparación."
+        },
+        {
+          "id": "C",
+          "text": "Favorable; el defecto puede esperar a la próxima inspección periódica para repararse."
+        }
+      ],
+      "correctAnswerId": "A",
+      "explanation": "Según el RD 920/2017, una inspección sin defectos o solo con defectos leves es favorable (art. 9.4). Los leves deben repararse en un plazo máximo de dos meses y no exigen una nueva inspección para comprobarlo (art. 11.1).",
+      "difficulty": "medium",
+      "tags": [
+        "documentacion",
+        "itv-defecto-leve",
+        "wave-b"
+      ],
+      "sourceType": "own_generated",
+      "source": {
+        "title": "RD 920/2017, por el que se regula la inspección técnica de vehículos (texto consolidado)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2017-12841",
+        "article": "Arts. 9.4 y 11.1",
+        "note": "Verificado el 2026-12-11. Aprobación editorial: 2026-12-11 (Wave B, con aclaraciones finales)."
+      },
+      "createdAt": "2026-12-11T00:00:00.000Z",
+      "updatedAt": "2026-12-11T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-008-documentacion-002",
+      "license": "B",
+      "status": "draft",
+      "topic": "documentacion",
+      "subtopic": "itv-desfavorable",
+      "question": "La ITV de su coche resulta desfavorable por un defecto grave. ¿Puede circular con él?",
+      "answers": [
+        {
+          "id": "A",
+          "text": "Sí, con normalidad durante dos meses, que es el plazo para repararlo."
+        },
+        {
+          "id": "B",
+          "text": "Solo para llevarlo al taller o regularizarlo y volver a la ITV en un plazo de dos meses."
+        },
+        {
+          "id": "C",
+          "text": "No, en ningún caso: debe trasladarlo en grúa desde la estación."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "Un defecto grave hace la inspección desfavorable (art. 9.4) e inhabilita el vehículo para circular, excepto para trasladarlo al taller o regularizarlo y volver a una estación ITV en un plazo no superior a dos meses desde la primera inspección (art. 11.2). El traslado en grúa corresponde al resultado negativo.",
+      "difficulty": "medium",
+      "tags": [
+        "documentacion",
+        "itv-desfavorable",
+        "wave-b"
+      ],
+      "sourceType": "own_generated",
+      "source": {
+        "title": "RD 920/2017, por el que se regula la inspección técnica de vehículos (texto consolidado)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2017-12841",
+        "article": "Arts. 9.4 y 11.2",
+        "note": "Verificado el 2026-12-11. Aprobación editorial: 2026-12-11 (Wave B, con aclaraciones finales)."
+      },
+      "createdAt": "2026-12-11T00:00:00.000Z",
+      "updatedAt": "2026-12-11T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-008-documentacion-003",
+      "license": "B",
+      "status": "draft",
+      "topic": "documentacion",
+      "subtopic": "itv-negativa",
+      "question": "La ITV de su furgoneta resulta negativa por un defecto muy grave. ¿Cómo sale de la estación?",
+      "answers": [
+        {
+          "id": "A",
+          "text": "Por medios ajenos al propio vehículo, por ejemplo en grúa."
+        },
+        {
+          "id": "B",
+          "text": "Conduciéndola directamente al taller más cercano, con las luces de emergencia."
+        },
+        {
+          "id": "C",
+          "text": "Conduciéndola a casa, siempre que vuelva a la ITV en dos meses."
+        }
+      ],
+      "correctAnswerId": "A",
+      "explanation": "Un defecto muy grave hace la inspección negativa (art. 9.4) e inhabilita el vehículo para circular por las vías públicas. El traslado desde la estación se hará por medios ajenos al propio vehículo; una vez reparado, debe volver a inspección en un plazo no superior a dos meses (art. 11.3).",
+      "difficulty": "medium",
+      "tags": [
+        "documentacion",
+        "itv-negativa",
+        "wave-b"
+      ],
+      "sourceType": "own_generated",
+      "source": {
+        "title": "RD 920/2017, por el que se regula la inspección técnica de vehículos (texto consolidado)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2017-12841",
+        "article": "Arts. 9.4 y 11.3",
+        "note": "Verificado el 2026-12-11. Aprobación editorial: 2026-12-11 (Wave B, con aclaraciones finales)."
+      },
+      "createdAt": "2026-12-11T00:00:00.000Z",
+      "updatedAt": "2026-12-11T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-008-documentacion-004",
+      "license": "B",
+      "status": "draft",
+      "topic": "documentacion",
+      "subtopic": "itv-adelantar-30-dias",
+      "question": "La ITV de su turismo de 6 años vence el 20 de mayo. La pasa con resultado favorable el 5 de mayo. ¿Hasta cuándo es válida la nueva inspección?",
+      "answers": [
+        {
+          "id": "A",
+          "text": "Hasta el 5 de mayo de dentro de dos años, porque se cuenta desde el día de la inspección."
+        },
+        {
+          "id": "B",
+          "text": "Hasta el 20 de mayo de dentro de dos años, porque la pasó en los 30 días previos al vencimiento."
+        },
+        {
+          "id": "C",
+          "text": "Hasta el 20 de mayo del año siguiente, porque a partir de los seis años la ITV es anual."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "El artículo 6.5 del RD 920/2017 establece que, si la inspección favorable se pasa dentro de los 30 días naturales anteriores al vencimiento, la nueva validez se calcula sumando la frecuencia a la fecha de expiración anterior. Un turismo M1 de más de 4 y hasta 10 años tiene frecuencia bienal.",
+      "difficulty": "hard",
+      "tags": [
+        "documentacion",
+        "itv-adelantar-30-dias",
+        "wave-b"
+      ],
+      "sourceType": "own_generated",
+      "source": {
+        "title": "RD 920/2017, por el que se regula la inspección técnica de vehículos (texto consolidado)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2017-12841",
+        "article": "Art. 6.1 y 6.5",
+        "note": "Verificado el 2026-12-11. Aprobación editorial: 2026-12-11 (Wave B, con aclaraciones finales)."
+      },
+      "createdAt": "2026-12-11T00:00:00.000Z",
+      "updatedAt": "2026-12-11T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-008-documentacion-005",
+      "license": "B",
+      "status": "draft",
+      "topic": "documentacion",
+      "subtopic": "b-motocicleta-a1",
+      "question": "Tiene el permiso B desde hace cuatro años y no tiene ningún permiso de moto. ¿Puede conducir en España una motocicleta de 125 cm³ y 11 kW de las que autoriza el permiso A1?",
+      "answers": [
+        {
+          "id": "A",
+          "text": "No, porque para cualquier motocicleta de más de 50 cm³ necesita un permiso de la clase A."
+        },
+        {
+          "id": "B",
+          "text": "Sí, dentro del territorio nacional, porque su permiso B tiene más de tres años de antigüedad."
+        },
+        {
+          "id": "C",
+          "text": "Sí, en España y en cualquier otro país de la Unión Europea, por tener más de dos años de permiso B."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "El artículo 4 del Reglamento General de Conductores permite conducir dentro del territorio nacional, con un permiso B de más de tres años de antigüedad, las motocicletas que autoriza el permiso A1 (hasta 125 cm³ y 11 kW). La autorización es solo nacional, y el plazo de antigüedad es de tres años, no de dos.",
+      "difficulty": "hard",
+      "tags": [
+        "documentacion",
+        "b-motocicleta-a1",
+        "wave-b"
+      ],
+      "sourceType": "own_generated",
+      "source": {
+        "title": "Reglamento General de Conductores (RD 818/2009, texto consolidado)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2009-9481",
+        "article": "Art. 4.2, clase B, párrafo sobre las motocicletas de la clase A1",
+        "note": "Verificado el 2026-12-11. Aprobación editorial: 2026-12-11 (Wave B, con aclaraciones finales)."
+      },
+      "createdAt": "2026-12-11T00:00:00.000Z",
+      "updatedAt": "2026-12-11T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-008-documentacion-006",
+      "license": "B",
+      "status": "draft",
+      "topic": "documentacion",
+      "subtopic": "b-remolque-pesado-hasta-3500",
+      "question": "Con un permiso B normal, quiere llevar un remolque de 1.000 kg de MMA con un turismo de 2.000 kg de MMA. El conjunto suma 3.000 kg de MMA y la ficha técnica del turismo admite remolcar esa masa. ¿Puede hacerlo?",
+      "answers": [
+        {
+          "id": "A",
+          "text": "No, porque cualquier remolque de más de 750 kg exige el permiso B+E."
+        },
+        {
+          "id": "B",
+          "text": "Solo si añade el código 96 a su permiso."
+        },
+        {
+          "id": "C",
+          "text": "Sí, porque el conjunto no supera los 3.500 kg."
+        }
+      ],
+      "correctAnswerId": "C",
+      "explanation": "Según el artículo 5.5 del Reglamento General de Conductores, la prueba adicional (código 96) solo se exige cuando el conjunto con remolque de más de 750 kg supera los 3.500 kg. Con un conjunto de 3.000 kg basta el permiso B, siempre dentro de la masa remolcable autorizada del turismo que figura en su documentación («sin perjuicio» de las normas de homologación). El B+E se reserva para conjuntos que exceden lo que permiten B y B96.",
+      "difficulty": "hard",
+      "tags": [
+        "documentacion",
+        "b-remolque-pesado-hasta-3500",
+        "wave-b"
+      ],
+      "sourceType": "own_generated",
+      "source": {
+        "title": "Reglamento General de Conductores (RD 818/2009, texto consolidado)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2009-9481",
+        "article": "Art. 5.5; art. 4.2, clase B, punto 2",
+        "note": "Verificado el 2026-12-11. Aprobación editorial: 2026-12-11 (Wave B, con aclaraciones finales)."
+      },
+      "createdAt": "2026-12-11T00:00:00.000Z",
+      "updatedAt": "2026-12-11T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-008-documentacion-007",
+      "license": "B",
+      "status": "draft",
+      "topic": "documentacion",
+      "subtopic": "b96-conjunto-4250",
+      "question": "Quiere llevar un remolque de 1.300 kg de MMA con un todocamino de 2.600 kg de MMA, cuya ficha técnica admite remolcar esa masa. El conjunto suma 3.900 kg. ¿Qué autorización necesita como mínimo?",
+      "answers": [
+        {
+          "id": "A",
+          "text": "El permiso B con el código 96, que exige una prueba o una formación específica."
+        },
+        {
+          "id": "B",
+          "text": "Solo el permiso B, porque el todocamino por sí solo no supera los 3.500 kg."
+        },
+        {
+          "id": "C",
+          "text": "El permiso B+E obligatoriamente, porque el remolque supera los 750 kg."
+        }
+      ],
+      "correctAnswerId": "A",
+      "explanation": "El código 96 corresponde a vehículos de la categoría B con remolque de más de 750 kg cuando la MMA del conjunto excede de 3.500 kg sin pasar de 4.250 kg. El artículo 5.5 exige para ello una prueba de control de aptitudes, que puede sustituirse por una formación. El B+E también permitiría este conjunto, pero no es el mínimo exigido. En todo caso debe respetarse la masa remolcable autorizada del vehículo.",
+      "difficulty": "hard",
+      "tags": [
+        "documentacion",
+        "b96-conjunto-4250",
+        "wave-b"
+      ],
+      "sourceType": "own_generated",
+      "source": {
+        "title": "Reglamento General de Conductores (RD 818/2009, texto consolidado)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2009-9481",
+        "article": "Art. 5.5; art. 4.2, clases B y B+E; anexo I, código 96",
+        "note": "Verificado el 2026-12-11. Aprobación editorial: 2026-12-11 (Wave B, con aclaraciones finales)."
+      },
+      "createdAt": "2026-12-11T00:00:00.000Z",
+      "updatedAt": "2026-12-11T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-008-documentacion-008",
+      "license": "B",
+      "status": "draft",
+      "topic": "documentacion",
+      "subtopic": "be-limite-remolque",
+      "question": "Con el permiso B+E, ¿cuál es la MMA máxima del remolque que puede enganchar a un vehículo de los que autoriza el permiso B?",
+      "answers": [
+        {
+          "id": "A",
+          "text": "750 kg."
+        },
+        {
+          "id": "B",
+          "text": "3.500 kg."
+        },
+        {
+          "id": "C",
+          "text": "4.250 kg."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "El artículo 4 del Reglamento General de Conductores define el B+E como el conjunto formado por un vehículo tractor de los que autoriza el permiso B y un remolque cuya MMA no exceda de 3.500 kg. Un remolque de más de 3.500 kg con un tractor de clase B requiere el C1+E, con un conjunto de hasta 12.000 kg.",
+      "difficulty": "hard",
+      "tags": [
+        "documentacion",
+        "be-limite-remolque",
+        "wave-b"
+      ],
+      "sourceType": "own_generated",
+      "source": {
+        "title": "Reglamento General de Conductores (RD 818/2009, texto consolidado)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2009-9481",
+        "article": "Art. 4.2, clases B+E y C1+E",
+        "note": "Verificado el 2026-12-11. Aprobación editorial: 2026-12-11 (Wave B, con aclaraciones finales)."
+      },
+      "createdAt": "2026-12-11T00:00:00.000Z",
+      "updatedAt": "2026-12-11T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-008-documentacion-009",
+      "license": "B",
+      "status": "draft",
+      "topic": "documentacion",
+      "subtopic": "b-furgoneta-combustible-alternativo",
+      "question": "Tiene el permiso B desde hace tres años. ¿Puede conducir en España, sin remolque, una furgoneta eléctrica de mercancías de 4.100 kg de MMA?",
+      "answers": [
+        {
+          "id": "A",
+          "text": "No, porque el permiso B nunca permite conducir automóviles de más de 3.500 kg de MMA."
+        },
+        {
+          "id": "B",
+          "text": "Sí, si el exceso de masa se debe solo a su sistema de propulsión y no gana capacidad de carga."
+        },
+        {
+          "id": "C",
+          "text": "Sí, pero solo si además tiene el código 96 anotado en su permiso de conducción."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "El artículo 4 permite conducir en territorio nacional, con permiso B de más de dos años de antigüedad, automóviles sin remolque de combustibles alternativos destinados a mercancías de más de 3.500 kg y hasta 4.250 kg de MMA, si el exceso procede exclusivamente del sistema de propulsión y no se incrementa la capacidad de carga.",
+      "difficulty": "hard",
+      "tags": [
+        "documentacion",
+        "b-furgoneta-combustible-alternativo",
+        "wave-b"
+      ],
+      "sourceType": "own_generated",
+      "source": {
+        "title": "Reglamento General de Conductores (RD 818/2009, texto consolidado)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2009-9481",
+        "article": "Art. 4.2, clase B, párrafo sobre combustibles alternativos",
+        "note": "Verificado el 2026-12-11. Aprobación editorial: 2026-12-11 (Wave B, con aclaraciones finales)."
+      },
+      "createdAt": "2026-12-11T00:00:00.000Z",
+      "updatedAt": "2026-12-11T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-008-documentacion-010",
+      "license": "B",
+      "status": "draft",
+      "topic": "documentacion",
+      "subtopic": "notificacion-venta",
+      "question": "Vende su coche a un particular, que tarda en hacer la transferencia. ¿Para qué le sirve notificar la venta a la DGT?",
+      "answers": [
+        {
+          "id": "A",
+          "text": "Para que las multas de radar, el seguro o la ITV de ese coche dejen de llegarle a usted."
+        },
+        {
+          "id": "B",
+          "text": "Para completar la transferencia en nombre del comprador, que ya no tendrá que hacer ningún trámite."
+        },
+        {
+          "id": "C",
+          "text": "Para nada, porque solo el comprador puede comunicar a la DGT el cambio de titular."
+        }
+      ],
+      "correctAnswerId": "A",
+      "explanation": "La DGT aconseja al vendedor notificar la venta inmediatamente después: así, si el comprador se retrasa, las multas de radares fijos, del seguro o de la ITV no le llegarán a usted. La notificación no exime al comprador de hacer la transferencia. El Reglamento General de Vehículos fija un plazo de diez días para que el transmitente notifique la transmisión y le sigue considerando titular a efectos de tráfico si no lo hace (art. 32.1).",
+      "difficulty": "medium",
+      "tags": [
+        "documentacion",
+        "notificacion-venta",
+        "wave-b"
+      ],
+      "sourceType": "own_generated",
+      "source": {
+        "title": "Revista DGT · Notificación de venta: cuándo y cómo hacerla (13/10/2022)",
+        "url": "https://revista.dgt.es/es/tramites/2022/1013-Notificacion-de-venta.shtml",
+        "article": "Apartados «¿Para qué sirve?» y «¿Exime al comprador?»; RGV art. 32.1",
+        "note": "Verificado el 2026-12-11. RGV consolidado (actualizado el 26/06/2026): https://www.boe.es/buscar/act.php?id=BOE-A-1999-1826 Aprobación editorial: 2026-12-11 (Wave B, con aclaraciones finales)."
+      },
+      "createdAt": "2026-12-11T00:00:00.000Z",
+      "updatedAt": "2026-12-11T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-008-documentacion-011",
+      "license": "B",
+      "status": "draft",
+      "topic": "documentacion",
+      "subtopic": "documentacion-digital-extranjero",
+      "question": "Viaja con su coche a Francia. Lleva el permiso de conducir y la documentación del vehículo solo en la aplicación miDGT. ¿Es suficiente?",
+      "answers": [
+        {
+          "id": "A",
+          "text": "Sí, porque la documentación digital española es válida en toda la Unión Europea."
+        },
+        {
+          "id": "B",
+          "text": "Sí, siempre que el móvil tenga conexión a internet para mostrarla."
+        },
+        {
+          "id": "C",
+          "text": "No: la versión digital solo vale en España; en el extranjero debe llevar los documentos físicos."
+        }
+      ],
+      "correctAnswerId": "C",
+      "explanation": "La DGT indica que el permiso de conducir y el permiso de circulación en miDGT tienen la misma validez legal que los documentos físicos para conducir dentro del territorio nacional, y que en el extranjero es necesario llevar los documentos en soporte físico (originales o compulsados).",
+      "difficulty": "medium",
+      "tags": [
+        "documentacion",
+        "documentacion-digital-extranjero",
+        "wave-b"
+      ],
+      "sourceType": "own_generated",
+      "source": {
+        "title": "DGT · Ya se puede llevar el permiso de conducir en el móvil (nota de prensa)",
+        "url": "https://www.dgt.es/comunicacion/notas-de-prensa/ya-se-puede-llevar-el-permiso-de-conducir-en-el-movil",
+        "article": "Apartado sobre la validez de la documentación digital",
+        "note": "Verificado el 2026-12-11. Validez solo en territorio nacional confirmada también en la página de la DGT sobre documentación (actualizada el 04/04/2025): https://www.dgt.es/nuestros-servicios/tu-vehiculo/documentacion-de-un-vehiculo/que-documentacion-debes-llevar-en-tu-vehiculo/ Aprobación editorial: 2026-12-11 (Wave B, con aclaraciones finales)."
+      },
+      "createdAt": "2026-12-11T00:00:00.000Z",
+      "updatedAt": "2026-12-11T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-008-documentacion-012",
+      "license": "B",
+      "status": "draft",
+      "topic": "documentacion",
+      "subtopic": "plazo-comprador-transferencia",
+      "question": "Ha comprado un turismo de segunda mano a un particular. ¿En qué plazo debe solicitar a la DGT el nuevo permiso de circulación a su nombre?",
+      "answers": [
+        {
+          "id": "A",
+          "text": "Diez días desde la compra."
+        },
+        {
+          "id": "B",
+          "text": "Treinta días desde la compra."
+        },
+        {
+          "id": "C",
+          "text": "Noventa días desde la compra."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "El artículo 32.3 del Reglamento General de Vehículos obliga al adquirente a solicitar la renovación del permiso de circulación dentro de los treinta días desde la adquisición. Si no lo hace, se ordenará la inmovilización del vehículo y se iniciará un procedimiento sancionador. Los diez días son el plazo del vendedor para notificar la transmisión (art. 32.1) y los noventa días corresponden a la transmisión por fallecimiento del titular (art. 32.6).",
+      "difficulty": "medium",
+      "tags": [
+        "documentacion",
+        "plazo-comprador-transferencia",
+        "wave-b"
+      ],
+      "sourceType": "own_generated",
+      "source": {
+        "title": "Reglamento General de Vehículos (RD 2822/1998, texto consolidado)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1999-1826",
+        "article": "Art. 32.1, 32.3 y 32.6",
+        "note": "Verificado el 2026-12-11. Aprobación editorial: 2026-12-11 (Wave B, con aclaraciones finales)."
+      },
+      "createdAt": "2026-12-11T00:00:00.000Z",
+      "updatedAt": "2026-12-11T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-008-puntos-sanciones-001",
+      "license": "B",
+      "status": "draft",
+      "topic": "puntos-sanciones",
+      "subtopic": "curso-parcial-limites",
+      "question": "Un conductor no profesional ha perdido 7 puntos. ¿Cuántos puede recuperar con un curso de sensibilización y reeducación vial de recuperación parcial, y con qué frecuencia?",
+      "answers": [
+        {
+          "id": "A",
+          "text": "Hasta 4 puntos, una sola vez cada dos años."
+        },
+        {
+          "id": "B",
+          "text": "Hasta 6 puntos, una vez al año."
+        },
+        {
+          "id": "C",
+          "text": "Los 7 puntos perdidos, una sola vez cada dos años."
+        }
+      ],
+      "correctAnswerId": "A",
+      "explanation": "La Ley permite la recuperación parcial «hasta un máximo de seis puntos» (art. 65.4), pero la Orden INT/914/2024, que regula estos cursos, fija que el curso de recuperación parcial permite recuperar cuatro puntos, sin superar los perdidos, una sola vez cada dos años (anual para conductores profesionales). La DGT aplica ese máximo de 4 puntos.",
+      "difficulty": "medium",
+      "tags": [
+        "puntos-sanciones",
+        "curso-parcial-limites",
+        "wave-b"
+      ],
+      "sourceType": "own_generated",
+      "source": {
+        "title": "Orden INT/914/2024, cursos de sensibilización y reeducación vial",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2024-17780",
+        "article": "Arts. 3 a) y 4, último párrafo; Ley de Tráfico art. 65.4",
+        "note": "Verificado el 2026-12-11. Confirmado en DGT, «Recupera tus puntos» (actualizada el 30/10/2025): https://www.dgt.es/nuestros-servicios/permisos-de-conducir/tus-puntos-y-tus-permisos/recupera-tus-puntos/ Aprobación editorial: 2026-12-11 (Wave B, con aclaraciones finales)."
+      },
+      "createdAt": "2026-12-11T00:00:00.000Z",
+      "updatedAt": "2026-12-11T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-008-puntos-sanciones-002",
+      "license": "B",
+      "status": "draft",
+      "topic": "puntos-sanciones",
+      "subtopic": "curso-parcial-profesional",
+      "question": "Una taxista profesional ha perdido parte de sus puntos. ¿Con qué frecuencia puede hacer el curso de recuperación parcial?",
+      "answers": [
+        {
+          "id": "A",
+          "text": "Una vez cada dos años, igual que cualquier conductor."
+        },
+        {
+          "id": "B",
+          "text": "Una vez al año."
+        },
+        {
+          "id": "C",
+          "text": "Una vez cada tres años, por su mayor exposición."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "La Ley (art. 65.4) y la Orden INT/914/2024 (art. 4) establecen la recuperación parcial una sola vez cada dos años, con la excepción de los conductores profesionales, que pueden hacer el curso con frecuencia anual. El plazo se cuenta desde la fecha de finalización del curso superado.",
+      "difficulty": "hard",
+      "tags": [
+        "puntos-sanciones",
+        "curso-parcial-profesional",
+        "wave-b"
+      ],
+      "sourceType": "own_generated",
+      "source": {
+        "title": "Orden INT/914/2024, cursos de sensibilización y reeducación vial",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2024-17780",
+        "article": "Art. 4, último párrafo; Ley de Tráfico art. 65.4",
+        "note": "Verificado el 2026-12-11. Aprobación editorial: 2026-12-11 (Wave B, con aclaraciones finales)."
+      },
+      "createdAt": "2026-12-11T00:00:00.000Z",
+      "updatedAt": "2026-12-11T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-008-puntos-sanciones-003",
+      "license": "B",
+      "status": "draft",
+      "topic": "puntos-sanciones",
+      "subtopic": "duracion-cursos",
+      "question": "Según la orden que regula los cursos de sensibilización y reeducación vial, ¿qué duración mínima tienen?",
+      "answers": [
+        {
+          "id": "A",
+          "text": "10 horas el de recuperación parcial de puntos y 20 horas el de recuperación del permiso."
+        },
+        {
+          "id": "B",
+          "text": "15 horas el de recuperación parcial de puntos y 30 horas el de recuperación del permiso."
+        },
+        {
+          "id": "C",
+          "text": "20 horas el de recuperación parcial de puntos y 10 horas el de recuperación del permiso."
+        }
+      ],
+      "correctAnswerId": "A",
+      "explanation": "La Orden INT/914/2024 fija una duración mínima de diez horas para el curso de recuperación parcial (art. 4) y de veinte horas para el de recuperación del permiso (art. 5). Las cifras de 15 y 30 horas son las duraciones máximas que permite la Ley (arts. 65.4 y 71.3), no la duración que tienen los cursos.",
+      "difficulty": "hard",
+      "tags": [
+        "puntos-sanciones",
+        "duracion-cursos",
+        "wave-b"
+      ],
+      "sourceType": "own_generated",
+      "source": {
+        "title": "Orden INT/914/2024, cursos de sensibilización y reeducación vial",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2024-17780",
+        "article": "Arts. 4 y 5; Ley de Tráfico arts. 65.4 y 71.3",
+        "note": "Verificado el 2026-12-11. Confirmado en DGT, «Recupera tus puntos» (actualizada el 30/10/2025). Aprobación editorial: 2026-12-11 (Wave B, con aclaraciones finales)."
+      },
+      "createdAt": "2026-12-11T00:00:00.000Z",
+      "updatedAt": "2026-12-11T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-008-puntos-sanciones-004",
+      "license": "B",
+      "status": "draft",
+      "topic": "puntos-sanciones",
+      "subtopic": "perdida-total-profesional",
+      "question": "A un conductor profesional se le declara por primera vez la pérdida de vigencia del permiso por agotar los puntos. ¿Cuánto debe esperar para obtener uno nuevo?",
+      "answers": [
+        {
+          "id": "A",
+          "text": "Seis meses desde la notificación, como cualquier conductor."
+        },
+        {
+          "id": "B",
+          "text": "Doce meses desde la notificación."
+        },
+        {
+          "id": "C",
+          "text": "Tres meses desde la notificación."
+        }
+      ],
+      "correctAnswerId": "C",
+      "explanation": "El artículo 71.1 fija seis meses desde la notificación para obtener un nuevo permiso, reducidos a tres meses para los conductores profesionales. Si vuelve a perderlo en los tres años siguientes, el plazo es de doce meses (seis para profesionales). Una vez cumplido el plazo aplicable, para obtener un nuevo permiso también debe superar un curso de sensibilización y reeducación vial y después la prueba exigida, según el artículo 71.2.",
+      "difficulty": "medium",
+      "tags": [
+        "puntos-sanciones",
+        "perdida-total-profesional",
+        "wave-b"
+      ],
+      "sourceType": "own_generated",
+      "source": {
+        "title": "Texto refundido de la Ley sobre Tráfico, Circulación de Vehículos a Motor y Seguridad Vial (RDL 6/2015, texto consolidado)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722",
+        "article": "Art. 71.1 y 71.2",
+        "note": "Verificado el 2026-12-11. Confirmado en DGT, «Recupera tus puntos» (actualizada el 30/10/2025). Aprobación editorial: 2026-12-11 (Wave B, con aclaraciones finales)."
+      },
+      "createdAt": "2026-12-11T00:00:00.000Z",
+      "updatedAt": "2026-12-11T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-008-puntos-sanciones-005",
+      "license": "B",
+      "status": "draft",
+      "topic": "puntos-sanciones",
+      "subtopic": "tope-ocho-puntos-dia",
+      "question": "En un mismo día, un conductor comete varias infracciones graves con puntos (ninguna de las muy graves especiales) que suman 10 puntos. ¿Cuántos pierde?",
+      "answers": [
+        {
+          "id": "A",
+          "text": "Los 10 puntos."
+        },
+        {
+          "id": "B",
+          "text": "Solo los de la infracción más grave."
+        },
+        {
+          "id": "C",
+          "text": "Como máximo 8 puntos."
+        }
+      ],
+      "correctAnswerId": "C",
+      "explanation": "El artículo 64.4 establece que no se perderán más de ocho puntos por acumulación de infracciones en un solo día, salvo que concurra alguna de las muy graves de los párrafos a), c), d), e), f), g), h) e i) del artículo 77, como la velocidad, el alcohol o las drogas, la conducción temeraria o el sentido contrario.",
+      "difficulty": "hard",
+      "tags": [
+        "puntos-sanciones",
+        "tope-ocho-puntos-dia",
+        "wave-b"
+      ],
+      "sourceType": "own_generated",
+      "source": {
+        "title": "Texto refundido de la Ley sobre Tráfico, Circulación de Vehículos a Motor y Seguridad Vial (RDL 6/2015, texto consolidado)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722",
+        "article": "Art. 64.4",
+        "note": "Verificado el 2026-12-11. Aprobación editorial: 2026-12-11 (Wave B, con aclaraciones finales)."
+      },
+      "createdAt": "2026-12-11T00:00:00.000Z",
+      "updatedAt": "2026-12-11T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-008-puntos-sanciones-006",
+      "license": "B",
+      "status": "draft",
+      "topic": "puntos-sanciones",
+      "subtopic": "bicicleta-sin-puntos",
+      "question": "Un ciclista con permiso B es sancionado en firme por usar el móvil sujetándolo con la mano mientras circula en bicicleta. ¿Pierde puntos de su permiso?",
+      "answers": [
+        {
+          "id": "A",
+          "text": "Sí, 6 puntos, igual que si hubiera cometido la infracción conduciendo un coche."
+        },
+        {
+          "id": "B",
+          "text": "No, porque solo se pierden puntos conduciendo vehículos que exigen permiso o licencia."
+        },
+        {
+          "id": "C",
+          "text": "Sí, pero solo 3 puntos, porque la bicicleta es un vehículo más lento."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "El artículo 65.3 establece que la pérdida de puntos solo se produce cuando el hecho ocurre conduciendo un vehículo para el que se exija permiso o licencia de conducción. La bicicleta no lo exige, así que puede haber multa pero no detracción de puntos.",
+      "difficulty": "medium",
+      "tags": [
+        "puntos-sanciones",
+        "bicicleta-sin-puntos",
+        "wave-b"
+      ],
+      "sourceType": "own_generated",
+      "source": {
+        "title": "Texto refundido de la Ley sobre Tráfico, Circulación de Vehículos a Motor y Seguridad Vial (RDL 6/2015, texto consolidado)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722",
+        "article": "Art. 65.3; anexo II, ordinal 8",
+        "note": "Verificado el 2026-12-11. Aprobación editorial: 2026-12-11 (Wave B, con aclaraciones finales)."
+      },
+      "createdAt": "2026-12-11T00:00:00.000Z",
+      "updatedAt": "2026-12-11T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-008-puntos-sanciones-007",
+      "license": "B",
+      "status": "draft",
+      "topic": "puntos-sanciones",
+      "subtopic": "momento-detraccion",
+      "question": "¿Cuándo se descuentan los puntos por una infracción?",
+      "answers": [
+        {
+          "id": "A",
+          "text": "En cuanto el agente formula la denuncia en la carretera, aunque luego se recurra."
+        },
+        {
+          "id": "B",
+          "text": "Cuando la sanción es firme en vía administrativa y se anota en el Registro de Conductores."
+        },
+        {
+          "id": "C",
+          "text": "En cuanto recibe la notificación de la denuncia en su Dirección Electrónica Vial."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "Según el artículo 64.1 y 64.5, los puntos se pierden por sanción firme en vía administrativa y quedan descontados automáticamente al anotarse la infracción en el Registro de Conductores e Infractores. Si pasa un año desde la firmeza sin anotarse, no procede la detracción.",
+      "difficulty": "hard",
+      "tags": [
+        "puntos-sanciones",
+        "momento-detraccion",
+        "wave-b"
+      ],
+      "sourceType": "own_generated",
+      "source": {
+        "title": "Texto refundido de la Ley sobre Tráfico, Circulación de Vehículos a Motor y Seguridad Vial (RDL 6/2015, texto consolidado)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722",
+        "article": "Art. 64.1 y 64.5",
+        "note": "Verificado el 2026-12-11. Aprobación editorial: 2026-12-11 (Wave B, con aclaraciones finales)."
+      },
+      "createdAt": "2026-12-11T00:00:00.000Z",
+      "updatedAt": "2026-12-11T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-008-puntos-sanciones-008",
+      "license": "B",
+      "status": "draft",
+      "topic": "puntos-sanciones",
+      "subtopic": "credito-unico",
+      "question": "Una conductora tiene permisos A2 y B. Pierde 4 puntos por una infracción cometida con el coche. ¿A qué permisos afecta?",
+      "answers": [
+        {
+          "id": "A",
+          "text": "Solo al permiso B, porque la infracción se cometió con el coche."
+        },
+        {
+          "id": "B",
+          "text": "A los dos, porque el crédito de puntos es único para todas sus autorizaciones."
+        },
+        {
+          "id": "C",
+          "text": "Se reparten: 2 puntos en el A2 y 2 en el B."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "El artículo 63.3 establece que el crédito de puntos es único para todas las autorizaciones del conductor, y el artículo 64.3 que la pérdida o recuperación de puntos afecta al permiso o licencia sea cual sea su clase.",
+      "difficulty": "medium",
+      "tags": [
+        "puntos-sanciones",
+        "credito-unico",
+        "wave-b"
+      ],
+      "sourceType": "own_generated",
+      "source": {
+        "title": "Texto refundido de la Ley sobre Tráfico, Circulación de Vehículos a Motor y Seguridad Vial (RDL 6/2015, texto consolidado)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722",
+        "article": "Arts. 63.3 y 64.3",
+        "note": "Verificado el 2026-12-11. Aprobación editorial: 2026-12-11 (Wave B, con aclaraciones finales)."
+      },
+      "createdAt": "2026-12-11T00:00:00.000Z",
+      "updatedAt": "2026-12-11T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-008-puntos-sanciones-009",
+      "license": "B",
+      "status": "draft",
+      "topic": "puntos-sanciones",
+      "subtopic": "alcohol-umbral-penal",
+      "question": "Un conductor circula con un vehículo a motor. Una vez aplicados los márgenes de tolerancia de la medición, se establece una tasa de alcohol de 0,65 mg/l en aire espirado. No presenta otros síntomas ni ha causado un accidente. ¿Cómo se califica?",
+      "answers": [
+        {
+          "id": "A",
+          "text": "Delito contra la seguridad vial, porque supera 0,60 mg/l."
+        },
+        {
+          "id": "B",
+          "text": "Infracción administrativa muy grave con 6 puntos, porque no ha causado ningún accidente."
+        },
+        {
+          "id": "C",
+          "text": "Infracción grave con 4 puntos, porque no presenta síntomas."
+        }
+      ],
+      "correctAnswerId": "A",
+      "explanation": "El artículo 379.2 del Código Penal castiga la conducción de un vehículo a motor con una tasa de alcohol en aire espirado superior a 0,60 mg/l. En este caso, la tasa establecida después de aplicar los márgenes de tolerancia es de 0,65 mg/l. Para este supuesto no se requieren otros síntomas ni un accidente.",
+      "difficulty": "medium",
+      "tags": [
+        "puntos-sanciones",
+        "alcohol-umbral-penal",
+        "wave-b"
+      ],
+      "sourceType": "own_generated",
+      "source": {
+        "title": "Código Penal (LO 10/1995, texto consolidado)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1995-25444",
+        "article": "Art. 379.2",
+        "note": "Verificado el 2026-12-11. Aprobación editorial: 2026-12-11 (Wave B, con aclaraciones finales)."
+      },
+      "createdAt": "2026-12-11T00:00:00.000Z",
+      "updatedAt": "2026-12-11T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-008-puntos-sanciones-010",
+      "license": "B",
+      "status": "draft",
+      "topic": "puntos-sanciones",
+      "subtopic": "conducir-tras-perdida-puntos",
+      "question": "A un conductor se le notificó la pérdida de vigencia del permiso por perder todos los puntos y sigue conduciendo. ¿Qué es?",
+      "answers": [
+        {
+          "id": "A",
+          "text": "Una infracción leve por no llevar el permiso."
+        },
+        {
+          "id": "B",
+          "text": "Una infracción grave con pérdida de 4 puntos del nuevo permiso."
+        },
+        {
+          "id": "C",
+          "text": "Un delito castigado con prisión, multa o trabajos en beneficio de la comunidad."
+        }
+      ],
+      "correctAnswerId": "C",
+      "explanation": "El artículo 384 del Código Penal castiga con prisión de tres a seis meses, multa de doce a veinticuatro meses o trabajos en beneficio de la comunidad a quien conduzca tras la pérdida de vigencia del permiso por la pérdida total de los puntos.",
+      "difficulty": "medium",
+      "tags": [
+        "puntos-sanciones",
+        "conducir-tras-perdida-puntos",
+        "wave-b"
+      ],
+      "sourceType": "own_generated",
+      "source": {
+        "title": "Código Penal (LO 10/1995, texto consolidado)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1995-25444",
+        "article": "Art. 384",
+        "note": "Verificado el 2026-12-11. Aprobación editorial: 2026-12-11 (Wave B, con aclaraciones finales)."
+      },
+      "createdAt": "2026-12-11T00:00:00.000Z",
+      "updatedAt": "2026-12-11T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-008-puntos-sanciones-011",
+      "license": "B",
+      "status": "draft",
+      "topic": "puntos-sanciones",
+      "subtopic": "adelantar-ciclista-puntos",
+      "question": "Adelanta a un ciclista en carretera sin dejar 1,5 metros de separación lateral y es sancionado en firme. ¿Cuántos puntos pierde?",
+      "answers": [
+        {
+          "id": "A",
+          "text": "4 puntos."
+        },
+        {
+          "id": "B",
+          "text": "6 puntos."
+        },
+        {
+          "id": "C",
+          "text": "3 puntos."
+        }
+      ],
+      "correctAnswerId": "B",
+      "explanation": "El anexo II de la Ley asigna 6 puntos a adelantar poniendo en peligro o entorpeciendo a ciclistas o sin dejar la separación mínima de 1,5 metros. Los 4 puntos corresponden a otros adelantamientos peligrosos (ordinal 11).",
+      "difficulty": "medium",
+      "tags": [
+        "puntos-sanciones",
+        "adelantar-ciclista-puntos",
+        "wave-b"
+      ],
+      "sourceType": "own_generated",
+      "source": {
+        "title": "Texto refundido de la Ley sobre Tráfico, Circulación de Vehículos a Motor y Seguridad Vial (RDL 6/2015, texto consolidado)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722",
+        "article": "Anexo II, ordinal 12",
+        "note": "Verificado el 2026-12-11. Aprobación editorial: 2026-12-11 (Wave B, con aclaraciones finales)."
+      },
+      "createdAt": "2026-12-11T00:00:00.000Z",
+      "updatedAt": "2026-12-11T00:00:00.000Z"
+    },
+    {
+      "id": "own-batch-008-puntos-sanciones-012",
+      "license": "B",
+      "status": "draft",
+      "topic": "puntos-sanciones",
+      "subtopic": "no-identificar-conductor",
+      "question": "La empresa titular de una furgoneta no identifica al conductor que cometió una infracción, pese a ser requerida debidamente. ¿Cómo se califica?",
+      "answers": [
+        {
+          "id": "A",
+          "text": "Infracción muy grave para la titular, sin pérdida de puntos."
+        },
+        {
+          "id": "B",
+          "text": "Infracción leve, porque la titular no conducía."
+        },
+        {
+          "id": "C",
+          "text": "Delito de desobediencia, castigado con prisión."
+        }
+      ],
+      "correctAnswerId": "A",
+      "explanation": "El artículo 77 j) califica como muy grave que el titular o arrendatario incumpla la obligación de identificar verazmente al conductor responsable cuando se le requiere debidamente. No figura en el anexo II, así que no conlleva pérdida de puntos.",
+      "difficulty": "hard",
+      "tags": [
+        "puntos-sanciones",
+        "no-identificar-conductor",
+        "wave-b"
+      ],
+      "sourceType": "own_generated",
+      "source": {
+        "title": "Texto refundido de la Ley sobre Tráfico, Circulación de Vehículos a Motor y Seguridad Vial (RDL 6/2015, texto consolidado)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722",
+        "article": "Art. 77 j); art. 11.1 a); anexo II",
+        "note": "Verificado el 2026-12-11. Aprobación editorial: 2026-12-11 (Wave B, con aclaraciones finales)."
       },
       "createdAt": "2026-12-11T00:00:00.000Z",
       "updatedAt": "2026-12-11T00:00:00.000Z"
