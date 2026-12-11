@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { buildShareMetadata } from "./shareMetadata";
 import examConfig from "@/data/dgt/exam.config.json";
 
 const exam = examConfig.realExam;
@@ -908,15 +909,6 @@ export function buildSeoPageMetadata(config: SeoPageConfig): Metadata {
     alternates: {
       canonical: path,
     },
-    openGraph: {
-      title: config.title,
-      description: config.description,
-      url: path,
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: config.title,
-      description: config.description,
-    },
+    ...buildShareMetadata({ title: config.title, description: config.description, path }),
   };
 }

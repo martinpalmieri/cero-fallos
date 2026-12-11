@@ -12,10 +12,6 @@ function shouldNeverCache(pathname) {
 function isStaticAsset(pathname) {
   return (
     pathname.startsWith("/_next/static/") ||
-    pathname.startsWith("/icons/") ||
-    pathname.startsWith("/favicon") ||
-    pathname === "/manifest.webmanifest" ||
-    pathname === "/apple-touch-icon.png" ||
     pathname.endsWith(".png") ||
     pathname.endsWith(".ico") ||
     pathname.endsWith(".svg") ||
@@ -61,6 +57,16 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
+  // Refresh branding on the next online visit and retain the offline fallback.
+  if (
+    url.pathname === "/manifest.webmanifest" ||
+    url.pathname === "/apple-touch-icon.png" ||
+    url.pathname.startsWith("/favicon") ||
+    url.pathname.startsWith("/icons/")
+  ) {
+    event.respondWith(networkFirst(request));
+    return;
+  }
   if (isStaticAsset(url.pathname)) {
     event.respondWith(cacheFirst(request));
     return;

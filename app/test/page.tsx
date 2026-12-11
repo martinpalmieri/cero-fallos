@@ -1,29 +1,23 @@
 import type { Metadata } from "next";
+import { buildShareMetadata } from "@/lib/seo/shareMetadata";
 import { ExamClient } from "@/components/ExamClient";
 import { createExamQuestions } from "@/lib/questions/createExam";
 import { getPublishedQuestions } from "@/lib/questions/loadQuestions";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
+const pageMeta = {
   title: "Simulacro permiso B - Cero Fallos",
   description:
     "Haz un simulacro tipo DGT de 30 preguntas y repasa tus fallos al terminar.",
-  alternates: {
-    canonical: "/test",
-  },
-  openGraph: {
-    title: "Simulacro permiso B - Cero Fallos",
-    description:
-      "Haz un simulacro tipo DGT de 30 preguntas y repasa tus fallos al terminar.",
-    url: "/test",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Simulacro permiso B - Cero Fallos",
-    description:
-      "Haz un simulacro tipo DGT de 30 preguntas y repasa tus fallos al terminar.",
-  },
+  path: "/test",
+};
+
+export const metadata: Metadata = {
+  title: pageMeta.title,
+  description: pageMeta.description,
+  alternates: { canonical: pageMeta.path },
+  ...buildShareMetadata(pageMeta),
 };
 
 const containerClass =

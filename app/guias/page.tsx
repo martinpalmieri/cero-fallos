@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { buildShareMetadata, shareImages } from "@/lib/seo/shareMetadata";
 import Link from "next/link";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Eyebrow } from "@/components/ui/Eyebrow";
@@ -6,13 +7,19 @@ import { getAllGuides } from "@/lib/guides/catalog";
 import { IconArrowRight } from "@/lib/ui/icons";
 import { cardClass, interactiveCardClass, pageContainerClass } from "@/lib/ui/layout";
 
-export const metadata: Metadata = {
+const pageMeta = {
   title: "Guías para preparar el teórico del permiso B",
   description:
     "Consejos prácticos para estudiar el examen teórico del permiso B, saber cuántos fallos se permiten y cuándo presentarte.",
-  alternates: {
-    canonical: "/guias",
-  },
+  path: "/guias",
+  image: shareImages.guides,
+};
+
+export const metadata: Metadata = {
+  title: pageMeta.title,
+  description: pageMeta.description,
+  alternates: { canonical: pageMeta.path },
+  ...buildShareMetadata(pageMeta),
 };
 
 export default function GuidesIndexPage() {

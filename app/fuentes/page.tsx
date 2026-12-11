@@ -1,14 +1,20 @@
 import type { Metadata } from "next";
+import { buildShareMetadata } from "@/lib/seo/shareMetadata";
 import Link from "next/link";
 import { GuidePage } from "@/components/GuidePage";
 
-export const metadata: Metadata = {
+const pageMeta = {
   title: "Fuentes y transparencia",
   description:
     "Cómo se elaboran las preguntas de Cero Fallos, qué fuentes se usan como referencia y cómo reportar contenido confuso o incorrecto.",
-  alternates: {
-    canonical: "/fuentes",
-  },
+  path: "/fuentes",
+};
+
+export const metadata: Metadata = {
+  title: pageMeta.title,
+  description: pageMeta.description,
+  alternates: { canonical: pageMeta.path },
+  ...buildShareMetadata(pageMeta),
 };
 
 export default function FuentesPage() {

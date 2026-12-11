@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { buildShareMetadata } from "../seo/shareMetadata";
 import {
   CONTENT_VERIFIED_AT,
   PAGE_META,
@@ -17,24 +18,18 @@ export function isPermisoBEligibilitySlug(slug: string): boolean {
 export function buildPermisoBEligibilityMetadata(): Metadata {
   const path = `/${PERMISO_B_ELIGIBILITY_SLUG}`;
 
+  const sharing = buildShareMetadata({ title: PAGE_META.title, description: PAGE_META.description, path });
   return {
     title: { absolute: PAGE_META.title },
     description: PAGE_META.description,
     alternates: {
       canonical: path,
     },
+    ...sharing,
     openGraph: {
+      ...sharing.openGraph,
       type: "article",
-      locale: "es_ES",
-      title: PAGE_META.title,
-      description: PAGE_META.description,
-      url: path,
       modifiedTime: CONTENT_VERIFIED_AT.iso,
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: PAGE_META.title,
-      description: PAGE_META.description,
     },
   };
 }

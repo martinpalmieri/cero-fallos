@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
+import { COLORS, loadInterFonts, Wordmark } from "./brand";
 import { formatGuideDate, GUIDES_REVIEWED_AT } from "@/lib/foreign-licences/facts";
 import { getEdition, requireEdition } from "@/lib/foreign-licences/registry";
 import type { GuideId, GuideLocale } from "@/lib/foreign-licences/types";
@@ -19,15 +20,6 @@ import { GUIDE_UI } from "@/lib/foreign-licences/ui";
  */
 export const OG_SIZE = { width: 1200, height: 630 } as const;
 
-const COLORS = {
-  background: "#f6f3ec",
-  surface: "#fffdf8",
-  text: "#111314",
-  muted: "#5f5a53",
-  border: "#d7d0c3",
-  yellow: "#fff200",
-} as const;
-
 type Font = { name: string; data: Buffer; weight: 600 | 700 | 800; style: "normal" };
 
 let fontsPromise: Promise<Font[]> | null = null;
@@ -35,16 +27,11 @@ let fontsPromise: Promise<Font[]> | null = null;
 function loadFonts(): Promise<Font[]> {
   fontsPromise ??= (async () => {
     const dir = join(process.cwd(), "lib/og/fonts");
-    const [inter600, inter800, arabic] = await Promise.all([
-      readFile(join(dir, "inter-600.woff")),
-      readFile(join(dir, "inter-800.woff")),
+    const [inter, arabic] = await Promise.all([
+      loadInterFonts(),
       readFile(join(dir, "ibm-plex-sans-arabic-700.woff")),
     ]);
-    return [
-      { name: "Inter", data: inter600, weight: 600, style: "normal" },
-      { name: "Inter", data: inter800, weight: 800, style: "normal" },
-      { name: "Plex Arabic", data: arabic, weight: 700, style: "normal" },
-    ];
+    return [...inter, { name: "Plex Arabic", data: arabic, weight: 700, style: "normal" }];
   })();
   return fontsPromise;
 }
@@ -63,31 +50,6 @@ function titleSize(title: string): number {
   if (title.length > 72) return 52;
   if (title.length > 52) return 58;
   return 66;
-}
-
-function Wordmark() {
-  return (
-    <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-      <div
-        style={{
-          display: "flex",
-          flexDirection: "column",
-          fontSize: 30,
-          fontWeight: 800,
-          lineHeight: 0.9,
-          letterSpacing: "-0.045em",
-          color: COLORS.text,
-        }}
-      >
-        <span>CERO</span>
-        <span>FALLOS</span>
-      </div>
-      <svg width="28" height="56" viewBox="0 0 16 32" fill="none">
-        <path d="M1 30 L10 2" stroke={COLORS.yellow} strokeWidth="3.5" strokeLinecap="square" />
-        <path d="M6.5 30 L15.5 2" stroke={COLORS.yellow} strokeWidth="3.5" strokeLinecap="square" />
-      </svg>
-    </div>
-  );
 }
 
 function Chip({ children, lang }: { children: string; lang: GuideLocale }) {
