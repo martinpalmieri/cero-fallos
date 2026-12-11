@@ -3,6 +3,7 @@ import {
   IconBook,
   IconTimer,
   IconAlertTriangle,
+  IconDocument,
 } from "@/lib/ui/icons";
 
 type IconProps = SVGProps<SVGSVGElement>;
@@ -56,6 +57,16 @@ const GUIDES: GuideMeta[] = [
       "cuantos-fallos-examen-teorico",
       "como-aprobar-teorico-permiso-b",
     ],
+  },
+  {
+    href: "/carnet-extranjero",
+    title: "Conducir en España con un carnet extranjero",
+    description:
+      "Si puedes usar tu permiso extranjero, durante cuánto tiempo y qué necesitas para canjearlo por uno español.",
+    badge: "ES · EN",
+    category: "Carnet extranjero",
+    Icon: IconDocument,
+    relatedSlugs: [],
   },
 ];
 

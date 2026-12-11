@@ -36,6 +36,7 @@ const linkGroups = [
     links: [
       { href: "/guias", label: "Guías" },
       { href: "/primer-coche", label: "Primer coche" },
+      { href: "/carnet-extranjero", label: "Carnet extranjero" },
     ],
   },
   {

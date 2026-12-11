@@ -447,3 +447,17 @@ button[aria-disabled="true"] {
     animation: none;
   }
 }
+
+/* Foreign licence guides (/carnet-extranjero and its EN, UK and AR editions).
+   Arabic: Inter has no Arabic glyphs, so use the platform's Arabic fonts,
+   no negative tracking (it breaks joined letters) and more line height. */
+.foreign-guide:lang(ar) {
+  --font-body: "Noto Sans Arabic", "Segoe UI", "Geeza Pro", Tahoma, system-ui, sans-serif;
+}
+.foreign-guide:lang(ar) :is(h1, h2, h3) {
+  letter-spacing: normal;
+  line-height: 1.5;
+}
+.foreign-guide:lang(ar) :is(.foreign-guide-body, .foreign-guide-answer) {
+  line-height: 1.9;
+}
