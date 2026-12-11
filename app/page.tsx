@@ -12,6 +12,7 @@ import { getQuestionStats } from "@/lib/questions/stats";
 import { getPublishedTopicRows } from "@/lib/questions/topicRows";
 import type { ReadinessQuestion } from "@/lib/progress/readiness";
 import { siteConfig } from "@/lib/site";
+import { buildShareMetadata } from "@/lib/seo/shareMetadata";
 
 export const metadata: Metadata = {
   title: "Cero Fallos - Practica el teórico del permiso B",
@@ -19,16 +20,11 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/",
   },
-  openGraph: {
-    title: siteConfig.name,
+  ...buildShareMetadata({
+    title: "Practica el teórico del permiso B | Cero Fallos",
     description: siteConfig.ogDescription,
-    url: "/",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: siteConfig.name,
-    description: siteConfig.ogDescription,
-  },
+    path: "/",
+  }),
 };
 
 export default function Home() {

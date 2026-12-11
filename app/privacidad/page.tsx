@@ -1,6 +1,14 @@
+import { buildShareMetadata } from "@/lib/seo/shareMetadata";
 import { AccountShell } from "@/components/accounts/AccountShell";
+const title = "Privacidad y cookies";
+
 export const metadata = {
-  title: "Privacidad y cookies",
+  title,
+  ...buildShareMetadata({
+    title,
+    description: "Cómo gestiona Cero Fallos los datos de cuenta, las cookies y las preferencias de analítica.",
+    path: "/privacidad",
+  }),
   alternates: { canonical: "/privacidad" },
 };
 export default function PrivacyPage() {

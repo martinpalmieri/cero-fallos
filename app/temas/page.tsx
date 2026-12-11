@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { buildShareMetadata } from "@/lib/seo/shareMetadata";
 import Link from "next/link";
 import { InternalLinksSection } from "@/components/InternalLinksSection";
 import { ButtonLink } from "@/components/ui/ButtonLink";
@@ -10,13 +11,18 @@ import { TEMAS_RESOURCES_LINKS } from "@/lib/seo/internalLinks";
 import { getStudyPages } from "@/lib/seo/studyPages";
 import { pageContainerClass, textLinkClass } from "@/lib/ui/layout";
 
-export const metadata: Metadata = {
+const pageMeta = {
   title: "Tests por tema para el permiso B",
   description:
     "Practica señales, prioridad, velocidades, documentación, maniobras y otros temas del examen teórico del permiso B.",
-  alternates: {
-    canonical: "/temas",
-  },
+  path: "/temas",
+};
+
+export const metadata: Metadata = {
+  title: pageMeta.title,
+  description: pageMeta.description,
+  alternates: { canonical: pageMeta.path },
+  ...buildShareMetadata(pageMeta),
 };
 
 export default function TopicsIndexPage() {

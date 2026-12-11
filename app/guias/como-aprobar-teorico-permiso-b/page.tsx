@@ -1,16 +1,23 @@
 import type { Metadata } from "next";
+import { buildShareMetadata, shareImages } from "@/lib/seo/shareMetadata";
 import Link from "next/link";
 import { GuideExamFacts } from "@/components/guide/GuideExamFacts";
 import { GuidePage } from "@/components/GuidePage";
 import { getRelatedGuides } from "@/lib/guides/catalog";
 
-export const metadata: Metadata = {
+const pageMeta = {
   title: "Cómo aprobar el teórico del permiso B",
   description:
     "Estrategia práctica para aprobar el teórico del permiso B: tests, simulacros, repaso de fallos y refuerzo por temas débiles.",
-  alternates: {
-    canonical: "/guias/como-aprobar-teorico-permiso-b",
-  },
+  path: "/guias/como-aprobar-teorico-permiso-b",
+  image: shareImages.guides,
+};
+
+export const metadata: Metadata = {
+  title: pageMeta.title,
+  description: pageMeta.description,
+  alternates: { canonical: pageMeta.path },
+  ...buildShareMetadata(pageMeta),
 };
 
 export default function ComoAprobarTeoricoPage() {

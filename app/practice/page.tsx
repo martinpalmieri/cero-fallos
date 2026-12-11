@@ -1,29 +1,23 @@
 import type { Metadata } from "next";
+import { buildShareMetadata } from "@/lib/seo/shareMetadata";
 import { PracticeClient } from "@/components/PracticeClient";
 import { createExamQuestions } from "@/lib/questions/createExam";
 import { getPublishedQuestions } from "@/lib/questions/loadQuestions";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
+const pageMeta = {
   title: "Practicar preguntas permiso B - Cero Fallos",
   description:
     "Practica preguntas del teórico con explicación inmediata y progreso local.",
-  alternates: {
-    canonical: "/practice",
-  },
-  openGraph: {
-    title: "Practicar preguntas permiso B - Cero Fallos",
-    description:
-      "Practica preguntas del teórico con explicación inmediata y progreso local.",
-    url: "/practice",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Practicar preguntas permiso B - Cero Fallos",
-    description:
-      "Practica preguntas del teórico con explicación inmediata y progreso local.",
-  },
+  path: "/practice",
+};
+
+export const metadata: Metadata = {
+  title: pageMeta.title,
+  description: pageMeta.description,
+  alternates: { canonical: pageMeta.path },
+  ...buildShareMetadata(pageMeta),
 };
 
 const PRACTICE_QUESTION_COUNT = 10;

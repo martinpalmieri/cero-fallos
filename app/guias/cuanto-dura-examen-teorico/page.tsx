@@ -1,16 +1,23 @@
 import type { Metadata } from "next";
+import { buildShareMetadata, shareImages } from "@/lib/seo/shareMetadata";
 import Link from "next/link";
 import { GuideExamFacts } from "@/components/guide/GuideExamFacts";
 import { GuidePage } from "@/components/GuidePage";
 import { getRelatedGuides } from "@/lib/guides/catalog";
 
-export const metadata: Metadata = {
+const pageMeta = {
   title: "Cuánto dura el examen teórico de conducir",
   description:
     "Cuánto tiempo dura el examen teórico del permiso B, cuántas preguntas hay y cómo gestionar el ritmo con simulacros.",
-  alternates: {
-    canonical: "/guias/cuanto-dura-examen-teorico",
-  },
+  path: "/guias/cuanto-dura-examen-teorico",
+  image: shareImages.guides,
+};
+
+export const metadata: Metadata = {
+  title: pageMeta.title,
+  description: pageMeta.description,
+  alternates: { canonical: pageMeta.path },
+  ...buildShareMetadata(pageMeta),
 };
 
 export default function CuantoDuraPage() {

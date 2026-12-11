@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { buildShareMetadata } from "./shareMetadata";
 import type { Question, TopicId } from "@/lib/questions/schema";
 
 export type StudyPageKind = "topic" | "question";
@@ -401,15 +402,6 @@ export function buildStudyPageMetadata(config: StudyPageConfig): Metadata {
     title: { absolute: config.title },
     description: config.description,
     alternates: { canonical: path },
-    openGraph: {
-      title: config.title,
-      description: config.description,
-      url: path,
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: config.title,
-      description: config.description,
-    },
+    ...buildShareMetadata({ title: config.title, description: config.description, path }),
   };
 }

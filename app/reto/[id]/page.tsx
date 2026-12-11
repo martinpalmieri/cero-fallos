@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { buildShareMetadata } from "@/lib/seo/shareMetadata";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ChallengeExperience } from "@/components/ChallengeExperience";
@@ -27,15 +28,18 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     ? `Reto: ${formatWrongLabel(challenge.wrong)}`
     : "Reto no disponible";
 
+  const path = `/reto/${encodeURIComponent(id)}`;
+
   return {
     title,
     description,
     robots: { index: false, follow: false },
-    openGraph: {
+    ...buildShareMetadata({
       title,
       description,
-      url: `/reto/${id}`,
-    },
+      path,
+      image: { path: `${path}/opengraph-image`, alt: `${title} — Cero Fallos` },
+    }),
   };
 }
 
