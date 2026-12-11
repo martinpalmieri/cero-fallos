@@ -270,7 +270,12 @@
       "otp_length": 8,
       // Number of seconds before the email OTP expires (defaults to 1 hour).
       "otp_expiry": 600,
-      "template": { "magic_link": { "subject": "Tu código de Cero Fallos", "content_path": "./supabase/templates/magic-link.html" } },
+      // Invite deliberately contains no {{ .ConfirmationURL }}: enrollment uses the
+      // approved-testers list plus the OTP login (docs/mi-carnet-private-beta-enrollment.md).
+      "template": {
+        "magic_link": { "subject": "Tu código de Cero Fallos", "content_path": "./supabase/templates/magic-link.html" },
+        "invite": { "subject": "Tu invitación a Mi carnet de Cero Fallos", "content_path": "./supabase/templates/invite.html" }
+      },
 
       // Use a production-ready SMTP server
       // "smtp": {

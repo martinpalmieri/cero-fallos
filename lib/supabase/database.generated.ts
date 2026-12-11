@@ -5,7 +5,21 @@ export type Database = {
   
   "public": {
           Tables: {
-            "licence_journeys": {
+            "beta_enrollments": {
+                  Row: {
+                    "approved_at": string,"email": string,"expires_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "approved_at"?: string,"email": string,"expires_at"?: string
+                  }
+                  Update: {
+                    "approved_at"?: string,"email"?: string,"expires_at"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"licence_journeys": {
                   Row: {
                     "created_at": string,"document": NonNullable<Json>,"id": string,"last_mutation_id": string,"revision": number,"status": string | null,"updated_at": string,"user_id": string
                   }
@@ -73,7 +87,13 @@ isOneToOne: false
             [_ in never]: never
           }
           Functions: {
-            "mc_date_bounds":
+            "activate_beta_enrollment":
+{ Args: { "target_notice": string,"target_user": string }; Returns: string
+                           },
+"beta_enrollment_status":
+{ Args: { "target_user": string }; Returns: string
+                           },
+"mc_date_bounds":
 { Args: { "d": Json }; Returns: (string)[]
                            },
 "mc_date_valid":

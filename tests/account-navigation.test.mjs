@@ -42,11 +42,22 @@ for (const scenario of [
     assert.equal(journeyReads, scenario.reads);
   });
 }
-test('sign-in redirects verified identities, including inactive profiles, to account management', async () => {
+test('sign-in sends active profiles to account management and inactive identities to activation', async () => {
   account = { client: {}, profile: null };
-  await assert.rejects(SignIn(), /redirect:\/cuenta/);
+  await assert.rejects(SignIn(), /redirect:\/acceder\/activar/);
   account = { client: {}, profile: {} };
   await assert.rejects(SignIn(), /redirect:\/cuenta/);
   account = null;
   assert.match(renderToStaticMarkup(await SignIn()), /Sign in/);
+});
+test('sign-in explains expired, invalid and used invitation links from a fixed set only', async () => {
+  account = null;
+  const expired = renderToStaticMarkup(await SignIn({ searchParams: Promise.resolve({ enlace: 'caducado' }) }));
+  assert.match(expired, /ha caducado o ya se ha usado/);
+  assert.match(expired, /Sign in/);
+  assert.match(renderToStaticMarkup(await SignIn({ searchParams: Promise.resolve({ enlace: 'invalido' }) })), /no es válido/);
+  assert.match(renderToStaticMarkup(await SignIn({ searchParams: Promise.resolve({ enlace: 'invitacion' }) })), /código/);
+  const injected = renderToStaticMarkup(await SignIn({ searchParams: Promise.resolve({ enlace: '<script>x</script>' }) }));
+  assert.ok(!injected.includes('script'));
+  assert.ok(!injected.includes('role="status"'));
 });

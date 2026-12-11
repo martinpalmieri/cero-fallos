@@ -20,6 +20,12 @@ export const deleteRequestSchema = z
     confirmation: z.literal("ELIMINAR"),
   })
   .strict();
+export const activationRequestSchema = z
+  .object({
+    eligible: z.literal(true),
+    noticeAccepted: z.literal(true),
+  })
+  .strict();
 export const emptyRequestSchema = z.object({}).strict();
 
 export function isTrustedOrigin(
