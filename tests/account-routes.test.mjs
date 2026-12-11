@@ -17,6 +17,7 @@ const exportRoute = await import("../app/api/account/export/route.ts");
 const deletion = await import("../app/api/account/delete/route.ts");
 const logout = await import("../app/api/account/logout/route.ts");
 const deleteCode = await import("../app/api/account/delete-code/route.ts");
+const activate = await import("../app/api/account/activate/route.ts");
 process.env.VERCEL = "1";
 process.env.ACCOUNT_APP_ORIGIN = "https://preview.example.test";
 process.env.NEXT_PUBLIC_SUPABASE_URL = "https://example.invalid";
@@ -212,7 +213,7 @@ test("auth requests throttle with retry-after", async () => {
 });
 
 test('account handlers reject every undocumented method', () => {
-  for (const route of [code, verify, logout, deleteCode, deletion]) {
+  for (const route of [code, verify, logout, deleteCode, deletion, activate]) {
     for (const method of ['GET', 'PUT', 'PATCH', 'DELETE', 'HEAD', 'OPTIONS']) {
       assert.equal(route[method]().status, 405);
       assert.equal(route[method]().headers.get('allow'), 'POST');
@@ -229,4 +230,117 @@ test("signup marks only server-provisioned identities for scoped abandoned-accou
   client = { auth: { signInWithOtp: async () => ({ error: null }) } };
   assert.equal((await code.POST(req(valid))).status, 200);
   assert.deepEqual(created, { email: valid.email, email_confirm: false, app_metadata: { account_source: "mi-carnet" } });
+});
+
+// Private-beta enrollment ---------------------------------------------------
+function approvals(rows, extra = {}) {
+  return {
+    from(table) {
+      assert.equal(table, "beta_enrollments");
+      return {
+        select: () => ({
+          eq: (column, email) => {
+            assert.equal(column, "email");
+            return { maybeSingle: async () => ({ data: rows[email] ?? null, error: null }) };
+          },
+        }),
+      };
+    },
+    ...extra,
+  };
+}
+const future = () => new Date(Date.now() + 86_400_000).toISOString();
+const past = () => new Date(Date.now() - 1000).toISOString();
+
+test("closed signup creates an Auth identity only for an unexpired approved email", async () => {
+  const created = [];
+  const createUser = async (input) => { created.push(input.email); return { error: null }; };
+  client = { auth: { signInWithOtp: async ({ options }) => { assert.equal(options.shouldCreateUser, false); return { error: null }; } } };
+  admin = approvals(
+    { "invited@example.test": { expires_at: future() }, "late@example.test": { expires_at: past() } },
+    { auth: { admin: { createUser } } },
+  );
+  const responses = [];
+  for (const email of ["invited@example.test", "late@example.test", "stranger@example.test"])
+    responses.push(await (await code.POST(req({ ...valid, email }))).text());
+  assert.deepEqual(created, ["invited@example.test"]);
+  // Same generic body whether approved, expired or unknown.
+  assert.equal(new Set(responses).size, 1);
+});
+
+test("an existing identity (e.g. from an old invitation) can still request a code", async () => {
+  admin = approvals(
+    { "invited@example.test": { expires_at: future() } },
+    { auth: { admin: { createUser: async () => ({ error: { message: "already registered" } }) } } },
+  );
+  let requested = false;
+  client = { auth: { signInWithOtp: async () => { requested = true; return { error: null }; } } };
+  assert.equal((await code.POST(req({ ...valid, email: "invited@example.test" }))).status, 200);
+  assert.equal(requested, true);
+});
+
+function verifiedClient(profile) {
+  return {
+    auth: { verifyOtp: async () => ({ data: { user: { id: "invitee", email_confirmed_at: "now" } }, error: null }) },
+    from: () => ({ select: () => ({ eq: () => ({ maybeSingle: async () => ({ data: profile, error: null }) }) }) }),
+  };
+}
+
+test("verified OTP without a profile activates only through the approval and goes to Mi carnet", async () => {
+  const calls = [];
+  client = verifiedClient(null);
+  admin = { rpc: async (name, args) => { calls.push([name, args]); return { data: "activated", error: null }; } };
+  const response = await verify.POST(req({ ...valid, token: "12345678" }));
+  assert.equal(response.status, 200);
+  assert.deepEqual(await response.json(), { ok: true, next: "/mi-carnet" });
+  assert.equal(calls.length, 1);
+  assert.equal(calls[0][0], "activate_beta_enrollment");
+  // UID comes from the verified identity, never the request; no client timestamps.
+  assert.equal(calls[0][1].target_user, "invitee");
+  assert.deepEqual(Object.keys(calls[0][1]).sort(), ["target_notice", "target_user"]);
+});
+
+test("verified email alone never grants a profile: unapproved and expired go to activation help", async () => {
+  for (const result of ["not_approved", "expired"]) {
+    client = verifiedClient(null);
+    admin = { rpc: async () => ({ data: result, error: null }), from() { throw new Error("must not write directly"); } };
+    const response = await verify.POST(req({ ...valid, token: "12345678" }));
+    assert.deepEqual(await response.json(), { ok: true, next: "/acceder/activar" });
+  }
+  client = verifiedClient(null);
+  admin = { rpc: async () => ({ data: "pending_deletion", error: null }) };
+  assert.deepEqual(await (await verify.POST(req({ ...valid, token: "12345678" }))).json(), { ok: true, next: "/cuenta" });
+});
+
+test("returning members with a profile skip enrollment entirely", async () => {
+  client = verifiedClient({ user_id: "invitee" });
+  admin = { rpc() { throw new Error("must not call"); } };
+  assert.deepEqual(await (await verify.POST(req({ ...valid, token: "12345678" }))).json(), { ok: true, next: "/mi-carnet" });
+});
+
+test("enrollment provider failures and unexpected results fail closed", async () => {
+  client = verifiedClient(null);
+  admin = { rpc: async () => ({ data: null, error: { message: "boom" } }) };
+  assert.equal((await verify.POST(req({ ...valid, token: "12345678" }))).status, 503);
+  admin = { rpc: async () => ({ data: "granted", error: null }) };
+  assert.equal((await verify.POST(req({ ...valid, token: "12345678" }))).status, 503);
+});
+
+test("activation requires a session, both declarations and an approval", async () => {
+  const ack = { eligible: true, noticeAccepted: true };
+  admin = { rpc: async () => ({ data: "activated", error: null }) };
+  assert.equal((await activate.POST(req(ack))).status, 401);
+  identity = { user: { id: "invitee" } };
+  for (const body of [{}, { eligible: true }, { ...ack, noticeAccepted: false }, { ...ack, userId: "victim" }])
+    assert.equal((await activate.POST(req(body))).status, 400);
+  assert.equal((await activate.POST(req(ack, { origin: "https://evil.test" }))).status, 403);
+  let args;
+  admin = { rpc: async (_name, value) => { args = value; return { data: "activated", error: null }; } };
+  const ok = await activate.POST(req(ack));
+  assert.deepEqual(await ok.json(), { ok: true, next: "/mi-carnet" });
+  assert.equal(args.target_user, "invitee");
+  admin = { rpc: async () => ({ data: "not_approved", error: null }) };
+  assert.equal((await activate.POST(req(ack))).status, 403);
+  admin = { rpc: async () => ({ data: "expired", error: null }) };
+  assert.equal((await activate.POST(req(ack))).status, 403);
 });
