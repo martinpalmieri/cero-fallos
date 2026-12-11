@@ -4,6 +4,9 @@ import { JUGAR_PUBLIC_LINKS } from "@/lib/features/jugar";
 import { getAllSeoPageConfigs } from "@/lib/seo/permisoBPages";
 import { getStudyPages } from "@/lib/seo/studyPages";
 import { PERMISO_B_ELIGIBILITY_SLUG } from "@/lib/permiso-b/content";
+import { GUIDES_REVIEWED_AT } from "@/lib/foreign-licences/facts";
+import { hreflangAlternates } from "@/lib/foreign-licences/registry";
+import { allGuideRoutes } from "@/lib/foreign-licences/routes";
 import { siteConfig, siteContentLastModified } from "@/lib/site";
 
 /**
@@ -12,6 +15,15 @@ import { siteConfig, siteContentLastModified } from "@/lib/site";
  * global siteContentLastModified forward for every other URL.
  */
 const permisoBEligibilityLastModified = new Date("2026-12-05T00:00:00.000Z");
+
+/** Foreign licence guides: lastmod is the date their official sources were checked. */
+const foreignLicenceLastModified = new Date(`${GUIDES_REVIEWED_AT}T00:00:00.000Z`);
+
+function absoluteLanguages(languages: Record<string, string>): Record<string, string> {
+  return Object.fromEntries(
+    Object.entries(languages).map(([lang, path]) => [lang, `${siteConfig.url}${path}`]),
+  );
+}
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = siteContentLastModified;
@@ -97,6 +109,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified,
       changeFrequency: "monthly" as const,
       priority: 0.5,
+    })),
+    ...allGuideRoutes().map((route) => ({
+      url: `${siteConfig.url}${route.path}`,
+      lastModified: foreignLicenceLastModified,
+      changeFrequency: "monthly" as const,
+      priority: route.guide === "hub" ? 0.6 : 0.5,
+      alternates: { languages: absoluteLanguages(hreflangAlternates(route.guide)) },
     })),
     {
       url: `${siteConfig.url}/sobre`,

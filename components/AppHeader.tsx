@@ -29,7 +29,7 @@ export function AppHeader() {
   if (pathname === "/jugar") return null;
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border bg-background">
+    <header lang="es" className="sticky top-0 z-50 border-b border-border bg-background">
       <a
         href="#contenido"
         className={`absolute left-4 top-2 z-[60] -translate-y-24 rounded-control bg-foreground px-4 py-3 text-sm font-bold text-background focus:translate-y-0 ${focusRingClass}`}
