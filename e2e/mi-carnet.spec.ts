@@ -101,6 +101,38 @@ test("OTP and responsive tracker entry, totals and keyboard controls", async ({
     await page.goBack();
     await expect(page).toHaveURL(/\/mi-carnet$/);
   });
+  await test.step("Every section is reachable and Back never drops unsaved input", async () => {
+    const nav = page.getByRole("navigation", {
+      name: "Secciones de Mi carnet",
+    });
+    for (const [name, query] of [
+      ["Prácticas", "practicas"],
+      ["Historial", "historial"],
+      ["Resumen", null],
+    ] as const) {
+      await nav
+        .getByRole("button", { name, exact: true })
+        .locator("visible=true")
+        .first()
+        .click();
+      await expect(page).toHaveURL(
+        query ? new RegExp(`\\?vista=${query}$`) : /\/mi-carnet$/,
+      );
+    }
+    await quick(page, "Gasto");
+    await dialog(page).getByLabel("¿Cuánto pagaste?").fill("12");
+    await page.goBack();
+    await expect(
+      page.getByRole("heading", { name: "¿Descartar los cambios?" }),
+    ).toBeVisible();
+    await page.getByRole("button", { name: "Seguir editando" }).click();
+    await expect(dialog(page).getByLabel("¿Cuánto pagaste?")).toHaveValue("12");
+    await expect(page).toHaveURL(/\/mi-carnet$/);
+    await page.goBack();
+    await page.getByRole("button", { name: "Descartar cambios" }).click();
+    await expect(dialog(page)).toHaveCount(0);
+    await expect(page).toHaveURL(/\/mi-carnet$/);
+  });
   await test.step("Check responsive width, keyboard and safe dashboard screenshot", async () => {
     expect(
       await page.evaluate(

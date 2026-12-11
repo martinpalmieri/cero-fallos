@@ -16,6 +16,7 @@ import {
 } from "@/lib/mi-carnet/format";
 import {
   headline,
+  isPast,
   items,
   nextStep,
   packs,
@@ -167,7 +168,7 @@ export function Resumen({
         {h.detail && <p className="mt-1 text-muted-foreground">{h.detail}</p>}
         {pending &&
           j.status === "active" &&
-          (pending.scheduled.value ?? "9999") < today && (
+          isPast(pending.scheduled, today) && (
             <button
               type="button"
               className={`${btn()} mt-4`}

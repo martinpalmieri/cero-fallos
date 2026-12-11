@@ -77,7 +77,12 @@ function More({
     <details className="group rounded-control border border-border px-4">
       <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between font-semibold">
         {label}
-        <span className="text-muted-foreground group-open:rotate-180">▾</span>
+        <span
+          aria-hidden="true"
+          className="text-muted-foreground group-open:rotate-180"
+        >
+          ▾
+        </span>
       </summary>
       <div className="space-y-6 pb-5 pt-2">{children}</div>
     </details>

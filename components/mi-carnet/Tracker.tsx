@@ -100,6 +100,10 @@ const isTab = (v: string | null): v is Tab =>
   !!v && tabs.some((t) => t.id === v);
 /** Sections live in ?vista= so Back, reload and shared links keep the section.
  *  Native history calls are supported by the App Router and update useSearchParams. */
+const isGuard = () =>
+  (window.history.state as { miCarnetGuard?: boolean } | null)
+    ?.miCarnetGuard === true;
+
 function writeVista(t: Tab) {
   const url = new URL(window.location.href);
   if (t === "resumen") url.searchParams.delete("vista");
@@ -159,6 +163,33 @@ export function Tracker({
     };
     window.addEventListener("beforeunload", leave);
     return () => window.removeEventListener("beforeunload", leave);
+  }, [unsaved]);
+  // beforeunload does not fire for in-app Back, so while there are unsaved
+  // changes one extra same-URL history entry holds the page. Back pops it and
+  // gets the same question as the close button instead of losing the input.
+  const askLeave = useRef<() => void>(() => {});
+  const leaving = useRef(false);
+  useEffect(() => {
+    if (unsaved) {
+      if (!isGuard())
+        window.history.pushState(
+          { miCarnetGuard: true },
+          "",
+          window.location.href,
+        );
+      const onPop = () => {
+        if (isGuard()) return;
+        window.history.pushState(
+          { miCarnetGuard: true },
+          "",
+          window.location.href,
+        );
+        askLeave.current();
+      };
+      window.addEventListener("popstate", onPop);
+      return () => window.removeEventListener("popstate", onPop);
+    }
+    if (isGuard() && !leaving.current) window.history.back();
   }, [unsaved]);
   const row = rows.find((r) => r.id === selected) ?? rows[0];
   const j = row?.document;
@@ -305,6 +336,38 @@ export function Tracker({
       },
     });
   }, [clearDirty]);
+
+  function leaveOnboarding(isDirty: boolean) {
+    const leave = () => {
+      setFormError(null);
+      clearDirty();
+      if (rows.length) setOnboarding(false);
+      else if (isGuard()) {
+        // Leave in place of the guard entry, so Back returns here once.
+        leaving.current = true;
+        router.replace("/cuenta");
+      } else router.push("/cuenta");
+    };
+    if (!isDirty) return leave();
+    setConfirm({
+      title: "¿Salir sin crear el recorrido?",
+      body: (
+        <p>
+          Se perderán las respuestas de estos pasos. No hemos guardado nada
+          todavía.
+        </p>
+      ),
+      cancel: "Seguir",
+      confirm: "Salir y descartar",
+      onConfirm: () => {
+        setConfirm(null);
+        leave();
+      },
+    });
+  }
+  useEffect(() => {
+    askLeave.current = onboarding ? () => leaveOnboarding(true) : closeForm;
+  });
 
   function open(
     kind: EntryKind,
@@ -561,6 +624,10 @@ export function Tracker({
       setForm({ type: "journey" });
       return;
     }
+    if ("complete" in t) {
+      setForm({ type: "complete" });
+      return;
+    }
     const entry = t.entryId
       ? (j![t.kind] as JourneyEntry[]).find((e) => e.id === t.entryId)
       : undefined;
@@ -588,30 +655,7 @@ export function Tracker({
           firstRun={rows.length === 0}
           saving={saving}
           error={formError}
-          onCancel={(isDirty) => {
-            const leave = () => {
-              setFormError(null);
-              clearDirty();
-              if (rows.length) setOnboarding(false);
-              else router.push("/cuenta");
-            };
-            if (!isDirty) return leave();
-            setConfirm({
-              title: "¿Salir sin crear el recorrido?",
-              body: (
-                <p>
-                  Se perderán las respuestas de estos pasos. No hemos guardado
-                  nada todavía.
-                </p>
-              ),
-              cancel: "Seguir",
-              confirm: "Salir y descartar",
-              onConfirm: () => {
-                setConfirm(null);
-                leave();
-              },
-            });
-          }}
+          onCancel={leaveOnboarding}
           onDirty={markDirty}
           onCreate={async (doc) => {
             if (await save(doc, "Recorrido creado", true)) {
