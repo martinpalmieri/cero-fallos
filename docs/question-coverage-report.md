@@ -8,6 +8,22 @@ The runtime seed contains **566 draft questions across 20 topics**, all eligible
 
 The source batches were checked against the combined seed field by field, including reference records, topics and exam configuration. The review used the stems and keyed answers across the exam bank, the reference and game records, option and explanation checks, similarity triage and targeted BOE/DGT verification. The issue lists are editorial priorities. They do not certify every existing explanation against a primary source.
 
+## Update · batch 006 (Wave A pilot), 11 December 2026
+
+The runtime seed now contains **596 exam questions** (32 + 159 + 150 + 180 + 45 + **30**), all public-eligible. The 25 reference records and the 50 game prompts are unchanged. Batch 006 adds six questions each to accidentes (27 → 33), movilidad-personal (26 → 32), velocidad-distancias (34 → 40), prioridad (38 → 44) and maniobras (34 → 40). All 30 passed an independent editorial review over three revisions. Each one records its official source URL, article and verification date. Stored answer keys in the batch are A 11, B 8 and C 11.
+
+Gaps closed in the pilot:
+
+- **accidentes.** V-16 certification checks, fallen loads, breakdowns versus queues inside tunnels (RGC art. 97.3), breakdowns where the vehicle can continue, and where to fill in the accident report.
+- **movilidad-personal.** VMP certification marking, night visibility equipment, professional cyclists, arm signals, priority in shared pedestrian zones and the 5 m following gap.
+- **velocidad-distancias.** Signed urban overrides, travesías with a bypass, towing limits on conventional roads, justified minimum-speed exceptions, long-combination headway and autovías inside built-up areas.
+- **prioridad.** The reversing hierarchy and its distance tiebreaker, pedestrians when turning, cycling groups, police stop signals and contraflow cyclists.
+- **maniobras.** Deferring a cycling-group overtake, classifying a parada, stopping in a bus lane, missed exits, lawful right-side overtaking and parallel traffic in dense flow.
+
+**Deferred.** One VMP candidate about the 22 January 2027 end of the certification transition is still outside the runtime dataset. Review it again on or after **23 January 2027**, once the transition has taken effect.
+
+**Audit heuristics after promotion.** Dataset audit warnings went from 308 to 316. All eight new warnings pair a batch-006 stem with a short existing stem such as "El arcén es…" that it fully contains. Editorial review found no duplicate learning objectives in these pairs.
+
 ## Highest-priority editorial fixes
 
 - **Immobilized vehicles and triangles.** `own-batch-004-accidentes-004` and `own-batch-005-accidentes-001` teach triangle placement for ordinary Spanish vehicles. `own-batch-002-accidentes-002` has a broken stem that mixes devices. Triangle wording remains in `own-batch-004-accidentes-001`, `own-batch-004-accidentes-006`, `own-batch-003-maniobras-008` and `own-batch-003-luces-014`. Specify the connected V-16 rule from 1 January 2026, the exception for foreign vehicles in international circulation, and the decision about whether occupants can safely leave the vehicle. [DGT V-16](https://www.dgt.es/muevete-con-seguridad/tecnologia-e-innovacion-en-carretera/Dispositivos-de-presenalizacion-V16/) · [RGC art. 130](https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a130)

@@ -53,7 +53,7 @@ test("future runtime batches are discovered, while staged and similarly named fi
   cpSync(join(directory, "data/dgt", batch), join(directory, "docs/sources/private/question-candidates/questions.generated.batch-006.json"));
   expectSuccess(run("audit-question-coverage.mjs"), /batch-010: 1/);
   expectFailure(run(validate), /generatedQuestions: differs from source/);
-  expectSuccess(run(rebuild), /566 generated/);
+  expectSuccess(run(rebuild), /596 generated/);
   assert.deepEqual(read(combined).generatedQuestions.at(-1), futureQuestion);
   expectSuccess(run(validate));
   expectSuccess(run(audit), /batch-010: 1/);
@@ -62,7 +62,7 @@ test("future runtime batches are discovered, while staged and similarly named fi
 test("a missing batch leaves detectable drift and reference records cannot enter a generated batch", (t) => {
   const { directory, read, write, run } = fixture(t);
   rmSync(join(directory, "data/dgt", batch));
-  expectFailure(run(validate), /generatedQuestions: expected 521 records, found 566/);
+  expectFailure(run(validate), /generatedQuestions: expected 551 records, found 596/);
 
   const seed = read(combined);
   const reference = { ...seed.referenceQuestions[0], id: seed.generatedQuestions.at(-1).id };
