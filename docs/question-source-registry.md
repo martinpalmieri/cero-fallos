@@ -25,6 +25,9 @@ Use for legally precise or frequently updated facts. Verify current wording befo
 | --- | --- |
 | BOE consolidated traffic law / regulation | Legal definitions, obligations, sanctions |
 | Official DGT public pages (points, alcohol/drugs, VMP, ZBE, environmental labels, ITV, ADAS, safety) | Current regulatory facts |
+| Agencia Española de Medicamentos y Productos Sanitarios (AEMPS), including CIMA | Medication effects on driving, packaging pictograms and approved product information |
+
+Older official DGT publications may support driving guidance after a check that it still applies to the stated scenario and equipment. Use current BOE text for legal obligations. For individual medicines, verify the approved leaflet or technical information in CIMA. [AEMPS medication and driving](https://www.aemps.gob.es/ciudadania/medicamentos-y-conduccion/) · [CIMA](https://cima.aemps.es/cima/publico/home.html)
 
 Record the official URL, article or section, check date and any effective date in the source metadata or review manifest. Mark sensitive items with `needs-review` and keep them in private staging for human review. The tag and the `draft` status do not prevent runtime exposure. See the [generation brief](question-generation-brief.md) for verified official sources and the phased plan.
 
@@ -64,6 +67,7 @@ Generated questions must use **original Cero Fallos wording** based on approved 
 | batch-006 | Consolidated BOE (RGC, RGV, Traffic Act) + DGT official pages | Wave A pilot, 30 questions. Each record has a URL, article and 11 Dec 2026 verification date, with editorial approval recorded in `source.note`. One VMP candidate is deferred for review on or after 23 Jan 2027. |
 | batch-007 | Consolidated BOE (RGC, RGV) + DGT official pages (V-16 FAQ, 112 guidance) | Wave A tranche 2, 52 questions. Each record has a URL, article and 11 Dec 2026 verification date, with editorial approval in `source.note`. RGC articles amended by RD 518/2026 were checked as in force since 1 Oct 2026. |
 | batch-008 | Consolidated BOE (RGC, RGV, Traffic Act, Código Penal, licensing, ITV and insurance) + DGT official guidance | Wave B, 84 approved questions. Official URL, article or section, verification date and editorial approval are recorded per item. The ADAS recalibration item follows the manufacturer’s instructions, as discussed in DGT guidance. |
+| batch-009 | Consolidated BOE (Traffic Act, RGC, RGV and ZBE regulation), DGT, AEMPS and UN Regulation No. 141 via EUR-Lex | Wave C, 68 approved records integrated exactly as reviewed. Verification date and article or section are in each source. |
 
 The approved Wave B correction to `own-batch-002-personas-cargas-006` cites RGC arts. 15.1, 15.3 and 15.6, verified on 11 December 2026. [Consolidated regulation](https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a15)
 

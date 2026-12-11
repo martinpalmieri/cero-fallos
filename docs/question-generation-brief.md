@@ -1,11 +1,11 @@
 # Cero Fallos Permiso B expansion brief for Claude
 
-**Updated 11 December 2026 after Wave B. Planning only.** The baseline is **732 public-eligible exam questions across 20 topics**. Waves A and B added 82 and 84 respectively to the 566-question starting bank. Wave C proposes 68 more to reach 800. The longer-term target is 1,200. Use the [current coverage report](question-coverage-report.md) and [source registry](question-source-registry.md).
+**Closed 11 December 2026 after Wave C.** The bank contains **800 public-eligible exam questions across 20 topics**. Waves A, B and C added 82, 84 and 68 questions respectively. This brief records the completed expansion and the review workflow for any later authorised work. The next initiative is the incremental legacy source-traceability audit. See the [current coverage report](question-coverage-report.md) and [source registry](question-source-registry.md).
 
 ## Scope and review gates
 
-1. **Start from the current eight batches.** Compare every proposed objective against the current exam bank and the other candidates. Wave B added competing traffic signals, conditional lighting rules, ADAS and restraint scenarios, load marking, driver duties, licensing and points. Keep the approved professional-driver contrast and manufacturer-specific ADAS scope in mind when checking overlap.
-2. **Draft only after explicit authorization.** The Wave C counts are editorial ceilings. An editor checks every stem, option, answer key and rationale before promotion. Recheck dated rules immediately before approval, including the VMP certification transition and the October 2027 daytime lighting and moped helmet rules. Reassess coverage after 800 before planning subsequent additions toward 1,200.
+1. **Start from all current numbered batches.** Compare every proposed objective against the current exam bank and the other candidates. Wave B added competing traffic signals, conditional lighting rules, ADAS and restraint scenarios, load marking, driver duties, licensing and points. Keep the approved professional-driver contrast and manufacturer-specific ADAS scope in mind when checking overlap.
+2. **Draft only after explicit authorization.** The counts below record the completed Wave C allocation. An editor checks every stem, option, answer key and rationale before promotion. Recheck dated rules immediately before approval, including the VMP certification transition and the October 2027 daytime lighting and moped helmet rules. Reassess coverage after 800 before planning subsequent additions toward 1,200.
 3. Save future candidate JSON and the source/review manifest only under the existing ignored directory `docs/sources/private/question-candidates/`. The runtime treats `draft` as public once it is in the combined seed. Only the owner can approve promotion into a numbered runtime batch. A separate approval governs deployment.
 4. Record candidate ID, learning objective, scenario decision, official source URL and article or page, date checked, effective date for transition rules, and review disposition. Use reference records only to avoid reusing their wording or assets. Retain a similar stem only when the scenario tests a different inference, boundary or exception.
 
@@ -32,7 +32,9 @@
 - **Wave A · 82 integrated.** Batches 006 and 007 added scenarios in accidents, mobility, speed and distance, priority and manoeuvres.
 - **Wave B · 84 integrated.** Batch 008 added 14 signals, 10 lights, and 12 each in safety, people and loads, duties, documentation, and points and sanctions. The [coverage report](question-coverage-report.md) describes the completed objectives and corrections.
 
-## Wave C · 68 proposed additions
+## Wave C · Original 68-question plan
+
+The plan below is retained for comparison with the completed release. The coverage report records the integrated allocation and editorial decisions.
 
 - **definiciones · 8.** Classify a user walking a cycle or using an assisted mobility device (3). Distinguish MMA, tare and actual mass from vehicle documents (3). Identify a level junction versus grade-separated interchange (2). Traffic Act Annex I, Vehicles Annex II, RGC art. 155.
 - **estado-conductor · 10.** Distinguish impairment, legal threshold, driver class and measurement unit with current sources (4). Recognise medication warnings and the scope of the therapeutic exception (3). Make a safe choice when illness, sleep debt or hands-free conversation affects attention (3). RGC arts. 20–28, Traffic Act art. 14, Manual.

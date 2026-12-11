@@ -311,7 +311,7 @@
       },
       {
         "id": "B",
-        "text": "El cruce o encuentro de dos o más vías, al mismo nivel o mediante enlaces."
+        "text": "Un nudo viario en el que todos los cruces de trayectorias de los vehículos se realizan al mismo nivel."
       },
       {
         "id": "C",
@@ -319,20 +319,22 @@
       }
     ],
     "correctAnswerId": "B",
-    "explanation": "Intersección abarca cruces con semáforo, stop, glorieta o sin señalizar. En ellas cambian las normas de prioridad y la atención debe ser máxima.",
+    "explanation": "Una intersección supone que todas las trayectorias que se cruzan en el nudo lo hacen a la misma altura. Un enlace con pasos a distinto nivel no reúne esa condición. Un tramo recto sin salidas no es un nudo, y también existen intersecciones que no son glorietas.",
     "difficulty": "medium",
     "tags": [
       "interseccion",
       "cruce",
       "definiciones"
     ],
-    "sourceType": "manual",
+    "sourceType": "law",
     "source": {
-      "title": "Manual del Permiso B en Lectura Fácil - DGT / ETRASA",
-      "note": "Usado como fuente pedagógica. Pregunta redactada con texto propio; no copia literal del manual."
+      "title": "Ley sobre Tráfico, Circulación de Vehículos a Motor y Seguridad Vial (RDL 6/2015)",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722#ani",
+      "article": "Anexo I, punto 62 (Intersección)",
+      "note": "Verificado el 2026-12-11. Corrección aprobada en la revisión editorial de Wave C."
     },
     "createdAt": "2026-05-29T00:00:00.000Z",
-    "updatedAt": "2026-05-29T00:00:00.000Z"
+    "updatedAt": "2026-12-11T00:00:00.000Z"
   },
   {
     "id": "own-batch-004-definiciones-010",
