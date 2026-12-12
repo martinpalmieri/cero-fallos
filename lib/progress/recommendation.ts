@@ -31,11 +31,11 @@ export function getDailyRecommendation(
       };
     case "keep_practicing":
       return {
-        title: "Refuerza un tema débil",
+        title: "Sigue practicando por temas",
         ctaLabel: "Practicar por temas",
         ctaHref: "/temas",
       };
-    case "exam_ready":
+    case "try_mock_exam":
       return {
         title: "Haz un simulacro completo",
         ctaLabel: "Hacer simulacro",
