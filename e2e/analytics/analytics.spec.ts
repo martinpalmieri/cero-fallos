@@ -193,6 +193,45 @@ test.describe("study attempts", () => {
     expect(cta.page).toBe("/test-senales");
     expect(cta.target).toBe("/test");
   });
+
+  test("resumen mini-test reuses the SEO mini-test contract without a topic", async ({ page }) => {
+    const t = await interceptAnalytics(page);
+    await page.goto("/resumen-teorico-permiso-b");
+    await waitForEvents(page, t, (x) => x.named("seo_landing_viewed").length === 1);
+    const landing = t.props("seo_landing_viewed")[0];
+    expect(landing.page_type).toBe("guide");
+    expect(landing.slug).toBe("resumen-teorico-permiso-b");
+    expect("topic" in landing && landing.topic !== undefined).toBe(false);
+
+    const section = page.locator("#mini-test");
+    await section.scrollIntoViewIfNeeded();
+    await waitForEvents(page, t, (x) => attemptIds(x, "mini_test").length === 1);
+    expect(t.named("study_session_activated")).toHaveLength(0);
+
+    await section.locator("button[id^='mini-']").first().click();
+    await waitForEvents(page, t, (x) => x.named("seo_mini_test_started").length === 1);
+    const [id] = attemptIds(t, "mini_test");
+    expect(countFor(t, "study_session_activated", id)).toBe(1);
+    expect(t.props("study_session_opened")[0].entry_point).toBe("seo");
+    const started = t.props("seo_mini_test_started")[0];
+    expect(started.page_type).toBe("guide");
+    expect(started.slug).toBe("resumen-teorico-permiso-b");
+    expect(started.attempt_id).toBe(id);
+    expect(t.props("study_answer_finalized")[0].topic).toBeTruthy();
+
+    let guard = 0;
+    while ((await page.getByRole("heading", { name: /de \d+ correctas/ }).count()) === 0 && guard < 30) {
+      guard += 1;
+      if ((await section.getByRole("button", { name: /Siguiente|Ver resultado/ }).count()) === 0) {
+        await section.locator("button[id^='mini-']").first().click();
+      }
+      await section.getByRole("button", { name: /Siguiente|Ver resultado/ }).click();
+    }
+    await waitForEvents(page, t, (x) => x.named("seo_mini_test_completed").length === 1);
+    expect(t.props("seo_mini_test_completed")[0].total).toBe(t.props("study_session_opened")[0].total);
+    expect(countFor(t, "study_session_completed", id)).toBe(1);
+    expect(forbiddenFindings(t)).toEqual([]);
+  });
 });
 
 test.describe("sharing and referrals", () => {

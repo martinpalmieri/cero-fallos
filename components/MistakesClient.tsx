@@ -56,6 +56,7 @@ import {
   type QuestionProgressMap,
 } from "@/lib/progress/localProgress";
 import { recordPracticeDay } from "@/lib/progress/streak";
+import { answerLabelAt, formatAttemptAnswer, orderAttemptAnswers } from "@/lib/questions/createExam";
 import type { Question } from "@/lib/questions/schema";
 import { getTopicLabel } from "@/lib/questions/topics";
 import { MISTAKES_BOTTOM_LINKS } from "@/lib/seo/internalLinks";
@@ -95,11 +96,6 @@ async function fetchQuestionsByIds(ids: string[]): Promise<Question[]> {
   }
 
   return (data as { questions: Question[] }).questions;
-}
-
-function getAnswerText(question: Question, answerId: AnswerId): string {
-  const answer = question.answers.find((a) => a.id === answerId);
-  return answer ? `${answerId}. ${answer.text}` : answerId;
 }
 
 function subscribeNoop(): () => void {
@@ -247,7 +243,7 @@ export function MistakesClient() {
       });
 
       reviewCompletedTrackedRef.current = false;
-      setReviewQuestions(queue);
+      setReviewQuestions(orderAttemptAnswers(queue, crypto.randomUUID()));
       setCurrentIndex(0);
       setAnswers([]);
       setViewMode("review");
@@ -454,7 +450,7 @@ export function MistakesClient() {
   }
 
   if (viewMode === "review" && currentQuestion) {
-    const correctAnswerText = getAnswerText(
+    const correctAnswerText = formatAttemptAnswer(
       currentQuestion,
       currentQuestion.correctAnswerId,
     );
@@ -495,7 +491,7 @@ export function MistakesClient() {
           </h1>
 
           <AnswerList>
-            {currentQuestion.answers.map((answer) => {
+            {currentQuestion.answers.map((answer, position) => {
               const isSelected = currentAnswer?.selectedAnswerId === answer.id;
               const isCorrectAnswer =
                 answer.id === currentQuestion.correctAnswerId;
@@ -527,7 +523,7 @@ export function MistakesClient() {
                 <li key={answer.id}>
                   <AnswerOption
                     id={`mistake-answer-${answer.id}`}
-                    label={answer.id}
+                    label={answerLabelAt(position)}
                     text={answer.text}
                     state={state}
                     disabled={hasAnswered}

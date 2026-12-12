@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { AuthLinkCleanup } from "@/components/accounts/AuthLinkCleanup";
 import { FinalCta } from "@/components/home/FinalCta";
 import { HomeHero } from "@/components/home/HomeHero";
-import { HomePreparation } from "@/components/home/HomePreparation";
+import { HomeProgressBootstrap } from "@/components/home/HomeProgressBootstrap";
+import { HomeStudyIntro } from "@/components/home/HomeStudyIntro";
 import { HomeResources } from "@/components/home/HomeResources";
 import { PracticeModes } from "@/components/home/PracticeModes";
 import { QuestionBankFacts } from "@/components/home/QuestionBankFacts";
@@ -12,6 +13,7 @@ import { getQuestionStats } from "@/lib/questions/stats";
 import { getPublishedTopicRows } from "@/lib/questions/topicRows";
 import type { ReadinessQuestion } from "@/lib/progress/readiness";
 import { siteConfig } from "@/lib/site";
+import { buildShareMetadata } from "@/lib/seo/shareMetadata";
 
 export const metadata: Metadata = {
   title: "Cero Fallos - Practica el teórico del permiso B",
@@ -19,16 +21,11 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/",
   },
-  openGraph: {
-    title: siteConfig.name,
+  ...buildShareMetadata({
+    title: "Practica el teórico del permiso B | Cero Fallos",
     description: siteConfig.ogDescription,
-    url: "/",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: siteConfig.name,
-    description: siteConfig.ogDescription,
-  },
+    path: "/",
+  }),
 };
 
 export default function Home() {
@@ -41,11 +38,11 @@ export default function Home() {
   );
 
   return (
-    <main className="flex flex-1 flex-col">
+    <main className="home-page relative flex flex-1 flex-col">
       {/* Supabase email links land on the Site URL; send them to the OTP screen. */}
       <AuthLinkCleanup />
-      <HomeHero />
-      <HomePreparation questions={readinessQuestions} />
+      <HomeProgressBootstrap />
+      <HomeStudyIntro hero={<HomeHero />} questions={readinessQuestions} />
       <PracticeModes />
       <TopicsPreview topics={topicRows} />
       <QuestionBankFacts

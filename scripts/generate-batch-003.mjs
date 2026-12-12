@@ -61,5 +61,6 @@ function buildQuestion(entry) {
 }
 
 const questions = batch003Entries.map(buildQuestion);
-writeFileSync(outPath, `${JSON.stringify(questions, null, 2)}\n`, "utf8");
+// Historical snapshot. Refuse to overwrite the reviewed source batch.
+writeFileSync(outPath, `${JSON.stringify(questions, null, 2)}\n`, { encoding: "utf8", flag: "wx" });
 console.log(`Wrote ${questions.length} questions to ${outPath}`);

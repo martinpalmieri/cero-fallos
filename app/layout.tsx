@@ -7,6 +7,7 @@ import { AppHeader } from "@/components/AppHeader";
 import { PostHogProvider } from "@/components/PostHogProvider";
 import { PwaRegister } from "@/components/PwaRegister";
 import { siteConfig } from "@/lib/site";
+import { buildShareMetadata } from "@/lib/seo/shareMetadata";
 import "./globals.css";
 
 const inter = Inter({
@@ -32,19 +33,11 @@ export const metadata: Metadata = {
       "text/plain": [{ url: `${siteConfig.url}/llms.txt` }],
     },
   },
-  openGraph: {
-    type: "website",
-    locale: "es_ES",
-    url: siteConfig.url,
-    siteName: siteConfig.name,
+  ...buildShareMetadata({
     title: siteConfig.name,
     description: siteConfig.ogDescription,
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: siteConfig.name,
-    description: siteConfig.ogDescription,
-  },
+    path: "/",
+  }),
   appleWebApp: {
     capable: true,
     title: siteConfig.name,
@@ -55,26 +48,14 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: "/favicon.ico" },
-      { url: "/favicon-16.png", sizes: "16x16", type: "image/png" },
-      { url: "/favicon-32.png", sizes: "32x32", type: "image/png" },
-      { url: "/favicon-48.png", sizes: "48x48", type: "image/png" },
-    ],
-    apple: "/apple-touch-icon.png",
-    other: [
-      {
-        rel: "icon",
-        url: "/favicon-192.png",
-        sizes: "192x192",
+      { url: "/favicon.ico", sizes: "16x16 32x32 48x48", type: "image/x-icon" },
+      ...[16, 32, 48, 64, 192, 512].map((size) => ({
+        url: `/favicon-${size}.png`,
+        sizes: `${size}x${size}`,
         type: "image/png",
-      },
-      {
-        rel: "icon",
-        url: "/favicon-512.png",
-        sizes: "512x512",
-        type: "image/png",
-      },
+      })),
     ],
+    apple: { url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
   },
 };
 

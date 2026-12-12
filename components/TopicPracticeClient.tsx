@@ -24,6 +24,7 @@ import { resolveEntryPoint } from "@/lib/analytics/entryContext";
 import { StudyAttempt } from "@/lib/analytics/studyAttempt";
 import { recordAnswer } from "@/lib/progress/localProgress";
 import { recordPracticeDay } from "@/lib/progress/streak";
+import { answerLabelAt, formatAttemptAnswer } from "@/lib/questions/createExam";
 import type { Question } from "@/lib/questions/schema";
 import { TOPIC_PRACTICE_LINKS } from "@/lib/seo/internalLinks";
 import { siteConfig } from "@/lib/site";
@@ -44,11 +45,6 @@ type TopicPracticeClientProps = {
   topicLabel: string;
   questions: readonly Question[];
 };
-
-function getAnswerText(question: Question, answerId: AnswerId): string {
-  const answer = question.answers.find((a) => a.id === answerId);
-  return answer ? `${answerId}. ${answer.text}` : answerId;
-}
 
 export function TopicPracticeClient({
   topic,
@@ -311,13 +307,13 @@ export function TopicPracticeClient({
                         <span className="font-semibold text-danger">
                           Tu respuesta:{" "}
                         </span>
-                        {getAnswerText(question, mistake.selectedAnswerId)}
+                        {formatAttemptAnswer(question, mistake.selectedAnswerId)}
                       </p>
                       <p className="rounded-xl border border-success bg-success-soft px-4 py-3">
                         <span className="font-semibold text-success">
                           Respuesta correcta:{" "}
                         </span>
-                        {getAnswerText(question, mistake.correctAnswerId)}
+                        {formatAttemptAnswer(question, mistake.correctAnswerId)}
                       </p>
                     </div>
                     <p className="text-sm leading-relaxed text-muted-foreground">
@@ -349,7 +345,7 @@ export function TopicPracticeClient({
     return null;
   }
 
-  const correctAnswerText = getAnswerText(
+  const correctAnswerText = formatAttemptAnswer(
     currentQuestion,
     currentQuestion.correctAnswerId,
   );
@@ -381,7 +377,7 @@ export function TopicPracticeClient({
         </h1>
 
         <AnswerList>
-          {currentQuestion.answers.map((answer) => {
+          {currentQuestion.answers.map((answer, position) => {
             const isSelected = currentAnswer?.selectedAnswerId === answer.id;
             const isCorrectAnswer =
               answer.id === currentQuestion.correctAnswerId;
@@ -413,7 +409,7 @@ export function TopicPracticeClient({
               <li key={answer.id}>
                 <AnswerOption
                   id={`topic-practice-answer-${answer.id}`}
-                  label={answer.id}
+                  label={answerLabelAt(position)}
                   text={answer.text}
                   state={state}
                   disabled={hasAnswered}

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { buildShareMetadata, shareImages } from "@/lib/seo/shareMetadata";
 import Link from "next/link";
 import {
   FirstCarAdvisorClient,
@@ -10,25 +11,19 @@ import { BUYING_CHECKLIST, FAQ_ITEMS } from "@/lib/first-car/recommendations";
 
 const containerClass = "mx-auto w-full max-w-6xl px-4 py-6 sm:px-6 lg:px-8";
 
-export const metadata: Metadata = {
+const pageMeta = {
   title: "Primer coche - Cero Fallos",
   description:
     "Orientación rápida para pensar tu primer coche después del teórico.",
-  alternates: {
-    canonical: "/primer-coche",
-  },
-  openGraph: {
-    title: "Primer coche - Cero Fallos",
-    description:
-      "Orientación rápida para pensar tu primer coche después del teórico.",
-    url: "/primer-coche",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Primer coche - Cero Fallos",
-    description:
-      "Orientación rápida para pensar tu primer coche después del teórico.",
-  },
+  path: "/primer-coche",
+  image: shareImages.firstCar,
+};
+
+export const metadata: Metadata = {
+  title: pageMeta.title,
+  description: pageMeta.description,
+  alternates: { canonical: pageMeta.path },
+  ...buildShareMetadata(pageMeta),
 };
 
 export default function PrimerCochePage() {

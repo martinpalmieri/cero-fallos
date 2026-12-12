@@ -330,3 +330,32 @@ Checked: `SessionSync`, `/cuenta`, `/mi-carnet`, `POST /api/account/logout`, rou
 - Logout accepts an optional strict `scope` enum (`local` | `global`); missing scope keeps the old global behaviour; unknown keys or values answer 400. Same origin check and rate limit.
 - Tracker is keyed by account id in the private RSC payload; nothing new reaches analytics (private routes stay excluded).
 - Low residual: between a revocation and the next tab return, an open page keeps showing what it already showed (as before). No shared caching added; no `staleTimes` change.
+
+## 11 December 2026 · Question dataset workflow
+
+The TDD and architecture audit skills guided the CLI-only changes. The structural audit compares approved source batches with the combined seed and checks stable question IDs, option IDs, answer keys and reference status. The runtime loader and question data were preserved.
+
+- **High — deferred for owner approval.** The current public loader serves `draft` and `published` records in the runtime seed. The approved-batch directory therefore serves as a release boundary. Drafting uses the existing ignored private directory. The discovery and rebuild regression test verifies that candidates kept there are skipped. The exact combined seed check catches a runtime record that has no matching source batch. Human approval is required to promote candidates into that directory. The existing public editorial findings are tracked by ID in the [coverage report](question-coverage-report.md).
+- **Medium — fixed.** Structural QA now catches content drift under matching question IDs, including altered answer keys, as well as duplicate question or option IDs and mismatched reference records. Malformed batches fail visibly. The rebuild checks source data before an atomic replacement.
+- **Production checklist.** The tracked-env and direct server/client boundary audit passed. The CLI uses data JSON and existing schemas, and introduces no service-role usage, env handling, new dependency or application-side dataset loading. The diff adds no API handlers, writes, report text, analytics events, user-controlled HTML, client code, mobile UI or route/SEO changes. Existing endpoint validation, rate limiting, RLS, error handling and service-role fallback are outside the changed paths. The combined data files have no diff.
+- **Manual release action.** The owner reviews the identified public content corrections and explicitly approves any question-bank promotion or visibility change before release. No deploy or key rotation was required for this work.
+
+### Remediation PR
+
+The TDD and production-risk checklists were applied to the question-selection, feedback and progress paths. The original options and correct-answer IDs remain the basis for scoring, reporting and recorded progress. The seeded challenge uses the existing ordered public question IDs and the same token format. The server sends only the selected questions for each attempt. Reference records stay outside the public question surfaces. The PR adds no endpoint, dependency, database operation, credential, analytics property or free-text payload. Topic and mini-test rendering remain dynamic and static respectively. The earlier workflow section documents the pre-remediation audit. The [remediation register](question-bank-remediation.md) records the approved correction scope and official sources.
+
+### Wave B integration
+
+The production-risk review covered batch discovery, public eligibility, canonical IDs, source metadata and the combined data boundary. The owner approved all 84 additions for runtime. All 647 other existing exam records were compared against main field by field. The 25 reference records, game bank and runtime loader were preserved. The change adds no code, API write, credentials, database operation, analytics fields or dependencies. The private candidate manifest stays outside Git and the runtime dataset.
+
+### Wave C integration
+
+Applied the repository TDD and production-risk checks to the existing dataset tooling and public loader. The 68 approved records match staging in all fields. One existing answer explanation and source were corrected with the same question ID and key B. The validator and public loader return 800 unique eligible items. Reference and game data were preserved. The change touches no application code, client data-loading path, API write, credentials, database operation, analytics fields or dependencies. The review package stays in the ignored private directory outside the release worktree.
+
+## Retention Sprint 01 — returning homepage
+
+Applied the repository's `skills/tdd.md` and the AGENTS.md production-risk, server/client, data-access, and analytics checklists. The homepage remains static and the same server-side public ID/topic projection supplies the progress card. Current public eligibility excludes reference-only IDs. Local study history, raw answers, progress counts and account data stay on the device. The home bootstrap reads only the existing study key, marks its own script element and handles parsing and storage failures. Its source is static and never interpolates a storage value into HTML or JavaScript. No CSP directives are added or relaxed. A blocked or disabled script leaves the home content visible, and the marker expires if hydration does not finish. The fallback keeps the acquisition hero first when hydration completes late.
+
+The new event accepts only common v2 fields and existing sanitised SDK metadata. It enters the existing registry, consent, GPC/DNT and production collection pipeline at exposure, with no replay on acceptance. Existing study and recommendation event contracts are retained. The change adds no privileged client imports, env values, new dependencies, APIs, public writes, logs, SQL migrations or RLS paths. Existing request validation, rate limits and error handling stay outside the homepage changes.
+
+Risk addressed is unexpected first-paint movement or an inaccessible CTA when local history is available. The card and hero are reordered together in the DOM, so keyboard and reading order follow the visible layout. Production traffic will populate the returning-session metric only after deployment. No credentials, policy changes or key rotation are required by this change.

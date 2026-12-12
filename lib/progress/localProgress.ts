@@ -17,7 +17,7 @@ export type QuestionProgress = {
 
 export type QuestionProgressMap = Record<string, QuestionProgress>;
 
-const STORAGE_KEY = "cero-fallos:question-progress:v1";
+export const QUESTION_PROGRESS_STORAGE_KEY = "cero-fallos:question-progress:v1";
 
 const EMPTY_PROGRESS: QuestionProgressMap = Object.freeze(
   {},
@@ -27,9 +27,7 @@ const subscribers = new Set<() => void>();
 let cachedSnapshot: QuestionProgressMap | null = null;
 
 function isBrowser(): boolean {
-  return (
-    typeof window !== "undefined" && typeof window.localStorage !== "undefined"
-  );
+  return typeof window !== "undefined";
 }
 
 function normalizeProgressEntry(entry: unknown): QuestionProgress | null {
@@ -43,15 +41,15 @@ function normalizeProgressEntry(entry: unknown): QuestionProgress | null {
   }
 
   const timesSeen =
-    typeof record.timesSeen === "number" && record.timesSeen >= 0
+    typeof record.timesSeen === "number" && Number.isSafeInteger(record.timesSeen) && record.timesSeen >= 0
       ? record.timesSeen
       : 0;
   const timesCorrect =
-    typeof record.timesCorrect === "number" && record.timesCorrect >= 0
+    typeof record.timesCorrect === "number" && Number.isSafeInteger(record.timesCorrect) && record.timesCorrect >= 0
       ? record.timesCorrect
       : 0;
   const timesWrong =
-    typeof record.timesWrong === "number" && record.timesWrong >= 0
+    typeof record.timesWrong === "number" && Number.isSafeInteger(record.timesWrong) && record.timesWrong >= 0
       ? record.timesWrong
       : 0;
   const lastAnsweredAt =
@@ -123,7 +121,7 @@ function readFromStorage(): QuestionProgressMap {
   if (!isBrowser()) return EMPTY_PROGRESS;
 
   try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
+    const raw = window.localStorage.getItem(QUESTION_PROGRESS_STORAGE_KEY);
     if (!raw) return EMPTY_PROGRESS;
     const parsed = JSON.parse(raw);
     return normalizeProgressMap(parsed);
@@ -137,6 +135,11 @@ function notify(): void {
   for (const cb of subscribers) cb();
 }
 
+/** Local study history can identify a return even if a question has since retired. */
+export function hasStudyActivity(progress: QuestionProgressMap): boolean {
+  return Object.values(progress).some(({ timesCorrect, timesWrong }) => timesCorrect > 0 || timesWrong > 0);
+}
+
 export function getProgress(): QuestionProgressMap {
   return readFromStorage();
 }
@@ -145,7 +148,7 @@ export function saveProgress(progress: QuestionProgressMap): void {
   if (!isBrowser()) return;
 
   try {
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+    window.localStorage.setItem(QUESTION_PROGRESS_STORAGE_KEY, JSON.stringify(progress));
     cachedSnapshot = progress;
     for (const cb of subscribers) cb();
   } catch {
@@ -295,7 +298,7 @@ export function resetProgress(): void {
   }
 
   try {
-    window.localStorage.removeItem(STORAGE_KEY);
+    window.localStorage.removeItem(QUESTION_PROGRESS_STORAGE_KEY);
   } catch {
     // ignore
   }
@@ -313,7 +316,7 @@ export function subscribeProgress(callback: () => void): () => void {
   }
 
   const handleStorage = (event: StorageEvent) => {
-    if (event.key === STORAGE_KEY || event.key === null) {
+    if (event.key === QUESTION_PROGRESS_STORAGE_KEY || event.key === null) {
       notify();
     }
   };

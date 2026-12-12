@@ -431,6 +431,10 @@ function routeTarget(href: string): string | null {
   return toRouteLabel(href);
 }
 
+export function trackReturningHomepageViewed(): void {
+  captureEvent("returning_homepage_viewed");
+}
+
 export function trackHomeCtaClicked(args: { section: "hero" | "final_cta"; href: string }): void {
   const target = routeTarget(args.href);
   if (!target) return;

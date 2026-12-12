@@ -138,6 +138,7 @@ A tracked control (home CTA, study mode card, topic card, SEO CTA, header/mobile
 - `exam_answered` still fires on every selection, including answer changes; it now adds `is_answer_change` and `is_selection_correct`. Use `study_answer_finalized` for outcomes. Inside a challenge it carries `study_mode: "challenge"`.
 - `exam_completed` adds `duration_seconds`, `answered_count`, `incorrect_answer_count`, `unanswered_count`, `finish_reason`. The legacy `wrong` keeps its old meaning (includes unanswered). It is not sent for challenge attempts (as before; those send `challenge_test_completed`).
 - `seo_mini_test_started` still fires at the first answer (its historical meaning); the new `study_session_opened` for `mini_test` fires on visibility.
+- `/resumen-teorico-permiso-b` embeds the same mini-test with one question per summary block. It sends `seo_landing_viewed` and the mini-test events with `page_type: "guide"`, `slug: "resumen-teorico-permiso-b"` and no `topic`, because the questions span several topics (each `study_answer_finalized` still carries its question's topic).
 - "Hacer otro simulacro" fixed: at baseline it re-rendered the result with new questions and the old answers. `app/test/page.tsx` now keys `ExamClient` by the question set.
 
 ## 6. Acquisition, navigation and tools
@@ -145,6 +146,7 @@ A tracked control (home CTA, study mode card, topic card, SEO CTA, header/mobile
 | Event | Trigger | Key properties |
 | --- | --- | --- |
 | `$pageview` | One per public path change (deduplicated by normalised path; same-path retries do not count). Never on private routes. | Sanitised SDK properties only. |
+| `returning_homepage_viewed` | Once per home view when the local study card appears first. Consent must already be on at exposure. | Common v2 fields and existing sanitised SDK metadata. |
 | `home_cta_clicked` | Hero CTAs and hero text link (`hero`), final CTA (`final_cta`). | `section`, `target` (route label). |
 | `navigation_clicked` | Header/mobile menu link to a public route. Account links are not tracked. | `source`, `target`, `placement`. |
 | `study_mode_selected` | Study mode cards on home. | `study_mode`, `entry_point`. |
@@ -273,6 +275,7 @@ Privacy classification: all events are **anonymous product telemetry** (no perso
 | `seo_mini_test_completed` | yes | **page_type**, **slug**, topic, total, correct, attempt_id |
 | `seo_to_full_test_clicked` | yes | **page_type**, **slug**, topic |
 | `seo_to_topic_practice_clicked` | yes | **page_type**, **slug**, topic |
+| `returning_homepage_viewed` | yes | Common v2 fields only |
 | `home_cta_clicked` | yes | **section** `hero`\|`final_cta`, **target** route |
 | `navigation_clicked` | yes | **source** `header`\|`mobile_menu`, **target** route, **placement** `primary`\|`secondary` |
 | `study_mode_selected` | yes | **study_mode**, **entry_point** |

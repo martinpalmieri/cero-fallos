@@ -1,4 +1,8 @@
-import type { QuestionProgressMap } from "@/lib/progress/localProgress";
+import {
+  hasAnyMistake,
+  isPendingMistake,
+  type QuestionProgressMap,
+} from "@/lib/progress/localProgress";
 import type { Question } from "@/lib/questions/schema";
 
 export type ReadinessLevel =
@@ -6,7 +10,11 @@ export type ReadinessLevel =
   | "starting"
   | "needs_review"
   | "keep_practicing"
-  | "exam_ready";
+  | "try_mock_exam";
+
+export const MIN_PREPARATION_QUESTIONS = 30;
+export const MIN_PREPARATION_TOPICS = 5;
+const EVIDENCE_DISCOUNT_QUESTIONS = 5;
 
 export type TopicWeakness = {
   topic: string;
@@ -23,17 +31,20 @@ export type ReadinessAction = {
 
 export type ReadinessSummary = {
   level: ReadinessLevel;
-  score: number;
+  score: number | null;
   title: string;
   message: string;
   primaryAction: ReadinessAction;
   secondaryAction?: ReadinessAction;
   answeredQuestions: number;
+  answeredTopics: number;
+  bankQuestions: number;
   totalAttempts: number;
   totalCorrect: number;
   totalWrong: number;
   accuracy: number | null;
   mistakeQuestions: number;
+  pendingMistakeQuestions: number;
   weakTopics: TopicWeakness[];
 };
 
@@ -51,57 +62,64 @@ type TopicAccumulator = {
   attempts: number;
   wrong: number;
   correct: number;
+  pendingMistakes: number;
 };
-
-function clamp(value: number, min: number, max: number): number {
-  if (value < min) return min;
-  if (value > max) return max;
-  return value;
-}
 
 export function getReadinessSummary({
   progress,
   questions,
   getTopicLabel,
 }: GetReadinessSummaryArgs): ReadinessSummary {
-  const rows = Object.values(progress);
-  const questionById = new Map(questions.map((q) => [q.id, q] as const));
-
   let totalCorrect = 0;
   let totalWrong = 0;
   let mistakeQuestions = 0;
+  let pendingMistakeQuestions = 0;
+  let preparedQuestions = 0;
+  let answeredQuestions = 0;
   const topicMap = new Map<string, TopicAccumulator>();
 
-  for (const row of rows) {
-    totalCorrect += row.timesCorrect;
-    totalWrong += row.timesWrong;
-    if (row.timesWrong > 0) mistakeQuestions += 1;
+  for (const { id, topic } of questions) {
+    const row = progress[id];
+    if (!row || row.questionId !== id) continue;
 
-    const question = questionById.get(row.questionId);
-    if (!question) continue;
+    const { timesCorrect, timesWrong } = row;
+    const attempts = timesCorrect + timesWrong;
+    if (attempts === 0) continue;
 
-    const existing = topicMap.get(question.topic) ?? {
-      topic: question.topic,
+    answeredQuestions += 1;
+    totalCorrect += timesCorrect;
+    totalWrong += timesWrong;
+    if (hasAnyMistake(row)) mistakeQuestions += 1;
+    const pending = isPendingMistake(row);
+    if (pending) pendingMistakeQuestions += 1;
+    else preparedQuestions += 1;
+
+    const existing = topicMap.get(topic) ?? {
+      topic,
       attempts: 0,
       wrong: 0,
       correct: 0,
+      pendingMistakes: 0,
     };
-    existing.attempts += row.timesCorrect + row.timesWrong;
-    existing.wrong += row.timesWrong;
-    existing.correct += row.timesCorrect;
-    topicMap.set(question.topic, existing);
+    existing.attempts += attempts;
+    existing.wrong += timesWrong;
+    existing.correct += timesCorrect;
+    if (pending) existing.pendingMistakes += 1;
+    topicMap.set(topic, existing);
   }
 
   const totalAttempts = totalCorrect + totalWrong;
   const accuracy =
     totalAttempts > 0 ? Math.round((totalCorrect / totalAttempts) * 100) : null;
-  const answeredQuestions = rows.length;
+  const answeredTopics = topicMap.size;
 
   const weakTopics: TopicWeakness[] = [];
+  let hasPendingWeakTopic = false;
   for (const acc of topicMap.values()) {
     if (acc.attempts < 2) continue;
     const topicAccuracy = Math.round((acc.correct / acc.attempts) * 100);
     if (topicAccuracy >= 75) continue;
+    hasPendingWeakTopic ||= acc.pendingMistakes > 0;
     weakTopics.push({
       topic: acc.topic,
       label: getTopicLabel(acc.topic),
@@ -117,33 +135,32 @@ export function getReadinessSummary({
   });
   const topWeakTopics = weakTopics.slice(0, 3);
 
-  const base = accuracy ?? 0;
-  const coverageBonus = Math.min(
-    20,
-    Math.round((answeredQuestions / 80) * 20),
-  );
-  const mistakePenalty = Math.min(25, mistakeQuestions * 2);
-  const score = clamp(base + coverageBonus - mistakePenalty, 0, 100);
+  const hasEvidence =
+    answeredQuestions >= MIN_PREPARATION_QUESTIONS &&
+    answeredTopics >= MIN_PREPARATION_TOPICS;
+  // Each answered question without a pending mistake contributes once.
+  // Successful review restores its credit until a later miss reopens it.
+  const score = hasEvidence
+    ? Math.min(99, Math.round(100 * preparedQuestions / (answeredQuestions + EVIDENCE_DISCOUNT_QUESTIONS)))
+    : null;
 
   let level: ReadinessLevel;
   if (totalAttempts === 0) {
     level = "no_data";
-  } else if (totalAttempts < 20) {
+  } else if (answeredQuestions < 20) {
     level = "starting";
-  } else if (mistakeQuestions >= 10 || topWeakTopics.length > 0) {
+  } else if (pendingMistakeQuestions >= 10 || hasPendingWeakTopic) {
     level = "needs_review";
-  } else if (
-    score >= 85 &&
-    accuracy !== null &&
-    accuracy >= 85 &&
-    totalAttempts >= 40
-  ) {
-    level = "exam_ready";
+  } else if (score !== null && score >= 85) {
+    level = "try_mock_exam";
   } else {
     level = "keep_practicing";
   }
 
   const copy = COPY_BY_LEVEL[level];
+  const secondaryAction = copy.secondaryAction?.href === "/mistakes" && pendingMistakeQuestions === 0
+    ? undefined
+    : copy.secondaryAction;
 
   return {
     level,
@@ -151,13 +168,16 @@ export function getReadinessSummary({
     title: copy.title,
     message: copy.message,
     primaryAction: copy.primaryAction,
-    secondaryAction: copy.secondaryAction,
+    secondaryAction,
     answeredQuestions,
+    answeredTopics,
+    bankQuestions: questions.length,
     totalAttempts,
     totalCorrect,
     totalWrong,
     accuracy,
     mistakeQuestions,
+    pendingMistakeQuestions,
     weakTopics: topWeakTopics,
   };
 }
@@ -198,10 +218,10 @@ const COPY_BY_LEVEL: Record<ReadinessLevel, LevelCopy> = {
     primaryAction: { label: "Practicar preguntas", href: "/practice" },
     secondaryAction: { label: "Hacer simulacro", href: "/test" },
   },
-  exam_ready: {
-    title: "Buen nivel. Prueba un simulacro completo.",
+  try_mock_exam: {
+    title: "Prueba un simulacro completo.",
     message:
-      "Tu precisión es sólida. Ahora mídete con 30 preguntas, 30 minutos y sin feedback hasta el final.",
+      "Practica con 30 preguntas en 30 minutos y consulta la corrección al terminar.",
     primaryAction: { label: "Hacer simulacro", href: "/test" },
     secondaryAction: { label: "Repasar fallos", href: "/mistakes" },
   },

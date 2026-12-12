@@ -1,16 +1,23 @@
 import type { Metadata } from "next";
+import { buildShareMetadata, shareImages } from "@/lib/seo/shareMetadata";
 import Link from "next/link";
 import { GuideExamFacts } from "@/components/guide/GuideExamFacts";
 import { GuidePage } from "@/components/GuidePage";
 import { getRelatedGuides } from "@/lib/guides/catalog";
 
-export const metadata: Metadata = {
+const pageMeta = {
   title: "Cuántos fallos puedes tener en el examen teórico",
   description:
     "Cuántas preguntas tiene el examen teórico del permiso B, cuántos fallos se permiten para aprobar y por qué conviene apuntar a menos de tres.",
-  alternates: {
-    canonical: "/guias/cuantos-fallos-examen-teorico",
-  },
+  path: "/guias/cuantos-fallos-examen-teorico",
+  image: shareImages.guides,
+};
+
+export const metadata: Metadata = {
+  title: pageMeta.title,
+  description: pageMeta.description,
+  alternates: { canonical: pageMeta.path },
+  ...buildShareMetadata(pageMeta),
 };
 
 export default function CuantosFallosPage() {

@@ -1,14 +1,20 @@
 import type { Metadata } from "next";
+import { buildShareMetadata } from "@/lib/seo/shareMetadata";
 import Link from "next/link";
 import { GuidePage } from "@/components/GuidePage";
 
-export const metadata: Metadata = {
+const pageMeta = {
   title: "Sobre Cero Fallos",
   description:
     "Qué es Cero Fallos, para quién sirve y cómo ayuda a preparar el teórico del permiso B con práctica, simulacros y repaso de fallos.",
-  alternates: {
-    canonical: "/sobre",
-  },
+  path: "/sobre",
+};
+
+export const metadata: Metadata = {
+  title: pageMeta.title,
+  description: pageMeta.description,
+  alternates: { canonical: pageMeta.path },
+  ...buildShareMetadata(pageMeta),
 };
 
 export default function SobrePage() {

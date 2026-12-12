@@ -1,7 +1,12 @@
 import type { Metadata } from "next";
+import { formatReviewDate } from "./reviewDate";
+import { buildShareMetadata } from "./shareMetadata";
 import examConfig from "@/data/dgt/exam.config.json";
 
 const exam = examConfig.realExam;
+
+/** Date the resumen page was last checked against the sources it cites. */
+export const RESUMEN_REVIEWED_AT = "2026-12-12";
 
 export const SEO_PAGE_SLUGS = [
   "examen-dgt",
@@ -32,6 +37,12 @@ export type SeoCta = {
   label: string;
 };
 
+/** Link to a focused study page (lib/seo/studyPages.ts). */
+export type SeoStudyLink = {
+  href: `/${string}`;
+  label: string;
+};
+
 export type SeoOfficialSource = {
   label: string;
   href: string;
@@ -53,6 +64,20 @@ export type SeoSummarySection = {
   topicId: string;
   bullets: string[];
   trap?: string;
+  /** Focused study pages for this block, shown before the generic topic link. */
+  studyLinks?: SeoStudyLink[];
+  /**
+   * Editorial mini-test pick for this block. If it stops being public, the
+   * page falls back to another question from the same topic.
+   */
+  miniTestQuestionId?: string;
+};
+
+export type SeoMiniTestConfig = {
+  heading: string;
+  intro: string;
+  resultHref: string;
+  resultLabel: string;
 };
 
 export type SeoRelatedPage = {
@@ -86,6 +111,9 @@ export type SeoPageConfig = {
   footerHeading?: string;
   footerSubcopy?: string;
   showExamFacts?: boolean;
+  /** YYYY-MM-DD: the date the page content was last checked against its sources. */
+  reviewedAt?: string;
+  miniTest?: SeoMiniTestConfig;
   sitemapPriority: number;
 };
 
@@ -752,10 +780,10 @@ const pages: SeoPageConfig[] = [
     slug: "resumen-teorico-permiso-b",
     title: "Resumen teórico permiso B: temas clave para repasar | Cero Fallos",
     description:
-      "Repasa los temas clave del teórico del permiso B y practica con preguntas tipo examen.",
+      "Repasa los temas clave del teórico del permiso B y comprueba lo que recuerdas con preguntas tipo examen, gratis y sin registro.",
     h1: "Resumen teórico permiso B",
     heroSubcopy:
-      "Un repaso de los bloques que más salen en el teórico, con distinciones que suelen pillar en el examen y un enlace para practicar cada tema.",
+      "Un repaso de los bloques que más salen en el teórico, con la distinción que suele pillar en cada uno. Al final puedes comprobarlo con una pregunta tipo examen de cada bloque: gratis, sin registro y con la explicación y la fuente de cada respuesta.",
     primaryCta: { href: "/temas", label: "Practicar por temas" },
     secondaryCta: { href: "/test", label: "Hacer un simulacro de 30 preguntas" },
     footerHeading: "¿Listo para comprobar lo que recuerdas?",
@@ -764,16 +792,16 @@ const pages: SeoPageConfig[] = [
     explanation: {
       heading: "Para repasar antes del examen",
       paragraphs: [
-        "Este resumen no sustituye practicar con preguntas. Sirve para ubicar cada bloque y recordar la distinción que suele decidir si aciertas o fallas. Después de cada apartado, el enlace abre una práctica de 10 preguntas de ese tema.",
+        "Este resumen no sustituye practicar con preguntas. Sirve para ubicar cada bloque y recordar la distinción que suele decidir si aciertas o fallas. Cada apartado enlaza a una práctica centrada en ese tema.",
         "Si solo tienes unos minutos, elige un tema. Si quieres medir el nivel real, el simulacro no enseña la respuesta hasta terminar.",
       ],
     },
-    practiceHeading: "Qué puedes practicar aquí",
+    practiceHeading: "Cómo practicar gratis y sin registro",
     practiceBullets: [
-      "Tests por tema para cada bloque del resumen.",
-      "Práctica rápida con corrección inmediata.",
-      "Simulacros completos para comprobar tu nivel global.",
-      "Repaso de fallos cuando detectes lagunas concretas.",
+      "Todas las prácticas son gratuitas y no piden cuenta ni correo: abres la página y respondes.",
+      "En las prácticas por tema y en la prueba de esta página, cada respuesta se corrige al momento, con una explicación breve y la norma o el material de la DGT en que se basa.",
+      "Tests por tema y páginas de práctica centradas en una duda concreta, como las glorietas o la distancia de seguridad.",
+      "Simulacros completos con las condiciones del examen: como en el examen real, la corrección llega al final, no después de cada respuesta.",
     ],
     bodySections: [
       {
@@ -793,82 +821,134 @@ const pages: SeoPageConfig[] = [
       {
         title: "Señales",
         topicId: "senales",
+        miniTestQuestionId: "own-batch-003-senales-002",
         bullets: [
           "Reconoce señales de prohibición, obligación, peligro e indicación.",
           "Presta atención a semáforos, marcas viales y señales temporales.",
-          "En duda, piensa qué conducta exige la señal, no solo su forma.",
+          "Si dos indicaciones chocan, el orden es: agentes, señalización circunstancial (obras, balizamiento), semáforos, señales verticales y marcas viales.",
         ],
-        trap: "Un semáforo apagado o en ámbar intermitente no «anula la vía»: pasan a mandar las señales verticales y las normas generales de prioridad.",
+        trap: "Un semáforo en ámbar intermitente obliga a extremar la precaución y, en su caso, ceder el paso, pero no exime de cumplir otras señales que obliguen a detenerse, como un STOP. Si el semáforo está apagado, mandan las señales verticales y las normas generales de prioridad.",
+        studyLinks: [{ href: "/test-senales", label: "Test de señales" }],
       },
       {
         title: "Prioridad",
         topicId: "prioridad",
+        miniTestQuestionId: "own-batch-002-prioridad-002",
         bullets: [
           "En intersecciones sin señalizar, rige la prioridad a la derecha.",
           "En glorietas, quien circula dentro tiene preferencia salvo señal en contra.",
           "Peatones, ciclistas y vehículos prioritarios tienen normas específicas.",
         ],
         trap: "Si hay stop, ceda el paso, semáforo o agente, la prioridad a la derecha no se aplica. La señal escrita gana a la costumbre.",
+        studyLinks: [
+          { href: "/prioridad-rotondas", label: "Prioridad en rotondas y glorietas" },
+          { href: "/test-prioridad", label: "Test de prioridad" },
+        ],
       },
       {
         title: "Velocidad y distancias",
         topicId: "velocidad-distancias",
+        miniTestQuestionId: "own-batch-003-velocidad-distancias-009",
         bullets: [
           "Respeta límites genéricos y los de señalización específica.",
           "Adapta la velocidad a visibilidad, tráfico y estado de la vía.",
           "Mantén distancia de seguridad suficiente para frenar a tiempo.",
         ],
         trap: "El límite genérico de la vía no vale si hay una señal más restrictiva. La distancia de seguridad no es una cifra fija: depende de la velocidad y de las condiciones.",
+        studyLinks: [
+          { href: "/distancia-seguridad", label: "Distancia de seguridad" },
+          { href: "/velocidad-maxima-via-urbana", label: "Velocidad máxima en vía urbana" },
+          { href: "/test-velocidad", label: "Test de velocidad" },
+        ],
       },
       {
         title: "Maniobras",
         topicId: "maniobras",
+        miniTestQuestionId: "own-batch-007-maniobras-001",
         bullets: [
           "Señaliza incorporaciones, cambios de carril y giros con antelación.",
           "Adelanta solo cuando sea seguro y esté permitido.",
           "La marcha atrás y el cambio de sentido tienen restricciones concretas.",
         ],
-        trap: "Poder adelantar no es lo mismo que estar permitido: línea continua, visibilidad insuficiente o señal de prohibición lo impiden aunque «quepa».",
+        trap: "Poder adelantar no es lo mismo que estar permitido. En curvas y cambios de rasante sin visibilidad suficiente está prohibido, salvo que los dos sentidos estén claramente delimitados y puedas adelantar sin invadir el carril contrario. Una señal de prohibición o una línea continua también lo impiden aunque «quepa», con excepciones concretas como adelantar a un ciclista cuando es seguro.",
+        studyLinks: [{ href: "/test-maniobras", label: "Test de maniobras" }],
       },
       {
         title: "Luces",
         topicId: "luces",
+        miniTestQuestionId: "own-batch-004-luces-002",
         bullets: [
           "Usa luces de cruce o carretera según visibilidad y tipo de vía.",
           "Con lluvia, niebla o poca visibilidad activa el alumbrado obligatorio.",
           "Las luces de emergencia solo en situaciones permitidas.",
         ],
-        trap: "La luz de carretera (largas) no se usa si puedes deslumbrar. Antiniebla delantera y trasera no son intercambiables ni se encienden «por si acaso».",
+        trap: "La luz de carretera (largas) no se usa si puedes deslumbrar. Antiniebla delantera y trasera no son intercambiables ni se encienden «por si acaso»: la trasera solo con condiciones especialmente desfavorables.",
+        studyLinks: [
+          { href: "/luces-de-cruce-cuando-usarlas", label: "Luces de cruce: cuándo usarlas" },
+          { href: "/test-luces", label: "Test de luces" },
+        ],
       },
       {
         title: "Conductor",
         topicId: "estado-conductor",
+        miniTestQuestionId: "own-batch-002-estado-conductor-002",
         bullets: [
           "Alcohol, drogas y ciertos medicamentos afectan la conducción.",
           "Fatiga y distracciones aumentan el riesgo de error.",
           "Conducir implica estar en condiciones físicas y mentales adecuadas.",
         ],
-        trap: "La tasa máxima de alcohol no es la misma para todos: conductores noveles y profesionales tienen un umbral más bajo que el resto.",
+        trap: "La tasa máxima de alcohol no es la misma para todos: con carácter general es 0,25 mg/l en aire espirado, y los conductores con menos de dos años de permiso y los profesionales tienen 0,15 mg/l.",
       },
       {
         title: "Seguridad",
         topicId: "seguridad",
+        miniTestQuestionId: "own-batch-002-seguridad-004",
         bullets: [
           "Cinturón y sistemas de retención infantil son obligatorios.",
           "Revisa neumáticos, frenos y elementos básicos del vehículo.",
           "Anticipa riesgos: observa espejos, puntos ciegos y entorno.",
         ],
-        trap: "El cinturón también es obligatorio en los asientos traseros. En moto o ciclomotor el casco no se sustituye por el cinturón.",
+        trap: "El cinturón también es obligatorio en los asientos traseros, en ciudad y en carretera. En moto o ciclomotor el casco no se sustituye por el cinturón.",
+        studyLinks: [{ href: "/test-seguridad-vial", label: "Test de seguridad vial" }],
       },
       {
         title: "Documentación",
         topicId: "documentacion",
+        miniTestQuestionId: "own-batch-008-documentacion-011",
         bullets: [
-          "Lleva permiso de conducir, permiso de circulación e ITV en regla.",
-          "El seguro obligatorio debe estar vigente.",
-          "Conoce las obligaciones del titular y del conductor habitual.",
+          "Lleva el permiso de conducir, el permiso de circulación y la tarjeta ITV en vigor.",
+          "Dentro de España, el permiso de conducir y el de circulación en la app miDGT valen igual que en papel. Si viajas fuera, lleva los documentos físicos.",
+          "El seguro obligatorio debe estar vigente, aunque no hace falta llevar la póliza en el coche.",
         ],
         trap: "El permiso de circulación identifica el vehículo, no a quien conduce. El permiso de conducir identifica a la persona.",
+      },
+    ],
+    miniTest: {
+      heading: "Comprueba lo que has repasado",
+      intro:
+        "Una pregunta de cada bloque, sacadas de las mismas prácticas de la web. Al responder ves al momento si aciertas, por qué y en qué norma se basa la respuesta. Gratis y sin registro.",
+      resultHref: "/temas",
+      resultLabel: "Practicar por temas",
+    },
+    reviewedAt: RESUMEN_REVIEWED_AT,
+    officialSources: [
+      {
+        label:
+          "Reglamento General de Circulación (RD 1428/2003), texto consolidado en el BOE: señales (art. 133 y anexo I, apartado 4.2), prioridad (arts. 56 y 57), distancias (art. 54), adelantamientos (arts. 87 y 88), alumbrado (arts. 100 y 106), alcohol (art. 20) y cinturón (art. 117)",
+        href: "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+      },
+      {
+        label:
+          "Ley sobre Tráfico, Circulación de Vehículos a Motor y Seguridad Vial (RDL 6/2015), texto consolidado en el BOE",
+        href: "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722",
+      },
+      {
+        label: "DGT: qué documentación debes llevar en tu vehículo",
+        href: "https://www.dgt.es/nuestros-servicios/tu-vehiculo/documentacion-de-un-vehiculo/que-documentacion-debes-llevar-en-tu-vehiculo/",
+      },
+      {
+        label: "DGT: teórica abreviada del permiso B en lectura fácil (PDF)",
+        href: "https://www.dgt.es/export/sites/web-DGT/.galleries/downloads/nuestros_servicios/permisos-de-conducir/Accesibilidad/TeoricaAbreviada_LecturaFacil_2023-12_Interactivo.pdf",
       },
     ],
     faqs: [
@@ -878,13 +958,16 @@ const pages: SeoPageConfig[] = [
       },
       {
         question: "¿Puedo practicar cada tema del resumen?",
-        answer: "Sí. Cada bloque enlaza a su ficha de práctica por tema.",
+        answer:
+          "Sí, gratis y sin registro. Cada bloque enlaza a su test por tema y, cuando existe, a una práctica centrada en la duda más habitual de ese bloque.",
       },
       {
         question: "¿Está actualizado con la normativa?",
-        answer: "Trabajamos con preguntas revisadas de forma continua. Para detalle legal, consulta fuentes oficiales.",
+        answer: `Revisamos este resumen el ${formatReviewDate(RESUMEN_REVIEWED_AT)} con el texto consolidado del Reglamento General de Circulación y la Ley de Tráfico publicados en el BOE, y con las páginas de la DGT enlazadas en «Fuentes oficiales». Si una norma cambia, manda el texto oficial.`,
       },
     ],
+    disclaimer:
+      "Cero Fallos no es una web oficial de la DGT ni está afiliada a la DGT.",
     sitemapPriority: 0.75,
   },
 ];
@@ -908,15 +991,6 @@ export function buildSeoPageMetadata(config: SeoPageConfig): Metadata {
     alternates: {
       canonical: path,
     },
-    openGraph: {
-      title: config.title,
-      description: config.description,
-      url: path,
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: config.title,
-      description: config.description,
-    },
+    ...buildShareMetadata({ title: config.title, description: config.description, path }),
   };
 }

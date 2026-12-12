@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
+import { buildShareMetadata } from "@/lib/seo/shareMetadata";
 import { notFound } from "next/navigation";
 import { TopicPracticeClient } from "@/components/TopicPracticeClient";
-import { createExamQuestions } from "@/lib/questions/createExam";
+import { createExamQuestions, orderAttemptAnswers } from "@/lib/questions/createExam";
 import { getPublishedQuestions } from "@/lib/questions/loadQuestions";
 import { getTopicLabel } from "@/lib/questions/topics";
 
@@ -30,13 +31,15 @@ export async function generateMetadata({
   }
 
   const topicLabel = getTopicLabel(topic);
+  const title = `Test de ${topicLabel} para el permiso B`;
+  const description = `Practica preguntas de ${topicLabel} para preparar el examen teórico del permiso B.`;
+  const path = `/temas/${topic}`;
 
   return {
-    title: `Test de ${topicLabel} para el permiso B`,
-    description: `Practica preguntas de ${topicLabel} para preparar el examen teórico del permiso B.`,
-    alternates: {
-      canonical: `/temas/${topic}`,
-    },
+    title,
+    description,
+    alternates: { canonical: path },
+    ...buildShareMetadata({ title, description, path }),
   };
 }
 
@@ -64,7 +67,7 @@ export default async function TopicPracticePage({
     <TopicPracticeClient
       topic={topic}
       topicLabel={getTopicLabel(topic)}
-      questions={questions}
+      questions={orderAttemptAnswers(questions)}
     />
   );
 }

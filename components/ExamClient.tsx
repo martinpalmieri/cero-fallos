@@ -42,6 +42,7 @@ import {
 import { encodeChallenge } from "@/lib/challenges/token";
 import { recordAnswer } from "@/lib/progress/localProgress";
 import { recordPracticeDay } from "@/lib/progress/streak";
+import { answerLabelAt, formatAttemptAnswer } from "@/lib/questions/createExam";
 import type { Question } from "@/lib/questions/schema";
 import { getTopicLabel } from "@/lib/questions/topics";
 import { TEST_FINISH_LINKS } from "@/lib/seo/internalLinks";
@@ -77,15 +78,6 @@ type ExamResult = {
   correctAnswerId: "A" | "B" | "C";
   isCorrect: boolean;
 };
-
-function getAnswerText(
-  question: Question,
-  answerId: "A" | "B" | "C" | undefined,
-): string {
-  if (!answerId) return "Sin responder";
-  const answer = question.answers.find((a) => a.id === answerId);
-  return answer ? `${answerId}. ${answer.text}` : answerId;
-}
 
 export function ExamClient({ questions, challenge }: ExamClientProps) {
   const questionCount = questions.length;
@@ -561,13 +553,13 @@ export function ExamClient({ questions, challenge }: ExamClientProps) {
                       <span className="font-bold text-danger">
                         Tu respuesta:{" "}
                       </span>
-                      {getAnswerText(result.question, result.selectedAnswerId)}
+                      {formatAttemptAnswer(result.question, result.selectedAnswerId)}
                     </p>
                     <p className="rounded-control border border-success bg-success-soft px-4 py-3">
                       <span className="font-bold text-success">
                         Respuesta correcta:{" "}
                       </span>
-                      {getAnswerText(result.question, result.correctAnswerId)}
+                      {formatAttemptAnswer(result.question, result.correctAnswerId)}
                     </p>
                   </div>
                   <p className="text-sm leading-relaxed text-muted-foreground">
@@ -645,13 +637,13 @@ export function ExamClient({ questions, challenge }: ExamClientProps) {
           </h1>
 
           <AnswerList busy={isAnswering}>
-            {currentQuestion.answers.map((answer) => {
+            {currentQuestion.answers.map((answer, position) => {
               const isSelected = selectedAnswer === answer.id;
               return (
                 <li key={answer.id}>
                   <AnswerOption
                     id={`exam-answer-${answer.id}`}
-                    label={answer.id}
+                    label={answerLabelAt(position)}
                     text={answer.text}
                     state={isSelected ? "selected" : "default"}
                     disabled={isAnswering}

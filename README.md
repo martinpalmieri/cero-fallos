@@ -54,7 +54,7 @@ Todos los JSON viven en [`data/dgt/`](data/dgt/):
 - `questions.generated.batch-003.json` — tercer lote de preguntas propias en estado `draft` (120–180 nuevas, reforzando temas débiles).
 - `questions.generated.batch-004.json` — cuarto lote generado a partir de fuentes DGT/manual aprobadas, centrado en rellenar cobertura de temas por debajo del objetivo (≥25 preguntas usables por tema).
 - `questions.generated.batch-005.json` — quinto lote generado para cerrar los huecos de cobertura restantes tras batch 004 (45 preguntas focalizadas).
-- `combined.seed.json` — unión de los anteriores más `topics` y `examConfig`. **Es el seed que consume la app.** El array `generatedQuestions` concatena los batches en orden (`batch-001` → `batch-005`) y debe mantenerse sin IDs repetidos.
+- `combined.seed.json` — unión de los anteriores más `topics` y `examConfig`. **Es el seed que consume la app.** El array `generatedQuestions` concatena todos los lotes numerados aprobados en orden numérico y conserva sus IDs.
 - `exam.config.json` — configuración del simulacro real (30 preguntas, 30 minutos, 3 fallos máx.).
 - `source.policy.json` — política de fuentes admitidas.
 
@@ -63,10 +63,11 @@ Las preguntas generadas se redactan con texto propio a partir del Manual del Per
 Scripts de dataset:
 
 - `pnpm questions:audit` — cobertura por tema, dificultad, duplicados.
-- `pnpm questions:validate` — validación estructural del seed y batches.
-- `pnpm audit:questions` — auditoría completa del dataset DGT.
+- `pnpm questions:validate` — comprueba estructura, IDs, claves de respuesta y coincidencia del seed con sus fuentes.
+- `pnpm audit:questions` — validación y avisos editoriales de similitud y redacción.
+- `node scripts/rebuild-combined-seed.mjs` — reconstruye el seed tras una incorporación aprobada.
 
-Registro de fuentes aprobadas: [`docs/question-source-registry.md`](docs/question-source-registry.md).
+Consulta el [registro de fuentes aprobadas](docs/question-source-registry.md), la [auditoría de cobertura](docs/question-coverage-report.md) y el [plan de ampliación](docs/question-generation-brief.md).
 
 El loader vive en [`lib/questions/loadQuestions.ts`](lib/questions/loadQuestions.ts), el schema en [`lib/questions/schema.ts`](lib/questions/schema.ts) y las stats en [`lib/questions/stats.ts`](lib/questions/stats.ts).
 
@@ -74,7 +75,7 @@ El loader vive en [`lib/questions/loadQuestions.ts`](lib/questions/loadQuestions
 
 Las preguntas con `status: "reference_only"` **no deben aparecer nunca en tests públicos**. Son material de referencia (preguntas más falladas publicadas por terceros) y existen solo para guiar la redacción de preguntas propias.
 
-`getPublishedQuestions()` ya filtra por `status === "published" || status === "draft"`, así que cualquier nueva superficie de test debe consumir ese helper en lugar de `getAllQuestions()`.
+`getPublishedQuestions()` ya filtra por `status === "published" || status === "draft"`, así que cualquier nueva superficie de test debe consumir ese helper en lugar de `getAllQuestions()`. Los candidatos pendientes de aprobación se guardan bajo `docs/sources/private/question-candidates/`. Pasarlos a un lote numerado y reconstruir el seed los incorporaría al banco público si tienen estado `draft`.
 
 ## Simulacros
 
