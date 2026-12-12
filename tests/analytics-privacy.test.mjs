@@ -336,3 +336,26 @@ test("campaign values must be short labels; utm_medium must be a known medium", 
     assert.equal(sanitizeSdkProperty("$initial_utm_source", value), undefined, value);
   }
 });
+
+test("returning homepage exposure accepts common v2 fields and no additional properties", () => {
+  const result = sanitizeOutgoingEvent(sdkEvent("returning_homepage_viewed", {
+    schema_version: 2,
+    environment: "production",
+    app_version: "synthetic",
+    display_mode: "browser",
+    $session_id: "synthetic-session",
+    $current_url: `${SITE}/?email=fake@example.test`,
+    $pathname: "/",
+    accuracy: 100,
+    answered_questions: 30,
+    question_id: "q-private",
+    attempt_id: "synthetic-attempt",
+  }), { currentPathname: "/" });
+  assert.ok(result);
+  assert.deepEqual(
+    Object.keys(result.properties).filter((key) => !key.startsWith("$")).sort(),
+    ["app_version", "display_mode", "distinct_id", "environment", "schema_version", "token"],
+  );
+  assert.equal(result.properties.$current_url, `${SITE}/`);
+  assert.equal(result.properties.$session_id, "synthetic-session");
+});

@@ -554,6 +554,7 @@ export const EVENT_REGISTRY = {
   seo_to_topic_practice_clicked: { props: SEO_LANDING, required: ["page_type", "slug"], v2: true },
 
   // ----- Product navigation -----
+  returning_homepage_viewed: { props: {}, v2: true },
   home_cta_clicked: {
     props: { section: oneOf(HOME_SECTIONS), target: routeLabel },
     required: ["section", "target"],
