@@ -24,9 +24,6 @@ type SeoLandingPageProps = {
   miniTestQuestions?: readonly Question[];
 };
 
-// The analytics contract has no page type for summaries; "guide" is the
-// closest existing value, so the contract stays unchanged.
-const MINI_TEST_PAGE_TYPE = "guide";
 
 function buildFaqJsonLd(faqs: SeoPageConfig["faqs"]) {
   return {
@@ -53,8 +50,11 @@ export function SeoLandingPage({ config, miniTestQuestions = [] }: SeoLandingPag
     }) ?? [];
   const relatedLinks = getSeoRelatedLinks(config.slug);
   const showExamFacts = config.showExamFacts !== false;
+  const analyticsPageType = config.analyticsPageType;
   const miniTest =
-    config.miniTest && miniTestQuestions.length > 0 ? config.miniTest : null;
+    analyticsPageType && config.miniTest && miniTestQuestions.length > 0
+      ? { ...config.miniTest, pageType: analyticsPageType }
+      : null;
 
   return (
     <main className="flex flex-1 flex-col">
@@ -65,8 +65,8 @@ export function SeoLandingPage({ config, miniTestQuestions = [] }: SeoLandingPag
         }}
       />
 
-      {miniTest ? (
-        <TrackSeoLanding pageType={MINI_TEST_PAGE_TYPE} slug={config.slug} />
+      {analyticsPageType ? (
+        <TrackSeoLanding pageType={analyticsPageType} slug={config.slug} />
       ) : null}
 
       <article className={containerClass}>
@@ -133,7 +133,14 @@ export function SeoLandingPage({ config, miniTestQuestions = [] }: SeoLandingPag
               {section.paragraphs?.map((paragraph) => (
                 <p key={paragraph.slice(0, 40)}>{paragraph}</p>
               ))}
-              {section.bullets ? (
+              {section.bullets && section.ordered ? (
+                <ol>
+                  {section.bullets.map((bullet) => (
+                    <li key={bullet.slice(0, 40)}>{bullet}</li>
+                  ))}
+                </ol>
+              ) : null}
+              {section.bullets && !section.ordered ? (
                 <ul>
                   {section.bullets.map((bullet) => (
                     <li key={bullet.slice(0, 40)}>{bullet}</li>
@@ -268,7 +275,7 @@ export function SeoLandingPage({ config, miniTestQuestions = [] }: SeoLandingPag
             </div>
             <MiniTest
               questions={miniTestQuestions}
-              pageType={MINI_TEST_PAGE_TYPE}
+              pageType={miniTest.pageType}
               slug={config.slug}
               topicPracticeHref={miniTest.resultHref}
               topicPracticeLabel={miniTest.resultLabel}

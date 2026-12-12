@@ -157,6 +157,7 @@ export const SEO_PAGE_RELATED_LINKS: Record<SeoPageSlug, InternalLinksBlock> = {
       { href: "/resumen-teorico-permiso-b", label: "Resumen teórico permiso B" },
       { href: "/test-dgt-permiso-b", label: "Test DGT permiso B" },
       { href: "/test", label: "Hacer simulacro" },
+      { href: "/examen-teorico-por-libre", label: "Examen teórico por libre" },
     ],
   },
   "preguntas-examen-permiso-b": {
@@ -171,9 +172,19 @@ export const SEO_PAGE_RELATED_LINKS: Record<SeoPageSlug, InternalLinksBlock> = {
   "resumen-teorico-permiso-b": {
     heading: "Páginas relacionadas",
     links: [
+      { href: "/examen-teorico-por-libre", label: "Examen teórico por libre" },
       { href: "/permiso-b", label: "Permiso B" },
       { href: "/preguntas-examen-permiso-b", label: "Preguntas examen permiso B" },
       { href: "/temas", label: "Ver temas" },
+      { href: "/test", label: "Hacer simulacro" },
+    ],
+  },
+  "examen-teorico-por-libre": {
+    heading: "Páginas relacionadas",
+    links: [
+      { href: "/resumen-teorico-permiso-b", label: "Resumen teórico permiso B" },
+      { href: "/examen-teorico-permiso-b", label: "Examen teórico permiso B" },
+      { href: "/temas", label: "Practicar por temas" },
       { href: "/test", label: "Hacer simulacro" },
     ],
   },
@@ -196,4 +207,6 @@ export const SEO_PAGE_LLM_DESCRIPTIONS: Record<SeoPageSlug, string> = {
   "examen-teorico-permiso-b": "qué esperar del teórico y cómo practicarlo",
   "preguntas-examen-permiso-b": "preguntas tipo examen organizadas por temas",
   "resumen-teorico-permiso-b": "repaso breve de temas clave del teórico",
+  "examen-teorico-por-libre":
+    "cómo presentarse al examen teórico del permiso B sin autoescuela: requisitos, tasa, solicitud y preparación, con fuentes de la DGT y el BOE",
 };

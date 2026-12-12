@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import type { SeoLandingPageType } from "@/lib/analytics/events";
 import { formatReviewDate } from "./reviewDate";
 import { buildShareMetadata } from "./shareMetadata";
 import examConfig from "@/data/dgt/exam.config.json";
@@ -7,6 +8,12 @@ const exam = examConfig.realExam;
 
 /** Date the resumen page was last checked against the sources it cites. */
 export const RESUMEN_REVIEWED_AT = "2026-12-12";
+
+/** Date the por libre guide was last checked against the sources it cites. */
+export const POR_LIBRE_REVIEWED_AT = "2026-12-12";
+
+/** DGT tasa 2.1 (exam application for a driving licence), 2026 amount. */
+export const DGT_TASA_2_1_EUR = "94,05";
 
 export const SEO_PAGE_SLUGS = [
   "examen-dgt",
@@ -19,6 +26,7 @@ export const SEO_PAGE_SLUGS = [
   "examen-teorico-permiso-b",
   "preguntas-examen-permiso-b",
   "resumen-teorico-permiso-b",
+  "examen-teorico-por-libre",
 ] as const;
 
 export type SeoPageSlug = (typeof SEO_PAGE_SLUGS)[number];
@@ -57,6 +65,8 @@ export type SeoBodySection = {
   heading: string;
   paragraphs?: string[];
   bullets?: string[];
+  /** Render the bullets as numbered steps. */
+  ordered?: boolean;
 };
 
 export type SeoSummarySection = {
@@ -113,6 +123,8 @@ export type SeoPageConfig = {
   showExamFacts?: boolean;
   /** YYYY-MM-DD: the date the page content was last checked against its sources. */
   reviewedAt?: string;
+  /** When set, the page sends seo_landing_viewed with this page type. */
+  analyticsPageType?: SeoLandingPageType;
   miniTest?: SeoMiniTestConfig;
   sitemapPriority: number;
 };
@@ -132,6 +144,7 @@ export const SEO_PAGE_LABELS: Record<SeoPageSlug, string> = {
   "examen-teorico-permiso-b": "Examen teórico permiso B",
   "preguntas-examen-permiso-b": "Preguntas examen permiso B",
   "resumen-teorico-permiso-b": "Resumen teórico permiso B",
+  "examen-teorico-por-libre": "Examen teórico por libre",
 };
 
 const adjacentPermitsSection: SeoBodySection = {
@@ -931,6 +944,7 @@ const pages: SeoPageConfig[] = [
       resultLabel: "Practicar por temas",
     },
     reviewedAt: RESUMEN_REVIEWED_AT,
+    analyticsPageType: "guide",
     officialSources: [
       {
         label:
@@ -968,6 +982,165 @@ const pages: SeoPageConfig[] = [
     ],
     disclaimer:
       "Cero Fallos no es una web oficial de la DGT ni está afiliada a la DGT.",
+    sitemapPriority: 0.75,
+  },
+  {
+    slug: "examen-teorico-por-libre",
+    title: "Examen teórico por libre: cómo presentarte sin autoescuela | Cero Fallos",
+    description:
+      "Requisitos, tasa, solicitud a la DGT y cómo es el examen teórico del permiso B si te presentas por libre. Con fuentes oficiales y práctica gratis.",
+    h1: "Examen teórico por libre: cómo presentarte sin autoescuela",
+    heroSubcopy:
+      "Sí, puedes presentarte al examen teórico del permiso B sin matricularte en una autoescuela: lo pides tú a la DGT, pagas la tasa y llevas un informe médico de aptitud. Aquí tienes los pasos oficiales, lo que cuesta y cómo prepararlo con práctica gratuita.",
+    primaryCta: { href: "/test", label: "Hacer un simulacro gratis" },
+    secondaryCta: { href: "/temas", label: "Practicar por temas" },
+    footerHeading: "Prepara el teórico por tu cuenta, gratis",
+    footerSubcopy:
+      "Practica por temas con corrección al momento y mide tu nivel con simulacros que corrigen al final, como el examen. Sin registro.",
+    explanation: {
+      heading: "Lo que cubre esta guía",
+      paragraphs: [
+        "Esta guía trata solo del examen teórico (la prueba de control de conocimientos). El teórico puedes solicitarlo y prepararlo por tu cuenta. El examen práctico es distinto: para presentarte a la prueba de circulación necesitas, como norma general, haber hecho la formación en una autoescuela autorizada. Lo explicamos más abajo.",
+        `Los datos están comprobados con la sede de la DGT y con el Reglamento General de Conductores publicado en el BOE el ${formatReviewDate(POR_LIBRE_REVIEWED_AT)}. Si algo cambia, manda la fuente oficial.`,
+      ],
+    },
+    practiceHeading: "En resumen",
+    practiceBullets: [
+      `Tasa: la 2.1 de la DGT, ${DGT_TASA_2_1_EUR} € en 2026. Da derecho a dos convocatorias.`,
+      "Informe de aptitud psicofísica de un Centro de Reconocimiento de Conductores, válido 90 días.",
+      "Solicitud a la Jefatura Provincial de Tráfico, en persona con cita previa o en línea por el Registro Electrónico.",
+      "El aprobado del teórico vale dos años para presentarte al práctico.",
+    ],
+    bodySections: [
+      {
+        heading: "Requisitos para presentarte",
+        bullets: [
+          "Edad: 18 años para el permiso B. Puedes hacer la primera convocatoria del teórico hasta tres meses antes de cumplirlos.",
+          "Residencia normal en España. Si eres de un país de fuera de la Unión Europea, la DGT pide además acreditar al menos seis meses de residencia.",
+          "No estar privado del derecho a conducir por resolución judicial o administrativa.",
+          "Ser apto en el reconocimiento psicofísico para la clase de permiso que pides.",
+          "No ser titular de un permiso expedido en otro país de la Unión Europea o del Espacio Económico Europeo.",
+        ],
+      },
+      {
+        heading: "Paso a paso para solicitar el examen",
+        ordered: true,
+        bullets: [
+          "Pide el informe de aptitud psicofísica en un Centro de Reconocimiento de Conductores. Indica que es para el permiso B. Es válido 90 días, así que presenta la solicitud antes de que caduque.",
+          `Paga la tasa 2.1 (${DGT_TASA_2_1_EUR} €) en la sede electrónica de la DGT, o en la propia oficina si vas en persona.`,
+          "Rellena el impreso oficial de solicitud de pruebas de aptitud. Con tu firma declaras que no estás privado del derecho a conducir.",
+          "Preséntala en la Jefatura u Oficina de Tráfico con cita previa y tu documento de identidad original, o en línea por el Registro Electrónico de la DGT con DNI electrónico, certificado o Cl@ve, adjuntando la documentación.",
+          "Espera la citación. No eliges la fecha en la solicitud: la DGT te comunica la convocatoria al resolverla. Si no te presentas sin causa justificada, pierdes esa convocatoria.",
+        ],
+      },
+      {
+        heading: "Cuánto cuesta presentarse por libre",
+        paragraphs: [
+          `El coste oficial es la tasa 2.1 de la DGT: ${DGT_TASA_2_1_EUR} € en 2026. La tasa da derecho a dos convocatorias; si suspendes dos veces, tienes que hacer una nueva solicitud y pagar otra tasa. Además pagas el informe médico, cuyo precio fija cada centro de reconocimiento.`,
+          "Las tasas de la DGT se actualizan cada año, así que comprueba el importe en la sede antes de pagar.",
+        ],
+      },
+      {
+        heading: "Cómo es el examen teórico",
+        paragraphs: [
+          "Es un test por ordenador en el centro de exámenes que fija tu Jefatura Provincial de Tráfico. El Reglamento General de Conductores establece un minuto por pregunta y un máximo de errores del 10 % de las preguntas. El examen del permiso B tiene 30 preguntas con tres opciones de respuesta, así que dispones de 30 minutos y apruebas con 3 fallos como máximo.",
+          "El Reglamento permite que algunas preguntas vayan precedidas de un vídeo sobre situaciones de tráfico, con más tiempo en ese caso. La DGT ha anunciado su incorporación, pero comprueba en la DGT el formato vigente cuando te presentes.",
+        ],
+      },
+      {
+        heading: "Después de aprobar: el teórico y el práctico no son lo mismo",
+        paragraphs: [
+          "El apto del teórico tiene una vigencia de dos años, contados desde el día siguiente al examen. En ese plazo tienes que aprobar el práctico; si no, tendrás que repetir las pruebas.",
+          "El práctico funciona de otra forma. El Reglamento General de Conductores establece que el aprendizaje de la conducción se hace en escuelas de conductores autorizadas y que no se admite a la prueba de circulación a quien no haya hecho así su formación, salvo excepciones concretas (por ejemplo, haber tenido antes un permiso equivalente). En la prueba, al doble mando va un profesor. Consulta la página de la DGT sobre el examen práctico antes de organizarlo.",
+          "Si cambias de provincia, pide el traslado de expediente a la DGT para no perder lo aprobado.",
+        ],
+      },
+      {
+        heading: "Cómo prepararlo por tu cuenta",
+        bullets: [
+          "Repasa los bloques clave con el resumen teórico y practica cada tema con corrección al momento. Así ves en qué fallas y por qué.",
+          "Cuando aciertes con soltura, haz simulacros de 30 preguntas y 30 minutos. Como en el examen, corrigen al final.",
+          "Repasa tus fallos antes del siguiente simulacro y usa también los test de examen que publica la DGT.",
+          "Preséntate cuando apruebes los simulacros con margen de forma constante, no solo una vez.",
+        ],
+      },
+      {
+        heading: "Errores frecuentes",
+        bullets: [
+          "Dejar caducar el informe médico antes de presentar la solicitud.",
+          "Pensar que la tasa cubre exámenes ilimitados: cubre dos convocatorias.",
+          "No acudir a la convocatoria sin justificarlo, que supone perderla.",
+          "Dar por hecho que, aprobado el teórico por libre, puedes hacer el práctico sin formación en autoescuela.",
+        ],
+      },
+    ],
+    inContextCta: { href: "/resumen-teorico-permiso-b", label: "Leer el resumen teórico del permiso B" },
+    inContextCtaNote:
+      "Para empezar a estudiar, el resumen recorre los bloques que más salen en el examen y termina con una prueba corta gratuita.",
+    relatedPages: [
+      { slug: "resumen-teorico-permiso-b", label: "Resumen teórico permiso B" },
+      { slug: "examen-teorico-permiso-b", label: "Examen teórico permiso B" },
+    ],
+    reviewedAt: POR_LIBRE_REVIEWED_AT,
+    analyticsPageType: "guide",
+    officialSources: [
+      {
+        label: "DGT, sede electrónica: solicitud de examen teórico por libre (documentación, tasa 2.1, presentación en persona o en línea)",
+        href: "https://sede.dgt.gob.es/es/permisos-de-conducir/obtencion-y-gestion-de-permisos/solicitud-de-prueba-de-aptitud-de-examen/",
+      },
+      {
+        label: "DGT, sede electrónica: asistente para el pago de tasas",
+        href: "https://sede.dgt.gob.es/es/asistentes/asistente-tasas/",
+      },
+      {
+        label: "DGT: requisitos, preparación y presentación a examen",
+        href: "https://www.dgt.es/nuestros-servicios/permisos-de-conducir/obtener-un-nuevo-permiso-de-conducir/requisitos-preparacion-y-presentacion-a-examen/",
+      },
+      {
+        label: "DGT: Centros de Reconocimiento de Conductores",
+        href: "https://www.dgt.es/conoce-la-dgt/con-quien-trabajamos/centros-reconocimiento-conductores/",
+      },
+      {
+        label: "DGT: examen práctico en vías abiertas",
+        href: "https://www.dgt.es/nuestros-servicios/permisos-de-conducir/obtener-un-nuevo-permiso-de-conducir/examen-practico/index.html",
+      },
+      {
+        label: "DGT: traslado de expediente",
+        href: "https://www.dgt.es/nuestros-servicios/permisos-de-conducir/obtener-un-nuevo-permiso-de-conducir/traslado-de-expediente/",
+      },
+      {
+        label:
+          "Reglamento General de Conductores (RD 818/2009), texto consolidado en el BOE: requisitos (art. 7), enseñanza en autoescuela (art. 41), convocatorias (art. 51), vigencia del apto (art. 53) y preguntas, tiempo y calificación (anexo VI)",
+        href: "https://www.boe.es/buscar/act.php?id=BOE-A-2009-9481",
+      },
+    ],
+    faqs: [
+      {
+        question: "¿Puedo hacer el teórico por libre y el práctico con autoescuela?",
+        answer:
+          "Sí. El teórico puedes solicitarlo y prepararlo por tu cuenta. Para la prueba práctica de circulación, el Reglamento General de Conductores exige como norma general haber hecho la formación en una autoescuela autorizada. Pregunta en la autoescuela cómo gestiona tu expediente si ya tienes el teórico aprobado.",
+      },
+      {
+        question: "¿Cuánto cuesta el examen teórico por libre?",
+        answer: `La tasa 2.1 de la DGT, ${DGT_TASA_2_1_EUR} € en 2026, que da derecho a dos convocatorias, más el informe médico del centro de reconocimiento.`,
+      },
+      {
+        question: "¿Puedo elegir la fecha del examen?",
+        answer:
+          "No en la solicitud. La DGT te comunica la citación al resolverla. Si no puedes acudir por una causa justificada, consulta en la DGT cómo anular la convocatoria.",
+      },
+      {
+        question: "¿Cuánto tiempo vale el teórico aprobado?",
+        answer: "Dos años, contados desde el día siguiente al examen. En ese plazo tienes que aprobar el práctico.",
+      },
+      {
+        question: "¿Necesito registrarme para practicar en Cero Fallos?",
+        answer:
+          "No. Los tests por tema, la práctica rápida y los simulacros son gratuitos y no piden cuenta ni correo.",
+      },
+    ],
+    disclaimer:
+      "Cero Fallos no es una web oficial de la DGT ni está afiliada a la DGT. Esta guía no es asesoramiento jurídico: ante cualquier duda, consulta la sede de la DGT.",
     sitemapPriority: 0.75,
   },
 ];

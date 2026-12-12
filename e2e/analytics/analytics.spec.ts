@@ -232,6 +232,25 @@ test.describe("study attempts", () => {
     expect(countFor(t, "study_session_completed", id)).toBe(1);
     expect(forbiddenFindings(t)).toEqual([]);
   });
+
+  test("por libre guide reports its landing as a guide and attributes the practice CTA to seo", async ({ page }) => {
+    const t = await interceptAnalytics(page);
+    await page.goto("/examen-teorico-por-libre");
+    await waitForEvents(page, t, (x) => x.named("seo_landing_viewed").length === 1);
+    const landing = t.props("seo_landing_viewed")[0];
+    expect(landing.page_type).toBe("guide");
+    expect(landing.slug).toBe("examen-teorico-por-libre");
+    expect(landing.topic).toBeUndefined();
+
+    await page.getByRole("link", { name: "Hacer un simulacro gratis" }).first().click();
+    await waitForEvents(page, t, (x) => attemptIds(x, "exam").length === 1);
+    const exam = t.props("study_session_opened").find((p) => p.study_mode === "exam")!;
+    expect(exam.entry_point).toBe("seo");
+    const cta = t.props("seo_cta_clicked").at(-1)!;
+    expect(cta.page).toBe("/examen-teorico-por-libre");
+    expect(cta.target).toBe("/test");
+    expect(forbiddenFindings(t)).toEqual([]);
+  });
 });
 
 test.describe("sharing and referrals", () => {
