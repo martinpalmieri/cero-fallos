@@ -228,7 +228,7 @@ test.describe("study attempts", () => {
       await section.getByRole("button", { name: /Siguiente|Ver resultado/ }).click();
     }
     await waitForEvents(page, t, (x) => x.named("seo_mini_test_completed").length === 1);
-    expect(t.props("seo_mini_test_completed")[0].total).toBe(8);
+    expect(t.props("seo_mini_test_completed")[0].total).toBe(t.props("study_session_opened")[0].total);
     expect(countFor(t, "study_session_completed", id)).toBe(1);
     expect(forbiddenFindings(t)).toEqual([]);
   });

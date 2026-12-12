@@ -9,8 +9,8 @@ import {
 } from "@/lib/permiso-b/metadata";
 import { getPublishedQuestions } from "@/lib/questions/loadQuestions";
 import {
-  selectQuestionsByIds,
   selectStudyQuestions,
+  selectSummaryMiniTestQuestions,
 } from "@/lib/seo/selectStudyQuestions";
 import {
   buildSeoPageMetadata,
@@ -58,7 +58,7 @@ export default async function SeoPermisoBPage({ params }: PageProps) {
   const seoConfig = getSeoPageConfig(slug);
   if (seoConfig) {
     const miniTestQuestions = seoConfig.miniTest
-      ? selectQuestionsByIds(getPublishedQuestions(), seoConfig.miniTest.questionIds)
+      ? selectSummaryMiniTestQuestions(getPublishedQuestions(), seoConfig.summarySections ?? [])
       : undefined;
     return <SeoLandingPage config={seoConfig} miniTestQuestions={miniTestQuestions} />;
   }

@@ -9,13 +9,13 @@ const { buildSeoPageMetadata, getSeoPageConfig, getAllSeoPageConfigs, RESUMEN_RE
 );
 const { getStudyPageSlugs } = await import("../lib/seo/studyPages.ts");
 const { getPublishedQuestions } = await import("../lib/questions/loadQuestions.ts");
-const { selectQuestionsByIds } = await import("../lib/seo/selectStudyQuestions.ts");
+const { selectSummaryMiniTestQuestions } = await import("../lib/seo/selectStudyQuestions.ts");
 const { formatReviewDate } = await import("../lib/seo/reviewDate.ts");
 const { default: sitemap } = await import("../app/sitemap.ts");
 
 const SLUG = "resumen-teorico-permiso-b";
 const config = getSeoPageConfig(SLUG);
-const questions = selectQuestionsByIds(getPublishedQuestions(), config.miniTest.questionIds);
+const questions = selectSummaryMiniTestQuestions(getPublishedQuestions(), config.summarySections);
 const html = renderToStaticMarkup(createElement(SeoLandingPage, { config, miniTestQuestions: questions }));
 
 test("resumen keeps its URL, H1 and canonical", () => {
@@ -25,22 +25,31 @@ test("resumen keeps its URL, H1 and canonical", () => {
   assert.deepEqual(h1s, ["Resumen teórico permiso B"]);
 });
 
-test("every editorial mini-test pick is public, one per summary block", () => {
-  assert.equal(questions.length, config.miniTest.questionIds.length);
-  assert.deepEqual(
-    questions.map((question) => question.topic),
-    config.summarySections.map((section) => section.topicId),
-  );
-  for (const question of questions) {
-    assert.ok(question.explanation.trim(), `${question.id} has an explanation`);
-    assert.ok(question.source?.title, `${question.id} names its source`);
+test("every block has a public editorial pick from its own topic, with a direct source URL and article", () => {
+  const published = new Map(getPublishedQuestions().map((question) => [question.id, question]));
+  for (const section of config.summarySections) {
+    const pick = published.get(section.miniTestQuestionId);
+    assert.ok(pick, `${section.title}: ${section.miniTestQuestionId} is public`);
+    assert.equal(pick.topic, section.topicId, `${section.title}: pick is from its own topic`);
+    assert.ok(pick.explanation.trim(), `${pick.id} has an explanation`);
+    assert.match(pick.source?.url ?? "", /^https:\/\/(www\.)?(boe|dgt)\.es\//, `${pick.id} links an official source`);
+    assert.ok(pick.source?.article?.trim(), `${pick.id} names the article or section`);
   }
+  assert.deepEqual(
+    questions.map((question) => question.id),
+    config.summarySections.map((section) => section.miniTestQuestionId),
+  );
+});
+
+test("copy does not hardcode the mini-test question count", () => {
+  const copy = [config.heroSubcopy, config.miniTest.intro, config.miniTest.heading, ...config.practiceBullets].join(" ");
+  assert.doesNotMatch(copy, /\b\d+\s+preguntas\b/);
 });
 
 test("the mini-test is server-rendered with its first question", () => {
   assert.match(html, /id="mini-test"/);
   assert.match(html, /Comprueba lo que has repasado/);
-  assert.match(html, /Pregunta 1 de 8/);
+  assert.ok(html.includes(`Pregunta 1 de ${questions.length}`));
   assert.ok(html.includes(questions[0].question), "first question text is in the HTML");
   assert.match(html, /Sin registro/);
 });

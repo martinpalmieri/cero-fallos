@@ -27,20 +27,30 @@ export function selectStudyQuestions(
 }
 
 /**
- * Editorial picks by id, in the given order. Ids that are no longer public are
- * skipped, so a retired question never breaks a page.
+ * One question per summary block: the block's editorial pick while it is
+ * public and still in that topic, otherwise the first stable question of the
+ * topic that is not already used. A block with no public question is skipped.
  */
-export function selectQuestionsByIds<T extends { id: string }>(
-  questions: readonly T[],
-  ids: readonly string[],
-): T[] {
+export function selectSummaryMiniTestQuestions(
+  questions: readonly Question[],
+  blocks: readonly { topicId: string; miniTestQuestionId?: string }[],
+): Question[] {
   const byId = new Map(questions.map((question) => [question.id, question]));
-  const seen = new Set<string>();
-  const selected: T[] = [];
-  for (const id of ids) {
-    const question = byId.get(id);
-    if (!question || seen.has(id)) continue;
-    seen.add(id);
+  const used = new Set<string>();
+  const selected: Question[] = [];
+  for (const block of blocks) {
+    const pick = block.miniTestQuestionId ? byId.get(block.miniTestQuestionId) : undefined;
+    const question =
+      pick && pick.topic === block.topicId && !used.has(pick.id)
+        ? pick
+        : selectStableQuestions(
+            questions.filter(
+              (candidate) => candidate.topic === block.topicId && !used.has(candidate.id),
+            ),
+            1,
+          )[0];
+    if (!question) continue;
+    used.add(question.id);
     selected.push(question);
   }
   return selected;

@@ -66,13 +66,16 @@ export type SeoSummarySection = {
   trap?: string;
   /** Focused study pages for this block, shown before the generic topic link. */
   studyLinks?: SeoStudyLink[];
+  /**
+   * Editorial mini-test pick for this block. If it stops being public, the
+   * page falls back to another question from the same topic.
+   */
+  miniTestQuestionId?: string;
 };
 
 export type SeoMiniTestConfig = {
   heading: string;
   intro: string;
-  /** Editorial picks, one per block, rendered in this order. */
-  questionIds: string[];
   resultHref: string;
   resultLabel: string;
 };
@@ -780,7 +783,7 @@ const pages: SeoPageConfig[] = [
       "Repasa los temas clave del teórico del permiso B y comprueba lo que recuerdas con preguntas tipo examen, gratis y sin registro.",
     h1: "Resumen teórico permiso B",
     heroSubcopy:
-      "Un repaso de los bloques que más salen en el teórico, con la distinción que suele pillar en cada uno. Al final puedes comprobarlo con 8 preguntas tipo examen: gratis, sin registro y con la explicación y la fuente de cada respuesta.",
+      "Un repaso de los bloques que más salen en el teórico, con la distinción que suele pillar en cada uno. Al final puedes comprobarlo con una pregunta tipo examen de cada bloque: gratis, sin registro y con la explicación y la fuente de cada respuesta.",
     primaryCta: { href: "/temas", label: "Practicar por temas" },
     secondaryCta: { href: "/test", label: "Hacer un simulacro de 30 preguntas" },
     footerHeading: "¿Listo para comprobar lo que recuerdas?",
@@ -796,9 +799,9 @@ const pages: SeoPageConfig[] = [
     practiceHeading: "Cómo practicar gratis y sin registro",
     practiceBullets: [
       "Todas las prácticas son gratuitas y no piden cuenta ni correo: abres la página y respondes.",
-      "Cada respuesta se corrige al momento y viene con una explicación breve y la norma o el material de la DGT en que se basa.",
+      "En las prácticas por tema y en la prueba de esta página, cada respuesta se corrige al momento, con una explicación breve y la norma o el material de la DGT en que se basa.",
       "Tests por tema y páginas de práctica centradas en una duda concreta, como las glorietas o la distancia de seguridad.",
-      "Simulacros completos con las condiciones del examen para comprobar tu nivel global.",
+      "Simulacros completos con las condiciones del examen: como en el examen real, la corrección llega al final, no después de cada respuesta.",
     ],
     bodySections: [
       {
@@ -818,17 +821,19 @@ const pages: SeoPageConfig[] = [
       {
         title: "Señales",
         topicId: "senales",
+        miniTestQuestionId: "own-batch-003-senales-002",
         bullets: [
           "Reconoce señales de prohibición, obligación, peligro e indicación.",
           "Presta atención a semáforos, marcas viales y señales temporales.",
           "Si dos indicaciones chocan, el orden es: agentes, señalización circunstancial (obras, balizamiento), semáforos, señales verticales y marcas viales.",
         ],
-        trap: "Un semáforo apagado o en ámbar intermitente no «anula la vía»: pasan a mandar las señales verticales y las normas generales de prioridad.",
+        trap: "Un semáforo en ámbar intermitente obliga a extremar la precaución y, en su caso, ceder el paso, pero no exime de cumplir otras señales que obliguen a detenerse, como un STOP. Si el semáforo está apagado, mandan las señales verticales y las normas generales de prioridad.",
         studyLinks: [{ href: "/test-senales", label: "Test de señales" }],
       },
       {
         title: "Prioridad",
         topicId: "prioridad",
+        miniTestQuestionId: "own-batch-002-prioridad-002",
         bullets: [
           "En intersecciones sin señalizar, rige la prioridad a la derecha.",
           "En glorietas, quien circula dentro tiene preferencia salvo señal en contra.",
@@ -843,6 +848,7 @@ const pages: SeoPageConfig[] = [
       {
         title: "Velocidad y distancias",
         topicId: "velocidad-distancias",
+        miniTestQuestionId: "own-batch-003-velocidad-distancias-009",
         bullets: [
           "Respeta límites genéricos y los de señalización específica.",
           "Adapta la velocidad a visibilidad, tráfico y estado de la vía.",
@@ -858,17 +864,19 @@ const pages: SeoPageConfig[] = [
       {
         title: "Maniobras",
         topicId: "maniobras",
+        miniTestQuestionId: "own-batch-007-maniobras-001",
         bullets: [
           "Señaliza incorporaciones, cambios de carril y giros con antelación.",
           "Adelanta solo cuando sea seguro y esté permitido.",
           "La marcha atrás y el cambio de sentido tienen restricciones concretas.",
         ],
-        trap: "Poder adelantar no es lo mismo que estar permitido: línea continua, curva o cambio de rasante sin visibilidad, o una señal de prohibición lo impiden aunque «quepa».",
+        trap: "Poder adelantar no es lo mismo que estar permitido. En curvas y cambios de rasante sin visibilidad suficiente está prohibido, salvo que los dos sentidos estén claramente delimitados y puedas adelantar sin invadir el carril contrario. Una señal de prohibición o una línea continua también lo impiden aunque «quepa», con excepciones concretas como adelantar a un ciclista cuando es seguro.",
         studyLinks: [{ href: "/test-maniobras", label: "Test de maniobras" }],
       },
       {
         title: "Luces",
         topicId: "luces",
+        miniTestQuestionId: "own-batch-004-luces-002",
         bullets: [
           "Usa luces de cruce o carretera según visibilidad y tipo de vía.",
           "Con lluvia, niebla o poca visibilidad activa el alumbrado obligatorio.",
@@ -883,6 +891,7 @@ const pages: SeoPageConfig[] = [
       {
         title: "Conductor",
         topicId: "estado-conductor",
+        miniTestQuestionId: "own-batch-002-estado-conductor-002",
         bullets: [
           "Alcohol, drogas y ciertos medicamentos afectan la conducción.",
           "Fatiga y distracciones aumentan el riesgo de error.",
@@ -893,6 +902,7 @@ const pages: SeoPageConfig[] = [
       {
         title: "Seguridad",
         topicId: "seguridad",
+        miniTestQuestionId: "own-batch-002-seguridad-004",
         bullets: [
           "Cinturón y sistemas de retención infantil son obligatorios.",
           "Revisa neumáticos, frenos y elementos básicos del vehículo.",
@@ -904,6 +914,7 @@ const pages: SeoPageConfig[] = [
       {
         title: "Documentación",
         topicId: "documentacion",
+        miniTestQuestionId: "own-batch-008-documentacion-011",
         bullets: [
           "Lleva el permiso de conducir, el permiso de circulación y la tarjeta ITV en vigor.",
           "Dentro de España, el permiso de conducir y el de circulación en la app miDGT valen igual que en papel. Si viajas fuera, lleva los documentos físicos.",
@@ -915,17 +926,7 @@ const pages: SeoPageConfig[] = [
     miniTest: {
       heading: "Comprueba lo que has repasado",
       intro:
-        "Una pregunta por bloque, sacadas de las mismas prácticas de la web. Al responder ves si aciertas, por qué y en qué se basa la respuesta. Gratis y sin registro.",
-      questionIds: [
-        "own-batch-002-senales-012",
-        "own-prio-002",
-        "own-batch-003-velocidad-distancias-008",
-        "own-batch-002-maniobras-002",
-        "own-batch-002-luces-003",
-        "own-batch-002-estado-conductor-001",
-        "own-batch-002-seguridad-001",
-        "own-doc-004",
-      ],
+        "Una pregunta de cada bloque, sacadas de las mismas prácticas de la web. Al responder ves al momento si aciertas, por qué y en qué norma se basa la respuesta. Gratis y sin registro.",
       resultHref: "/temas",
       resultLabel: "Practicar por temas",
     },
@@ -933,7 +934,7 @@ const pages: SeoPageConfig[] = [
     officialSources: [
       {
         label:
-          "Reglamento General de Circulación (RD 1428/2003), texto consolidado en el BOE: señales (art. 133), prioridad (arts. 56 y 57), distancias (art. 54), adelantamientos (art. 87), alumbrado (arts. 100 y 106), alcohol (art. 20) y cinturón (art. 117)",
+          "Reglamento General de Circulación (RD 1428/2003), texto consolidado en el BOE: señales (art. 133 y anexo I, apartado 4.2), prioridad (arts. 56 y 57), distancias (art. 54), adelantamientos (arts. 87 y 88), alumbrado (arts. 100 y 106), alcohol (art. 20) y cinturón (art. 117)",
         href: "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
       },
       {
