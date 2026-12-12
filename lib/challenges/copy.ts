@@ -17,7 +17,7 @@ export function buildExamShareText(args: {
   seconds: number;
 }): string {
   return [
-    args.passed ? "APROBADO" : "TODAVÍA NO",
+    args.passed ? "SIMULACRO APROBADO" : "SIMULACRO NO APROBADO",
     formatWrongLabel(args.wrong),
     `${args.total} preguntas · ${formatDuration(args.seconds)}`,
     "",

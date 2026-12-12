@@ -36,10 +36,10 @@ async function answerExamQuestion(page: Page, answer: "A" | "B" | "C") {
 }
 
 async function submitExam(page: Page) {
-  await page.getByRole("button", { name: "Terminar simulacro" }).click();
-  const confirm = page.getByRole("button", { name: "Entregar igualmente" });
+  await page.getByRole("button", { name: "Entregar simulacro" }).click();
+  const confirm = page.getByRole("alertdialog").getByRole("button", { name: "Entregar simulacro" });
   if (await confirm.isVisible()) await confirm.click();
-  await expect(page.getByRole("heading", { name: "Errores para repasar" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Fallos para repasar" })).toBeVisible();
 }
 
 test.describe("study attempts", () => {
@@ -48,7 +48,7 @@ test.describe("study attempts", () => {
     await page.goto("/test");
 
     for (let run = 0; run < 3; run += 1) {
-      await expect(page.getByRole("button", { name: "Terminar simulacro" })).toBeVisible();
+      await expect(page.getByRole("button", { name: "Entregar simulacro" })).toBeVisible();
       // Answer 1: A then change to B (selection telemetry x2, one final outcome).
       await answerExamQuestion(page, "A");
       await page.getByRole("button", { name: "Anterior" }).click();
@@ -117,11 +117,11 @@ test.describe("study attempts", () => {
     await page.clock.install();
     const t = await interceptAnalytics(page);
     await page.goto("/test");
-    await page.getByRole("button", { name: "Terminar simulacro" }).click();
-    await page.getByRole("button", { name: "Volver al examen" }).click();
-    await expect(page.getByRole("button", { name: "Terminar simulacro" })).toBeVisible();
+    await page.getByRole("button", { name: "Entregar simulacro" }).click();
+    await page.getByRole("button", { name: "Volver al simulacro" }).click();
+    await expect(page.getByRole("button", { name: "Entregar simulacro" })).toBeVisible();
     await page.clock.runFor(30 * 60 * 1000 + 2000);
-    await expect(page.getByRole("heading", { name: "Errores para repasar" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Fallos para repasar" })).toBeVisible();
     await waitForEvents(page, t, (x) => x.named("exam_completed").length === 1);
 
     const [completed] = t.props("study_session_completed");

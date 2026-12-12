@@ -41,8 +41,8 @@ test("a challenge keeps option positions through navigation, scoring, review and
   const correct = second.answers.find((answer) => answer.id === second.correctAnswerId)!;
   const secondWrong = second.answers.find((answer) => answer.id !== second.correctAnswerId)!;
   await page.locator(`#exam-answer-${secondWrong.id}`).click();
-  await page.getByRole("button", { name: "Terminar simulacro", exact: true }).click();
-  await page.getByRole("button", { name: "Entregar igualmente", exact: true }).click();
+  await page.getByRole("button", { name: "Entregar simulacro", exact: true }).click();
+  await page.getByRole("alertdialog").getByRole("button", { name: "Entregar simulacro", exact: true }).click();
 
   const labels = ["A", "B", "C"];
   const position = secondOptions.indexOf(`exam-answer-${correct.id}`);

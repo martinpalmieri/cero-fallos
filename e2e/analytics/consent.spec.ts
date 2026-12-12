@@ -127,15 +127,15 @@ test.describe("analytics consent", () => {
   test("3b. an exam started without consent sends no attempt data after acceptance; the next exam is complete", async ({ page }) => {
     const t = await interceptAnalytics(page, { consent: "none" });
     await page.goto("/test");
-    await expect(page.getByRole("button", { name: "Terminar simulacro" })).toBeVisible();
+    await expect(page.getByRole("button", { name: "Entregar simulacro" })).toBeVisible();
     for (const option of ["A", "B", "C"] as const) await answer(page, option);
     await accept(page).click();
     await expect(banner(page)).toBeHidden();
     await answer(page, "A"); // after consent, same exam
-    await page.getByRole("button", { name: "Terminar simulacro" }).click();
-    const confirm = page.getByRole("button", { name: "Entregar igualmente" });
+    await page.getByRole("button", { name: "Entregar simulacro" }).click();
+    const confirm = page.getByRole("alertdialog").getByRole("button", { name: "Entregar simulacro" });
     if (await confirm.isVisible()) await confirm.click();
-    await expect(page.getByRole("heading", { name: "Errores para repasar" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Fallos para repasar" })).toBeVisible();
     await page.evaluate(() => window.dispatchEvent(new Event("pagehide")));
     await settle(page, t);
     // Nothing about the first exam: no lifecycle, answers, aggregates or challenge.
@@ -146,13 +146,13 @@ test.describe("analytics consent", () => {
 
     // A new exam, started with consent: complete lifecycle for one attempt.
     await page.getByRole("link", { name: "Hacer otro simulacro" }).click();
-    await expect(page.getByRole("button", { name: "Terminar simulacro" })).toBeVisible();
+    await expect(page.getByRole("button", { name: "Entregar simulacro" })).toBeVisible();
     await answer(page, "A");
     await answer(page, "B");
-    await page.getByRole("button", { name: "Terminar simulacro" }).click();
-    const confirm2 = page.getByRole("button", { name: "Entregar igualmente" });
+    await page.getByRole("button", { name: "Entregar simulacro" }).click();
+    const confirm2 = page.getByRole("alertdialog").getByRole("button", { name: "Entregar simulacro" });
     if (await confirm2.isVisible()) await confirm2.click();
-    await expect(page.getByRole("heading", { name: "Errores para repasar" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Fallos para repasar" })).toBeVisible();
     await waitForEvents(page, t, (x) => x.named("study_session_completed").length === 1 && x.named("challenge_available").length === 1, 20_000);
     await settle(page, t);
     const ids = new Set(t.events.map((e) => e.properties.attempt_id).filter(Boolean));
@@ -415,10 +415,10 @@ test.describe("analytics consent", () => {
     await reject(page).click();
     await answer(page, "A");
     await answer(page, "B");
-    await page.getByRole("button", { name: "Terminar simulacro" }).click();
-    const confirm = page.getByRole("button", { name: "Entregar igualmente" });
+    await page.getByRole("button", { name: "Entregar simulacro" }).click();
+    const confirm = page.getByRole("alertdialog").getByRole("button", { name: "Entregar simulacro" });
     if (await confirm.isVisible()) await confirm.click();
-    await expect(page.getByRole("heading", { name: "Errores para repasar" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Fallos para repasar" })).toBeVisible();
     const local = (await storage(page)).local;
     expect(Object.keys(local).some((k) => k.startsWith("cero-fallos:question-progress"))).toBe(true);
     await page.goto("/mistakes");

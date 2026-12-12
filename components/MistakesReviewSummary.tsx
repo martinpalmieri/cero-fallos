@@ -35,15 +35,14 @@ export function MistakesReviewSummary({
         </h1>
         <ResultSign
           fallos={stillPending}
-          status={allResolved ? "Cola limpia" : "Sigue repasando"}
+          status={allResolved ? "Sin fallos pendientes" : "Sigue repasando"}
           tone={allResolved ? "pass" : "neutral"}
         >
           <p className="text-base leading-relaxed text-muted-foreground">
-            {corrected} {corrected === 1 ? "corregida" : "corregidas"} en esta
-            sesión
-            {allResolved
-              ? "."
-              : ` · ${stillPending} ${stillPending === 1 ? "sigue pendiente" : "siguen pendientes"}.`}
+            {corrected}{" "}
+            {corrected === 1 ? "pregunta corregida" : "preguntas corregidas"} en
+            esta sesión.
+            {allResolved ? null : ` ${stillPending}\u00a0por repasar.`}
           </p>
         </ResultSign>
       </header>
@@ -76,7 +75,7 @@ export function MistakesReviewSummary({
               }}
               className={`${primaryButtonBaseClass} w-full`}
             >
-              Repetir fallos pendientes
+              Repasar fallos pendientes
             </button>
             <Link
               href="/temas"

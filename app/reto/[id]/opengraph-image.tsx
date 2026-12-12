@@ -24,7 +24,10 @@ export default async function ChallengeOpenGraphImage({ params }: ImageProps) {
   }
 
   return renderShareImage({
-    label: challenge.wrong <= examConfig.realExam.maxErrors ? "APROBADO" : "TODAVÍA NO",
+    label:
+      challenge.wrong <= examConfig.realExam.maxErrors
+        ? "SIMULACRO APROBADO"
+        : "SIMULACRO NO APROBADO",
     title: formatWrongLabel(challenge.wrong),
     description: "¿Me ganas?",
   });
