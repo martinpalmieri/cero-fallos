@@ -211,7 +211,7 @@ export function ExpenseForm({
       e.date =
         "Esa fecha aún no ha llegado. Si todavía no lo has pagado, anótalo como presupuesto.";
     if (links && type !== "payment")
-      e.type = `Con este pago tienes ${plural(links, "clase o examen", "clases o exámenes")}. Para cambiarlo, dile antes a cada uno que no sale de aquí.`;
+      e.type = `Este pago está asociado a ${plural(links, "clase o examen", "clases o exámenes")}. Antes de cambiar el tipo de gasto, abre cada clase o examen y quita ese pago.`;
     setErrors(e);
     if (Object.keys(e).length) return { ok: false };
     const next: Payment = {
@@ -451,7 +451,7 @@ export function LessonForm({
   });
 
   const packName = (p: (typeof available)[number]) =>
-    `${p.payment.category === "lesson_pack" ? "pack" : "pago"} de ${p.payment.amount_cents !== null ? money(p.payment.amount_cents) : "importe sin anotar"} (${fmtDate(p.payment.date, today)})`;
+    `${p.payment.category === "lesson_pack" ? "bono" : "pago"} de ${p.payment.amount_cents !== null ? money(p.payment.amount_cents) : "importe sin anotar"} (${fmtDate(p.payment.date, today)})`;
   const leftText = (p: (typeof available)[number]) => {
     if (p.remaining === null) return null;
     const per = j.lessons.find(
@@ -558,13 +558,18 @@ export function LessonForm({
         <div
           className="rounded-control bg-muted px-4 py-3"
           role="group"
-          aria-label="¿Sale de un pack?"
+          aria-label={
+            many ? "¿Están incluidas en este pago?" : "¿Está incluida en este pago?"
+          }
         >
-          <p className="font-semibold">¿Sale del {packName(suggestion)}?</p>
+          <p className="font-semibold">
+            {many ? "¿Están incluidas" : "¿Está incluida"} en el{" "}
+            {packName(suggestion)}?
+          </p>
           {leftText(suggestion) && (
             <p className="text-sm text-muted-foreground">
-              {leftText(suggestion)} Si dices que sí, la descontamos y no vuelve
-              a sumar en tus gastos.
+              {leftText(suggestion)} Si eliges este pago, el tiempo de práctica
+              se descontará del saldo y el coste no se sumará de nuevo.
             </p>
           )}
           <div className="mt-2 flex flex-wrap gap-2">
@@ -577,7 +582,7 @@ export function LessonForm({
                 dirty();
               }}
             >
-              Sí, descontar del pack
+              Sí, usar este pago
             </button>
             <button
               type="button"
@@ -597,8 +602,8 @@ export function LessonForm({
         <p className="flex flex-wrap items-center gap-x-3 text-sm">
           <span>
             {answered === "yes"
-              ? `Se descuenta del ${packName(suggestion)}.`
-              : "No sale de ningún pack."}
+              ? `Has elegido el ${packName(suggestion)}.`
+              : "Sin pago asociado."}
           </span>
           <button
             type="button"
@@ -614,11 +619,11 @@ export function LessonForm({
       )}
       {!isNew && available.length > 0 && (
         <Choice
-          legend="¿Sale de algún pack?"
+          legend={many ? "¿Qué pago cubre estas clases?" : "¿Qué pago cubre esta clase?"}
           layout="cards"
           value={payment ?? "none"}
           onChange={set((v: string) => setPayment(v === "none" ? null : v))}
-          hint="Si sale de un pack que ya anotaste, no se vuelve a sumar."
+          hint="Si eliges un pago ya anotado, el coste no se sumará de nuevo a tus gastos."
           options={[
             ...available.map((p) => ({
               value: p.payment.id,
@@ -627,7 +632,7 @@ export function LessonForm({
             })),
             {
               value: "none",
-              label: "No, la pagué aparte o aún no la he pagado",
+              label: "Sin pago asociado",
             },
           ]}
         />

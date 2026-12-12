@@ -819,7 +819,7 @@ export function Practicas({
 function packLine(j: Journey, p: ReturnType<typeof packs>[number]): string {
   if (p.remaining === null)
     return `${plural(p.lessons, "clase usada", "clases usadas")}`;
-  if (!p.remaining) return "Pack terminado";
+  if (!p.remaining) return "Sin tiempo disponible";
   const per = j.lessons.find(
     (l) => l.payment_id === p.payment.id,
   )?.minutes_per_lesson;

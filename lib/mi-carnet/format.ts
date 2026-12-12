@@ -104,7 +104,7 @@ export const categoryLabels = {
   medical: "Reconocimiento médico",
   materials: "Material de estudio",
   lesson: "Clase práctica",
-  lesson_pack: "Pack de clases",
+  lesson_pack: "Bono de clases",
   exam: "Examen y gestiones",
   transfer: "Cambio de autoescuela",
   other: "Otros gastos",

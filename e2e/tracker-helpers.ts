@@ -29,7 +29,7 @@ export async function expense(page: Page, amount: string, refund = false) {
     await dialog(page).getByText("Devolución", { exact: true }).click();
     await dialog(page).getByLabel("¿Cuánto te devolvieron?").fill(amount);
   } else await dialog(page).getByLabel("¿Cuánto pagaste?").fill(amount);
-  await dialog(page).getByText("Pack de clases", { exact: true }).click();
+  await dialog(page).getByText("Bono de clases", { exact: true }).click();
   if (!refund) {
     await dialog(page).locator("#pack-count").fill("10");
     await dialog(page).locator("#pack-min").fill("45");
