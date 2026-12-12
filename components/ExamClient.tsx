@@ -40,6 +40,10 @@ import {
   formatWrongLabel,
 } from "@/lib/challenges/copy";
 import { encodeChallenge } from "@/lib/challenges/token";
+import {
+  unansweredCorrectionNote,
+  unansweredResultLine,
+} from "@/lib/exam/resultCopy";
 import { recordAnswer } from "@/lib/progress/localProgress";
 import { recordPracticeDay } from "@/lib/progress/streak";
 import { answerLabelAt, formatAttemptAnswer } from "@/lib/questions/createExam";
@@ -432,17 +436,20 @@ export function ExamClient({ questions, challenge }: ExamClientProps) {
         <header className={`flex flex-col gap-5 p-5 sm:p-7 ${cardClass}`}>
           <ResultSign
             fallos={wrongCount}
-            status={passed ? "APROBADO" : "TODAVÍA NO"}
+            status={passed ? "SIMULACRO APROBADO" : "SIMULACRO NO APROBADO"}
             tone={passed ? "pass" : "fail"}
           >
             <p className="text-base leading-relaxed text-muted-foreground">
-              {passed
-                ? `Has aprobado con ${formatWrongLabel(wrongCount)} (máximo ${MAX_ERRORS}).`
-                : `Necesitas bajar a ${MAX_ERRORS} fallos o menos.`}
+              {`Has tenido ${formatWrongLabel(wrongCount)}. El máximo para aprobar es ${MAX_ERRORS}.`}
             </p>
+            {unansweredResultLine(unansweredCount) ? (
+              <p className="text-base leading-relaxed text-muted-foreground">
+                {unansweredResultLine(unansweredCount)}
+              </p>
+            ) : null}
             <p className="text-sm text-muted-foreground">
-              {correctCount}/{questionCount} correctas · Tiempo{" "}
-              {formatDuration(secondsUsed)}
+              {correctCount} {correctCount === 1 ? "acierto" : "aciertos"} de{" "}
+              {questionCount} preguntas · Tiempo {formatDuration(secondsUsed)}
             </p>
             {challenge ? (
               <div className="mt-2 flex flex-col gap-1 text-sm text-foreground">
@@ -486,9 +493,7 @@ export function ExamClient({ questions, challenge }: ExamClientProps) {
                 onClick={() => handleSummaryCta("review_mistakes", "/mistakes")}
                 className={`${primaryButtonBaseClass} w-full sm:w-auto`}
               >
-                {passed
-                  ? `Repasar mis ${errors.length} ${errors.length === 1 ? "fallo" : "fallos"}`
-                  : "Repasar estos fallos"}
+                Ir a mi repaso de fallos
               </Link>
             ) : null}
             <Link
@@ -504,7 +509,7 @@ export function ExamClient({ questions, challenge }: ExamClientProps) {
                 onClick={() => handleSummaryCta("topics", "/temas")}
                 className={`${secondaryControlClass} w-full sm:w-auto`}
               >
-                Practicar temas débiles
+                Practicar por temas
               </Link>
             ) : null}
           </div>
@@ -529,11 +534,16 @@ export function ExamClient({ questions, challenge }: ExamClientProps) {
 
         <section className="flex flex-col gap-4">
           <h2 className="font-heading text-lg font-extrabold tracking-tight text-foreground">
-            Errores para repasar
+            Fallos para repasar
           </h2>
+          {unansweredCorrectionNote(unansweredCount) ? (
+            <p className="text-sm leading-relaxed text-muted-foreground">
+              {unansweredCorrectionNote(unansweredCount)}
+            </p>
+          ) : null}
           {errors.length === 0 ? (
             <p className="text-sm text-muted-foreground">
-              No has tenido errores en este simulacro.
+              Has acertado todas las preguntas del simulacro.
             </p>
           ) : (
             <ul className="flex flex-col gap-4">
@@ -677,13 +687,13 @@ export function ExamClient({ questions, challenge }: ExamClientProps) {
                 allAnswered ? primaryButtonBaseClass : secondaryControlClass
               } w-full cursor-pointer sm:ml-auto sm:w-auto`}
             >
-              Terminar simulacro
+              Entregar simulacro
             </button>
           </div>
           <p className="text-xs leading-relaxed text-muted-foreground sm:text-sm">
             {allAnswered
               ? `Has respondido las ${questionCount} preguntas. Ya puedes entregar.`
-              : `Al responder pasas a la siguiente. Sin corrección hasta el final · ${unansweredCount} sin responder.`}
+              : `Al responder, pasas a la siguiente pregunta. Verás la corrección al terminar el simulacro. ${unansweredCount} sin responder.`}
           </p>
         </div>
       </div>

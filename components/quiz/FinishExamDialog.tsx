@@ -52,14 +52,14 @@ export function FinishExamDialog({
             onClick={onConfirm}
             className="inline-flex min-h-11 flex-1 cursor-pointer items-center justify-center rounded-control border border-foreground bg-foreground px-5 font-heading text-sm font-bold text-background transition-opacity hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
           >
-            Entregar igualmente
+            Entregar simulacro
           </button>
           <button
             type="button"
             onClick={onCancel}
             className="inline-flex min-h-11 flex-1 cursor-pointer items-center justify-center rounded-control border border-border-strong bg-surface px-5 font-heading text-sm font-bold text-foreground transition-colors hover:border-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
           >
-            Volver al examen
+            Volver al simulacro
           </button>
         </div>
       </div>

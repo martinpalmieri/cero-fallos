@@ -377,7 +377,7 @@ export function MistakesClient() {
 
   function handleResetProgress() {
     const confirmed = window.confirm(
-      "¿Seguro que quieres borrar tus fallos guardados?",
+      "¿Eliminar el progreso de las preguntas en este dispositivo? Se borrarán tus aciertos y fallos, incluidos los que ya has corregido.",
     );
     if (!confirmed) return;
 
@@ -405,7 +405,7 @@ export function MistakesClient() {
     return (
       <QuizPage>
         <p className="text-sm text-muted-foreground">
-          {hydrated ? "Cargando tus fallos..." : "Cargando repaso…"}
+          {hydrated ? "Cargando tus fallos…" : "Cargando repaso…"}
         </p>
       </QuizPage>
     );
@@ -577,7 +577,7 @@ export function MistakesClient() {
             Repaso de fallos
           </h1>
           <p className="text-base text-muted-foreground">
-            Guarda las preguntas que fallas y repásalas hasta corregirlas.
+            Aquí se guardan las preguntas que fallas para que puedas repasarlas.
           </p>
         </header>
 
@@ -639,7 +639,7 @@ export function MistakesClient() {
             No tienes fallos pendientes.
           </p>
           <p className="text-sm leading-relaxed text-muted-foreground">
-            Buen momento para medir tu nivel con un simulacro completo.
+            Si quieres practicar con tiempo limitado, haz un simulacro completo.
           </p>
           <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <Link
@@ -664,7 +664,7 @@ export function MistakesClient() {
           onClick={handleResetProgress}
           className="inline-flex min-h-11 w-fit cursor-pointer items-center self-start rounded-control border border-border bg-background px-4 text-xs font-medium text-muted-foreground transition-colors hover:border-danger/40 hover:text-danger"
         >
-          Borrar progreso
+          Eliminar progreso de preguntas
         </button>
       </QuizPage>
     );
@@ -676,7 +676,10 @@ export function MistakesClient() {
     <QuizPage>
       <header className="flex flex-col gap-2">
         <h1 className="font-heading text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">
-          {summaryWithTopics.pendingCount} preguntas para repasar
+          {summaryWithTopics.pendingCount}{" "}
+          {summaryWithTopics.pendingCount === 1
+            ? "pregunta para repasar"
+            : "preguntas para repasar"}
         </h1>
         <p className="text-base text-muted-foreground">
           Estas son las cosas que necesitas corregir antes del examen.
@@ -749,7 +752,7 @@ export function MistakesClient() {
         onClick={handleResetProgress}
         className="inline-flex min-h-11 w-fit cursor-pointer items-center self-start rounded-control border border-border bg-background px-4 text-xs font-medium text-muted-foreground transition-colors hover:border-danger/40 hover:text-danger"
       >
-        Borrar progreso
+        Eliminar progreso de preguntas
       </button>
 
       <InternalLinksSection
