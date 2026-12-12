@@ -46,7 +46,7 @@ export function PracticeModes() {
               href="/mistakes"
               track={{ kind: "study_mode", studyMode: "mistakes", entryPoint: "home" }}
               icon={<ModeIcon mode="mistakes" className="h-6 w-6" />}
-              title="Repasar errores"
+              title="Repasar fallos"
               description="Vuelve a las preguntas que has fallado hasta que dejes de fallarlas."
               meta="Solo tus fallos · sin tiempo"
               ctaLabel="Repasar fallos"

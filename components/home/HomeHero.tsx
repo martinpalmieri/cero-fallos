@@ -21,8 +21,8 @@ export function HomeHero() {
             <span className="text-marker whitespace-nowrap">permiso B</span>
           </h1>
           <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted-foreground">
-            Simulacros tipo DGT, práctica por temas y repaso de tus errores para
-            llegar al examen con confianza.
+            Prepara el teórico a tu ritmo. Haz simulacros, practica por temas y
+            aprende de tus fallos. Gratis y sin necesidad de registrarte.
           </p>
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-start">

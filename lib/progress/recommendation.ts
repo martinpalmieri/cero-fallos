@@ -25,7 +25,7 @@ export function getDailyRecommendation(
       };
     case "needs_review":
       return {
-        title: "Hoy toca repasar fallos",
+        title: "Repasa tus fallos pendientes",
         ctaLabel: "Repasar fallos",
         ctaHref: "/mistakes",
       };

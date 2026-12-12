@@ -669,7 +669,7 @@ test.describe("production transport", () => {
     await page.goto("/acceder");
     await page.waitForTimeout(1500);
     expect(t.events).toEqual([]);
-    await page.getByRole("navigation", { name: "Principal" }).getByRole("link", { name: "Tests" }).click();
+    await page.getByRole("navigation", { name: "Principal" }).getByRole("link", { name: "Simulacro", exact: true }).click();
     await expect(page).toHaveURL(/\/test$/);
     await page.getByRole("navigation", { name: "Principal" }).getByRole("link", { name: "Temas" }).click();
     await waitForEvents(page, t, (x) => x.named("$pageview").length >= 2, 20_000);
