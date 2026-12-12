@@ -210,11 +210,17 @@ test("consenting after the card is visible does not replay the exposure", async 
   const transport = await interceptAnalytics(page, { consent: "none" });
   await seedCorrectAnswers(page);
   await page.goto("/");
-  await expect(page.getByRole("region", { name: "Tu preparación" })).toBeVisible();
-  await page.getByTestId("analytics-consent").getByRole("button", { name: /Aceptar/ }).click();
-  await waitForEvents(page, transport, (events) => events.named("$pageview").length === 1);
+  const prep = page.getByRole("region", { name: "Tu preparación" });
+  await expect(prep).toBeVisible();
+  const consent = page.getByTestId("analytics-consent");
+  await consent.getByRole("button", { name: /Aceptar/ }).click();
+  await expect(consent).toBeHidden();
+  // Accepting consent sends no events on its own. Wait for a later real
+  // interaction so the collector has drained the same batch.
+  await prep.getByRole("link", { name: "Practicar preguntas", exact: true }).click();
+  await waitForEvents(page, transport, (events) => events.named("study_recommendation_clicked").length === 1);
   expect(transport.named("returning_homepage_viewed")).toHaveLength(0);
-  await page.reload();
+  await page.goto("/");
   await waitForEvents(page, transport, (events) => events.named("returning_homepage_viewed").length === 1);
 });
 
