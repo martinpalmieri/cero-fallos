@@ -18,9 +18,7 @@ const subscribers = new Set<() => void>();
 let cachedSnapshot: StreakState | null = null;
 
 function isBrowser(): boolean {
-  return (
-    typeof window !== "undefined" && typeof window.localStorage !== "undefined"
-  );
+  return typeof window !== "undefined";
 }
 
 function isStreakState(value: unknown): value is StreakState {

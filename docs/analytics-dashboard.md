@@ -172,6 +172,36 @@ Because the cohort is "first v2 activation", learners already active before the 
 
 Native: Retention, start event `study_session_activated` (first time), return event `study_session_activated`, period Day. This keeps the old "Weekly visitor retention" (page-view based) as a separate, labelled tile; it is visitor retention, not learner retention.
 
+### Returning homepage session activation
+
+Use PostHog SQL with **Filter out internal and test users** on (`filterTestAccounts: true`) so `{filters}` applies the configured exclusions to both events. Keep the project's device-ID exclusions for manual production checks as described in the [consent guide](analytics-consent.md#manual-production-check-owner-about-5-minutes). The report uses consented v2 production traffic in the latest 28 mature Madrid days and leaves the most recent complete day for outcomes to arrive. It uses the SDK's existing session ID. An eligible session has a returning-homepage exposure. A session is activated when any first study answer occurs strictly after its first returning-homepage exposure in the same session. Reloads and further study attempts do not add another session to either count.
+
+```sql
+SELECT
+  count() AS eligible_sessions,
+  countIf(last_activation > first_exposure) AS activated_sessions,
+  round(100.0 * countIf(last_activation > first_exposure) / nullIf(count(), 0), 1) AS activation_percent
+FROM (
+  SELECT
+    toString(properties.$session_id) AS sid,
+    minIf(timestamp, event = 'returning_homepage_viewed') AS first_exposure,
+    maxIf(timestamp, event = 'study_session_activated') AS last_activation
+  FROM events
+  WHERE timestamp >= now() - INTERVAL 31 DAY
+    AND event IN ('returning_homepage_viewed', 'study_session_activated')
+    AND properties.schema_version = 2
+    AND properties.environment = 'production'
+    AND coalesce(toString(properties.$session_id), '') != ''
+    AND {filters}
+  GROUP BY sid
+  HAVING countIf(event = 'returning_homepage_viewed') > 0
+)
+WHERE toDate(toTimeZone(first_exposure, 'Europe/Madrid')) >= subtractDays(toDate(toTimeZone(now(), 'Europe/Madrid')), 29)
+  AND toDate(toTimeZone(first_exposure, 'Europe/Madrid')) < subtractDays(toDate(toTimeZone(now(), 'Europe/Madrid')), 1)
+```
+
+Show both counts beside the rate. An empty eligible cohort has an undefined rate. Keep `study_recommendation_clicked` as a separate CTA interaction measure.
+
 ## 7. Learning quality
 
 ```sql

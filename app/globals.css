@@ -475,3 +475,19 @@ html.modal-open {
 .foreign-guide:lang(ar) :is(.foreign-guide-body, .foreign-guide-answer) {
   line-height: 1.9;
 }
+
+
+/* Hide the unsettled layout only when the early storage check finds answers.
+   The script removes the marker even if hydration fails. */
+.home-progress-loading {
+  display: none;
+}
+
+.home-page:has(> script[data-home-pending]):not(:has(> [data-home-ready])) {
+  visibility: hidden;
+}
+
+.home-page:has(> script[data-home-pending]):not(:has(> [data-home-ready])) > .home-progress-loading {
+  display: block;
+  visibility: visible;
+}

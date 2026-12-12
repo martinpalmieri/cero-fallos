@@ -147,6 +147,7 @@ A tracked control (home CTA, study mode card, topic card, SEO CTA, header/mobile
 | Event | Trigger | Key properties |
 | --- | --- | --- |
 | `$pageview` | One per public path change (deduplicated by normalised path; same-path retries do not count). Never on private routes. | Sanitised SDK properties only. |
+| `returning_homepage_viewed` | Once per home view when the local study card appears first. Consent must already be on at exposure. | Common v2 fields and existing sanitised SDK metadata. |
 | `home_cta_clicked` | Hero CTAs and hero text link (`hero`), final CTA (`final_cta`). | `section`, `target` (route label). |
 | `navigation_clicked` | Header/mobile menu link to a public route. Account links are not tracked. | `source`, `target`, `placement`. |
 | `study_mode_selected` | Study mode cards on home. | `study_mode`, `entry_point`. |
@@ -275,6 +276,7 @@ Privacy classification: all events are **anonymous product telemetry** (no perso
 | `seo_mini_test_completed` | yes | **page_type**, **slug**, topic, total, correct, attempt_id |
 | `seo_to_full_test_clicked` | yes | **page_type**, **slug**, topic |
 | `seo_to_topic_practice_clicked` | yes | **page_type**, **slug**, topic |
+| `returning_homepage_viewed` | yes | Common v2 fields only |
 | `home_cta_clicked` | yes | **section** `hero`\|`final_cta`, **target** route |
 | `navigation_clicked` | yes | **source** `header`\|`mobile_menu`, **target** route, **placement** `primary`\|`secondary` |
 | `study_mode_selected` | yes | **study_mode**, **entry_point** |
