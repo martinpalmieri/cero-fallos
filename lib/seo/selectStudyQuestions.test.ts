@@ -65,3 +65,25 @@ test("falls back to the topic when the specific match is too small", () => {
     ["a", "b"],
   );
 });
+
+test("summary mini-test keeps one question per block and replaces a retired pick from the same topic", async () => {
+  const { selectSummaryMiniTestQuestions } = await import("./selectStudyQuestions.ts");
+  const questions = [
+    question("luces-b", "luces", "b"),
+    question("luces-a", "luces", "a"),
+    question("senales-a", "senales", "a"),
+    question("prioridad-a", "prioridad", "a"),
+  ];
+
+  const selected = selectSummaryMiniTestQuestions(questions, [
+    { topicId: "senales", miniTestQuestionId: "senales-a" },
+    { topicId: "luces", miniTestQuestionId: "retired-id" },
+    { topicId: "prioridad", miniTestQuestionId: "luces-b" },
+    { topicId: "documentacion", miniTestQuestionId: "missing" },
+  ]);
+
+  assert.deepEqual(
+    selected.map((q) => q.id),
+    ["senales-a", "luces-a", "prioridad-a"],
+  );
+});

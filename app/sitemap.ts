@@ -64,7 +64,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
       .filter((page) => page.slug !== PERMISO_B_ELIGIBILITY_SLUG)
       .map((page) => ({
         url: `${siteConfig.url}/${page.slug}`,
-        lastModified,
+        // A reviewed page reports its own review date, not the site-wide one.
+        lastModified: page.reviewedAt
+          ? new Date(`${page.reviewedAt}T00:00:00.000Z`)
+          : lastModified,
         changeFrequency: "weekly" as const,
         priority: page.sitemapPriority,
       })),
