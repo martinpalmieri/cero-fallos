@@ -25,7 +25,7 @@ export function getRecommendation(wrongCount: number): string {
     return "Buen resultado. Ya puedes probar un simulacro completo.";
   }
   if (wrongCount <= 3) {
-    return "Buen bloque. Repasa los fallos antes de hacer un simulacro.";
+    return "Vas bien. Repasa tus fallos antes de hacer un simulacro.";
   }
   return "Conviene reforzar estos temas antes de seguir.";
 }

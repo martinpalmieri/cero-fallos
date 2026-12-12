@@ -29,13 +29,10 @@ type ReportOption = {
 };
 
 const REPORT_OPTIONS: readonly ReportOption[] = [
-  {
-    value: "wrong_answer",
-    label: "Creo que la respuesta correcta es otra",
-  },
-  { value: "confusing", label: "La explicación no queda clara" },
-  { value: "outdated", label: "Está desactualizada" },
-  { value: "typo", label: "Hay un error de ortografía" },
+  { value: "wrong_answer", label: "Respuesta incorrecta" },
+  { value: "confusing", label: "Explicación poco clara" },
+  { value: "outdated", label: "Contenido desactualizado" },
+  { value: "typo", label: "Error de ortografía" },
   { value: "other", label: "Otro problema" },
 ] as const;
 
