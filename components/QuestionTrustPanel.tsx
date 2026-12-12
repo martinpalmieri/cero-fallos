@@ -29,27 +29,24 @@ type ReportOption = {
 };
 
 const REPORT_OPTIONS: readonly ReportOption[] = [
-  {
-    value: "wrong_answer",
-    label: "Creo que la respuesta correcta es otra",
-  },
-  { value: "confusing", label: "La explicación no queda clara" },
-  { value: "outdated", label: "Está desactualizada" },
-  { value: "typo", label: "Hay un error de ortografía" },
+  { value: "wrong_answer", label: "Respuesta incorrecta" },
+  { value: "confusing", label: "Explicación poco clara" },
+  { value: "outdated", label: "Contenido desactualizado" },
+  { value: "typo", label: "Error de ortografía" },
   { value: "other", label: "Otro problema" },
 ] as const;
 
 const SOURCE_LABELS: Record<string, string> = {
   law: "Basada en normativa",
-  manual: "Basada en manual de estudio",
+  manual: "Basada en un manual de estudio",
   own_generated: "Pregunta propia de Cero Fallos",
-  dgt_public: "Referencia pública DGT",
+  dgt_public: "Referencia pública de la DGT",
   public_reference: "Referencia pública",
-  licensed: "Contenido licenciado",
+  licensed: "Contenido con licencia",
 };
 
 function getSourceTypeLabel(sourceType: string): string {
-  return SOURCE_LABELS[sourceType] ?? "Fuente revisable";
+  return SOURCE_LABELS[sourceType] ?? "Fuente de referencia";
 }
 
 function isSafeExternalUrl(url: string): boolean {
@@ -98,11 +95,11 @@ export function QuestionTrustPanel({
 
   const notePlaceholder =
     reason === "wrong_answer"
-      ? "Ej: Creo que la correcta es A porque la señal S-28 indica 10 km/h."
+      ? "Por ejemplo, indica qué opción consideras correcta y por qué."
       : reason === "outdated"
-        ? "Ej: Esta norma cambió en 2025. Creo que ahora el límite es..."
+        ? "Por ejemplo, indica qué norma ha cambiado y dónde lo has consultado."
         : reason === "typo"
-          ? "Ej: Hay una tilde mal puesta / falta una palabra / la frase no se entiende."
+          ? "Por ejemplo, indica dónde falta una tilde o una palabra."
           : "Añade una nota opcional";
 
   function handleOpenForm() {
@@ -129,7 +126,7 @@ export function QuestionTrustPanel({
         setNoteError(
           reason === "wrong_answer"
             ? "Escribe qué respuesta crees que es correcta para poder revisarlo."
-            : "Agrega una explicación breve para poder verificarlo.",
+            : "Añade una nota breve sobre qué ha cambiado o qué dato está desactualizado.",
         );
         return;
       }
@@ -153,7 +150,7 @@ export function QuestionTrustPanel({
 
     if (!result.ok && result.code === "rate_limited") {
       setSuccessMessage(
-        "Has enviado varios avisos en poco tiempo. Inténtalo más tarde.",
+        "No hemos podido enviar el aviso porque se han hecho varios intentos en poco tiempo. Inténtalo más tarde.",
       );
       setIsFormOpen(false);
       setReason("wrong_answer");
@@ -165,7 +162,7 @@ export function QuestionTrustPanel({
 
     if (!result.ok && result.code === "invalid_report") {
       setNoteError(
-        "Revisa el motivo y añade una nota un poco más específica para que podamos verificarlo.",
+        "Revisa el motivo y añade algún detalle sobre el problema para que podamos comprobarlo.",
       );
       setIsSubmitting(false);
       return;
@@ -192,7 +189,7 @@ export function QuestionTrustPanel({
         saved: "local",
       });
       setSuccessMessage(
-        "No hemos podido enviar el aviso. No se reenvía automáticamente. Inténtalo de nuevo más tarde; puedes seguir practicando.",
+        "No hemos podido enviar el aviso. Para que podamos revisarlo, vuelve a enviarlo más tarde.",
       );
     }
 
@@ -328,7 +325,7 @@ export function QuestionTrustPanel({
             onClick={handleOpenForm}
             className="inline-flex min-h-11 cursor-pointer items-center rounded-full border border-border bg-surface px-4 text-sm font-semibold text-foreground transition-colors hover:bg-muted/50"
           >
-            ¿Hay algo mal en esta pregunta?
+            Avisar de un posible error
           </button>
         </div>
       )}

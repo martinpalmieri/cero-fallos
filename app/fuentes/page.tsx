@@ -6,7 +6,7 @@ import { GuidePage } from "@/components/GuidePage";
 const pageMeta = {
   title: "Fuentes y transparencia",
   description:
-    "Cómo se elaboran las preguntas de Cero Fallos, qué fuentes se usan como referencia y cómo reportar contenido confuso o incorrecto.",
+    "Cómo redactamos las preguntas de Cero Fallos, qué fuentes consultamos y cómo avisar de un posible error.",
   path: "/fuentes",
 };
 
@@ -46,11 +46,8 @@ export default function FuentesPage() {
       <ul>
         <li>Normativa de tráfico y circulación vigente en España.</li>
         <li>Manuales y materiales públicos sobre el permiso B.</li>
-        <li>Preguntas de estilo tipo examen, redactadas de forma propia.</li>
-        <li>
-          Feedback y reportes de usuarias y usuarios que detectan errores o
-          dudas.
-        </li>
+        <li>Preguntas de práctica que redactamos con formato de examen.</li>
+        <li>Avisos de quienes practican y detectan errores o dudas.</li>
       </ul>
       <p>
         Algunas preguntas de referencia pública pueden existir internamente solo
@@ -67,11 +64,11 @@ export default function FuentesPage() {
         reales del examen.
       </p>
 
-      <h2>Reportar preguntas</h2>
+      <h2>Avisar de un posible error</h2>
       <p>
         Si una pregunta te parece incorrecta, confusa o desactualizada, puedes
-        reportarla desde la propia app mientras practicas. Esos reportes nos
-        ayudan a revisar y corregir el banco con el tiempo. No hace falta
+        avisarnos desde la pregunta mientras practicas. Estos avisos nos
+        ayudan a revisar las preguntas. No hace falta
         registrarse: basta con indicar el problema desde la pantalla de la
         pregunta.
       </p>

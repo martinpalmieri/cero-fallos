@@ -9,7 +9,7 @@ export const dynamic = "force-dynamic";
 const pageMeta = {
   title: "Practicar preguntas permiso B - Cero Fallos",
   description:
-    "Practica preguntas del teórico con explicación inmediata y progreso local.",
+    "Practica preguntas del teórico del permiso B, lee la explicación al responder y guarda tu progreso en este dispositivo.",
   path: "/practice",
 };
 

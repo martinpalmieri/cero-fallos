@@ -23,7 +23,7 @@
     {
       "id": "seguridad",
       "label": "Seguridad",
-      "description": "Cinturón, casco, sistemas de retención, ADAS y seguridad pasiva/activa."
+      "description": "Cinturón, casco, sistemas de retención, sistemas avanzados de ayuda a la conducción y seguridad activa y pasiva."
     },
     {
       "id": "vehiculo",
@@ -43,7 +43,7 @@
     {
       "id": "via",
       "label": "La vía",
-      "description": "Vías urbanas/interurbanas, travesías, autopistas, autovías, carriles y arcenes."
+      "description": "Vías urbanas e interurbanas, travesías, autopistas, autovías, carriles y arcenes."
     },
     {
       "id": "velocidad-distancias",
@@ -88,17 +88,17 @@
     {
       "id": "puntos-sanciones",
       "label": "Puntos y sanciones",
-      "description": "Permiso por puntos, infracciones, multas y pérdida/recuperación de puntos."
+      "description": "Permiso por puntos, infracciones, multas y pérdida y recuperación de puntos."
     },
     {
       "id": "movilidad-personal",
       "label": "Movilidad personal",
-      "description": "VMP, bicicletas, ciclomotores y vehículos de movilidad reducida."
+      "description": "Vehículos de movilidad personal, bicicletas, ciclomotores y vehículos de movilidad reducida."
     },
     {
       "id": "medio-ambiente",
       "label": "Medio ambiente",
-      "description": "Distintivos ambientales, ZBE, contaminación y conducción eficiente."
+      "description": "Distintivos ambientales, zonas de bajas emisiones, contaminación y conducción eficiente."
     }
   ],
   "referenceQuestions": [

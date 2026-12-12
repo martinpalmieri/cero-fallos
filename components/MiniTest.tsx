@@ -292,7 +292,7 @@ export function MiniTest({
             onClick={goNext}
             className={`${primaryButtonBaseClass} w-full sm:w-auto`}
           >
-            {index === questions.length - 1 ? "Ver resultado" : "Siguiente"}
+            {index === questions.length - 1 ? "Ver resultado" : "Siguiente pregunta"}
           </button>
         </>
       ) : null}
