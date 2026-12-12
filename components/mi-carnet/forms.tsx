@@ -632,7 +632,7 @@ export function LessonForm({
             })),
             {
               value: "none",
-              label: "No, la pagué aparte o aún no la he pagado",
+              label: "Sin pago asociado",
             },
           ]}
         />
