@@ -40,6 +40,10 @@ import {
   formatWrongLabel,
 } from "@/lib/challenges/copy";
 import { encodeChallenge } from "@/lib/challenges/token";
+import {
+  unansweredCorrectionNote,
+  unansweredResultLine,
+} from "@/lib/exam/resultCopy";
 import { recordAnswer } from "@/lib/progress/localProgress";
 import { recordPracticeDay } from "@/lib/progress/streak";
 import { answerLabelAt, formatAttemptAnswer } from "@/lib/questions/createExam";
@@ -437,12 +441,12 @@ export function ExamClient({ questions, challenge }: ExamClientProps) {
           >
             <p className="text-base leading-relaxed text-muted-foreground">
               {`Has tenido ${formatWrongLabel(wrongCount)}. El máximo para aprobar es ${MAX_ERRORS}.`}
-              {unansweredCount > 0
-                ? unansweredCount === 1
-                  ? " Incluye 1 pregunta sin responder, que cuenta como fallo."
-                  : ` Incluye ${unansweredCount} preguntas sin responder, que cuentan como fallo.`
-                : null}
             </p>
+            {unansweredResultLine(unansweredCount) ? (
+              <p className="text-base leading-relaxed text-muted-foreground">
+                {unansweredResultLine(unansweredCount)}
+              </p>
+            ) : null}
             <p className="text-sm text-muted-foreground">
               {correctCount} {correctCount === 1 ? "acierto" : "aciertos"} de{" "}
               {questionCount} preguntas · Tiempo {formatDuration(secondsUsed)}
@@ -532,9 +536,9 @@ export function ExamClient({ questions, challenge }: ExamClientProps) {
           <h2 className="font-heading text-lg font-extrabold tracking-tight text-foreground">
             Fallos para repasar
           </h2>
-          {unansweredCount > 0 ? (
+          {unansweredCorrectionNote(unansweredCount) ? (
             <p className="text-sm leading-relaxed text-muted-foreground">
-              Las preguntas sin responder no se guardan en tu repaso de fallos.
+              {unansweredCorrectionNote(unansweredCount)}
             </p>
           ) : null}
           {errors.length === 0 ? (
