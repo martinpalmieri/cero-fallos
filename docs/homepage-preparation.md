@@ -8,12 +8,14 @@ The card uses answers saved on this browser for questions currently eligible for
 - **Bank coverage** is the number of distinct public questions answered divided by the size of the current public bank. The card displays both counts.
 - **Estimated preparation** uses distinct public questions answered in at least five topics. Before 30 distinct questions and five distinct topics, the card displays progress toward each minimum and omits the estimate.
 
-Once both minimums are met, let `n` be the distinct public questions answered and `c` the number of those questions with at least one recorded correct answer and zero recorded incorrect answers. The displayed value is:
+Once both minimums are met, let `n` be the distinct public questions answered and `c` the number of those questions without a pending mistake. The displayed value is:
 
 ```text
 min(99, round(100 × c / (n + 5)))
 ```
 
-Each question contributes at most one unit to the numerator and one to the evidence count. A correct retry cannot raise the estimate for an already answered question. A recorded miss disqualifies that question from the numerator, even after a successful review. This is a conservative choice supported by the saved counters. Learners can still improve their precision and clear their pending mistakes. The five extra denominator units discount a small sample. Thirty entirely correct questions across five topics give an estimate of 86%. This is an unvalidated study indicator. The suggested complete mock exam lets learners practise under the existing exam format.
+Each distinct question contributes one unit to the evidence count. A question with no historical mistakes contributes one unit to `c`. A question with a pending mistake contributes zero. A successful mistake review records `resolvedAt` and restores that question's unit. A later incorrect answer clears `resolvedAt` and removes the unit until the mistake is resolved again. Additional correct repetitions leave the contribution as it is. The five extra denominator units discount a small sample. Thirty credited questions across five topics give an estimate of 86%. This is an unvalidated study indicator. A complete mock exam lets learners practise under the existing exam format.
+
+The mistakes stat counts distinct public questions ever missed. A mistake-review action requires a pending mistake on a currently public question. The primary recommendation uses the existing review threshold of ten pending questions, or a weak topic that still has a pending question. Weak-topic links lead to topic practice. Resolved misses can still affect attempt accuracy and indicate topics worth practising.
 
 See [returning-session activation](analytics-dashboard.md#returning-homepage-session-activation) for the corresponding measurement.
