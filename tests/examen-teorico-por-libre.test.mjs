@@ -29,9 +29,14 @@ test("the guide shows a review date, the confirmed tasa and official sources", (
   assert.equal(DGT_TASA_2_1_EUR, "94,05");
   assert.ok(text.includes(`${DGT_TASA_2_1_EUR} €`));
   const hrefs = config.officialSources.map((source) => source.href);
-  assert.ok(hrefs.includes("https://sede.dgt.gob.es/es/permisos-de-conducir/obtencion-y-gestion-de-permisos/solicitud-de-prueba-de-aptitud-de-examen/"));
-  assert.ok(hrefs.includes("https://sede.dgt.gob.es/es/asistentes/asistente-tasas/"));
-  assert.ok(hrefs.includes("https://www.boe.es/buscar/act.php?id=BOE-A-2009-9481"));
+  const required = [
+    "https://sede.dgt.gob.es/es/permisos-de-conducir/obtencion-y-gestion-de-permisos/solicitud-de-prueba-de-aptitud-de-examen/",
+    "https://sede.dgt.gob.es/es/asistentes/asistente-tasas/",
+    "https://www.boe.es/buscar/act.php?id=BOE-A-2009-9481",
+  ];
+  for (const url of required) {
+    assert.ok(hrefs.some((href) => href === url), `${url} is cited`);
+  }
   for (const href of hrefs) {
     assert.match(href, /^https:\/\/(www\.dgt\.es|sede\.dgt\.gob\.es|www\.boe\.es)\//);
     assert.ok(html.includes(`href="${href}"`), `${href} is linked`);
