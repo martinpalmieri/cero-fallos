@@ -147,6 +147,13 @@ export function SeoLandingPage({ config, miniTestQuestions = [] }: SeoLandingPag
                   ))}
                 </ul>
               ) : null}
+              {section.officialLink ? (
+                <p>
+                  <ExternalLink href={section.officialLink.href}>
+                    {section.officialLink.label}
+                  </ExternalLink>
+                </p>
+              ) : null}
             </section>
           ))}
 

@@ -15,6 +15,16 @@ export const POR_LIBRE_REVIEWED_AT = "2026-12-12";
 /** DGT tasa 2.1 (exam application for a driving licence), 2026 amount. */
 export const DGT_TASA_2_1_EUR = "94,05";
 
+/** DGT tasa 4.1 (traslado de expediente), 2026 amount. */
+export const DGT_TASA_4_1_EUR = "8,67";
+
+const DGT_EXAM_APPLICATION_URL =
+  "https://sede.dgt.gob.es/es/permisos-de-conducir/obtencion-y-gestion-de-permisos/solicitud-de-prueba-de-aptitud-de-examen/";
+const DGT_FILE_TRANSFER_URL =
+  "https://www.dgt.es/nuestros-servicios/permisos-de-conducir/obtener-un-nuevo-permiso-de-conducir/traslado-de-expediente/";
+const DGT_RISK_VIDEO_NEWS_URL =
+  "https://www.dgt.es/comunicacion/noticias/20251020-examen-teorico-la-importancia-de-conocer-el-riesgo/";
+
 export const SEO_PAGE_SLUGS = [
   "examen-dgt",
   "test-dgt",
@@ -67,6 +77,8 @@ export type SeoBodySection = {
   bullets?: string[];
   /** Render the bullets as numbered steps. */
   ordered?: boolean;
+  /** Official page for this section, linked right after it. */
+  officialLink?: SeoOfficialSource;
 };
 
 export type SeoSummarySection = {
@@ -1001,22 +1013,22 @@ const pages: SeoPageConfig[] = [
       heading: "Lo que cubre esta guía",
       paragraphs: [
         "Esta guía trata solo del examen teórico (la prueba de control de conocimientos). El teórico puedes solicitarlo y prepararlo por tu cuenta. El examen práctico es distinto: para presentarte a la prueba de circulación necesitas, como norma general, haber hecho la formación en una autoescuela autorizada. Lo explicamos más abajo.",
-        `Los datos están comprobados con la sede de la DGT y con el Reglamento General de Conductores publicado en el BOE el ${formatReviewDate(POR_LIBRE_REVIEWED_AT)}. Si algo cambia, manda la fuente oficial.`,
+        `Los datos están comprobados con la sede de la DGT y con el texto consolidado del Reglamento General de Conductores en el BOE. Comprobamos el contenido por última vez el ${formatReviewDate(POR_LIBRE_REVIEWED_AT)}. Si algo cambia, manda la fuente oficial.`,
       ],
     },
     practiceHeading: "En resumen",
     practiceBullets: [
-      `Tasa: la 2.1 de la DGT, ${DGT_TASA_2_1_EUR} € en 2026. Da derecho a dos convocatorias.`,
+      `Tasa: la 2.1 de la DGT, ${DGT_TASA_2_1_EUR} € en 2026. Da derecho a dos convocatorias, que se gastan tanto en el teórico como en el práctico.`,
       "Informe de aptitud psicofísica de un Centro de Reconocimiento de Conductores, válido 90 días.",
       "Solicitud a la Jefatura Provincial de Tráfico, en persona con cita previa o en línea por el Registro Electrónico.",
-      "El aprobado del teórico vale dos años para presentarte al práctico.",
+      "El aprobado del teórico vale dos años, contados desde el día siguiente a aquel en que te declaran apto.",
     ],
     bodySections: [
       {
         heading: "Requisitos para presentarte",
         bullets: [
           "Edad: 18 años para el permiso B. Puedes hacer la primera convocatoria del teórico hasta tres meses antes de cumplirlos.",
-          "Residencia normal en España. Si eres de un país de fuera de la Unión Europea, la DGT pide además acreditar al menos seis meses de residencia.",
+          "Tener tu residencia normal en España. Si eres extranjero y estás en España por estudios, debes acreditar una estancia de al menos seis meses.",
           "No estar privado del derecho a conducir por resolución judicial o administrativa.",
           "Ser apto en el reconocimiento psicofísico para la clase de permiso que pides.",
           "No ser titular de un permiso expedido en otro país de la Unión Europea o del Espacio Económico Europeo.",
@@ -1032,28 +1044,48 @@ const pages: SeoPageConfig[] = [
           "Preséntala en la Jefatura u Oficina de Tráfico con cita previa y tu documento de identidad original, o en línea por el Registro Electrónico de la DGT con DNI electrónico, certificado o Cl@ve, adjuntando la documentación.",
           "Espera la citación. No eliges la fecha en la solicitud: la DGT te comunica la convocatoria al resolverla. Si no te presentas sin causa justificada, pierdes esa convocatoria.",
         ],
+        officialLink: {
+          label: "Trámite oficial: solicitud de examen teórico por libre (sede de la DGT)",
+          href: DGT_EXAM_APPLICATION_URL,
+        },
       },
       {
         heading: "Cuánto cuesta presentarse por libre",
         paragraphs: [
-          `El coste oficial es la tasa 2.1 de la DGT: ${DGT_TASA_2_1_EUR} € en 2026. La tasa da derecho a dos convocatorias; si suspendes dos veces, tienes que hacer una nueva solicitud y pagar otra tasa. Además pagas el informe médico, cuyo precio fija cada centro de reconocimiento.`,
-          "Las tasas de la DGT se actualizan cada año, así que comprueba el importe en la sede antes de pagar.",
+          `El coste oficial es la tasa 2.1 de la DGT: ${DGT_TASA_2_1_EUR} € en 2026. La tasa da derecho a dos convocatorias, y los suspensos se suman entre pruebas: si suspendes dos veces, ya sea dos veces el teórico o una el teórico y otra el práctico, tienes que hacer una nueva solicitud y pagar otra tasa. Además pagas el informe médico, cuyo precio fija cada centro de reconocimiento.`,
+          "Los importes de las tasas de la DGT pueden cambiar, así que comprueba el importe en la sede antes de pagar.",
         ],
       },
       {
         heading: "Cómo es el examen teórico",
         paragraphs: [
-          "Es un test por ordenador en el centro de exámenes que fija tu Jefatura Provincial de Tráfico. El Reglamento General de Conductores establece un minuto por pregunta y un máximo de errores del 10 % de las preguntas. El examen del permiso B tiene 30 preguntas con tres opciones de respuesta, así que dispones de 30 minutos y apruebas con 3 fallos como máximo.",
-          "El Reglamento permite que algunas preguntas vayan precedidas de un vídeo sobre situaciones de tráfico, con más tiempo en ese caso. La DGT ha anunciado su incorporación, pero comprueba en la DGT el formato vigente cuando te presentes.",
+          "Es un test que, con carácter general, se hace por ordenador, en el centro de exámenes que fija tu Jefatura Provincial de Tráfico. El Reglamento General de Conductores establece un minuto por pregunta y un máximo de errores del 10 % de las preguntas. El examen del permiso B tiene 30 preguntas con tres opciones de respuesta, así que dispones de 30 minutos y apruebas con 3 fallos como máximo.",
+          "El Reglamento permite que algunas preguntas vayan precedidas de un vídeo sobre situaciones de tráfico, con más tiempo en ese caso. La DGT anunció en octubre de 2025 que incorporaría estos vídeos al examen teórico. No hemos encontrado confirmación oficial de que ya se usen en todos los centros, así que comprueba el formato vigente en la DGT cuando te presentes.",
         ],
+        officialLink: {
+          label: "DGT: «Examen teórico: la importancia de conocer el riesgo» (anuncio de los vídeos)",
+          href: DGT_RISK_VIDEO_NEWS_URL,
+        },
       },
       {
         heading: "Después de aprobar: el teórico y el práctico no son lo mismo",
         paragraphs: [
-          "El apto del teórico tiene una vigencia de dos años, contados desde el día siguiente al examen. En ese plazo tienes que aprobar el práctico; si no, tendrás que repetir las pruebas.",
+          "El apto del teórico tiene una vigencia de dos años, contados desde el día siguiente a aquel en que te declaran apto. En ese plazo tienes que aprobar el práctico; si no, tendrás que repetir las pruebas.",
           "El práctico funciona de otra forma. El Reglamento General de Conductores establece que el aprendizaje de la conducción se hace en escuelas de conductores autorizadas y que no se admite a la prueba de circulación a quien no haya hecho así su formación, salvo excepciones concretas (por ejemplo, haber tenido antes un permiso equivalente). En la prueba, al doble mando va un profesor. Consulta la página de la DGT sobre el examen práctico antes de organizarlo.",
-          "Si cambias de provincia, pide el traslado de expediente a la DGT para no perder lo aprobado.",
         ],
+      },
+      {
+        heading: "Del teórico por libre a la autoescuela: el traslado de expediente",
+        paragraphs: [
+          "Para hacer las prácticas y el examen práctico con una autoescuela, tu expediente tiene que pasar de la modalidad libre a esa autoescuela. Ese cambio es un traslado de expediente y hace falta aunque la autoescuela esté en tu misma provincia.",
+          `Se pide a la DGT, en persona con cita previa o en línea, con el impreso oficial y la tasa 4.1 (${DGT_TASA_4_1_EUR} €). Solo se puede trasladar un expediente que no haya caducado y que no tenga un examen asignado pendiente; si ya tienes fecha, primero hay que anular esa citación.`,
+          "Con el traslado conservas las convocatorias que te queden, sin volver a pagar la tasa 2.1, y no necesitas un nuevo informe médico: sigue valiendo el que consta en tu expediente.",
+          "Si ya has agotado las dos convocatorias, no hay nada que trasladar: el expediente se cierra, la autoescuela abre uno nuevo y tienes que volver a solicitar el examen y pagar las tasas.",
+        ],
+        officialLink: {
+          label: "DGT: traslado de expediente",
+          href: DGT_FILE_TRANSFER_URL,
+        },
       },
       {
         heading: "Cómo prepararlo por tu cuenta",
@@ -1068,7 +1100,7 @@ const pages: SeoPageConfig[] = [
         heading: "Errores frecuentes",
         bullets: [
           "Dejar caducar el informe médico antes de presentar la solicitud.",
-          "Pensar que la tasa cubre exámenes ilimitados: cubre dos convocatorias.",
+          "Pensar que la tasa cubre exámenes ilimitados: cubre dos convocatorias, sumando teórico y práctico.",
           "No acudir a la convocatoria sin justificarlo, que supone perderla.",
           "Dar por hecho que, aprobado el teórico por libre, puedes hacer el práctico sin formación en autoescuela.",
         ],
@@ -1086,7 +1118,7 @@ const pages: SeoPageConfig[] = [
     officialSources: [
       {
         label: "DGT, sede electrónica: solicitud de examen teórico por libre (documentación, tasa 2.1, presentación en persona o en línea)",
-        href: "https://sede.dgt.gob.es/es/permisos-de-conducir/obtencion-y-gestion-de-permisos/solicitud-de-prueba-de-aptitud-de-examen/",
+        href: DGT_EXAM_APPLICATION_URL,
       },
       {
         label: "DGT, sede electrónica: asistente para el pago de tasas",
@@ -1105,8 +1137,16 @@ const pages: SeoPageConfig[] = [
         href: "https://www.dgt.es/nuestros-servicios/permisos-de-conducir/obtener-un-nuevo-permiso-de-conducir/examen-practico/index.html",
       },
       {
-        label: "DGT: traslado de expediente",
-        href: "https://www.dgt.es/nuestros-servicios/permisos-de-conducir/obtener-un-nuevo-permiso-de-conducir/traslado-de-expediente/",
+        label: "DGT: traslado de expediente (de libre a autoescuela, convocatorias e informe médico)",
+        href: DGT_FILE_TRANSFER_URL,
+      },
+      {
+        label: "DGT, sede electrónica: traslado de expediente de examen (tasa 4.1 y documentación)",
+        href: "https://sede.dgt.gob.es/es/permisos-de-conducir/examenes-y-pruebas/traslado-de-expediente-de-examen/",
+      },
+      {
+        label: "DGT: «Examen teórico: la importancia de conocer el riesgo» (octubre de 2025)",
+        href: DGT_RISK_VIDEO_NEWS_URL,
       },
       {
         label:
@@ -1118,11 +1158,11 @@ const pages: SeoPageConfig[] = [
       {
         question: "¿Puedo hacer el teórico por libre y el práctico con autoescuela?",
         answer:
-          "Sí. El teórico puedes solicitarlo y prepararlo por tu cuenta. Para la prueba práctica de circulación, el Reglamento General de Conductores exige como norma general haber hecho la formación en una autoescuela autorizada. Pregunta en la autoescuela cómo gestiona tu expediente si ya tienes el teórico aprobado.",
+          `Sí. El teórico puedes solicitarlo y prepararlo por tu cuenta. Para la prueba práctica de circulación, el Reglamento General de Conductores exige como norma general haber hecho la formación en una autoescuela autorizada. Para pasar tu expediente a la autoescuela, aunque esté en tu provincia, hay que pedir un traslado de expediente (tasa 4.1, ${DGT_TASA_4_1_EUR} €); conservas las convocatorias que te queden.`,
       },
       {
         question: "¿Cuánto cuesta el examen teórico por libre?",
-        answer: `La tasa 2.1 de la DGT, ${DGT_TASA_2_1_EUR} € en 2026, que da derecho a dos convocatorias, más el informe médico del centro de reconocimiento.`,
+        answer: `La tasa 2.1 de la DGT, ${DGT_TASA_2_1_EUR} € en 2026, que da derecho a dos convocatorias entre teórico y práctico, más el informe médico del centro de reconocimiento.`,
       },
       {
         question: "¿Puedo elegir la fecha del examen?",
@@ -1131,7 +1171,7 @@ const pages: SeoPageConfig[] = [
       },
       {
         question: "¿Cuánto tiempo vale el teórico aprobado?",
-        answer: "Dos años, contados desde el día siguiente al examen. En ese plazo tienes que aprobar el práctico.",
+        answer: "Dos años, contados desde el día siguiente a aquel en que te declaran apto. En ese plazo tienes que aprobar el práctico.",
       },
       {
         question: "¿Necesito registrarme para practicar en Cero Fallos?",
