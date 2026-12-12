@@ -22,7 +22,8 @@ type MiniTestProps = {
   questions: readonly Question[];
   pageType: SeoLandingPageType;
   slug: string;
-  topic: string;
+  /** Omitted when the questions span several topics. */
+  topic?: string;
   topicPracticeHref: string;
   topicPracticeLabel: string;
 };

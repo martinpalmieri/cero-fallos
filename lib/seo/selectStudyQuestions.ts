@@ -25,3 +25,23 @@ export function selectStudyQuestions(
   const pool = matched.length >= minMatched ? matched : inTopic;
   return selectStableQuestions(pool, options.count);
 }
+
+/**
+ * Editorial picks by id, in the given order. Ids that are no longer public are
+ * skipped, so a retired question never breaks a page.
+ */
+export function selectQuestionsByIds<T extends { id: string }>(
+  questions: readonly T[],
+  ids: readonly string[],
+): T[] {
+  const byId = new Map(questions.map((question) => [question.id, question]));
+  const seen = new Set<string>();
+  const selected: T[] = [];
+  for (const id of ids) {
+    const question = byId.get(id);
+    if (!question || seen.has(id)) continue;
+    seen.add(id);
+    selected.push(question);
+  }
+  return selected;
+}

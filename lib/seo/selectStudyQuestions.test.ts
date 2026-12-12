@@ -65,3 +65,19 @@ test("falls back to the topic when the specific match is too small", () => {
     ["a", "b"],
   );
 });
+
+test("selectQuestionsByIds keeps the editorial order and skips missing or repeated ids", async () => {
+  const { selectQuestionsByIds } = await import("./selectStudyQuestions.ts");
+  const questions = [
+    question("a", "luces", "a"),
+    question("b", "senales", "b"),
+    question("c", "prioridad", "c"),
+  ];
+
+  const selected = selectQuestionsByIds(questions, ["c", "missing", "a", "c"]);
+
+  assert.deepEqual(
+    selected.map((q) => q.id),
+    ["c", "a"],
+  );
+});

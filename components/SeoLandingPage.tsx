@@ -1,10 +1,14 @@
 import { GuideExamFacts } from "@/components/guide/GuideExamFacts";
 import { InternalLinksSection } from "@/components/InternalLinksSection";
+import { MiniTest } from "@/components/MiniTest";
 import { SeoBreadcrumbs } from "@/components/SeoBreadcrumbs";
 import { SeoTrackedLink } from "@/components/SeoTrackedLink";
+import { TrackSeoLanding } from "@/components/TrackSeoLanding";
 import { ExternalLink } from "@/components/ui/ExternalLink";
 import { getSeoRelatedLinks } from "@/lib/seo/internalLinks";
 import type { SeoPageConfig } from "@/lib/seo/permisoBPages";
+import { formatReviewDate } from "@/lib/seo/reviewDate";
+import type { Question } from "@/lib/questions/schema";
 import { getTopicLabel, getTopics } from "@/lib/questions/topics";
 import {
   primaryButtonBaseClass,
@@ -16,7 +20,13 @@ const containerClass =
 
 type SeoLandingPageProps = {
   config: SeoPageConfig;
+  /** Server-selected questions for config.miniTest. */
+  miniTestQuestions?: readonly Question[];
 };
+
+// The analytics contract has no page type for summaries; "guide" is the
+// closest existing value, so the contract stays unchanged.
+const MINI_TEST_PAGE_TYPE = "guide";
 
 function buildFaqJsonLd(faqs: SeoPageConfig["faqs"]) {
   return {
@@ -33,7 +43,7 @@ function buildFaqJsonLd(faqs: SeoPageConfig["faqs"]) {
   };
 }
 
-export function SeoLandingPage({ config }: SeoLandingPageProps) {
+export function SeoLandingPage({ config, miniTestQuestions = [] }: SeoLandingPageProps) {
   const topics = getTopics();
   const topicById = new Map(topics.map((topic) => [topic.id, topic]));
   const highlightTopics =
@@ -43,6 +53,8 @@ export function SeoLandingPage({ config }: SeoLandingPageProps) {
     }) ?? [];
   const relatedLinks = getSeoRelatedLinks(config.slug);
   const showExamFacts = config.showExamFacts !== false;
+  const miniTest =
+    config.miniTest && miniTestQuestions.length > 0 ? config.miniTest : null;
 
   return (
     <main className="flex flex-1 flex-col">
@@ -52,6 +64,10 @@ export function SeoLandingPage({ config }: SeoLandingPageProps) {
           __html: JSON.stringify(buildFaqJsonLd(config.faqs)),
         }}
       />
+
+      {miniTest ? (
+        <TrackSeoLanding pageType={MINI_TEST_PAGE_TYPE} slug={config.slug} />
+      ) : null}
 
       <article className={containerClass}>
         <SeoBreadcrumbs slug={config.slug} label={config.h1} />
@@ -63,6 +79,15 @@ export function SeoLandingPage({ config }: SeoLandingPageProps) {
           <p className="mt-4 text-lg leading-8 text-muted-foreground">
             {config.heroSubcopy}
           </p>
+          {config.reviewedAt ? (
+            <p className="mt-3 text-sm text-muted-foreground">
+              Revisado el{" "}
+              <time dateTime={config.reviewedAt}>
+                {formatReviewDate(config.reviewedAt)}
+              </time>{" "}
+              con las fuentes oficiales citadas al final.
+            </p>
+          ) : null}
           <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
             <SeoTrackedLink
               href={config.primaryCta.href}
@@ -195,6 +220,21 @@ export function SeoLandingPage({ config }: SeoLandingPageProps) {
                         {section.trap}
                       </p>
                     ) : null}
+                    {section.studyLinks && section.studyLinks.length > 0 ? (
+                      <ul className="mt-3">
+                        {section.studyLinks.map((link) => (
+                          <li key={link.href}>
+                            <SeoTrackedLink
+                              href={link.href}
+                              page={config.slug}
+                              position="body"
+                            >
+                              {link.label}
+                            </SeoTrackedLink>
+                          </li>
+                        ))}
+                      </ul>
+                    ) : null}
                     <p className="mt-3">
                       <SeoTrackedLink
                         href={`/temas/${section.topicId}`}
@@ -211,7 +251,32 @@ export function SeoLandingPage({ config }: SeoLandingPageProps) {
               </div>
             </section>
           ) : null}
+        </div>
 
+        {miniTest ? (
+          <section className="mt-10 flex flex-col gap-4" aria-labelledby="resumen-mini-test-heading">
+            <div className="flex flex-col gap-2">
+              <h2
+                id="resumen-mini-test-heading"
+                className="font-heading text-xl font-extrabold tracking-tight text-foreground sm:text-2xl"
+              >
+                {miniTest.heading}
+              </h2>
+              <p className="text-base leading-relaxed text-muted-foreground">
+                {miniTest.intro}
+              </p>
+            </div>
+            <MiniTest
+              questions={miniTestQuestions}
+              pageType={MINI_TEST_PAGE_TYPE}
+              slug={config.slug}
+              topicPracticeHref={miniTest.resultHref}
+              topicPracticeLabel={miniTest.resultLabel}
+            />
+          </section>
+        ) : null}
+
+        <div className="guide-prose mt-8 flex flex-col gap-8 text-base leading-relaxed text-foreground">
           {config.officialSources && config.officialSources.length > 0 ? (
             <section>
               <h2>Fuentes oficiales</h2>
