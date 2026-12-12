@@ -46,9 +46,8 @@ export function HomeResources() {
             Elegir tu primer coche
           </h2>
           <p className="max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base">
-            Cuando empiezas a conducir, elegir coche puede ser más difícil que
-            aprobar el examen. Hemos preparado una guía para encontrar una opción
-            barata, fiable y sensata.
+            Si estás pensando en tu primer coche, la guía te ayuda a comparar
+            costes y a saber qué revisar antes de comprar.
           </p>
           <FirstCarTrackedLink
             href="/primer-coche"

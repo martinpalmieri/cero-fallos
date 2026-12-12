@@ -42,7 +42,7 @@ const linkGroups = [
   {
     title: "Información",
     links: [
-      { href: "/sobre", label: "Sobre" },
+      { href: "/sobre", label: "Sobre Cero Fallos" },
       { href: "/fuentes", label: "Fuentes" },
       { href: "/llms.txt", label: "llms.txt" },
     ],

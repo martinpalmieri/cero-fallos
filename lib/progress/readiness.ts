@@ -191,30 +191,30 @@ type LevelCopy = {
 
 const COPY_BY_LEVEL: Record<ReadinessLevel, LevelCopy> = {
   no_data: {
-    title: "Todavía no sabemos tu nivel.",
+    title: "Empieza a practicar",
     message:
-      "Responde algunas preguntas para que Cero Fallos detecte qué temas te cuestan más.",
+      "A medida que respondas preguntas, verás qué temas conviene reforzar.",
     primaryAction: { label: "Practicar preguntas", href: "/practice" },
     secondaryAction: { label: "Ver temas", href: "/temas" },
   },
   starting: {
-    title: "Estás empezando.",
+    title: "Primeras prácticas",
     message:
-      "Todavía hay pocos datos. Haz algunas sesiones rápidas antes de medir tu nivel con un simulacro.",
+      "Haz otro test rápido o elige un tema para seguir practicando.",
     primaryAction: { label: "Practicar preguntas", href: "/practice" },
     secondaryAction: { label: "Practicar por temas", href: "/temas" },
   },
   needs_review: {
-    title: "Primero conviene repasar fallos.",
+    title: "Conviene repasar tus fallos",
     message:
-      "Tienes preguntas y temas que se repiten en tus errores. Repásalos antes de hacer otro simulacro.",
+      "Vuelve a las preguntas que tienes pendientes o practica los temas en los que más fallas.",
     primaryAction: { label: "Repasar fallos", href: "/mistakes" },
     secondaryAction: { label: "Practicar por temas", href: "/temas" },
   },
   keep_practicing: {
-    title: "Vas bien, pero todavía falta regularidad.",
+    title: "Sigue practicando",
     message:
-      "Sigue practicando hasta sostener buenos resultados con menos fallos repetidos.",
+      "Elige un tema o haz otro test rápido. Después, repasa las preguntas que vuelvas a fallar.",
     primaryAction: { label: "Practicar preguntas", href: "/practice" },
     secondaryAction: { label: "Hacer simulacro", href: "/test" },
   },

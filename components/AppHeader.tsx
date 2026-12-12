@@ -10,7 +10,7 @@ import { IconCar } from "@/lib/ui/icons";
 
 const navLinks = withoutJugarLink([
   { href: "/mi-carnet", label: "Mi carnet" },
-  { href: "/test", label: "Tests" },
+  { href: "/test", label: "Simulacro" },
   { href: "/temas", label: "Temas" },
   { href: "/#progreso", label: "Mi progreso" },
   { href: "/jugar", label: "Jugar" },

@@ -178,7 +178,7 @@ test.describe("analytics consent", () => {
     const nav = page.getByRole("navigation", { name: "Principal" });
     await nav.getByRole("link", { name: "Temas" }).click();
     await expect(page).toHaveURL(/\/temas$/);
-    await nav.getByRole("link", { name: "Tests" }).click();
+    await nav.getByRole("link", { name: "Simulacro", exact: true }).click();
     await expect(page).toHaveURL(/\/test$/);
     await waitForEvents(page, t, (x) => x.named("$pageview").length >= 3);
     // A second reload keeps the same pseudonymous id.
@@ -262,7 +262,7 @@ test.describe("analytics consent", () => {
 
     await accept(first).click();
     await expect(banner(second)).toBeHidden();
-    await second.getByRole("navigation", { name: "Principal" }).getByRole("link", { name: "Tests" }).click();
+    await second.getByRole("navigation", { name: "Principal" }).getByRole("link", { name: "Simulacro", exact: true }).click();
     await waitForEvents(second, t2, (x) => x.props("$pageview").some((p) => p.$pathname === "/test"));
 
     await openPreferences(second);
@@ -270,7 +270,7 @@ test.describe("analytics consent", () => {
     await settle(first, t);
     const count = t.events.length;
     // The first tab stops too: navigation and study there send nothing.
-    await first.getByRole("navigation", { name: "Principal" }).getByRole("link", { name: "Tests" }).click();
+    await first.getByRole("navigation", { name: "Principal" }).getByRole("link", { name: "Simulacro", exact: true }).click();
     await answer(first, "A");
     await first.evaluate(() => window.dispatchEvent(new Event("pagehide")));
     await settle(first, t);
@@ -401,7 +401,7 @@ test.describe("analytics consent", () => {
     // Reload: the stored record still says "granted", but the refusal holds.
     await page.reload();
     await expect(banner(page)).toBeHidden();
-    await page.getByRole("navigation", { name: "Principal" }).getByRole("link", { name: "Tests" }).click();
+    await page.getByRole("navigation", { name: "Principal" }).getByRole("link", { name: "Simulacro", exact: true }).click();
     await answer(page, "A");
     await settle(page, t);
     expect(t.events.length, "nothing after reload").toBe(count);

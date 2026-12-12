@@ -121,7 +121,7 @@ test("bridges the first paint without showing the hero or empty progress to retu
     await page.goto("/", { waitUntil: "commit" });
     await expect(page.getByText("Cargando tu progreso")).toBeVisible();
     await expect(page.getByRole("heading", { name: heroTitle })).toBeHidden();
-    await expect(page.getByText("Todavía no sabemos tu nivel.")).toBeHidden();
+    await expect(page.getByText("Empieza a practicar", { exact: true })).toBeHidden();
   } finally {
     releaseChunks();
   }

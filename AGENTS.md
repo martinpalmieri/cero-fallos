@@ -19,6 +19,10 @@ Primary product rule:
 - The app is live. Treat every change as production-impacting.
 - Do not optimize for cleverness. Optimize for correctness, readability, safety, and maintainability.
 
+## Spanish editorial style
+
+Before writing or editing Spanish user-facing content, read and apply the [editorial style guide](docs/editorial-style-guide.md). This includes interface text, accessible labels, messages, study explanations, guides, and metadata.
+
 ## Non-negotiable domain rules
 
 ### Question data safety

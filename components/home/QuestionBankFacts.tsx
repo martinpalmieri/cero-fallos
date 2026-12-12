@@ -34,7 +34,7 @@ export function QuestionBankFacts({
           </h2>
           <p className="text-base leading-relaxed text-muted-foreground">
             Redactadas para practicar con el formato del examen y corregidas con
-            los reportes de quienes practican. Cero Fallos no está afiliado a la
+            los avisos de quienes practican. Cero Fallos no está afiliado a la
             DGT.
           </p>
           <ArrowLink href="/fuentes">Fuentes y transparencia</ArrowLink>

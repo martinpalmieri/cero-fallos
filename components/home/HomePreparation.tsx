@@ -96,7 +96,7 @@ export function HomePreparation({ questions, progress, streak, returning }: Home
           <div className="mt-6 grid gap-6 border-t border-border pt-6 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:items-center lg:gap-10">
             {summary.score === null ? (
               <div>
-                <p className="font-bold text-foreground">Datos para estimar tu preparación</p>
+                <p className="font-bold text-foreground">Para ver tu preparación estimada</p>
                 <ul className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted-foreground">
                   <li>{Math.min(summary.answeredQuestions, MIN_PREPARATION_QUESTIONS)} de {MIN_PREPARATION_QUESTIONS} preguntas</li>
                   <li>{Math.min(summary.answeredTopics, MIN_PREPARATION_TOPICS)} de {MIN_PREPARATION_TOPICS} temas</li>
@@ -121,13 +121,13 @@ export function HomePreparation({ questions, progress, streak, returning }: Home
             >
               <StatItem
                 className="sm:px-5 sm:first:pl-0"
-                label="Cobertura del banco"
+                label="Preguntas practicadas"
                 value={summary.answeredQuestions}
-                hint={`de ${summary.bankQuestions} preguntas`}
+                hint={`de ${summary.bankQuestions} disponibles`}
               />
               <StatItem
                 className="sm:px-5"
-                label="Precisión"
+                label="Aciertos"
                 value={summary.accuracy === null ? "—" : `${summary.accuracy}%`}
                 hint={
                   summary.totalAttempts > 0
