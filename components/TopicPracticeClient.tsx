@@ -210,7 +210,7 @@ export function TopicPracticeClient({
     const mistakes = answers.filter((a) => !a.isCorrect);
     const questionById = new Map(questions.map((q) => [q.id, q]));
     const passed = percentage >= 80;
-    const shareText = `He practicado ${topicLabel} para el teórico en Cero Fallos: ${correctCount}/${questionCount} correctas.\n${siteConfig.url}`;
+    const shareText = `He practicado ${topicLabel} para el teórico en Cero Fallos: ${correctCount} ${correctCount === 1 ? "acierto" : "aciertos"} de ${questionCount} preguntas.\n${siteConfig.url}`;
 
     return (
       <QuizPage>
@@ -219,7 +219,7 @@ export function TopicPracticeClient({
             Tema repasado
           </h1>
           <p className="text-sm text-muted-foreground">
-            {topicLabel} · revisa los errores y vuelve a practicar.
+            {topicLabel} · revisa el resultado y vuelve a practicar.
           </p>
         </header>
 
@@ -234,7 +234,7 @@ export function TopicPracticeClient({
             fallos={wrongCount}
             status={
               passed
-                ? "Buen dominio del tema"
+                ? "Práctica completada"
                 : wrongCount === 0
                   ? "Sin fallos"
                   : "Sigue practicando"
@@ -242,13 +242,13 @@ export function TopicPracticeClient({
             tone={passed ? "pass" : wrongCount === 0 ? "pass" : "fail"}
           >
             <p className="text-base leading-relaxed text-muted-foreground">
-              {correctCount}/{questionCount} correctas · {percentage}% de
-              aciertos
+              {correctCount} {correctCount === 1 ? "acierto" : "aciertos"} de{" "}
+              {questionCount} preguntas · {percentage}&nbsp;% de aciertos
             </p>
             <p className="text-sm leading-relaxed text-muted-foreground">
               {passed
-                ? "Buen dominio del tema. Prueba con otro o pasa al simulacro."
-                : "Conviene seguir repasando este tema antes del simulacro."}
+                ? "Puedes probar con otro tema o hacer un simulacro."
+                : "Repasa este tema y vuelve a practicarlo cuando quieras."}
             </p>
           </ResultSign>
         </header>
@@ -280,11 +280,11 @@ export function TopicPracticeClient({
 
         <section className="flex flex-col gap-4">
           <h2 className="text-xs font-bold uppercase tracking-[0.12em] text-muted-foreground">
-            Errores para repasar
+            Fallos para repasar
           </h2>
           {mistakes.length === 0 ? (
             <p className={`p-5 text-sm text-muted-foreground sm:p-6 ${cardClass}`}>
-              No has tenido errores en esta sesión.
+              Has acertado todas las preguntas de esta práctica.
             </p>
           ) : (
             <ul className="flex flex-col gap-4" role="list">

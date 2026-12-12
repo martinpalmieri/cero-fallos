@@ -41,8 +41,8 @@ export default function TopicsIndexPage() {
             Temas del examen ({rows.length})
           </h1>
           <p className="max-w-2xl text-lg leading-relaxed text-muted-foreground">
-            Elige un tema concreto para reforzar lo que más te cuesta. Cada
-            práctica son 10 preguntas con la explicación de cada respuesta.
+            Elige un tema que quieras reforzar. Cada práctica incluye 10
+            preguntas con la explicación de cada respuesta.
           </p>
           <div className="mt-2 flex flex-col gap-3 sm:flex-row">
             <ButtonLink href="/test">Hacer simulacro completo</ButtonLink>

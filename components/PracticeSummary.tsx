@@ -71,13 +71,14 @@ export function PracticeSummary({
             wrong === 0
               ? "Sin fallos"
               : wrong <= 2
-                ? "Buen ritmo"
+                ? "Práctica completada"
                 : "Sigue practicando"
           }
           tone={wrong === 0 ? "pass" : wrong <= 2 ? "neutral" : "fail"}
         >
           <p className="text-base leading-relaxed text-muted-foreground">
-            {correct}/{total} correctas · {percentage}% de aciertos
+            {correct} {correct === 1 ? "acierto" : "aciertos"} de {total}{" "}
+            preguntas · {percentage}&nbsp;% de aciertos
           </p>
         </ResultSign>
       </header>
