@@ -370,9 +370,9 @@ export function nextStep(j: Journey, today: string): Next | null {
     const left = per ? Math.floor(pack.remaining! / per) : null;
     return {
       title: left
-        ? `Te quedan ${plural(left, "clase", "clases")} del pack`
-        : `Te quedan ${hours(pack.remaining!)} del pack`,
-      body: `Del ${categoryLabels[pack.payment.category].toLowerCase()} de ${fmtDate(pack.payment.date, today)}. Anota cada clase al terminarla y lo descontamos.`,
+        ? `Te quedan ${plural(left, "clase", "clases")} de este pago`
+        : `Te quedan ${hours(pack.remaining!)} de este pago`,
+      body: `${categoryLabels[pack.payment.category]} de ${fmtDate(pack.payment.date, today)}. Anota cada clase al terminarla y descontaremos su duración.`,
       action: "Añadir clase",
       target: { kind: "lessons" },
     };
@@ -582,7 +582,7 @@ export function items(j: Journey, today: string): Item[] {
           : "duración sin anotar",
         linked
           ? linked.category === "lesson_pack"
-            ? "del pack"
+            ? "del bono"
             : "pagada"
           : null,
         l.estimated ? "aprox." : null,

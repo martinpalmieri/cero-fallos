@@ -291,7 +291,7 @@ export function Tracker({
       }
       if (response.status === 429) {
         setFormError(
-          "Has guardado muchas veces seguidas. Espera un momento y pulsa Guardar otra vez; no se duplicará.",
+          "Has intentado guardar varias veces seguidas. Espera un momento y pulsa «Guardar» de nuevo.",
         );
         return false;
       }
@@ -313,7 +313,7 @@ export function Tracker({
       return true;
     } catch {
       setFormError(
-        "No se ha podido guardar. Comprueba tu conexión y pulsa Guardar otra vez: no se duplicará. Lo que has escrito sigue aquí y no guardamos una copia en este dispositivo.",
+        "No hemos podido confirmar el guardado. Lo que has escrito sigue en este formulario. Comprueba tu conexión y pulsa «Reintentar». Si cierras el formulario, perderás lo que quede sin guardar.",
       );
       return false;
     } finally {
@@ -548,9 +548,12 @@ export function Tracker({
         body: (
           <>
             <p>
-              Tiene {deps.join(" y ")}. Si lo borramos, se quedarían a medias.
+              Este registro está relacionado con {deps.join(" y ")}.
             </p>
-            <p>Abre cada uno y cambia de dónde sale, o bórralos antes.</p>
+            <p>
+              Abre los registros relacionados y cambia su asociación o
+              elimínalos antes de continuar.
+            </p>
           </>
         ),
         secondary:

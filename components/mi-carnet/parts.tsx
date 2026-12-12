@@ -138,12 +138,12 @@ export function Detail({
       ? j.payments.find((x) => x.id === l.payment_id)
       : null;
     rows.push([
-      "Sale de",
+      "Pago asociado",
       p
         ? `${categoryLabels[p.category]} de ${p.amount_cents !== null ? money(p.amount_cents) : "importe sin anotar"}`
-        : "No sale de ningún pack",
+        : "Ninguno",
     ]);
-    if (l.estimated) rows.push(["Precisión", "Aproximado"]);
+    if (l.estimated) rows.push(["Datos de la práctica", "Aproximados"]);
   } else if (item.kind === "exams") {
     const x = j.exams.find((y) => y.id === item.entry.id)!;
     rows.push(["Examen", x.kind === "theory" ? "Teórico" : "Práctico"]);

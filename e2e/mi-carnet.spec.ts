@@ -36,7 +36,7 @@ test("OTP and responsive tracker entry, totals and keyboard controls", async ({
     await dialog(page).getByText("No lo sé", { exact: true }).last().click();
     // The pack is only suggested: leaving the question unanswered links nothing.
     await expect(
-      dialog(page).getByRole("button", { name: "Sí, descontar del pack" }),
+      dialog(page).getByRole("button", { name: "Sí, usar este pago" }),
     ).toBeVisible();
     await save(page);
     await expect(
@@ -207,7 +207,7 @@ test("Every sheet fits the screen, scrolls and survives the on-screen keyboard",
       // The last field is still reachable above the keyboard.
       // A field further down: iOS re-measures as the keyboard moves to it,
       // and the sheet must bring that field into view above the keyboard.
-      await dialog(page).getByText("Pack de clases", { exact: true }).click();
+      await dialog(page).getByText("Bono de clases", { exact: true }).click();
       const last = dialog(page).locator("#pack-min");
       await last.focus();
       await keyboard(page, 0.45);

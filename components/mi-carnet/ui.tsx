@@ -744,7 +744,7 @@ export function DateInput({
       )}
       {mode === "month" && value.value && (
         <p className="text-sm text-muted-foreground">
-          Se guardará como {fmtDate(value, today, true)}, sin inventar el día.
+          Se guardará como {fmtDate(value, today, true)}, sin indicar el día.
         </p>
       )}
     </fieldset>
