@@ -161,6 +161,14 @@ h4,
   list-style: disc;
 }
 
+.guide-prose ol {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding-left: 1.5rem;
+  list-style: decimal;
+}
+
 .guide-prose a {
   font-weight: 600;
   color: var(--foreground);

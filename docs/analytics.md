@@ -139,6 +139,7 @@ A tracked control (home CTA, study mode card, topic card, SEO CTA, header/mobile
 - `exam_completed` adds `duration_seconds`, `answered_count`, `incorrect_answer_count`, `unanswered_count`, `finish_reason`. The legacy `wrong` keeps its old meaning (includes unanswered). It is not sent for challenge attempts (as before; those send `challenge_test_completed`).
 - `seo_mini_test_started` still fires at the first answer (its historical meaning); the new `study_session_opened` for `mini_test` fires on visibility.
 - `/resumen-teorico-permiso-b` embeds the same mini-test with one question per summary block. It sends `seo_landing_viewed` and the mini-test events with `page_type: "guide"`, `slug: "resumen-teorico-permiso-b"` and no `topic`, because the questions span several topics (each `study_answer_finalized` still carries its question's topic).
+- `/examen-teorico-por-libre` sends `seo_landing_viewed` with `page_type: "guide"` and no `topic`; its CTAs use the existing `seo_cta_clicked`.
 - "Hacer otro simulacro" fixed: at baseline it re-rendered the result with new questions and the old answers. `app/test/page.tsx` now keys `ExamClient` by the question set.
 
 ## 6. Acquisition, navigation and tools
